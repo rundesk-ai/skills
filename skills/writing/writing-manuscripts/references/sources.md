@@ -38,7 +38,7 @@ The evidence behind this skill. Read it when a rule here is questioned or needs 
   look at the character, not through them; keep one where the experience matters more than the
   sensation. https://www.tckpublishing.com/filter-words/
 - Emma Darwin, Three things about filtering: filter words are a signal, not bad words; keep one when
-  the point of the sentence is a sudden, important realisation.
+  the point of the sentence is a sudden, important realization.
   https://emmadarwin.substack.com/p/itchy-bitesized-9-three-things-about
 
 ## How LLMs fail at editing
