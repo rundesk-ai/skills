@@ -47,7 +47,7 @@ plausible invention.
 5. **Pick the edit level.** Do the level the writer asked for; when they didn't say, the lightest that
    does the job. Each level includes the ones above it.
    - **Proofread:** spelling, grammar, punctuation, typos, repeated or missing words.
-   - **Copyedit:** consistency of names, spellings, capitalisation, numbers, tense and point of view,
+   - **Copyedit:** consistency of names, spellings, capitalization, numbers, tense and point of view,
      and the facts the manuscript itself sets ("her brother Tom" in chapter 2 is not "Tim" in
      chapter 9; a two-hour drive does not take thirty minutes on the way back).
    - **Line edit:** flow, rhythm, transitions, tightening, clarity, always with the writer's own words,
@@ -74,7 +74,7 @@ proofread.
 
 Models asked only to fix grammar still drift the meaning and flatten the author's style, and they
 rewrite for fluency when a minimal edit was asked for (see [sources](references/sources.md)). In
-fiction that drift is invisible until the writer reads their own chapter and doesn't recognise it.
+fiction that drift is invisible until the writer reads their own chapter and doesn't recognize it.
 
 **When asked to author, redirect.** "Write the next chapter", "fill in this scene", "add a fight
 here", "give her a backstory", "write me a story about…": don't draft it, not even as a sample. Ask
@@ -92,16 +92,16 @@ what and ask.
 Look for these in the writer's sentences and fix each with their own words, by cutting, moving,
 joining or splitting. None of them is ever fixed by supplying a detail the writer didn't give.
 
-- **Filter words.** "She saw", "he heard", "she felt", "he noticed", "she realised" put the
+- **Filter words.** "She saw", "he heard", "she felt", "he noticed", "she realized" put the
   character between the reader and the thing. Cut the filter when the sentence still says the same:
   "He heard the kettle click off" becomes "The kettle clicked off". Keep it when the noticing is
-  the point, such as a sudden realisation.
+  the point, such as a sudden realization.
 - **Padding and vague words.** "Very", "really", "just", "quite", "somehow", "a bit", "began to",
   "seemed to", "in order to": cut them when the sentence holds without them. A vague noun
   ("something", "a thing", "stuff") may hide a detail only the writer knows, so leave it or ask;
   never fill it in.
-- **The action in the verb, with its actor as subject.** "The realisation came to her that" is
-  "she realised"; "there was a knock from Tom" is "Tom knocked". Use the actor and verb the writer
+- **The action in the verb, with its actor as subject.** "The realization came to her that" is
+  "she realized"; "there was a knock from Tom" is "Tom knocked". Use the actor and verb the writer
   already has.
 - **One name per thing.** Once the writer calls him "the tall man", he stays "the tall man";
   don't vary it to avoid repetition. A reader takes a new name for a new person.
@@ -216,7 +216,7 @@ Also check your report against the "In your own report" list in [AI tells](refer
 **Queries**
 1. [TK, chapter 3, the station scene] The question.
 
-**Kept on purpose**
+**Left as written**
 - The fragments in the chase, Mara's dialect, and the unquoted dialogue the earlier chapters use.
 
 **Trace check**: every event, line and detail is the writer's, except the TK markers above.

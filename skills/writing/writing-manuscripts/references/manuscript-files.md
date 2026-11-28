@@ -24,8 +24,8 @@ and use what follows where it says nothing.
   from name prefixes and the app offers no other way, ask before renaming.
 - **A title lives where the app takes it from,** often the file's first line or its first heading.
   Change it there, and leave front matter (the block between `---` lines at the top) as it is.
-- **Start a chapter on a new page through structure** where the app lays out pages, for example by
-  making the chapter a top-level folder or file, not with a page-break marker typed into the text.
+- **Never type a page-break marker into the text.** Where pages start is the app's layout rule;
+  learn it from the app's guidance and leave the writer's folders as they are.
 - **Add a scene as a new file in the chapter's folder** at its place in the order. Splitting a long
   chapter into scenes changes the writer's structure: propose it first, then move the text without
   rewording it.
@@ -49,5 +49,7 @@ A project in Rundesk keeps its manuscript as sheets in a `pages/` folder (or the
 sheet, call Rundesk's guide with the topic `pages` and follow it: it is the authority and may have
 changed since this was written. When the guide isn't available, at the time of writing Rundesk
 orders each folder by a hidden `.order` file (one name per line, unlisted names after, by file
-name), takes a sheet's title from its first line, and starts a new printed page at each top-level
-sheet or folder, so reorder by writing that folder's `.order` rather than asking or renaming.
+name), takes a sheet's title from its first line, and starts a new printed page at every sheet at
+the top of the pages folder and at the first sheet of every folder, at any depth, so a chapter
+inside a part already starts on a new page. Reorder with `sheet_move`, or by writing that folder's
+`.order`, rather than asking or renaming.
