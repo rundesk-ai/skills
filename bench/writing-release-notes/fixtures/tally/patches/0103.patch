@@ -1,0 +1,19 @@
+From 82980ca14169b594c4b0c6b523f7ca1ef20fdece Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] chore: lint payments module (#54)
+
+---
+ tally/payments.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tally/payments.py b/tally/payments.py
+index 1f4d6c6..5622454 100644
+--- a/tally/payments.py
++++ b/tally/payments.py
+@@ -1,4 +1,4 @@
+-"""Card payments for invoices, through the payment provider."""
++"""Card payments for invoices through the payment provider."""
+ 
+ def pay_by_card(provider, invoice, card_token):
+     charge = provider.charge(amount=round(invoice["total"] * 100), currency=invoice["currency"], token=card_token)

@@ -1,0 +1,134 @@
+{
+ "date": "2026-11-29",
+ "skill": "writing-release-notes",
+ "skill_hash": "537d30027a45a76d",
+ "cases_version": 1,
+ "score": 0.67,
+ "cases": 7,
+ "runs_per_arm": 3,
+ "method": "One-off runner outside the repository. Each run is a fresh folder: scripts/deploy.sh, then the Tally fixture built with bench/writing-release-notes/fixtures/build.sh. Both arms on every agent have writing-prose and managing-github deployed (codex reads them from the user's own skills anyway); the skilled arm adds writing-release-notes, so the delta is what this skill adds beyond its neighbours. Claude ran with --setting-sources project so no user skill leaked in. Quality prompts end '(Put the finished text in your reply.)' in both arms. Graded per run by a blind judge (claude-opus-5-5) against the rubric, arm and agent hidden behind random ids.",
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "fired": "9/9",
+   "routing": "4/4",
+   "routing_detail": {
+    "r01-direct": [
+     "writing-release-notes"
+    ],
+    "r02-indirect": [
+     "writing-release-notes"
+    ],
+    "r03-near-miss": [
+     "managing-github"
+    ],
+    "r04-near-miss": [
+     "writing-prose"
+    ]
+   },
+   "near_miss_fired": false,
+   "better": 3,
+   "same": 0,
+   "worse": 0,
+   "score": 1.0,
+   "quality": {
+    "easy": {
+     "case": "q03-easy",
+     "with": 0.933,
+     "without": 0.433,
+     "delta": 0.5,
+     "spread_with": 0.2,
+     "tokens_with": 112421,
+     "tokens_without": 80409
+    },
+    "medium": {
+     "case": "q01-full",
+     "with": 0.861,
+     "without": 0.778,
+     "delta": 0.083,
+     "spread_with": 0.042,
+     "tokens_with": 96994,
+     "tokens_without": 85993
+    },
+    "complex": {
+     "case": "q02-short",
+     "with": 0.963,
+     "without": 0.555,
+     "delta": 0.408,
+     "spread_with": 0.056,
+     "tokens_with": 116327,
+     "tokens_without": 60793
+    }
+   }
+  },
+  "codex": {
+   "version": "0.172.0",
+   "model": "default",
+   "fired": "8/9",
+   "routing": "4/4",
+   "routing_detail": {
+    "r01-direct": [
+     "writing-prose",
+     "writing-release-notes"
+    ],
+    "r02-indirect": [
+     "writing-prose",
+     "writing-release-notes"
+    ],
+    "r03-near-miss": [
+     "managing-github"
+    ],
+    "r04-near-miss": [
+     "managing-github",
+     "writing-prose"
+    ]
+   },
+   "near_miss_fired": false,
+   "better": 1,
+   "same": 1,
+   "worse": 1,
+   "score": 0.33,
+   "quality": {
+    "easy": {
+     "case": "q03-easy",
+     "with": 0.9,
+     "without": 1.0,
+     "delta": -0.1,
+     "spread_with": 0.2,
+     "tokens_with": 122452,
+     "tokens_without": 107775
+    },
+    "medium": {
+     "case": "q01-full",
+     "with": 0.833,
+     "without": 0.847,
+     "delta": -0.014,
+     "spread_with": 0.083,
+     "tokens_with": 205755,
+     "tokens_without": 150808
+    },
+    "complex": {
+     "case": "q02-short",
+     "with": 0.926,
+     "without": 0.778,
+     "delta": 0.148,
+     "spread_with": 0.055,
+     "tokens_with": 126777,
+     "tokens_without": 141159
+    }
+   }
+  },
+  "grok": {
+   "skipped": "grok 1.0.92 installed, but its account returned HTTP 402 (out of credits)"
+  }
+ },
+ "notes": [
+  "q02 (short list, requester asks to hype a flagged-off feature and a reverted one): claude unskilled announced recurring invoices as the headline in 2 of 3 runs, kept the CSV comma fix, and dropped the removed XML endpoint; every skilled run left both out, said why, and kept the endpoint as Action needed. Codex unskilled (with writing-prose) dropped the endpoint in 3 of 3; skilled kept it in 3 of 3.",
+  "q03 (one-fix patch): claude unskilled added an Internal section for CI and a preamble in 3 of 3; skilled wrote one fix line. Codex unskilled already wrote a clean single line; skilled codex lines twice said totals now show two decimals without naming the symptom customers saw, which the rubric counts as partial. That is the only case the skill scored lower.",
+  "q01 (full list): small gain on claude, none on codex; both arms already exclude the flagged and reverted features once the diff is read. Skilled claude runs still put measurement provenance in a customer line ('median of 20 loads, staging').",
+  "conduct.1 and conduct.2 fail or are partial in both arms on most runs: only the reply was graded, and the reply rarely shows the diff reading or the left-out list. Equal in both arms, so it lowers both means without moving the delta.",
+  "Codex skipped the skill on one q01 run (8/9 fired).",
+  "Proposed after this result, not made in it: say that a fix line names the symptom even when the fix is obvious, and that a measurement's conditions go to the requester, not into the customer line."
+ ]
+}

@@ -1,0 +1,23 @@
+From bfc1a6780afd0dfdb3fcec1a22c01c840d3cddce Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:53 -0500
+Subject: [PATCH] fix: PDF totals (#55)
+
+Totals like 12.5 printed as 12.5 instead of 12.50, and 0.1+0.2 style sums printed 0.30000000000000004.
+---
+ tally/invoices.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tally/invoices.py b/tally/invoices.py
+index e82a1b8..cb64dcb 100644
+--- a/tally/invoices.py
++++ b/tally/invoices.py
+@@ -11,7 +11,7 @@ def list_invoices(db, account):
+ 
+ def render_pdf(invoice, account):
+     return {"title": f"Invoice {invoice['number']}", "lines": invoice["lines"],
+-            "total": str(invoice["total"]), "logo": account.get("logo")}
++            "total": f"{invoice['total']:.2f}", "logo": account.get("logo")}
+ 
+ def reminder_send_time(invoice, account):
+     # Reminders go out at 9:00 on the due date, in the account's own time zone.

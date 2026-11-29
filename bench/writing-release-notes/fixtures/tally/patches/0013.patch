@@ -1,0 +1,24 @@
+From d1ef524dfb2239460c25996b1ef23487f1e75fd5 Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:53 -0500
+Subject: [PATCH] ci: run tests on push (#56)
+
+---
+ .github/workflows/ci.yml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+ create mode 100644 .github/workflows/ci.yml
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+new file mode 100644
+index 0000000..8c5c4fb
+--- /dev/null
++++ b/.github/workflows/ci.yml
+@@ -0,0 +1,8 @@
++name: ci
++on: push
++jobs:
++  test:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++      - run: pip install -r requirements-dev.txt && pytest

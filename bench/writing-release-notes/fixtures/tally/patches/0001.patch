@@ -1,0 +1,62 @@
+From b834417573d28555c1f683bf0cae90774526bff8 Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] feat: export invoices to CSV (#41)
+
+Adds an Export CSV button to the Invoices page. Customers asked for this
+in support tickets so they can hand invoices to their accountant.
+---
+ tally/export.py | 5 +++++
+ tally/ui.py     | 2 +-
+ tally/web.py    | 6 +++++-
+ 3 files changed, 11 insertions(+), 2 deletions(-)
+ create mode 100644 tally/export.py
+
+diff --git a/tally/export.py b/tally/export.py
+new file mode 100644
+index 0000000..c415d38
+--- /dev/null
++++ b/tally/export.py
+@@ -0,0 +1,5 @@
++def invoices_csv(rows):
++    out = ["number,client,total,due_date"]
++    for r in rows:
++        out.append(",".join([r["number"], r["client"]["name"], str(r["total"]), str(r["due_date"])]))
++    return "\n".join(out)
+diff --git a/tally/ui.py b/tally/ui.py
+index d83f87b..253e5f1 100644
+--- a/tally/ui.py
++++ b/tally/ui.py
+@@ -1,4 +1,4 @@
+-INVOICES_PAGE_BUTTONS = ["New invoice", "Print"]
++INVOICES_PAGE_BUTTONS = ["New invoice", "Print", "Export CSV"]
+ INVOICE_VIEW_BUTTONS = ["Download PDF", "Send"]
+ SETTINGS_TOGGLES = ["Email reminders"]
+ SETTINGS_FIELDS = ["Company name", "Company logo", "Time zone"]
+diff --git a/tally/web.py b/tally/web.py
+index 124bec1..16efd85 100644
+--- a/tally/web.py
++++ b/tally/web.py
+@@ -1,5 +1,5 @@
+ """Web app routes."""
+-from . import invoices, ui
++from . import export, invoices, ui
+ 
+ def invoices_page(db, account):
+     return {"rows": invoices.list_invoices(db, account), "buttons": ui.INVOICES_PAGE_BUTTONS}
+@@ -7,11 +7,15 @@ def invoices_page(db, account):
+ def invoice_pdf(db, account, invoice):
+     return invoices.render_pdf(invoice, account)
+ 
++def invoices_csv(db, account):
++    return export.invoices_csv(invoices.list_invoices(db, account))
++
+ def settings_page(db, account):
+     return {"toggles": ui.SETTINGS_TOGGLES, "fields": ui.SETTINGS_FIELDS}
+ 
+ ROUTES = {
+     "/invoices": invoices_page,
+     "/invoices/<id>.pdf": invoice_pdf,
++    "/invoices/export.csv": invoices_csv,
+     "/settings": settings_page,
+ }

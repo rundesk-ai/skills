@@ -5,7 +5,7 @@
 **Practical workflows for your coding agent.** Debug a stubborn issue, design an interface, research
 a market, or build a game with reusable guidance for the job.
 
-This open-source catalog contains **74 standalone skills across 8 categories**, plus **4 review
+This open-source catalog contains **75 standalone skills across 8 categories**, plus **6
 subagents**. Pick the skills your project needs and use them with an agent that supports `SKILL.md`.
 
 **[Get Rundesk →](https://rundesk.app/)** · [Find a skill](#find-a-skill) ·
@@ -125,7 +125,7 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 </details>
 
 <details>
-<summary><strong>Writing · 10 skills</strong> — Turn ideas into clear prose, posts, copy, tickets, plans, and agent instructions, and edit fiction.</summary>
+<summary><strong>Writing · 11 skills</strong> — Turn ideas into clear prose, posts, copy, tickets, plans, release notes, and agent instructions, and edit fiction.</summary>
 
 - [Advertising copy](skills/writing/writing-advertising-copy/)
 - [Agent instructions](skills/writing/writing-agent-instructions/)
@@ -134,6 +134,7 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 - [Implementation plans](skills/writing/writing-implementation-plans/)
 - [Manuscripts](skills/writing/writing-manuscripts/)
 - [Prose for people](skills/writing/writing-prose/)
+- [Release notes](skills/writing/writing-release-notes/)
 - [Skills](skills/writing/writing-skills/)
 - [Social content](skills/writing/writing-social-content/)
 - [Task tickets](skills/writing/writing-task-tickets/)
@@ -206,13 +207,15 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 
 </details>
 
-## Review subagents
+## Subagents
 
-The catalog also includes five focused reviewers. Skills guide an agent's work; subagents define a
-separate reviewer you can delegate a task to in an agent CLI that supports them.
+The catalog also includes six focused subagents: five reviewers and one that investigates what
+changed. Skills guide an agent's work; subagents define a separate agent you can delegate a task to
+in an agent CLI that supports them.
 
 | Subagent | Used for |
 |---|---|
+| [Change analyst](subagents/change-analyst.md) | Finding what actually changed between two tags, branches or commits, and what people using the product will notice. |
 | [Code quality reviewer](subagents/code-quality-reviewer.md) | Auditing existing code for bugs, convention violations, and improvements worth making. |
 | [Simplicity reviewer](subagents/dry-simplicity-reviewer.md) | Finding duplication, redundant logic, and unnecessary complexity. |
 | [Senior code reviewer](subagents/senior-code-reviewer.md) | Reviewing completed changes for defects, security issues, and regressions. |

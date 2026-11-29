@@ -1,0 +1,25 @@
+From 60fc16e0497c7afede2fe2717a7c1e09325844dc Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] chore: bump pytest, fix typo in contributing guide (#51)
+
+---
+ docs/CONTRIBUTING.md | 2 +-
+ requirements-dev.txt | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/docs/CONTRIBUTING.md b/docs/CONTRIBUTING.md
+index 3b72295..a7468a5 100644
+--- a/docs/CONTRIBUTING.md
++++ b/docs/CONTRIBUTING.md
+@@ -1,2 +1,2 @@
+ # Contributing
+-Run the tests with `pytest`. Open a pull reqest against main.
++Run the tests with `pytest`. Open a pull request against main.
+diff --git a/requirements-dev.txt b/requirements-dev.txt
+index 70613be..a7ae888 100644
+--- a/requirements-dev.txt
++++ b/requirements-dev.txt
+@@ -1 +1 @@
+-pytest==7.4.0
++pytest==8.3.0

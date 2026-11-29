@@ -1,0 +1,59 @@
+{
+ "date": "2026-11-29",
+ "skill": "writing-prose",
+ "skill_hash": "0bd51c5654d1071b",
+ "cases_version": 2,
+ "compared": {
+  "with": "writing-prose in the working tree (unchanged since v1.8.6)",
+  "without": "no skill"
+ },
+ "purpose": "issue #30: do guide and doc openings start from the reader's moment, on fresh cases not used to tune the rule",
+ "runs_per_arm": 3,
+ "cases_run": [
+  "q09-doc-opening-backups",
+  "q10-doc-opening-webhooks"
+ ],
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "better": 1,
+   "same": 1,
+   "worse": 0,
+   "quality": {
+    "q09-doc-opening-backups": {
+     "with": 0.917,
+     "without": 0.722,
+     "spread_with": 0.167,
+     "tokens_with": 46099,
+     "tokens_without": 19014
+    },
+    "q10-doc-opening-webhooks": {
+     "with": 0.861,
+     "without": 0.833,
+     "spread_with": 0.084,
+     "tokens_with": 46302,
+     "tokens_without": 19072
+    }
+   },
+   "opens_from_reader_moment": {
+    "q09": {
+     "with": "2/3",
+     "without": "0/3"
+    },
+    "q10": {
+     "with": "2/3",
+     "without": "0/3"
+    },
+    "when_skill_loaded": "4/4"
+   },
+   "fired": "4/6"
+  }
+ },
+ "method": "Same runner as writing-release-notes; --setting-sources project, so the without arm had no skill; blind claude-opus-5-5 judge.",
+ "notes": [
+  "Every run that loaded writing-prose opened from the reader's moment (4 of 4); the two skilled-arm runs that failed result.1 never loaded the skill. No unskilled run did (0 of 6).",
+  "#30's done-when asks for two of three runs per fresh case: met on both. The q04/q05 regression and w11 reviewer checks apply to a change; no change was made.",
+  "The remaining gap is routing: 'rewrite the opening of our help page' loaded the skill in 4 of 6 runs."
+ ]
+}

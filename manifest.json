@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "skills",
-  "version": "1.8.7",
+  "version": "1.9.0",
   "description": "General-purpose skills for any coding agent, in eight groups: development, writing, design, research, marketing, stacks, games and media. Each skill stands alone.",
   "skills": [
     {
@@ -289,6 +289,10 @@
       "path": "skills/writing/writing-prose"
     },
     {
+      "name": "writing-release-notes",
+      "path": "skills/writing/writing-release-notes"
+    },
+    {
       "name": "writing-skills",
       "path": "skills/writing/writing-skills"
     },
@@ -302,6 +306,10 @@
     }
   ],
   "subagents": [
+    {
+      "name": "change-analyst",
+      "path": "subagents/change-analyst.md"
+    },
     {
       "name": "code-quality-reviewer",
       "path": "subagents/code-quality-reviewer.md"

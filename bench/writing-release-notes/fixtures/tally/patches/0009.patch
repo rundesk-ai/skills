@@ -1,0 +1,22 @@
+From 7e5e71a796135435314a443784a5bf6331e2b078 Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] chore: drop legacy xml endpoint (#49)
+
+---
+ tally/api.py | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/tally/api.py b/tally/api.py
+index e7ce64f..b1f5a3c 100644
+--- a/tally/api.py
++++ b/tally/api.py
+@@ -2,8 +2,4 @@ from . import invoices
+ 
+ ROUTES = {
+     "/api/v2/invoices": lambda db, acct: invoices.list_invoices(db, acct),
+-    "/api/v1/invoices.xml": lambda db, acct: to_xml(invoices.list_invoices(db, acct)),
+ }
+-
+-def to_xml(rows):
+-    return "<invoices>" + "".join(f"<invoice id='{r['id']}'/>" for r in rows) + "</invoices>"

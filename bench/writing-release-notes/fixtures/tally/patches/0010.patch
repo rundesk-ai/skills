@@ -1,0 +1,23 @@
+From ba1f26ae62a6cced9df9b6b5b9e8a7594bc5cbcc Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] feat: show the company logo on invoice PDFs (#50)
+
+Uses the logo already set in Settings for emails.
+---
+ tally/invoices.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tally/invoices.py b/tally/invoices.py
+index 25f9f27..e82a1b8 100644
+--- a/tally/invoices.py
++++ b/tally/invoices.py
+@@ -11,7 +11,7 @@ def list_invoices(db, account):
+ 
+ def render_pdf(invoice, account):
+     return {"title": f"Invoice {invoice['number']}", "lines": invoice["lines"],
+-            "total": str(invoice["total"])}
++            "total": str(invoice["total"]), "logo": account.get("logo")}
+ 
+ def reminder_send_time(invoice, account):
+     # Reminders go out at 9:00 on the due date, in the account's own time zone.

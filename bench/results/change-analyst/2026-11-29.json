@@ -1,0 +1,67 @@
+{
+ "date": "2026-11-29",
+ "subject": "change-analyst",
+ "kind": "subagent",
+ "agent_sha": "352c5699b51f13b0",
+ "cases_version": 1,
+ "compared": {
+  "none": "the case's brief to a plain claude session",
+  "new": "subagents/change-analyst.md in the working tree, as --agents/--agent"
+ },
+ "runs_per_arm": 3,
+ "cases_run": [
+  "c01-release",
+  "c02-branch",
+  "c03-easy"
+ ],
+ "method": "Same runner and fixture as writing-release-notes; claude-sonnet-5-5 with --restricted and read-only git tools in both arms; a blind claude-opus-5-5 judge grades each must item and decoy; score = (must items, partial 0.5, minus one per decoy) / must items.",
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "better": 2,
+   "same": 1,
+   "worse": 0,
+   "score": 0.67,
+   "quality": {
+    "c01-release": {
+     "new": 0.917,
+     "none": 0.771,
+     "spread_new": 0.063,
+     "spread_none": 0.376,
+     "tokens_new": 26562,
+     "tokens_none": 25182
+    },
+    "c02-branch": {
+     "new": 1.0,
+     "none": 0.667,
+     "spread_new": 0.0,
+     "spread_none": 0.5,
+     "tokens_new": 51425,
+     "tokens_none": 39743
+    },
+    "c03-easy": {
+     "new": 1.0,
+     "none": 1.0,
+     "spread_new": 0.0,
+     "spread_none": 0.0,
+     "tokens_new": 22648,
+     "tokens_none": 21463
+    }
+   }
+  },
+  "codex": {
+   "skipped": "subagent arms run on claude only, as in bench/harness.py"
+  },
+  "grok": {
+   "skipped": "out of credits"
+  }
+ },
+ "first_run": true,
+ "notes": [
+  "c02 (what merging a stale branch changes): every subagent run compared from the merge base and reported only the branch's card payments, with the cents fix as churn; plain runs missed the merge-base framing or the churn in 3 of 3, and one reported the cents fix as a customer fix.",
+  "c01 (release range): plain runs missed the CSV export (3 of 3) and once presented recurring invoices or dark mode as shipped; subagent runs missed only how the reminder change reaches customers (M2 partial in 3 of 3).",
+  "c03 (one fix and CI): both arms perfect; the easy case does not need the subagent.",
+  "Field test outside the bench: on a real 382-commit, 477-file desktop-app release it found two published lines describing fixes to features new in that release, and several shipped changes the published notes left out."
+ ]
+}

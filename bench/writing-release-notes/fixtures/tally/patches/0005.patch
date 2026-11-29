@@ -1,0 +1,42 @@
+From de489d8f5999d4ce736c7b20a29cd2552e870d51 Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] perf: batch client lookups on invoice list (#46)
+
+Was one query per invoice (N+1). See bench/invoice_list.md.
+---
+ bench/invoice_list.md | 8 ++++++++
+ tally/invoices.py     | 4 +++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+ create mode 100644 bench/invoice_list.md
+
+diff --git a/bench/invoice_list.md b/bench/invoice_list.md
+new file mode 100644
+index 0000000..df656f0
+--- /dev/null
++++ b/bench/invoice_list.md
+@@ -0,0 +1,8 @@
++# Invoice list load time
++
++Account with 5,000 invoices and 800 clients, staging, median of 20 loads.
++
++| Version | Median |
++|---|---|
++| before (#46) | 1.9 s |
++| after (#46) | 0.4 s |
+diff --git a/tally/invoices.py b/tally/invoices.py
+index a301ea3..69a4b98 100644
+--- a/tally/invoices.py
++++ b/tally/invoices.py
+@@ -3,8 +3,10 @@ from datetime import datetime, timezone
+ 
+ def list_invoices(db, account):
+     rows = db.query("SELECT * FROM invoices WHERE account = ?", account["id"])
++    ids = {r["client_id"] for r in rows}
++    clients = {c["id"]: c for c in db.query_in("SELECT * FROM clients WHERE id IN ({})", list(ids))}
+     for r in rows:
+-        r["client"] = db.query_one("SELECT * FROM clients WHERE id = ?", r["client_id"])
++        r["client"] = clients[r["client_id"]]
+     return rows
+ 
+ def render_pdf(invoice, account):
