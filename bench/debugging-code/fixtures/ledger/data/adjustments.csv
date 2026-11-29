@@ -1,0 +1,5 @@
+id,customer_id,date,kind,amount_cents
+ADJ-301,C-0007,2026-11-04,late_fee,2500
+ADJ-302,C-0173,2026-11-21,credit,-15000
+ADJ-303,C-0173,2026-11-24,fuel_surcharge,4200
+ADJ-304,C-0101,2026-11-13,credit,-4800

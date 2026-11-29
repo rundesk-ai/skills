@@ -29,7 +29,7 @@ record.
 
 | Name | Date | Agents | Compared | Headline |
 |---|---|---|---|---|
-| [debugging-code](#debugging-code) | No result recorded | None | None | No benchmark result recorded |
+| [debugging-code](#debugging-code) | [2026-11-29](../../bench/results/debugging-code/2026-11-29.json) | Claude, Codex | with vs without | Score 0.83; better on 5 of 6 agent-case pairs; Claude routing 3/4, and q03-complex fired 0/3 |
 | [designing-apis](#designing-apis) | No result recorded | None | None | No benchmark result recorded |
 | [designing-assets](#designing-assets) | No result recorded | None | None | No benchmark result recorded |
 | [designing-databases](#designing-databases) | No result recorded | None | None | No benchmark result recorded |
@@ -68,7 +68,7 @@ record.
 | [researching-customers](#researching-customers) | No result recorded | None | None | No benchmark result recorded |
 | [researching-markets](#researching-markets) | No result recorded | None | None | No benchmark result recorded |
 | [researching-topics](#researching-topics) | [2026-09-19](../../bench/results/researching-topics/2026-09-19.json) | Claude | with vs without | Score 0.4; quality 1.0 with on every difficulty against 0.6, 0.57 and 0.62 without; routing 4 of 6 |
-| [reviewing-code](#reviewing-code) | No result recorded | None | None | No benchmark result recorded |
+| [reviewing-code](#reviewing-code) | [2026-11-29](../../bench/results/reviewing-code/2026-11-29.json) | Claude, Codex | with vs without | Score 1.0; better on all 8 agent-case pairs; q04-clean 0.94 with against 0.621 without on Codex |
 | [testing-code](#testing-code) | No result recorded | None | None | No benchmark result recorded |
 | [using-axmol](#using-axmol) | No result recorded | None | None | No benchmark result recorded |
 | [using-blender](#using-blender) | No result recorded | None | None | No benchmark result recorded |
@@ -79,7 +79,7 @@ record.
 | [using-gdscript](#using-gdscript) | No result recorded | None | None | No benchmark result recorded |
 | [using-godot](#using-godot) | No result recorded | None | None | No benchmark result recorded |
 | [using-inertia](#using-inertia) | No result recorded | None | None | No benchmark result recorded |
-| [using-javascript](#using-javascript) | [2026-10-24](../../bench/results/using-javascript/2026-10-24.json) | Claude | with vs without | Score 0.33; better on q01-easy, worse on q02-medium and q03-complex |
+| [using-javascript](#using-javascript) | [2026-11-29](../../bench/results/using-javascript/2026-11-29.json) | Claude, Codex | with vs without | Score 0.5; better on 0 of 3 cases on Claude and 3 of 3 by small margins on Codex |
 | [using-laravel](#using-laravel) | [2026-10-27](../../bench/results/using-laravel/2026-10-27.json) | Claude | with vs without | Score 0.0; 10, 10 and 9 of 10 with against 10, 10 and 10 without |
 | [using-mysql](#using-mysql) | No result recorded | None | None | No benchmark result recorded |
 | [using-php](#using-php) | [2026-10-24](../../bench/results/using-php/2026-10-24.json) | Claude | with vs without | Score 0.33; better on q03-complex only |
@@ -94,7 +94,7 @@ record.
 | [using-unreal-engine](#using-unreal-engine) | No result recorded | None | None | No benchmark result recorded |
 | [using-vuejs](#using-vuejs) | No result recorded | None | None | No benchmark result recorded |
 | [writing-advertising-copy](#writing-advertising-copy) | No result recorded | None | None | No benchmark result recorded |
-| [writing-agent-instructions](#writing-agent-instructions) | [2026-11-10b](../../bench/results/writing-agent-instructions/2026-11-10b.json) | Claude, Codex | edited skill vs without, and vs the first run's skill | Score 0.67; medium 0.85 with against 0.44 without on Claude, 0.92 against 0.41 on Codex |
+| [writing-agent-instructions](#writing-agent-instructions) | [2026-11-29](../../bench/results/writing-agent-instructions/2026-11-29.json) | Claude | with vs without | Score 0.67; q02-medium 0.936 with against 0.551 without, q01-easy 0.976 in both |
 | [writing-blog-posts](#writing-blog-posts) | [2026-11-28](../../bench/results/writing-blog-posts/2026-11-28.json) | Claude | with vs without | Words kept in order 1.0 and 1.0 with against 0.919 and 0.925 without |
 | [writing-bug-tickets](#writing-bug-tickets) | [2026-10-22](../../bench/results/writing-bug-tickets/2026-10-22.json) | Claude, Codex | with vs without | Score 0.92; better in 12 of 12 on Claude and 10 of 12 on Codex |
 | [writing-implementation-plans](#writing-implementation-plans) | [2026-10-22](../../bench/results/writing-implementation-plans/2026-10-22.json) | Claude, Codex (routing only) | with vs without | Score 1.0; q01-plan 1.0 with against 0.67 without on Claude |
@@ -115,8 +115,11 @@ record.
 
 ### debugging-code
 
-debugging-code has no recorded benchmark result; its requirements are on
-[debugging-code](../skills/debugging-code.md).
+debugging-code's requirements are on [debugging-code](../skills/debugging-code.md).
+
+| Date | Compared | Agents and models | Result | Record |
+|---|---|---|---|---|
+| 2026-11-29 | with vs without the skill (skill hash `295e444c0d6530f0`), first benchmark of the skill with cases, cases version 1, on q01-easy, q02-medium, q03-complex and four routing cases; Codex loaded the runner's own global skills in both arms | Claude Code 2.1.332, claude-sonnet-5-5; Codex 0.172.0, default model; 3 runs per arm; blind claude-opus-5-5 judge; Grok out of credits | Score 0.83. Claude: routing 3/4, better 3, same 0, worse 0, score 1.0; fired 2/3, 3/3 and 0/3; q01-easy 0.883 with, 0.767 without; q02-medium 0.666, 0.606; q03-complex 0.8, 0.767. Codex: routing 4/4, better 2, same 1, worse 0, score 0.67; fired 3/3 on each; q01-easy 0.983, 0.967; q02-medium 0.788, 0.697; q03-complex 0.683, 0.567 | [2026-11-29.json](../../bench/results/debugging-code/2026-11-29.json) |
 
 ### designing-apis
 
@@ -327,8 +330,11 @@ researching-topics' requirements are on [researching-topics](../skills/researchi
 
 ### reviewing-code
 
-reviewing-code has no recorded benchmark result; its requirements are on
-[reviewing-code](../skills/reviewing-code.md).
+reviewing-code's requirements are on [reviewing-code](../skills/reviewing-code.md).
+
+| Date | Compared | Agents and models | Result | Record |
+|---|---|---|---|---|
+| 2026-11-29 | with vs without the skill (skill hash `b061d4e74bba4d5b`), first benchmark of the skill, cases version 1, on q01-easy, q02-medium, q03-complex, q04-clean and four routing cases; Codex loaded the runner's own global skills in both arms | Claude Code 2.1.332, claude-sonnet-5-5; Codex 0.172.0, default model; 3 runs per arm; blind claude-opus-5-5 judge; Grok out of credits | Score 1.0. Claude: routing 3/4, better 4, same 0, worse 0, score 1.0; fired 3/3 on each; q01-easy 0.94 with, 0.758 without; q02-medium 0.875, 0.792; q03-complex 0.917, 0.681; q04-clean 0.955, 0.848. Codex: routing 4/4, better 4, same 0, worse 0, score 1.0; fired 3/3 on each; q01-easy 0.849, 0.818; q02-medium 0.833, 0.722; q03-complex 0.764, 0.736; q04-clean 0.94, 0.621 | [2026-11-29.json](../../bench/results/reviewing-code/2026-11-29.json) |
 
 ### testing-code
 
@@ -396,6 +402,7 @@ using-javascript's requirements are on [using-javascript](../skills/using-javasc
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-11-29 | with vs without the skill (skill hash `f97c06ce4da3a8df`), cases version 1, on q01-easy, q02-medium, q03-complex and three routing cases; every run graded on the full diff | Claude Code 2.1.332, claude-sonnet-5-5; Codex 0.172.0, default model; 3 runs per arm; blind claude-opus-5-5 judge; Grok out of credits | Score 0.5. Claude: routing 3/3, better 0, same 1, worse 2, score 0.0; fired 1/3, 2/3 and 3/3; q01-easy 0.5 with, 0.533 without; q02-medium 0.81, 0.833; q03-complex 0.688, 0.688. Codex: routing 3/3, better 3, same 0, worse 0, score 1.0; fired 3/3 on each; q01-easy 0.833, 0.767; q02-medium 1.0, 0.976; q03-complex 0.479, 0.458 | [2026-11-29.json](../../bench/results/using-javascript/2026-11-29.json) |
 | 2026-10-24 | with vs without the skill (skill hash `b83115839de52f91`), cases version 1, on q01-easy, q02-medium, q03-complex and three routing cases | Claude Code 2.1.310, claude-opus-5-5, 2 runs per arm; Codex and Grok not run | Score 0.33; routing 3/3; better 1, same 0, worse 2. q01-easy 0.85 with, 0.65 without; q02-medium 0.93, 1.0; q03-complex 0.845, 0.94 | [2026-10-24.json](../../bench/results/using-javascript/2026-10-24.json) |
 
 ### using-laravel
@@ -490,6 +497,7 @@ writing-agent-instructions' requirements are on
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-11-29 | with vs without the skill (skill hash `a4a48dccc174327c`), cases version 1, on q01-easy, q02-medium, q03-complex and five routing cases; every run graded on the full diff | Claude Code 2.1.332, claude-sonnet-5-5, 3 runs per arm, blind claude-opus-5-5 judge; Codex not run, because it loads the runner's own copy of the skill in every session; Grok out of credits | Score 0.67. Claude: routing 4/5, better 2, same 1, worse 0, score 0.67; fired 3/3 on each; q01-easy 0.976 with, 0.976 without; q02-medium 0.936, 0.551; q03-complex 0.924, 0.727 | [2026-11-29.json](../../bench/results/writing-agent-instructions/2026-11-29.json) |
 | 2026-11-10 (second run) | the skill after the edits that followed the first run (skill hash `a5bcd173a3a20f64`) vs without, and vs the first run's skill (hash `575f5d8db52eaf89`); the without and old runs are the first run's, not repeated | Claude Code 2.1.322, claude-opus-5-5; Codex 0.167.0, gpt-6-astra; 3 runs per arm; Grok not run | Score 0.67. Claude: routing 4/5, better 2, same 0, worse 1, score 0.67; easy 0.76 with, 0.81 without; medium 0.85, 0.44; complex 0.82, 0.67; against the old skill, easy 0.76 new, 0.76 old; medium 0.82, 0.79; complex 0.94, 0.82. Codex: routing 4/5, better 2, same 1, worse 0, score 0.67; easy 0.86, 0.81; medium 0.92, 0.41; complex 0.7, 0.55; against the old skill, easy 0.86, 0.81; medium 0.9, 0.87; complex 0.73, 0.73 | [2026-11-10b.json](../../bench/results/writing-agent-instructions/2026-11-10b.json) |
 | 2026-11-10 | with vs without the skill (skill hash `575f5d8db52eaf89`), first benchmark of the skill, cases version 1 | Claude Code 2.1.322, claude-opus-5-5; Codex 0.167.0, gpt-6-astra; 3 runs per arm; Grok not run | Score 0.67. Claude: routing 3/5, better 2, same 1, worse 0, score 0.67; easy 0.76 with, 0.81 without; medium 0.82, 0.41; complex 0.85, 0.76. Codex: routing 4/5, better 2, same 1, worse 0, score 0.67; easy 0.81, 0.86; medium 0.92, 0.31; complex 0.76, 0.55 | [2026-11-10.json](../../bench/results/writing-agent-instructions/2026-11-10.json) |
 

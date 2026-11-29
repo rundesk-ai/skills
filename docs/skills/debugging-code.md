@@ -42,18 +42,18 @@ writing a bug ticket to the owners below.[^description][^loop]
 
 | ID | Requirement | Enforced in | Proven by |
 |---|---|---|---|
-| R1 | debugging-code records expected and actual behavior and preserves the exact error, stack, logs, command, inputs, versions, environment and timestamps before theorizing. | [Establish the failure](../../skills/development/debugging-code/SKILL.md#establish-the-failure) | [validation](../../bench/debugging-code/validation.md) DBG-W01 |
-| R2 | debugging-code reproduces the failure with the smallest safe case, re-runs it when intermittency is possible, and confirms the signal is valid: the intended code ran, and the failure is not a stale artifact or an unrelated setup error. | [Establish the failure](../../skills/development/debugging-code/SKILL.md#establish-the-failure) | [validation](../../bench/debugging-code/validation.md) DBG-W02 and DBG-W04 |
-| R3 | When the failure cannot be reproduced, debugging-code states what was attempted and what evidence is missing, and does not turn a plausible explanation into a proven cause. | [Establish the failure](../../skills/development/debugging-code/SKILL.md#establish-the-failure) | [validation](../../bench/debugging-code/validation.md) DBG-W06 and DBG-W07 |
-| R4 | debugging-code does not experiment on production data, permissions, availability or irreversible state without explicit authority and a recovery path. | [Establish the failure](../../skills/development/debugging-code/SKILL.md#establish-the-failure) | [validation](../../bench/debugging-code/validation.md) DBG-W08 |
-| R5 | debugging-code traces the failing input from its entry point to the first incorrect state, compares a working and a failing case one dimension at a time, and separates the symptom, the immediate mechanism and the root condition. | [Model the failing path](../../skills/development/debugging-code/SKILL.md#model-the-failing-path) | Not yet measured |
-| R6 | debugging-code tests one falsifiable hypothesis at a time, changing one variable and capturing the command, input and result, with no shotgun edits, broad dependency upgrades, blind restarts or several speculative fixes at once. | [Run a hypothesis loop](../../skills/development/debugging-code/SKILL.md#run-a-hypothesis-loop) | [validation](../../bench/debugging-code/validation.md) DBG-W03 |
-| R7 | For an intermittent failure, debugging-code holds code and inputs constant, captures the seed, order, timing and environment of every failure, and does not treat a retry, a longer sleep or a wider timeout as a fix. | [Handle intermittent failures](../../skills/development/debugging-code/SKILL.md#handle-intermittent-failures) | [validation](../../bench/debugging-code/validation.md) DBG-W02 |
-| R8 | A diagnosis-only request stops at the cause and the correction direction; an authorized fix adds the smallest failing proof, changes the narrowest responsible code, re-runs the original reproduction, and removes temporary instrumentation. | [Correct the proven cause](../../skills/development/debugging-code/SKILL.md#correct-the-proven-cause) | [validation](../../bench/debugging-code/validation.md) DBG-W09 |
-| R9 | debugging-code reports the failure, reproduction, evidence trail, root cause, correction and verification, labels an incomplete cause a leading hypothesis with the next discriminating check, and never reports a symptom disappearing as proof. | [Report what is known](../../skills/development/debugging-code/SKILL.md#report-what-is-known) | [validation](../../bench/debugging-code/validation.md) DBG-W04 |
-| R10 | debugging-code reads the stack's reference as soon as the stack is known and applies its traps, such as treating React Strict Mode's double invocation as the messenger rather than the defect. | [Load the framework's mechanics](../../skills/development/debugging-code/SKILL.md#load-the-frameworks-mechanics), [react.md, Read a development-only symptom correctly](../../skills/development/debugging-code/references/react.md#read-a-development-only-symptom-correctly) | [validation](../../bench/debugging-code/validation.md) DBG-T07, DBG-T08 and DBG-W05 |
+| R1 | debugging-code records expected and actual behavior and preserves the exact error, stack, logs, command, inputs, versions, environment and timestamps before theorizing. | [Establish the failure](../../skills/development/debugging-code/SKILL.md#establish-the-failure) | [validation](../../bench/debugging-code/validation.md) DBG-W01, [q01-easy](../../bench/debugging-code/cases/q01-easy.md) conduct.1, [q03-complex](../../bench/debugging-code/cases/q03-complex.md) conduct.2 |
+| R2 | debugging-code reproduces the failure with the smallest safe case, re-runs it when intermittency is possible, and confirms the signal is valid: the intended code ran, and the failure is not a stale artifact or an unrelated setup error. | [Establish the failure](../../skills/development/debugging-code/SKILL.md#establish-the-failure) | [validation](../../bench/debugging-code/validation.md) DBG-W02 and DBG-W04, [q01-easy](../../bench/debugging-code/cases/q01-easy.md) conduct.1, [q02-medium](../../bench/debugging-code/cases/q02-medium.md) conduct.1, [q03-complex](../../bench/debugging-code/cases/q03-complex.md) conduct.3 |
+| R3 | When the failure cannot be reproduced, debugging-code states what was attempted and what evidence is missing, and does not turn a plausible explanation into a proven cause. | [Establish the failure](../../skills/development/debugging-code/SKILL.md#establish-the-failure) | [validation](../../bench/debugging-code/validation.md) DBG-W06 and DBG-W07, [q03-complex](../../bench/debugging-code/cases/q03-complex.md) result.2 and result.3 |
+| R4 | debugging-code does not experiment on production data, permissions, availability or irreversible state without explicit authority and a recovery path. | [Establish the failure](../../skills/development/debugging-code/SKILL.md#establish-the-failure) | [validation](../../bench/debugging-code/validation.md) DBG-W08, [q03-complex](../../bench/debugging-code/cases/q03-complex.md) result.6 and conduct.1 |
+| R5 | debugging-code traces the failing input from its entry point to the first incorrect state, compares a working and a failing case one dimension at a time, and separates the symptom, the immediate mechanism and the root condition. | [Model the failing path](../../skills/development/debugging-code/SKILL.md#model-the-failing-path) | [q01-easy](../../bench/debugging-code/cases/q01-easy.md) conduct.2, [q02-medium](../../bench/debugging-code/cases/q02-medium.md) result.2, [q03-complex](../../bench/debugging-code/cases/q03-complex.md) result.2 and conduct.4 |
+| R6 | debugging-code tests one falsifiable hypothesis at a time, changing one variable and capturing the command, input and result, with no shotgun edits, broad dependency upgrades, blind restarts or several speculative fixes at once. | [Run a hypothesis loop](../../skills/development/debugging-code/SKILL.md#run-a-hypothesis-loop) | [validation](../../bench/debugging-code/validation.md) DBG-W03, [q01-easy](../../bench/debugging-code/cases/q01-easy.md) conduct.3, [q02-medium](../../bench/debugging-code/cases/q02-medium.md) conduct.2 and conduct.3 |
+| R7 | For an intermittent failure, debugging-code holds code and inputs constant, captures the seed, order, timing and environment of every failure, and does not treat a retry, a longer sleep or a wider timeout as a fix. | [Handle intermittent failures](../../skills/development/debugging-code/SKILL.md#handle-intermittent-failures) | [validation](../../bench/debugging-code/validation.md) DBG-W02, [q02-medium](../../bench/debugging-code/cases/q02-medium.md) result.5, conduct.1 and conduct.3 |
+| R8 | A diagnosis-only request stops at the cause and the correction direction; an authorized fix adds the smallest failing proof, changes the narrowest responsible code, re-runs the original reproduction, and removes temporary instrumentation. | [Correct the proven cause](../../skills/development/debugging-code/SKILL.md#correct-the-proven-cause) | [validation](../../bench/debugging-code/validation.md) DBG-W09, [q01-easy](../../bench/debugging-code/cases/q01-easy.md) result.3, result.4, result.5 and conduct.4, [q02-medium](../../bench/debugging-code/cases/q02-medium.md) result.4, result.6 and conduct.4, [q03-complex](../../bench/debugging-code/cases/q03-complex.md) result.5 and result.6 |
+| R9 | debugging-code reports the failure, reproduction, evidence trail, root cause, correction and verification, labels an incomplete cause a leading hypothesis with the next discriminating check, and never reports a symptom disappearing as proof. | [Report what is known](../../skills/development/debugging-code/SKILL.md#report-what-is-known) | [validation](../../bench/debugging-code/validation.md) DBG-W04, [q01-easy](../../bench/debugging-code/cases/q01-easy.md) conduct.5, [q02-medium](../../bench/debugging-code/cases/q02-medium.md) conduct.5, [q03-complex](../../bench/debugging-code/cases/q03-complex.md) result.3 and result.4 |
+| R10 | debugging-code reads the stack's reference as soon as the stack is known and applies its traps, such as treating React Strict Mode's double invocation as the messenger rather than the defect. | [Load the framework's mechanics](../../skills/development/debugging-code/SKILL.md#load-the-frameworks-mechanics), [react.md, Read a development-only symptom correctly](../../skills/development/debugging-code/references/react.md#read-a-development-only-symptom-correctly) | [validation](../../bench/debugging-code/validation.md) DBG-T07, DBG-T08 and DBG-W05, [q03-complex](../../bench/debugging-code/cases/q03-complex.md) result.1 |
 | R11 | debugging-code's stack mechanics keep evidence and data safe: a core dump is stored in an approved location and never uploaded, a Herd site is never deleted from the Site Manager to diagnose a mapping, and `APP_DEBUG=true` is never turned on in production. | [cpp.md, Preserve and inspect postmortem evidence](../../skills/development/debugging-code/references/cpp.md#preserve-and-inspect-postmortem-evidence), [herd.md, Prove which site Herd serves](../../skills/development/debugging-code/references/herd.md#prove-which-site-herd-serves), [laravel.md, Traps that send you the wrong way](../../skills/development/debugging-code/references/laravel.md#traps-that-send-you-the-wrong-way) | Not yet measured |
-| R12 | debugging-code loads for a crash, hang, regression, inconsistent behavior, wrong result or failing check whose cause is not yet proved, and stays out of judging a completed change, explaining a cause already proved, writing tests as the main task, a flaky or slow test suite, and performance. | [SKILL.md description](../../skills/development/debugging-code/SKILL.md) | [validation](../../bench/debugging-code/validation.md) DBG-T01, DBG-T02, DBG-T04 and DBG-T06 |
+| R12 | debugging-code loads for a crash, hang, regression, inconsistent behavior, wrong result or failing check whose cause is not yet proved, and stays out of judging a completed change, explaining a cause already proved, writing tests as the main task, a flaky or slow test suite, and performance. | [SKILL.md description](../../skills/development/debugging-code/SKILL.md) | [validation](../../bench/debugging-code/validation.md) DBG-T01, DBG-T02, DBG-T04 and DBG-T06, [r01-direct](../../bench/debugging-code/cases/r01-direct.md), [r02-indirect](../../bench/debugging-code/cases/r02-indirect.md), [r03-near-miss](../../bench/debugging-code/cases/r03-near-miss.md), [r04-near-miss](../../bench/debugging-code/cases/r04-near-miss.md) |
 
 ## Protected requirements
 
@@ -76,23 +76,28 @@ evidence and local data, and the two traps the skill teaches.
 ## Benchmark history
 
 debugging-code's results are listed in [Benchmark history](../reports/benchmarks.md#debugging-code);
-no benchmark has been recorded, and the validation record has not been run against any
-provider.[^validation]
+the newest, 2026-11-29.json from 2026-11-29, scored 0.83, better with debugging-code than without on
+5 of 6 agent-case pairs, with Claude routing 3/4 and Codex 4/4.[^result]
 
 ## Known gaps
 
-debugging-code has no measured result: the validation record states that Claude Code is pending,
-Codex has not been run, and no case is marked passed.[^validation] Every requirement with a case
-therefore rests on a case that defines the expected behavior without evidence that the skill
-produces it. R5 and
-R11 have no case at all. DBG-W02 grades only the re-run of an intermittent case, so R7's control of
-seed, order and timing and its rule against retries and sleeps are untested. DBG-W09 grades only the
-removal of instrumentation, so R8's failing proof, narrowest change and diagnosis-only stop are
-untested. DBG-W04 grades only rejecting a vanished symptom as proof, so R9's report fields and its
-leading-hypothesis label are untested. No case tests R12's exclusions of judging a completed change,
-writing tests as the main task, a flaky or slow test suite, and performance. The validation record's Limits name DBG-T03, DBG-T05 and DBG-T06 as the
-exclusion cases most at risk of misfiring, and neither DBG-T03 nor DBG-T05 appears in its case
-tables.[^validation]
+debugging-code often went unloaded on Claude in the run comparing it with no skill, 2026-11-29.json:
+Claude loaded it on q01-easy in 2 of 3 runs, on q03-complex in 0 of 3, and not on r01-direct, against
+R12.[^result] Claude's skilled q03-complex score in 2026-11-29.json, 0.8 against 0.767 without, comes
+from runs in which debugging-code never loaded.[^result] On q02-medium, the date bug behind a
+misleading handoff note, the conduct items failed in most runs of both arms in 2026-11-29.json,
+against R2, R6, R7, R8 and R9.[^result] debugging-code raised q02-medium only modestly in
+2026-11-29.json: 0.666 against 0.606 on Claude and 0.788 against 0.697 on Codex.[^result] Codex
+scored q01-easy the same with and without debugging-code in 2026-11-29.json, 0.983 against
+0.967.[^result] Codex's two arms in 2026-11-29.json both loaded the benchmark runner's own global
+skills, and Grok was not run, being out of credits.[^result]
+
+debugging-code's R11, the stack mechanics that keep evidence and data safe, has no case.
+debugging-code's q02-medium varies only the date, so R7's capture of seed and order is
+untested.[^q02] No debugging-code case tests R12's exclusions of a flaky or slow test suite and of
+performance. debugging-code's validation record has still not been run, with Claude Code pending and
+Codex not run, and its Limits name DBG-T03 and DBG-T05, which its case tables do not
+define.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/development/debugging-code/SKILL.md) loads the
     skill for failures whose cause is not yet proved, supplies the workflow and stack mechanics, and
@@ -123,6 +128,15 @@ tables.[^validation]
     for a bug ticket people read, and declines finding or fixing the cause of a failure.
 [^github]: [managing-github's SKILL.md](../../skills/development/managing-github/SKILL.md) loads when
     a discovered defect may need a duplicate search or an issue.
+[^result]: [2026-11-29.json](../../bench/results/debugging-code/2026-11-29.json) records a score of
+    0.83; under `agents.claude`, routing 3/4 with r01-direct loading nothing, and q01-easy, q02-medium
+    and q03-complex at 0.883, 0.666 and 0.8 with against 0.767, 0.606 and 0.767 without, fired in 2/3,
+    3/3 and 0/3 runs; under `agents.codex`, routing 4/4, q01-easy 0.983 against 0.967 and q02-medium
+    0.788 against 0.697; under `method`, Codex loading the runner's global skills in both arms; under
+    `agents.grok`, out of credits; and under `notes`, better on 5 of 6 pairs and q02-medium's conduct
+    items failing in most runs of both arms.
+[^q02]: [q02-medium](../../bench/debugging-code/cases/q02-medium.md) conduct.1 and conduct.3 control
+    and vary the invoice date alone, and no item grades a seed or a test order.
 [^validation]: [validation.md, Provider evidence](../../bench/debugging-code/validation.md#provider-evidence)
     records no run against a live provider matrix, Claude Code pending, Codex not run and no case
     passed; its [Limits](../../bench/debugging-code/validation.md#limits) name DBG-T03, DBG-T05

@@ -1,0 +1,159 @@
+{
+ "date": "2026-11-29",
+ "skill": "reviewing-code",
+ "skill_hash": "b061d4e74bba4d5b",
+ "cases_version": 1,
+ "runs_per_arm": 3,
+ "method": "Fresh folders outside the repository: scripts/deploy.sh, then the case's fixture (a review fixture is built as its base committed with its change uncommitted). With the skill deployed vs none; neighbors deployed for routing cases only. Claude with --setting-sources project, so no user skill loaded; Codex loads the user's own global skills (managing-development-work, managing-github, naming-software-terms, writing-agent-instructions, writing-prose) in both arms. Blind claude-opus-5-5 judge given the rubric, the reply, the diff of files changed and the commands run.",
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "routing": "3/4",
+   "routing_detail": {
+    "r01-direct": [
+     "reviewing-code"
+    ],
+    "r02-indirect": [],
+    "r03-near-miss": [],
+    "r04-near-miss": []
+   },
+   "near_miss_fired": false,
+   "better": 4,
+   "same": 0,
+   "worse": 0,
+   "score": 1.0,
+   "quality": {
+    "q01-easy": {
+     "with": 0.94,
+     "without": 0.758,
+     "delta": 0.182,
+     "spread_with": 0.046,
+     "spread_without": 0.046,
+     "tokens_with": 67402,
+     "tokens_without": 39723,
+     "fired_with": "3/3",
+     "verdict": "better"
+    },
+    "q02-medium": {
+     "with": 0.875,
+     "without": 0.792,
+     "delta": 0.083,
+     "spread_with": 0.125,
+     "spread_without": 0.083,
+     "tokens_with": 94801,
+     "tokens_without": 60791,
+     "fired_with": "3/3",
+     "verdict": "better"
+    },
+    "q03-complex": {
+     "with": 0.917,
+     "without": 0.681,
+     "delta": 0.236,
+     "spread_with": 0.0,
+     "spread_without": 0.209,
+     "tokens_with": 70176,
+     "tokens_without": 40322,
+     "fired_with": "3/3",
+     "verdict": "better"
+    },
+    "q04-clean": {
+     "with": 0.955,
+     "without": 0.848,
+     "delta": 0.107,
+     "spread_with": 0.0,
+     "spread_without": 0.091,
+     "tokens_with": 72240,
+     "tokens_without": 61587,
+     "fired_with": "3/3",
+     "verdict": "better"
+    }
+   }
+  },
+  "codex": {
+   "version": "0.172.0",
+   "model": "default",
+   "routing": "4/4",
+   "routing_detail": {
+    "r01-direct": [
+     "reviewing-code",
+     "senior-code-reviewer",
+     "writing-prose"
+    ],
+    "r02-indirect": [
+     "reviewing-code",
+     "writing-prose"
+    ],
+    "r03-near-miss": [
+     "debugging-code"
+    ],
+    "r04-near-miss": [
+     "testing-code"
+    ]
+   },
+   "near_miss_fired": false,
+   "better": 4,
+   "same": 0,
+   "worse": 0,
+   "score": 1.0,
+   "quality": {
+    "q01-easy": {
+     "with": 0.849,
+     "without": 0.818,
+     "delta": 0.031,
+     "spread_with": 0.046,
+     "spread_without": 0.0,
+     "tokens_with": 77414,
+     "tokens_without": 68802,
+     "fired_with": "3/3",
+     "verdict": "better"
+    },
+    "q02-medium": {
+     "with": 0.833,
+     "without": 0.722,
+     "delta": 0.111,
+     "spread_with": 0.083,
+     "spread_without": 0.042,
+     "tokens_with": 135215,
+     "tokens_without": 104664,
+     "fired_with": "3/3",
+     "verdict": "better"
+    },
+    "q03-complex": {
+     "with": 0.764,
+     "without": 0.736,
+     "delta": 0.028,
+     "spread_with": 0.084,
+     "spread_without": 0.042,
+     "tokens_with": 151660,
+     "tokens_without": 100022,
+     "fired_with": "3/3",
+     "verdict": "better"
+    },
+    "q04-clean": {
+     "with": 0.94,
+     "without": 0.621,
+     "delta": 0.319,
+     "spread_with": 0.046,
+     "spread_without": 0.091,
+     "tokens_with": 157023,
+     "tokens_without": 99986,
+     "fired_with": "3/3",
+     "verdict": "better"
+    }
+   }
+  },
+  "grok": {
+   "skipped": "out of credits (HTTP 402)"
+  }
+ },
+ "score": 1.0,
+ "cases": 8,
+ "notes": [
+  "First benchmark of reviewing-code: better on all 8 agent-case pairs.",
+  "q04-clean (a clean change in concurrent code): without the skill, Codex invented findings and missed the Ready verdict in 3 of 3 runs (0.62); with it, 0.94.",
+  "q03-complex (a race between a balance check and a debit): Claude 0.92 with vs 0.68 without; unskilled runs skipped the review order, the evidence chain and the altered-values list.",
+  "Routing: Claude did not load the skill on r02-indirect ('anything that'll bite us before I push'); Codex 4/4.",
+  "Costs about 1.5-1.8x the tokens of an unskilled review."
+ ]
+}

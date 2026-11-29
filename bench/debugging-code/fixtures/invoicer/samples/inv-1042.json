@@ -1,0 +1,10 @@
+{
+  "number": "INV-1042",
+  "customer": "Northwind Bakery",
+  "date": "2026-10-21",
+  "lines": [
+    {"description": "Proofing baskets", "unit_cents": 1000, "quantity": 1, "tax_rate": "0.0825"},
+    {"description": "Bench scraper set", "unit_cents": 4999, "quantity": 1, "tax_rate": "0.0825"},
+    {"description": "Linen couche", "unit_cents": 1400, "quantity": 2, "tax_rate": "0.0825"}
+  ]
+}

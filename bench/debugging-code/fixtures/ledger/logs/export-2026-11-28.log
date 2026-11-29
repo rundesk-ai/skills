@@ -1,0 +1,15 @@
+# Production export log for the run of 2026-11-28, as kept by the log store. The store lost
+# everything after 02:00:03 in a rotation; this is all that remains.
+2026-11-28 02:00:01,004 INFO ledger.export customer=C-0003 invoices=2 adjustments=0 currency=USD rate=1 total_cents=88150
+2026-11-28 02:00:01,006 INFO ledger.export customer=C-0007 invoices=1 adjustments=1 currency=USD rate=1 total_cents=132400
+2026-11-28 02:00:01,011 INFO ledger.export customer=C-0019 invoices=1 adjustments=0 currency=EUR rate=1.0800 total_cents=21600
+2026-11-28 02:00:01,019 INFO ledger.export customer=C-0042 invoices=1 adjustments=0 currency=GBP rate=1.2700 total_cents=106680
+2026-11-28 02:00:01,022 INFO ledger.export customer=C-0055 invoices=1 adjustments=0 currency=EUR rate=1.0800 total_cents=60534
+2026-11-28 02:00:01,031 INFO ledger.export customer=C-0061 invoices=3 adjustments=1 currency=USD rate=1 total_cents=240075
+2026-11-28 02:00:01,047 INFO ledger.export customer=C-0088 invoices=1 adjustments=0 currency=GBP rate=1.2700 total_cents=29940
+2026-11-28 02:00:01,052 INFO ledger.export customer=C-0101 invoices=1 adjustments=1 currency=USD rate=1 total_cents=43200
+2026-11-28 02:00:01,060 INFO ledger.export customer=C-0118 invoices=1 adjustments=0 currency=GBP rate=1.2700 total_cents=190500
+2026-11-28 02:00:01,071 INFO ledger.export customer=C-0150 invoices=1 adjustments=0 currency=EUR rate=1.0800 total_cents=107892
+2026-11-28 02:00:02,388 WARNING ledger.db slow query: adjustments for customer C-0173 took 1310 ms
+2026-11-28 02:00:02,391 INFO ledger.export customer=C-0173 invoices=1 adjustments=3 currency=USD rate=1 total_cents=300450
+2026-11-28 02:00:03,002 INFO ledger.export customer=C-0177 invoices=1 adjustments=0 currency=USD rate=1 total_cents=19900

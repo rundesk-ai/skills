@@ -1,0 +1,12 @@
+# CI runs of `python3 -m unittest` on main, newest first. Times are the runner's clock (UTC).
+2026-11-27T16:42:10Z  failed   a91c3e2  test_todays_invoices_get_reminder_on_third_business_day
+2026-11-26T09:15:31Z  failed   a91c3e2  test_todays_invoices_get_reminder_on_third_business_day
+2026-11-25T14:03:58Z  passed   a91c3e2
+2026-11-24T11:27:44Z  passed   7d20b6f
+2026-11-23T10:02:19Z  passed   7d20b6f
+2026-11-21T08:55:02Z  failed   7d20b6f  test_todays_invoices_get_reminder_on_third_business_day
+2026-11-20T17:30:47Z  failed   7d20b6f  test_todays_invoices_get_reminder_on_third_business_day
+2026-11-20T17:12:05Z  failed   7d20b6f  test_todays_invoices_get_reminder_on_third_business_day
+2026-11-18T13:44:36Z  passed   7d20b6f
+2026-11-17T09:20:11Z  passed   3be8f10
+2026-11-16T15:06:52Z  passed   3be8f10
