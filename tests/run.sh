@@ -70,6 +70,12 @@ make_catalog() {
   printf 'core alpha beta\n' > "$c/skills/groups.txt"
   printf '# AGENTS\n\nfixture\n' > "$c/AGENTS.md"
   sed '1s/AGENTS/CLAUDE/' "$c/AGENTS.md" > "$c/CLAUDE.md"
+  mkdir -p "$c/docs/skills"
+  printf -- '---\ntitle: alpha\n---\n\n## Requirements\n\n| ID | Requirement | Enforced in | Proven by |\n|---|---|---|---|\n| R1 | Alpha proves its case. | [SKILL.md](../../skills/core/alpha/SKILL.md#alpha) | Not yet measured |\n' \
+    > "$c/docs/skills/alpha.md"
+  mkdir -p "$c/docs/subagents"
+  printf -- '---\ntitle: beta\n---\n\nbeta proves the beta case.\n' > "$c/docs/skills/beta.md"
+  printf -- '---\ntitle: gamma\n---\n\ngamma reviews the gamma case.\n' > "$c/docs/subagents/gamma.md"
 }
 
 make_variant() {     # make_variant <catalog> — alpha@narrow replaces SKILL.md and drops base.md
@@ -290,10 +296,57 @@ mutate_manifest_version() { sed -i.bak 's/"1.0.0"/"v1"/' "$1/manifest.json"; }
 mutate_subagent_name()    { sed -i.bak "s/^name: gamma/name: delta/" "$1/subagents/gamma.md"; rm "$1/subagents/gamma.md.bak"; }
 mutate_subagent_unlisted() { cp "$1/subagents/gamma.md" "$1/subagents/delta.md"; sed -i.bak "s/^name: gamma/name: delta/" "$1/subagents/delta.md"; rm "$1/subagents/delta.md.bak"; }
 mutate_subagent_names_skill() { printf 'Then hand it to alpha.\n' >> "$1/subagents/gamma.md"; }
+mutate_doc_missing_page()   { rm "$1/docs/skills/beta.md"; }
+mutate_doc_unknown_name()   { cp "$1/docs/skills/alpha.md" "$1/docs/skills/omega.md"; }
+mutate_doc_missing_file()   { sed -i.bak 's#SKILL.md\#alpha#MISSING.md#' "$1/docs/skills/alpha.md"; rm "$1/docs/skills/alpha.md.bak"; }
+mutate_doc_renamed_section() { sed -i.bak 's/^# Alpha$/# Renamed/' "$1/skills/core/alpha/SKILL.md"; rm "$1/skills/core/alpha/SKILL.md.bak"; }
+mutate_doc_enforced_elsewhere() { sed -i.bak 's#core/alpha/SKILL.md\#alpha#core/beta/SKILL.md\#beta#' "$1/docs/skills/alpha.md"; rm "$1/docs/skills/alpha.md.bak"; }
+mutate_doc_unproven()       { sed -i.bak 's/Not yet measured/soon/' "$1/docs/skills/alpha.md"; rm "$1/docs/skills/alpha.md.bak"; }
 mutate_bad_removal() {
   mkdir -p "$1/skills/core/alpha/variants/narrow"
   printf -- '---\nname: alpha\n---\n' > "$1/skills/core/alpha/variants/narrow/SKILL.md"
   printf 'references/never-existed.md\n' > "$1/skills/core/alpha/variants/narrow/.remove"
+}
+
+case_check_rejects_a_skill_with_no_page() {
+  check_rejects "a skill with no docs page" "docs/skills/beta.md: missing" mutate_doc_missing_page
+}
+case_check_rejects_a_doc_named_after_nothing() {
+  check_rejects "a docs page named after no skill" "no skill named 'omega'" mutate_doc_unknown_name
+}
+case_check_accepts_a_requirement_proven_by_a_validation_record() {
+  local c status; c="$(new_catalog)"
+  mkdir -p "$c/bench/alpha"; printf 'validation\n' > "$c/bench/alpha/validation.md"
+  sed -i.bak 's#Not yet measured#[validation](../../bench/alpha/validation.md) ALP-T01#' "$c/docs/skills/alpha.md"; rm "$c/docs/skills/alpha.md.bak"
+  grep -q 'bench/alpha/validation.md' "$c/docs/skills/alpha.md" || fail "the fixture edit did not land, so the case proves nothing"
+  "$c/scripts/check.sh" >/dev/null 2>&1; status=$?
+  assert_eq "a requirement citing a validation record passes" "0" "$status"
+}
+case_check_accepts_a_section_home_page() {
+  local c status; c="$(new_catalog)"
+  printf -- '---\ntitle: Skills\n---\n\n- [alpha](alpha.md)\n' > "$c/docs/skills/README.md"
+  "$c/scripts/check.sh" >/dev/null 2>&1; status=$?
+  assert_eq "a README.md in docs/skills passes" "0" "$status"
+}
+case_check_rejects_a_doc_link_to_a_missing_file() {
+  check_rejects "a docs link to a missing file" "which does not exist" mutate_doc_missing_file
+}
+case_check_rejects_a_renamed_section_a_requirement_cites() {
+  check_rejects "renaming the section a requirement cites" "has no heading with that anchor" mutate_doc_renamed_section
+}
+case_check_rejects_a_requirement_enforced_outside_its_skill() {
+  check_rejects "a requirement pointing into another skill" "names no place in" mutate_doc_enforced_elsewhere
+}
+case_check_rejects_a_requirement_with_no_case() {
+  check_rejects "a requirement with no case and no 'Not yet measured'" "cites no benchmark case" mutate_doc_unproven
+}
+case_check_accepts_a_requirement_proven_by_a_case() {
+  local c status; c="$(new_catalog)"
+  mkdir -p "$c/bench/alpha/cases"; printf 'case\n' > "$c/bench/alpha/cases/q01.md"
+  sed -i.bak 's#Not yet measured#[q01](../../bench/alpha/cases/q01.md)#' "$c/docs/skills/alpha.md"; rm "$c/docs/skills/alpha.md.bak"
+  grep -q 'bench/alpha/cases/q01.md' "$c/docs/skills/alpha.md" || fail "the fixture edit did not land, so the case proves nothing"
+  "$c/scripts/check.sh" >/dev/null 2>&1; status=$?
+  assert_eq "a requirement citing an existing case passes" "0" "$status"
 }
 
 case_check_rejects_a_directory_without_skill_md() {
@@ -533,6 +586,9 @@ done
 
 echo "check.sh"
 for c in check_passes_a_sound_catalog check_rejects_a_directory_without_skill_md \
+         check_rejects_a_skill_with_no_page check_rejects_a_doc_named_after_nothing check_accepts_a_section_home_page check_accepts_a_requirement_proven_by_a_validation_record check_rejects_a_doc_link_to_a_missing_file \
+         check_rejects_a_renamed_section_a_requirement_cites check_rejects_a_requirement_enforced_outside_its_skill \
+         check_rejects_a_requirement_with_no_case check_accepts_a_requirement_proven_by_a_case \
          check_accepts_links_and_fences_written_other_ways \
          check_rejects_a_description_not_starting_use_when check_rejects_an_unlinked_reference \
          check_rejects_a_sentence_cut_short check_rejects_a_name_without_its_group_prefix \

@@ -24,25 +24,25 @@ keeps it after a later fix.
    | A test in `tests/run.sh` | `testing-code` |
 
 2. **Read before you write.** Read `README.md`, then every file of the skill you are changing,
-   `references/sources.md` included. Before adding a skill, read the descriptions of every skill in
-   `manifest.json`, and the bodies of the close ones: extend the skill that already owns the work
-   rather than adding a neighbour that splits its trigger.
+   `references/sources.md` included, and its page in `docs/` when it has one. Before adding a skill,
+   read the descriptions of every skill in `manifest.json`, and the bodies of the close ones: extend
+   the skill that already owns the work rather than adding a neighbour that splits its trigger.
 3. **Make the smallest complete change.** First list every place it must reach: `manifest.json`,
-   the skill's `references/sources.md`, its benchmark cases, `THIRD_PARTY_NOTICES.md`, the catalog
-   lists and counts in `README.md`, and any reference link the change breaks. Then take the first
-   option that fully works: does the guidance need to exist; does a skill here already say it; does
-   the agent already do it unaided; otherwise the fewest words that change what the agent does. Add
-   no section, reference file, example or script nobody asked for. Touch nothing the task did not
-   send you to; improvements are mentioned, not made. Be lazy about the wording, never about the
-   change: finish every place on the list, and delete what the change leaves unused, such as a
-   reference no link reaches or a case for a rule that is gone. Never cut a safety rule, a data-loss
-   guard, a security or accessibility rule, or a trap a skill teaches.
+   the skill's `references/sources.md`, its benchmark cases, its page in `docs/`,
+   `THIRD_PARTY_NOTICES.md`, the catalog lists and counts in `README.md`, and any reference link the
+   change breaks. Then take the first option that fully works: does the guidance need to exist; does
+   a skill here already say it; does the agent already do it unaided; otherwise the fewest words that
+   change what the agent does. Add no section, reference file, example or script nobody asked for.
+   Touch nothing the task did not send you to; improvements are mentioned, not made. Be lazy about
+   the wording, never about the change: finish every place on the list, and delete what the change
+   leaves unused, such as a reference no link reaches or a case for a rule that is gone. Never cut a
+   safety rule, a data-loss guard, a security or accessibility rule, or a trap a skill teaches.
 4. **Do not contradict the owner without evidence.** Investigate, then answer with what you found.
    When the owner says a skill misbehaves, reproduce it in a run before changing it.
 
 ## Hard rules
 
-The first three need the owner's approval. The rest are not negotiable.
+The first four need the owner's approval. The rest are not negotiable.
 
 - **Deleting or renaming a skill — ask first.** It disappears from every project that has it at the
   next release.
@@ -51,6 +51,15 @@ The first three need the owner's approval. The rest are not negotiable.
 - **This file — ask first.** `CLAUDE.md` is a byte-identical copy except for its first line
   (`# CLAUDE`); regenerate it with `sed '1s/AGENTS/CLAUDE/' AGENTS.md > CLAUDE.md` in the same
   change. `scripts/check.sh` fails when they drift.
+- **A requirement in `docs/` — ask first.** A skill's or subagent's page states what it is for, so
+  adding, weakening or dropping a requirement there changes its job. A change to the skill keeps
+  every requirement on its page, and a change that serves none is out of scope; when a change moves
+  the section a requirement cites, update the link in the same change.
+- **Record what the owner requires.** When the owner gives a skill or subagent a new requirement or
+  responsibility, add it to that page's Requirements table in the same change, with the section that
+  enforces it and a case that proves it, or "Not yet measured" and a case written next. A
+  requirement that lives only in a conversation is lost at the next edit, and the next agent tunes
+  it away.
 - **Nothing personal or secret, anywhere.** No credential, account, account ID, endpoint, real email
   address, private repository, or the name of a real person, client or private project, in a skill,
   a benchmark case or result, a prompt, or a commit message. Examples use reserved or invented
@@ -91,6 +100,8 @@ skills/<group>/<name>/variants/<v>/   overlay files for a deliberate fork; never
 subagents/<name>.md                   a subagent, in the Rundesk subagent library's format
 bench/<name>/cases/*.md               benchmark cases, rubric written before the first run
 bench/results/<name>/<date>.json      one file per benchmark run
+docs/skills/<name>.md                 a skill's job, and its requirements linked to what enforces them
+docs/subagents/<name>.md              the same for a subagent; docs/README.md says how pages are checked
 prompts/*.md                          task prompts for catalog work: new skill, benchmark, sources
 scripts/check.sh                      the catalog gate
 scripts/deploy.sh                     copies skills into a scratch directory for benchmarks only
@@ -156,8 +167,8 @@ Re-read this file and check each item below before calling the work done.
 1. `./scripts/check.sh` and `./tests/run.sh` passed, observed in this session.
 2. A changed skill was run on a realistic task with and without it, and both outputs read; a new or
    rewritten one was benchmarked with `prompts/benchmark-skill.md` and its result recorded.
-3. `manifest.json`, `references/sources.md`, `THIRD_PARTY_NOTICES.md` and the catalog lists and
-   counts in `README.md` are true in the same change.
+3. `manifest.json`, `references/sources.md`, the skill's page in `docs/`, `THIRD_PARTY_NOTICES.md`
+   and the catalog lists and counts in `README.md` are true in the same change.
 4. The full diff was read for anything personal or secret, and no scratch file, branch or worktree
    the task created is left behind.
 5. The reply names what was skipped or not checked, and any risk the owner must know.

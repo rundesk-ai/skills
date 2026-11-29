@@ -11,6 +11,9 @@
 # drifted from its copy, a manifest that does not list exactly the skills and subagents in the tree,
 # a subagent whose name does not match its file or whose description does not start "Use when",
 # a frontmatter value a YAML parser would reject or cut short (an unquoted ": " or " #"),
+# a skill or subagent with no docs page, a docs page named after no skill or subagent, a docs link or
+# anchor that does not resolve, a
+# requirement that names no place enforcing it or no benchmark case,
 # and the three things that stop a skill standing alone — an absolute path, a reference to
 # another skill, and a dependency on an integration's tools.
 set -euo pipefail
@@ -337,13 +340,80 @@ if manifest is not None:
     if got_names != sorted(got_names) or len(got_names) != len(set(got_names)):
         problems.append("manifest.json: subagents must be listed once each, sorted by name")
 
+# docs/ says why each skill and subagent exists and what it must keep doing. A page in docs/skills or
+# docs/subagents is named after one; every relative link resolves, an anchor included, so renaming or
+# removing the section a requirement cites fails here until the page is updated; and each row of its
+# Requirements table points into that skill's own files and at a benchmark case or validation record,
+# or says "Not yet measured".
+DOC_LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+[\"'(][^)]*)?\)")
+
+
+def anchors(fp):
+    with open(fp, encoding="utf-8", errors="replace") as f:
+        heads = [re.match(r"#{1,6}\s+(.*?)\s*#*\s*$", line) for _, line in prose(f.read().splitlines())]
+    # GitHub's slug: lowercase, punctuation other than hyphens dropped, spaces to hyphens.
+    return {re.sub(r"[^\w\- ]", "", h.group(1).lower()).replace(" ", "-") for h in heads if h}
+
+
+if os.path.isdir("docs"):
+    owners = {"skills": dirs, "subagents": subagents}
+    for dirpath, _, filenames in os.walk("docs"):
+        for fn in sorted(filenames):
+            if not fn.endswith(".md"):
+                continue
+            fp = os.path.join(dirpath, fn)
+            kind, own = os.path.relpath(dirpath, "docs"), None
+            if kind in owners and fn != "README.md":  # a section's home page describes no one skill
+                if fn[:-3] in owners[kind]:
+                    own = os.path.realpath(owners[kind][fn[:-3]])
+                else:
+                    problems.append(f"{fp}: no {kind[:-1]} named {fn[:-3]!r} — a page is named after the one it describes")
+            with open(fp, encoding="utf-8", errors="replace") as f:
+                lines = f.read().splitlines()
+            in_requirements = False
+            for i, line in prose(lines):
+                if line.startswith("## "):
+                    in_requirements = line.strip() == "## Requirements"
+                resolved = []
+                for target in DOC_LINK.findall(line):
+                    if re.match(r"[a-z][a-z0-9+.-]*:", target):
+                        continue  # a URL, not a file in the catalog
+                    path, _, anchor = target.partition("#")
+                    tp = os.path.normpath(os.path.join(dirpath, urllib.parse.unquote(path))) if path else fp
+                    if not os.path.exists(tp):
+                        problems.append(f"{fp}:{i + 1}: links to {target!r}, which does not exist")
+                        continue
+                    if anchor and tp.endswith(".md") and anchor not in anchors(tp):
+                        problems.append(f"{fp}:{i + 1}: links to {target!r}, but {os.path.relpath(tp)} has no heading with that anchor")
+                    resolved.append(os.path.realpath(tp))
+                if own and in_requirements and re.match(r"\|\s*R\d+\s*\|", line):
+                    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                    if len(cells) != 4:
+                        problems.append(f"{fp}:{i + 1}: a requirement row has ID, Requirement, Enforced in and Proven by")
+                        continue
+                    enforced = [os.path.realpath(os.path.normpath(os.path.join(dirpath, urllib.parse.unquote(t.partition("#")[0]))))
+                                for t in DOC_LINK.findall(cells[2])]
+                    proven = [os.path.normpath(os.path.join(dirpath, urllib.parse.unquote(t.partition("#")[0])))
+                              for t in DOC_LINK.findall(cells[3])]
+                    if not any(t == own or t.startswith(own + os.sep) for t in enforced):
+                        problems.append(f"{fp}:{i + 1}: {cells[0]} names no place in {os.path.relpath(own)} that enforces it")
+                    if cells[3] != "Not yet measured" and not any(re.search(r"(^|/)bench/[^/]+/(cases/[^/]+|validation)\.md$", t) for t in proven):
+                        problems.append(f"{fp}:{i + 1}: {cells[0]} cites no benchmark case — link a case or a validation record, or write \"Not yet measured\"")
+
+# Every skill and subagent has a page, so none of them has a job nobody wrote down.
+if os.path.isdir("docs"):
+    for kind, entries in (("skills", dirs), ("subagents", subagents)):
+        for n in sorted(entries):
+            if not os.path.isfile(os.path.join("docs", kind, n + ".md")):
+                problems.append(f"docs/{kind}/{n}.md: missing — every {kind[:-1]} has a page saying why it exists and what it must keep doing")
+
 # The catalog is public: nothing in a skill, a benchmark or a prompt may carry a credential or a real
 # address. Examples use reserved names (example.com, .example, .test) so a pasted secret or a real
 # inbox stands out here before it is published.
 SECRET = re.compile(r"sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[abpr]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{35}")
 EMAIL = re.compile(r"(?<![/\w.%+-])[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
 RESERVED = re.compile(r"(^|\.)(example\.(com|org|net)|example|test|invalid|localhost)$", re.I)
-for top in ("skills", "subagents", "bench", "prompts"):
+for top in ("skills", "subagents", "bench", "prompts", "docs"):
     for dirpath, _, filenames in os.walk(top):
         for fn in filenames:
             if not fn.endswith((".md", ".json", ".toml", ".py", ".txt", ".yml", ".yaml")):
