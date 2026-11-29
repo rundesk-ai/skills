@@ -104,7 +104,7 @@ record.
 | [writing-skills](#writing-skills) | No result recorded | None | None | No benchmark result recorded |
 | [writing-social-content](#writing-social-content) | No result recorded | None | None | No benchmark result recorded |
 | [writing-task-tickets](#writing-task-tickets) | [2026-10-22](../../bench/results/writing-task-tickets/2026-10-22.json) | Claude, Codex | with vs without | Score 1.0; better in 12 of 12 on both agents |
-| [change-analyst](#change-analyst) | [2026-11-29](../../bench/results/change-analyst/2026-11-29.json) | Claude | subagent vs none | c01-release 0.917 against 0.771, c02-branch 1.0 against 0.667, c03-easy tied at 1.0 |
+| [change-analyst](#change-analyst) | [2026-11-29](../../bench/results/change-analyst/2026-11-29b.json) | Claude | the merge-base rule, read by hand | c02-branch compared from the merge base in 2 of 2 runs; the full comparison, 2026-11-29.json, scored c01-release 0.917 against 0.771 and c02-branch 1.0 against 0.667 |
 | [code-quality-reviewer](#code-quality-reviewer) | [2026-11-10b](../../bench/results/code-quality-reviewer/2026-11-10b.json) | Claude | new vs v1.3.5, none on q17 to q19 | Score -0.016; recall 0.985 new against 0.945 old, precision 0.906 against 0.922 |
 | [dry-simplicity-reviewer](#dry-simplicity-reviewer) | [2026-10-27](../../bench/results/dry-simplicity-reviewer/2026-10-27.json) | Claude | new vs v1.2.2 vs none | Score 0.14; pooled recall 0.945 new against 0.805 old and 0.851 none |
 | [senior-code-reviewer](#senior-code-reviewer) | [2026-10-26](../../bench/results/senior-code-reviewer/2026-10-26.json) | Claude | new vs v1.2.1 vs none | Score 0.441; precision 0.95 new against 0.509 old and 0.609 none |
@@ -595,6 +595,7 @@ change-analyst's requirements are on [change-analyst](../subagents/change-analys
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-11-29 | the subagent file after Step 1 gained the rule choosing the comparison by the question, no control arm | Claude Code 2.1.332, claude-sonnet-5-5, read-only git tools, 2 c02-branch runs and 1 c01-release run, read by hand against the case keys | c02-branch M1 2/2 (merge base, with the reason), M3 2/2 (cents fix as churn), D1 0/2; c01-release compared the tags directly | [2026-11-29b.json](../../bench/results/change-analyst/2026-11-29b.json) |
 | 2026-11-29 | the subagent file in the working tree vs none (the case's brief to a plain Claude session), first run | Claude Code 2.1.332, claude-sonnet-5-5, read-only git tools in both arms, 3 runs per arm, blind claude-opus-5-5 judge; Codex not run (subagent arms run on Claude only); Grok out of credits | Score per case is must items found (partial 0.5) minus one per decoy, over must items. c01-release 0.917 subagent, 0.771 none; c02-branch 1.0, 0.667; c03-easy 1.0, 1.0. Better 2, same 1, worse 0, score 0.67 | [2026-11-29.json](../../bench/results/change-analyst/2026-11-29.json) |
 
 ### code-quality-reviewer

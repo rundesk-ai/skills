@@ -1,0 +1,32 @@
+{
+ "date": "2026-11-29",
+ "subject": "change-analyst",
+ "kind": "subagent",
+ "agent_sha": "400bb7b240b50bfe",
+ "compared": {
+  "new": "subagents/change-analyst.md with Step 1 choosing the comparison by the question (merge base for what a merge adds, tips for what moving between versions gets)"
+ },
+ "runs": {
+  "c02-branch": 2,
+  "c01-release": 1
+ },
+ "method": "claude-sonnet-5-5 via --agents/--agent, --restricted with read-only git tools, the Tally fixture built by bench/writing-release-notes/fixtures/build.sh; outputs read by hand against each case's key, no judge and no control arm, because the change codified behavior the 2026-11-29 run already showed.",
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "c02-branch": {
+    "M1": "2/2 compared from the merge base and said why",
+    "M3": "2/2 listed the cents fix as churn",
+    "D1": "0/2"
+   },
+   "c01-release": {
+    "compared": "tags directly, as an upgrade from one release to the next"
+   }
+  }
+ },
+ "notes": [
+  "One c02-branch run also found that the card_payments flag is set but read by no code, so the button and route are unconditional; the case key does not cover it.",
+  "One c02-branch run described the final cents behavior under Noticeable as well as listing the fix as churn."
+ ]
+}

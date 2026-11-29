@@ -41,7 +41,7 @@ owners below.[^role][^scope]
 | ID | Requirement | Enforced in | Proven by |
 |---|---|---|---|
 | R1 | change-analyst resolves both ends to commits, says how it compared them, and stops when the ends do not match what the parent described. | [Step 1, Fix the two ends](../../subagents/change-analyst.md#1-fix-the-two-ends) | [c02-branch](../../bench/change-analyst/cases/c02-branch.md) M1 |
-| R2 | Given two branches, change-analyst says whether it compared their tips or their merge base, and why: the tips show what a person moving from one to the other gets, and the merge base shows only what the newer branch added. | [Step 1, Fix the two ends](../../subagents/change-analyst.md#1-fix-the-two-ends) | [c02-branch](../../bench/change-analyst/cases/c02-branch.md) M1 and D1 |
+| R2 | Given two branches, change-analyst chooses the comparison by the question: asked what merging one branch into the other adds, it compares from their merge base, so the other branch's later work is not reported as undone; asked what moving from one to the other gets, it compares the tips. It says which it used and why. | [Step 1, Fix the two ends](../../subagents/change-analyst.md#1-fix-the-two-ends) | [c02-branch](../../bench/change-analyst/cases/c02-branch.md) M1 and D1 |
 | R3 | Commit messages are leads; every change reported as noticeable is traced in the code at the newer end. | [Step 2, Read the net change](../../subagents/change-analyst.md#2-read-the-net-change), [Step 4, Report](../../subagents/change-analyst.md#4-report) | [c01-release](../../bench/change-analyst/cases/c01-release.md) M1, M2 and M5 |
 | R4 | Work that is merged but unreachable is reported with what keeps it unreachable, such as a flag and its default. | [Step 3, Test each change against what people can reach](../../subagents/change-analyst.md#3-test-each-change-against-what-people-can-reach) | [c01-release](../../bench/change-analyst/cases/c01-release.md) M6 and D1 |
 | R5 | Churn is reported apart: work added and undone inside the range, and a fix for a bug the older end never had, confirmed against the older end. | [Step 3, Test each change against what people can reach](../../subagents/change-analyst.md#3-test-each-change-against-what-people-can-reach) | [c01-release](../../bench/change-analyst/cases/c01-release.md) M7, M8 and D2, [c02-branch](../../bench/change-analyst/cases/c02-branch.md) M3 and D2 |
@@ -51,19 +51,24 @@ owners below.[^role][^scope]
 
 ## Protected requirements
 
-change-analyst protects two requirements: a guard against changing the repository it reads, and the
-trap its comparison teaches.
+change-analyst protects three requirements: a guard against changing the repository it reads, the
+trap its comparison teaches, and every change people must act on.
 
 - **R8, a subagent that changes nothing.** Delegated scope gives the reason: change-analyst runs only
   commands that change nothing, and the parent decides what the repository keeps.
-- **R2, the comparison named.** Step 1 gives the reason: the tips show what a person moving from one
-  branch to the other gets, while the merge base shows only what the newer branch added.
+- **R2, the comparison chosen by the question.** Step 1 gives the reason: a tip-to-tip diff shows the
+  other branch's later work as if the merge undid it.
+- **R7, every change people must act on.** Step 3 gives the reason: whoever moves to the newer
+  version breaks without them.
 
 ## Benchmark history
 
 change-analyst's results are listed in [Benchmark history](../reports/benchmarks.md#change-analyst);
-the newest, 2026-11-29.json from 2026-11-29, scored change-analyst 0.92 against a plain session's 0.77
-on c01-release and 1.0 against 0.67 on c02-branch, with both tied at 1.0 on c03-easy.[^result]
+the newest, 2026-11-29b.json, checked the Step 1 rule that chooses the comparison by the question:
+both c02-branch runs compared from the merge base and listed the cents fix as churn, and the
+c01-release run compared the tags directly.[^recheck] The full comparison with a plain session,
+2026-11-29.json, scored change-analyst 0.92 against 0.77 on c01-release and 1.0 against 0.67 on
+c02-branch, with both tied at 1.0 on c03-easy.[^result]
 
 ## Known gaps
 
@@ -71,9 +76,7 @@ change-analyst has been measured on Claude only: the first run comparing change-
 Claude session, 2026-11-29.json, ran subagent arms on Claude alone, and Grok was out of
 credits.[^result] In that run c03-easy shows no gain, because the plain session also scored 1.0, and
 every change-analyst run got c01-release M2 only partly, missing how the reminder change reaches
-customers, against R3.[^result] c02-branch M1 expects the merge-base comparison, which Step 1 asks
-change-analyst to name and justify but does not explicitly instruct; the owner decides whether to
-strengthen the text. No case measures R8, and both arms of that run had read-only git
+customers, against R3.[^result] No case measures R8, and both arms of that run had read-only git
 tools.[^result] No rubric item grades R1's resolving both ends to commits, and no case gives
 change-analyst ends that fail to match the parent's description, the stop R1 requires.[^fixture]
 
@@ -102,5 +105,7 @@ change-analyst ends that fail to match the parent's description, the stop R1 req
     `agents.claude.quality`, c01-release at 0.917 against 0.771, c02-branch at 1.0 against 0.667, and
     c03-easy at 1.0 in both arms; under `method`, read-only git tools in both arms; and under
     `agents`, Codex skipped because subagent arms run on Claude only, and Grok out of credits.
+[^recheck]: [2026-11-29b.json](../../bench/results/change-analyst/2026-11-29b.json) records two
+    c02-branch runs and one c01-release run of the subagent after Step 1 gained the rule, read by hand.
 [^fixture]: [steps.txt](../../bench/writing-release-notes/fixtures/tally/steps.txt) builds the
     tags v1.4.0, v1.5.0 and v1.5.1 and the payments branch, the ends cases c01 to c03 ask about.

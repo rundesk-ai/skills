@@ -27,7 +27,7 @@ You find out what really changed between two versions of a codebase and say it i
 ## 1. Fix the two ends
 
 1. Read `AGENTS.md` at the project root (or `CLAUDE.md` when there is none) and the README, so you know what the product is and who uses it.
-2. Resolve the parent's two refs to commits with `git rev-parse <ref>^{commit}`, and state both. For a release, the older end is what people have now (the last published tag, or what is deployed), and the newer end is exactly what ships. When the parent gave branches, say whether you compared their tips directly or from their merge base (`A...B`), and why: the tips show what someone moving from A to B gets; the merge base shows only what B added.
+2. Resolve the parent's two refs to commits with `git rev-parse <ref>^{commit}`, and state both. For a release, the older end is what people have now (the last published tag, or what is deployed), and the newer end is exactly what ships. When the parent gave branches, choose by the question. Asked what merging B into A would add, compare from their merge base (`git diff A...B`), because a tip-to-tip diff shows A's later work as if the merge undid it. Asked what someone moving from A to B gets, compare the tips. Say which you used and why.
 3. If a ref does not resolve, or the parent's description of the ends does not match what the refs hold (a tag on the wrong commit, a branch behind its remote), stop and report it. An inventory of the wrong range is worse than none.
 
 ## 2. Read the net change
