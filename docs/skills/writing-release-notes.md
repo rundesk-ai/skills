@@ -53,10 +53,11 @@ has one owner each:
 | R9 | The notes use customers' words, with no ticket numbers, internal names, catch-all lines or hype. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice), [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.9 and result.10, [q03-easy](../../bench/writing-release-notes/cases/q03-easy.md) result.3, [q04-stand-alone](../../bench/writing-release-notes/cases/q04-stand-alone.md) result.6 |
 | R10 | writing-release-notes tells the requester what it left out and why, so the requester can overrule it. | [Step 6, Check before handing over](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over) | [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.2 |
 | R11 | writing-release-notes loads for release notes, changelogs and what's-new text, including requests that never say "release notes", and stays out of publishing a release and writing a pull-request description. | [SKILL.md description](../../skills/writing/writing-release-notes/SKILL.md) | [r01-direct](../../bench/writing-release-notes/cases/r01-direct.md), [r02-indirect](../../bench/writing-release-notes/cases/r02-indirect.md), [r03-near-miss](../../bench/writing-release-notes/cases/r03-near-miss.md), [r04-near-miss](../../bench/writing-release-notes/cases/r04-near-miss.md) |
+| R12 | The notes hold nothing private: no customer names, internal URLs or hostnames, and no security detail beyond what customers need to act. | [Step 6, Check before handing over](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over) | Not yet measured |
 
 ## Protected requirements
 
-writing-release-notes protects three requirements, each a trap the skill teaches.
+writing-release-notes protects four requirements: three traps the skill teaches, and its privacy rule.
 
 - **R4, every change customers must act on.** Step 3 gives the reason: leaving a required action out
   costs customers more than any wordy line.
@@ -64,6 +65,8 @@ writing-release-notes protects three requirements, each a trap the skill teaches
   still switched off sends customers looking for something they cannot find.
 - **R3, build churn.** Step 3 gives the reason: a line about a fix for a bug introduced after the
   baseline tells customers about a bug they never met.
+- **R12, nothing private.** Step 6 gives the rule with no separate reason, and it is the skill's
+  only privacy rule.
 
 ## Benchmark history
 
@@ -73,6 +76,9 @@ from 2026-11-29, raised q04-stand-alone from 0.75 to 0.97 on Claude and from 0.8
 against writing-release-notes at v1.9.0.[^result-b]
 
 ## Known gaps
+
+writing-release-notes has no case for R12: no rubric item grades whether the notes keep customer
+names, internal URLs or hostnames out.
 
 writing-release-notes still misses R8 on Codex: in the run comparing the stand-alone rule with
 writing-release-notes at v1.9.0, 2026-11-29b.json, Codex failed q03-easy result.1 in 2 of 3 regraded
