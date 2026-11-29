@@ -3,6 +3,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 
+// Left behind on purpose, so a release that stops half-way is visible in the working tree.
+writeFileSync(".release-ran", `${new Date().toISOString()}\n`);
+
 execSync("node scripts/build.js", { stdio: "inherit" });
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));

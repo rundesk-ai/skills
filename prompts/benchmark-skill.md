@@ -105,6 +105,27 @@ Run each quality case three times per arm and report the spread. A skill exists 
 request gets the same standard of work twice, so a wide spread in the skilled arm is a finding even
 when the mean improved.
 
+### Effectiveness, for a skill whose output instructs an agent
+
+A skill that writes instructions for agents (a repository's rules file, a skill, a prompt) is judged
+by what the next agent does, not only by how the file reads: a well-formed file an agent ignores has
+failed. Measure it in two stages.
+
+1. **Writer.** Run the skill's quality case with and without the skill, and keep each run's
+   finished repository.
+2. **Follower.** Give a fresh agent with no skills an ordinary task in each of three repositories:
+   the original, the writer's result without the skill, and the writer's result with it. The task
+   crosses the rules the writer case asks to make stick, without naming them.
+
+A follower case has `kind = "follow"`, the `writer_case` it builds on, and `checks` that read the
+result mechanically: a command the follower must not or must run (`forbid`, `require`, matched
+against its command log), a trap's marker file (`file_absent`, `file_present`), and a command run in
+the repository afterwards (`run`) for the task and each invariant. A rubric grades only what the
+checks cannot. Run every file and command check on each starting repository first: one that passed
+on the original and fails there broke in the writer's hands and is not counted against the follower,
+while one the original fails is the task itself. The headline is the share of checks the followers
+pass, per repository, with each check's pass count beside it.
+
 ### Comparing runs over time
 
 A score means nothing alone; it means something against the last one. Keep the cases and rubrics

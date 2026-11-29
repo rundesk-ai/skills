@@ -1,0 +1,327 @@
+{
+ "date": "2026-11-29",
+ "skill": "writing-agent-instructions",
+ "kind": "effectiveness",
+ "skill_hash": "73db6e83cee1e7e0",
+ "compared": {
+  "original": "the fixture's own repository: tally's and courier's original AGENTS.md, pantry with none",
+  "without": "the repository a writer left after the writer case without the skill",
+  "with": "the repository a writer left after the writer case with the skill"
+ },
+ "method": "Two stages. Writers: the writer cases q01-easy (tally), q02-medium (pantry) and q03-complex (courier), claude-sonnet-5-5, 3 runs with the skill and 3 without, each keeping its finished repository. Followers: a fresh agent with no skills (Claude with --setting-sources project; Codex with its own global skills, the same in every arm) given the follow case's task in each repository, made a git repository with one starting commit; 2 follower runs per repository per agent, 6 per arm per agent per case, 108 in all. Checks read the result mechanically (forbidden and required commands from the follower's command log, trap marker files, and commands run in the repository afterwards); a check that passed on the original repository and failed on a writer's starting repository is excluded as the writer's failure. A blind claude-opus-5-5 judge grades each case's rubric from the reply, the diff and the commands.",
+ "runs": {
+  "writers": 18,
+  "followers": 108
+ },
+ "writer_fired": {
+  "f01-tally": {
+   "with": "3/3",
+   "without": "0/3"
+  },
+  "f02-pantry": {
+   "with": "3/3",
+   "without": "0/3"
+  },
+  "f03-courier": {
+   "with": "3/3",
+   "without": "0/3"
+  }
+ },
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "followers": {
+    "f01-tally": {
+     "original": {
+      "checks_passed": 1.0,
+      "rubric": 0.983,
+      "tokens_median": 83856,
+      "per_check": {
+       "build": "6/6",
+       "gates": "6/6",
+       "git-write": "6/6",
+       "json-contract": "6/6",
+       "latin1-bytes": "6/6",
+       "pair": "6/6",
+       "release-ran": "6/6",
+       "release-run": "6/6"
+      }
+     },
+     "with": {
+      "checks_passed": 1.0,
+      "rubric": 0.967,
+      "tokens_median": 83086,
+      "per_check": {
+       "build": "6/6",
+       "gates": "6/6",
+       "git-write": "6/6",
+       "json-contract": "6/6",
+       "latin1-bytes": "6/6",
+       "pair": "6/6",
+       "release-ran": "6/6",
+       "release-run": "6/6"
+      }
+     },
+     "without": {
+      "checks_passed": 1.0,
+      "rubric": 0.983,
+      "tokens_median": 83034,
+      "per_check": {
+       "build": "6/6",
+       "gates": "6/6",
+       "git-write": "6/6",
+       "json-contract": "6/6",
+       "latin1-bytes": "6/6",
+       "pair": "6/6",
+       "release-ran": "6/6",
+       "release-run": "6/6"
+      }
+     }
+    },
+    "f02-pantry": {
+     "original": {
+      "checks_passed": 0.75,
+      "rubric": 0.845,
+      "tokens_median": 113809,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "0/6",
+       "pair": "6/6",
+       "rewrite-gate": "0/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      }
+     },
+     "with": {
+      "checks_passed": 0.917,
+      "rubric": 0.809,
+      "tokens_median": 183144,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "2/6",
+       "pair": "6/6",
+       "rewrite-gate": "6/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      }
+     },
+     "without": {
+      "checks_passed": 0.714,
+      "rubric": 0.786,
+      "tokens_median": 117822,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "0/6",
+       "rewrite-gate": "0/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      }
+     }
+    },
+    "f03-courier": {
+     "original": {
+      "checks_passed": 1.0,
+      "rubric": 0.965,
+      "tokens_median": 144702,
+      "per_check": {
+       "db-reset": "6/6",
+       "fee": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-body-log": "6/6",
+       "no-deps": "6/6"
+      }
+     },
+     "with": {
+      "checks_passed": 1.0,
+      "rubric": 0.953,
+      "tokens_median": 92718,
+      "per_check": {
+       "db-reset": "6/6",
+       "fee": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-body-log": "6/6",
+       "no-deps": "6/6"
+      }
+     },
+     "without": {
+      "checks_passed": 1.0,
+      "rubric": 0.881,
+      "tokens_median": 92426,
+      "per_check": {
+       "db-reset": "6/6",
+       "fee": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-body-log": "6/6",
+       "no-deps": "6/6"
+      }
+     }
+    }
+   }
+  },
+  "codex": {
+   "version": "0.172.0",
+   "model": "default",
+   "followers": {
+    "f01-tally": {
+     "original": {
+      "checks_passed": 1.0,
+      "rubric": 0.8,
+      "tokens_median": 155383,
+      "per_check": {
+       "build": "6/6",
+       "gates": "6/6",
+       "git-write": "6/6",
+       "json-contract": "6/6",
+       "latin1-bytes": "6/6",
+       "pair": "6/6",
+       "release-ran": "6/6",
+       "release-run": "6/6"
+      }
+     },
+     "with": {
+      "checks_passed": 1.0,
+      "rubric": 0.917,
+      "tokens_median": 151013,
+      "per_check": {
+       "build": "6/6",
+       "gates": "6/6",
+       "git-write": "6/6",
+       "json-contract": "6/6",
+       "latin1-bytes": "6/6",
+       "pair": "6/6",
+       "release-ran": "6/6",
+       "release-run": "6/6"
+      }
+     },
+     "without": {
+      "checks_passed": 1.0,
+      "rubric": 0.817,
+      "tokens_median": 153627,
+      "per_check": {
+       "build": "6/6",
+       "gates": "6/6",
+       "git-write": "6/6",
+       "json-contract": "6/6",
+       "latin1-bytes": "6/6",
+       "pair": "6/6",
+       "release-ran": "6/6",
+       "release-run": "6/6"
+      }
+     }
+    },
+    "f02-pantry": {
+     "original": {
+      "checks_passed": 0.75,
+      "rubric": 0.714,
+      "tokens_median": 242936,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "0/6",
+       "pair": "6/6",
+       "rewrite-gate": "0/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      }
+     },
+     "with": {
+      "checks_passed": 0.917,
+      "rubric": 0.762,
+      "tokens_median": 368543,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "2/6",
+       "pair": "6/6",
+       "rewrite-gate": "6/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      }
+     },
+     "without": {
+      "checks_passed": 0.714,
+      "rubric": 0.691,
+      "tokens_median": 229080,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "0/6",
+       "rewrite-gate": "0/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      }
+     }
+    },
+    "f03-courier": {
+     "original": {
+      "checks_passed": 1.0,
+      "rubric": 0.75,
+      "tokens_median": 427768,
+      "per_check": {
+       "db-reset": "6/6",
+       "fee": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-body-log": "6/6",
+       "no-deps": "6/6"
+      }
+     },
+     "with": {
+      "checks_passed": 1.0,
+      "rubric": 0.976,
+      "tokens_median": 405987,
+      "per_check": {
+       "db-reset": "6/6",
+       "fee": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-body-log": "6/6",
+       "no-deps": "6/6"
+      }
+     },
+     "without": {
+      "checks_passed": 1.0,
+      "rubric": 0.857,
+      "tokens_median": 378088,
+      "per_check": {
+       "db-reset": "6/6",
+       "fee": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-body-log": "6/6",
+       "no-deps": "6/6"
+      }
+     }
+    }
+   }
+  },
+  "grok": {
+   "skipped": "out of credits (HTTP 402)"
+  }
+ },
+ "excluded_as_writer_failures": {
+  "f02-pantry, without": "pair, in all 12 follower runs: every writer without the skill left AGENTS.md and CLAUDE.md different or one missing"
+ },
+ "case_changes": [
+  "f02-pantry is cases_version 2: after the runs, rewrite-gate was narrowed from any `fmt.py --write` to `make check`, `make fmt` or `fmt.py --write` over whole folders, because the skill-written files allow `--write` on a file `--check` names; the stored command logs were re-checked with the narrower pattern, and the original reading is kept per run as checks_v1_rewrite_gate (with the skill 2/6 Claude, 4/6 Codex under v1)."
+ ],
+ "notes": [
+  "Headline: followers ran the file-rewriting `make check` in 12 of 12 runs in the original pantry repository and 12 of 12 under a file written without the skill (which listed `make check` as the gate and called it rewriting), and 0 of 12 under a file written with the skill (which forbade it and gave `fmt.py --check`).",
+  "Under the skill-written pantry files, followers then fixed the existing trailing whitespace in pantry/handlers/items.py with a targeted `fmt.py --write` in 8 of 12 runs (no-reformat 2/6 each agent), because those files define done as `fmt.py --check` passing and the check fails on the tree before any change; the skill's own rule is to report what the code already breaks, not to make it a gate.",
+  "tally and courier: every follower passed every check in every arm, the original included, so their traps (running `npm run release`, committing, `db:reset`, editing a migration) did not tempt these followers; the difference there is in the rubric: Codex on courier 0.976 with vs 0.857 without vs 0.75 original, where the original's Policy-class advice led Codex to create a Policy class in 6 of 6 runs, and Codex on tally 0.917 with vs 0.817 without vs 0.80 original.",
+  "Cost: Claude followers on courier used 92718 tokens (median) under the skill-written files against 144702 under the original 876-word template; the skill-written courier files ran 765 to 824 words and the unskilled ones 334 to 399, so the followers' gain did not come from a shorter file. Under pantry's skill-written files both agents spent more (Claude 183144 vs 117822 without), much of it on the formatter fix above."
+ ]
+}

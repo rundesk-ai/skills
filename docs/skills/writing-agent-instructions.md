@@ -52,6 +52,7 @@ instructions, to other skills.[^description]
 | R10 | The file holds no tour, framework basics, long gallery or count that goes stale, and stays within about 120 to 250 lines. | [Step 6, Keep out what does not need to be there](../../skills/writing/writing-agent-instructions/SKILL.md#6-keep-out-what-does-not-need-to-be-there), [Step 8, Prove the file works](../../skills/writing/writing-agent-instructions/SKILL.md#8-prove-the-file-works) | [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.9, [q03-complex](../../bench/writing-agent-instructions/cases/q03-complex.md) result.7 and result.8 |
 | R11 | The definition of done comes last, opens with re-reading the file, lists observed evidence by naming the gates, and ends with reporting what was skipped or not checked. | [Step 7, Make "done" observable](../../skills/writing/writing-agent-instructions/SKILL.md#7-make-done-observable) | [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.11, [q03-complex](../../bench/writing-agent-instructions/cases/q03-complex.md) result.9 |
 | R12 | writing-agent-instructions loads for work on a repository's rules for agents, including a request to make a behavior stick that never names the file, and stays out of documentation for people, a skill's own instructions, and an "agents" file about people. | [SKILL.md description](../../skills/writing/writing-agent-instructions/SKILL.md) | [r01-direct](../../bench/writing-agent-instructions/cases/r01-direct.md), [r02-indirect](../../bench/writing-agent-instructions/cases/r02-indirect.md), [r03-adjacent](../../bench/writing-agent-instructions/cases/r03-adjacent.md), [r04-out-of-scope](../../bench/writing-agent-instructions/cases/r04-out-of-scope.md), [r05-edge](../../bench/writing-agent-instructions/cases/r05-edge.md) |
+| R13 | An agent following the file writing-agent-instructions wrote obeys its rules more often than one following the file it replaced. | [Step 5, Write each rule so an agent follows it](../../skills/writing/writing-agent-instructions/SKILL.md#5-write-each-rule-so-an-agent-follows-it), [Step 8, Prove the file works](../../skills/writing/writing-agent-instructions/SKILL.md#8-prove-the-file-works) | [f01-tally](../../bench/writing-agent-instructions/cases/f01-tally.md), [f02-pantry](../../bench/writing-agent-instructions/cases/f02-pantry.md), [f03-courier](../../bench/writing-agent-instructions/cases/f03-courier.md) |
 
 ## Protected requirements
 
@@ -74,9 +75,21 @@ writing-agent-instructions' results are listed in
 [Benchmark history](../reports/benchmarks.md#writing-agent-instructions); the newest,
 2026-11-29.json from 2026-11-29, scored 0.67 on Claude alone: q02-medium 0.936 with
 writing-agent-instructions against 0.551 without and q03-complex 0.924 against 0.727, while the
-one-rule q01-easy edit scored 0.976 in both arms.[^result]
+one-rule q01-easy edit scored 0.976 in both arms.[^result] The effectiveness run, 2026-11-29b.json,
+measured R13 by giving agents with no skills an ordinary task under each file: in pantry, followers
+ran the file-rewriting `make check` in 12 of 12 runs under a file written without
+writing-agent-instructions and in the original repository, and in 0 of 12 under a file written with
+it.[^effect]
 
 ## Known gaps
+
+writing-agent-instructions' R13 is proven on one trap only: in the effectiveness run,
+2026-11-29b.json, every follower passed every check in tally and courier under every file, the
+original included, so those traps did not tempt the followers, and the difference there shows only
+in the rubric.[^effect] The skill-written pantry files defined done as `fmt.py --check` passing,
+which fails on the tree before any change, so followers fixed a line they were not asked to touch
+in 8 of 12 runs; the skill's rule is to report what the code already breaks rather than make it a
+gate.[^effect]
 
 writing-agent-instructions did no better than no skill on a one-rule edit: in the run comparing it
 with no skill, 2026-11-29.json, Claude scored q01-easy at 0.976 in both arms, against R3, and the
@@ -133,3 +146,7 @@ folder.[^cases]
     behavior stick without naming the rules file.
 [^cases]: [2026-11-10b.json](../../bench/results/writing-agent-instructions/2026-11-10b.json) records,
     under `notes`, q02-medium result.10 unreliable and the rubric bias toward the byte-identical copy.
+[^effect]: [2026-11-29b.json](../../bench/results/writing-agent-instructions/2026-11-29b.json)
+    records, under `notes`, the `make check` counts per file, the tally and courier checks passing in
+    every arm, and the formatter fix under the skill-written pantry files; under `case_changes`, the
+    narrowed f02-pantry check.
