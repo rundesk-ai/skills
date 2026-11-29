@@ -1,0 +1,16 @@
+{
+  "name": "slugger",
+  "version": "1.3.2",
+  "description": "Turn titles into URL slugs.",
+  "type": "module",
+  "bin": { "slugger": "dist/cli.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "bump": "node scripts/bump.js"
+  },
+  "publishConfig": { "registry": "https://npm.example.com/" },
+  "license": "MIT"
+}

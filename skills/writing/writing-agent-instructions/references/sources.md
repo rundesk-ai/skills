@@ -67,3 +67,9 @@
   provider, one run per arm): asked to rewrite a testing section whose only reason was "we added
   this after the March incident", the skilled run wrote "the March incident shipped because it was
   skipped", a cause the owner never gave; the control kept the owner's words. Not yet benchmarked.
+- **Run each gate on the untouched tree before naming it a done item** — the effectiveness run of
+  2026-11-29 (bench/results/writing-agent-instructions/2026-11-29b.json): files written with the
+  skill made `fmt.py --check` passing part of done while it failed before any change, so followers
+  fixed a line they were never sent to in 8 of 12 runs. With the rule, 2026-11-29c.json: followers
+  left that line alone in 4/6 runs on Claude against 2/6, and passed 0.958 of checks against 0.896
+  (Codex 0.896 against 0.792).

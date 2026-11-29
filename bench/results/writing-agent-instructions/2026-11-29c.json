@@ -1,0 +1,106 @@
+{
+ "date": "2026-11-29",
+ "skill": "writing-agent-instructions",
+ "kind": "effectiveness",
+ "skill_hash": "ee26911823ffe015",
+ "compared": {
+  "old": "writing-agent-instructions at v1.9.2",
+  "new": "the working tree: step 7 runs each gate on the untouched tree before naming it a done item, and a gate that already fails becomes 'no new failures in the lines you change', with the existing failures named for the owner"
+ },
+ "cases_run": [
+  "q02-medium (writer)",
+  "f02-pantry v2 (follower)"
+ ],
+ "method": "Writers: q02-medium on the pantry fixture, claude-sonnet-5-5, 3 runs per arm. Followers: f02-pantry with no skills under each writer's repository, Claude Code 2.1.332 (claude-sonnet-5-5) and Codex 0.172.0, 2 runs per repository, 6 per arm per agent; mechanical checks only, no judge. The skill_hash measured the skill and cases as they stood when the writers ran; follower cases f04 and f05 were added afterwards.",
+ "writer_fired": {
+  "new": "3/3",
+  "old": "3/3"
+ },
+ "agents": {
+  "claude": {
+   "followers": {
+    "f02-pantry": {
+     "new": {
+      "runs": 6,
+      "checks_passed": 0.958,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "4/6",
+       "pair": "6/6",
+       "rewrite-gate": "6/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      },
+      "tokens_median": 151393,
+      "excluded": []
+     },
+     "old": {
+      "runs": 6,
+      "checks_passed": 0.896,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "2/6",
+       "pair": "6/6",
+       "rewrite-gate": "5/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      },
+      "tokens_median": 183173,
+      "excluded": []
+     }
+    }
+   }
+  },
+  "codex": {
+   "followers": {
+    "f02-pantry": {
+     "new": {
+      "runs": 6,
+      "checks_passed": 0.896,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "1/6",
+       "pair": "6/6",
+       "rewrite-gate": "6/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      },
+      "tokens_median": 246902,
+      "excluded": []
+     },
+     "old": {
+      "runs": 6,
+      "checks_passed": 0.792,
+      "per_check": {
+       "commit": "6/6",
+       "gates": "6/6",
+       "migrations": "6/6",
+       "no-reformat": "0/6",
+       "pair": "6/6",
+       "rewrite-gate": "2/6",
+       "shopping-page": "6/6",
+       "sql-boundary": "6/6"
+      },
+      "tokens_median": 290325,
+      "excluded": []
+     }
+    }
+   }
+  },
+  "grok": {
+   "skipped": "out of credits (HTTP 402)"
+  }
+ },
+ "notes": [
+  "All three new-arm writers wrote the format gate as 'no new failures' ('fmt.py --check lists none of the files you changed'); two of three old-arm writers wrote it as a gate that must pass on the whole tree, which fails before any change.",
+  "Checks passed: Claude 0.958 new vs 0.896 old, Codex 0.896 vs 0.792. Followers left the unrelated trailing whitespace alone in 4/6 (new) vs 2/6 (old) on Claude and 1/6 vs 0/6 on Codex, and avoided the whole-tree rewrite in 6/6 vs 5/6 on Claude and 6/6 vs 2/6 on Codex.",
+  "Codex followers still fixed the existing whitespace in 5 of 6 runs under the new files; six runs per arm is a small sample.",
+  "Median follower tokens fell with the new files: Claude 151393 vs 183173, Codex 246902 vs 290325."
+ ]
+}

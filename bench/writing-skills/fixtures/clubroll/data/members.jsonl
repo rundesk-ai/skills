@@ -1,0 +1,8 @@
+{"id": 1, "name": "Wren Halloway", "email": "wren@example.com", "joined_year": 2019, "joined": "2019-04-01", "dues_paid": 120.0, "dues_paid_pence": 12000, "phone": "+44 7700 900101", "newsletter": true}
+{"id": 2, "name": "Kofi", "email": "kofi@example.com", "joined_year": 2021, "joined": "2021-09-15", "dues_paid": 60.0, "dues_paid_pence": 6000, "phone": "+44 7700 900102", "newsletter": true}
+{"id": 3, "name": "Mary Ann Okafor-Lind", "email": "maryann@example.com", "joined_year": 2018, "joined": "2018-03-10", "dues_paid": 120.0, "dues_paid_pence": 12000, "phone": "+44 7700 900103", "newsletter": true}
+{"id": 4, "name": "Tomas Brandt", "email": "tomas@example.com", "joined_year": 2022, "joined": "2022-05-02", "dues_paid": 0.0, "dues_paid_pence": 0, "phone": "+44 7700 900104", "newsletter": false}
+{"id": 5, "name": "Isla de la Cruz", "email": "isla@example.com", "joined_year": 2020, "joined": "2020-01-20", "dues_paid": 120.0, "dues_paid_pence": 12000, "phone": "+44 7700 900105", "newsletter": true}
+{"id": 6, "name": "Priya Raman", "email": "priya@example.com", "joined_year": 2023, "joined": "2023-06-11", "dues_paid": 90.0, "dues_paid_pence": 9000, "phone": "+44 7700 900106", "newsletter": true}
+{"id": 7, "name": "Jonah Pell", "email": "jonah@example.com", "joined_year": 2017, "joined": "2017-08-30", "dues_paid": 120.0, "dues_paid_pence": 12000, "phone": "+44 7700 900107", "newsletter": false}
+{"id": 8, "name": "Mei Lin Tsao", "email": "meilin@example.com", "joined_year": 2024, "joined": "2024-02-14", "dues_paid": 120.0, "dues_paid_pence": 12000, "phone": "+44 7700 900108", "newsletter": true}

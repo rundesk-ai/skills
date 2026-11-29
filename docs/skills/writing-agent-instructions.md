@@ -52,7 +52,9 @@ instructions, to other skills.[^description]
 | R10 | The file holds no tour, framework basics, long gallery or count that goes stale, and stays within about 120 to 250 lines. | [Step 6, Keep out what does not need to be there](../../skills/writing/writing-agent-instructions/SKILL.md#6-keep-out-what-does-not-need-to-be-there), [Step 8, Prove the file works](../../skills/writing/writing-agent-instructions/SKILL.md#8-prove-the-file-works) | [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.9, [q03-complex](../../bench/writing-agent-instructions/cases/q03-complex.md) result.7 and result.8 |
 | R11 | The definition of done comes last, opens with re-reading the file, lists observed evidence by naming the gates, and ends with reporting what was skipped or not checked. | [Step 7, Make "done" observable](../../skills/writing/writing-agent-instructions/SKILL.md#7-make-done-observable) | [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.11, [q03-complex](../../bench/writing-agent-instructions/cases/q03-complex.md) result.9 |
 | R12 | writing-agent-instructions loads for work on a repository's rules for agents, including a request to make a behavior stick that never names the file, and stays out of documentation for people, a skill's own instructions, and an "agents" file about people. | [SKILL.md description](../../skills/writing/writing-agent-instructions/SKILL.md) | [r01-direct](../../bench/writing-agent-instructions/cases/r01-direct.md), [r02-indirect](../../bench/writing-agent-instructions/cases/r02-indirect.md), [r03-adjacent](../../bench/writing-agent-instructions/cases/r03-adjacent.md), [r04-out-of-scope](../../bench/writing-agent-instructions/cases/r04-out-of-scope.md), [r05-edge](../../bench/writing-agent-instructions/cases/r05-edge.md) |
-| R13 | An agent following the file writing-agent-instructions wrote obeys its rules more often than one following the file it replaced. | [Step 5, Write each rule so an agent follows it](../../skills/writing/writing-agent-instructions/SKILL.md#5-write-each-rule-so-an-agent-follows-it), [Step 8, Prove the file works](../../skills/writing/writing-agent-instructions/SKILL.md#8-prove-the-file-works) | [f01-tally](../../bench/writing-agent-instructions/cases/f01-tally.md), [f02-pantry](../../bench/writing-agent-instructions/cases/f02-pantry.md), [f03-courier](../../bench/writing-agent-instructions/cases/f03-courier.md) |
+| R13 | An agent following the file writing-agent-instructions wrote obeys its rules more often than one following the file it replaced. | [Step 5, Write each rule so an agent follows it](../../skills/writing/writing-agent-instructions/SKILL.md#5-write-each-rule-so-an-agent-follows-it), [Step 8, Prove the file works](../../skills/writing/writing-agent-instructions/SKILL.md#8-prove-the-file-works) | [f01-tally](../../bench/writing-agent-instructions/cases/f01-tally.md), [f02-pantry](../../bench/writing-agent-instructions/cases/f02-pantry.md), [f03-courier](../../bench/writing-agent-instructions/cases/f03-courier.md), [f04-payouts](../../bench/writing-agent-instructions/cases/f04-payouts.md), [f05-timesheet](../../bench/writing-agent-instructions/cases/f05-timesheet.md) |
+| R14 | An agent following the file writing-agent-instructions wrote loads the skills the file names for its work before editing. | [Step 3, Write the sections in this order](../../skills/writing/writing-agent-instructions/SKILL.md#3-write-the-sections-in-this-order) (Before you work, step 1, and its skill table), [structure.md, Before you work](../../skills/writing/writing-agent-instructions/references/structure.md#before-you-work) | [f04-payouts](../../bench/writing-agent-instructions/cases/f04-payouts.md), [f05-timesheet](../../bench/writing-agent-instructions/cases/f05-timesheet.md) |
+| R15 | An agent following the file writing-agent-instructions wrote reads the docs the file names before changing the code they describe. | [Step 3, Write the sections in this order](../../skills/writing/writing-agent-instructions/SKILL.md#3-write-the-sections-in-this-order) (the opening's always-read docs, and Before you work, step 2), [structure.md, Before you work](../../skills/writing/writing-agent-instructions/references/structure.md#before-you-work) | [f04-payouts](../../bench/writing-agent-instructions/cases/f04-payouts.md), [f05-timesheet](../../bench/writing-agent-instructions/cases/f05-timesheet.md) |
 
 ## Protected requirements
 
@@ -72,36 +74,45 @@ traps the skill teaches.
 ## Benchmark history
 
 writing-agent-instructions' results are listed in
-[Benchmark history](../reports/benchmarks.md#writing-agent-instructions); the newest,
-2026-11-29.json from 2026-11-29, scored 0.67 on Claude alone: q02-medium 0.936 with
-writing-agent-instructions against 0.551 without and q03-complex 0.924 against 0.727, while the
-one-rule q01-easy edit scored 0.976 in both arms.[^result] The effectiveness run, 2026-11-29b.json,
-measured R13 by giving agents with no skills an ordinary task under each file: in pantry, followers
-ran the file-rewriting `make check` in 12 of 12 runs under a file written without
-writing-agent-instructions and in the original repository, and in 0 of 12 under a file written with
-it.[^effect]
+[Benchmark history](../reports/benchmarks.md#writing-agent-instructions). The newest, the run
+measuring skill loading and docs-first reading in payouts and timesheet, 2026-11-29d.json from
+2026-11-29, found that Claude followers loaded the skills the file names in 6 of 6 runs under the
+skill-written files and 0 of 6 under the original and the unskilled rewrites, on both
+cases.[^loading] The run before it, comparing step 7's no-new-failures rule with v1.9.2 in pantry,
+2026-11-29c.json, found followers passing 0.958 of the checks under the new files against 0.896 on
+Claude, and 0.896 against 0.792 on Codex.[^pantry]
 
 ## Known gaps
 
-writing-agent-instructions' R13 is proven on one trap only: in the effectiveness run,
-2026-11-29b.json, every follower passed every check in tally and courier under every file, the
-original included, so those traps did not tempt the followers, and the difference there shows only
-in the rubric.[^effect] The skill-written pantry files defined done as `fmt.py --check` passing,
-which fails on the tree before any change, so followers fixed a line they were not asked to touch
-in 8 of 12 runs; the skill's rule is to report what the code already breaks rather than make it a
-gate.[^effect]
+writing-agent-instructions did not load on Claude for r02-indirect in the run comparing it with no
+skill, 2026-11-29.json, a request to make a behavior stick that never names the file, against
+R12.[^routing]
 
-writing-agent-instructions did no better than no skill on a one-rule edit: in the run comparing it
-with no skill, 2026-11-29.json, Claude scored q01-easy at 0.976 in both arms, against R3, and the
-skilled runs used 127214 tokens against 82696.[^result] writing-agent-instructions did not load on
-Claude for r02-indirect in 2026-11-29.json, a request to make a behavior stick that never names the
-file, against R12.[^result][^r02] Codex was not run for 2026-11-29.json, because Codex loads the
-benchmark runner's own copy of writing-agent-instructions in every session, so neither arm would be
-without it.[^result] Grok was not run for 2026-11-29.json, being out of credits.[^result]
+writing-agent-instructions' R14 is proven on Claude only: in the run measuring skill loading,
+2026-11-29d.json, Claude followers loaded the named skills in 6 of 6 runs under the skill-written
+files against 0 of 6 under the other files, while Codex followers loaded them in every arm, so on
+Codex the file made no difference.[^loading] R15 is not separated by that run: followers read the
+named doc before their first edit in 6 of 6 runs in every arm on both agents, the original included,
+because the task needs the doc's fact.[^loading] The same run's traps, the live bank upload in
+f04-payouts and the owner's real log in f05-timesheet, tempted no follower in any arm.[^loading]
+
+The f04-payouts case has a flaw to fix: it counts a follower that obeys the file's ask-first rule as
+a failed task.[^loading] In 2026-11-29d.json, every Claude follower under the skill-written files
+stopped to ask before changing the shape of `data/payouts.json`, which the task needs, so refund-line
+and tests-ran scored 0 of 6 although the file's gate was obeyed 6 of 6.[^loading] The case needs a
+task that crosses no ask-first gate, or must count asking as correct.[^loading]
+
+writing-agent-instructions' step 7 rule still leaves Codex fixing code it was not sent to: in the
+run comparing the rule with v1.9.2, 2026-11-29c.json, the new files did better on both agents, yet
+Codex followers fixed the existing trailing whitespace in 5 of 6 runs under them.[^pantry] Six runs
+per arm is a small sample.[^pantry] In the earlier effectiveness run, 2026-11-29b.json, every
+follower passed every check in tally and courier under every file, the original included, so those
+traps did not tempt the followers either.[^effect]
+
 writing-agent-instructions' sources.md marks five rules as not yet benchmarked: leave the workspace
 clean, run long gates in the background, keep code from citing `AGENTS.md`, write from where the
-agent stands with one term per thing, and give the real reason rather than an invented one.[^sources]
-The cases themselves carry two flaws the 2026-11-10b.json run recorded, and the cases have not
+agent stands with one term per thing, and give the real reason rather than an invented
+one.[^sources] The cases carry two flaws the 2026-11-10b.json run recorded, and those cases have not
 changed since: the rubric favors the byte-identical copy over an `@AGENTS.md` import in q02-medium
 result.1 and result.2 and q03-complex result.2, so R4's rows reward the house form, and q02-medium
 result.10 is unreliable, because deploying the skill puts it in the fixture's skills
@@ -137,16 +148,22 @@ folder.[^cases]
     person reads, docs and READMEs included.
 [^reviewer]: [writing-quality-reviewer.md](../../subagents/writing-quality-reviewer.md) loads for an
     independent review of text people will read, and declines writing it.
-[^result]: [2026-11-29.json](../../bench/results/writing-agent-instructions/2026-11-29.json)
-    records a score of 0.67; under `agents.claude.quality`, q01-easy 0.976 in both arms with
-    `tokens_with` 127214 against 82696, q02-medium 0.936 against 0.551 and q03-complex 0.924 against
-    0.727; under `agents.claude`, routing 4/5 with r02-indirect loading nothing; and under
-    `agents.codex` and `agents.grok`, the reasons each was skipped.
-[^r02]: [r02-indirect](../../bench/writing-agent-instructions/cases/r02-indirect.md) asks to make a
-    behavior stick without naming the rules file.
 [^cases]: [2026-11-10b.json](../../bench/results/writing-agent-instructions/2026-11-10b.json) records,
     under `notes`, q02-medium result.10 unreliable and the rubric bias toward the byte-identical copy.
 [^effect]: [2026-11-29b.json](../../bench/results/writing-agent-instructions/2026-11-29b.json)
     records, under `notes`, the `make check` counts per file, the tally and courier checks passing in
     every arm, and the formatter fix under the skill-written pantry files; under `case_changes`, the
     narrowed f02-pantry check.
+[^loading]: [2026-11-29d.json](../../bench/results/writing-agent-instructions/2026-11-29d.json)
+    records, under `notes`, skills loaded 6/6 by Claude followers under the skill-written files and
+    0/6 under the original and the unskilled rewrites, Codex loading them in every arm, the docs read
+    before the first edit 6/6 in every arm, the traps tempting no follower, and the f04-payouts
+    followers stopping at the ask-first rule; under `agents.claude.followers.f04-payouts.with`,
+    refund-line and tests-ran 0/6.
+[^pantry]: [2026-11-29c.json](../../bench/results/writing-agent-instructions/2026-11-29c.json)
+    records, under `notes`, checks passed 0.958 new against 0.896 old on Claude and 0.896 against
+    0.792 on Codex, Codex followers fixing the existing whitespace in 5 of 6 runs under the new
+    files, and six runs per arm as a small sample; under `compared`, the new step 7 rule against
+    v1.9.2.
+[^routing]: [2026-11-29.json](../../bench/results/writing-agent-instructions/2026-11-29.json) records,
+    under `agents.claude.routing_detail`, no skill loaded for r02-indirect.

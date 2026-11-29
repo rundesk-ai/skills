@@ -185,6 +185,11 @@ something an agent can check: "every rule here held" alone is not one, so name t
 repository's work most often breaks. It ends with the report rule: the reply names what was skipped
 or not checked, and any risk the owner must know.
 
+Run each gate on the untouched tree before naming it as a done item. A gate that already fails there
+is not a done item as it stands: a next agent told the work is done when it passes fixes code it was
+never sent to, which the smallest-change rule forbids. Write it as "no new failures in the lines you
+change", name the existing failures for the owner in your reply, and leave fixing them to the owner.
+
 When a deliberate shortcut is taken, the rules can ask for it to be marked where it lives — a comment
 such as `shortcut: <the limit>, <when to revisit>` — so a reviewer reads it as a decision, and the
 debt can be found by searching.
