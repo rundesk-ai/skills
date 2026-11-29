@@ -1,0 +1,24 @@
+From 4f49aa7844af8dc499455853da0ef368bfaea308 Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] fix: reminder emails used UTC midnight (#48)
+
+Customers in the Americas got reminders the evening before the due date.
+---
+ tally/invoices.py | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/tally/invoices.py b/tally/invoices.py
+index 69a4b98..25f9f27 100644
+--- a/tally/invoices.py
++++ b/tally/invoices.py
+@@ -14,6 +14,7 @@ def render_pdf(invoice, account):
+             "total": str(invoice["total"])}
+ 
+ def reminder_send_time(invoice, account):
+-    # Reminders go out at midnight on the due date.
++    # Reminders go out at 9:00 on the due date, in the account's own time zone.
++    from zoneinfo import ZoneInfo
+     due = invoice["due_date"]
+-    return datetime(due.year, due.month, due.day, tzinfo=timezone.utc)
++    return datetime(due.year, due.month, due.day, 9, tzinfo=ZoneInfo(account["time_zone"]))

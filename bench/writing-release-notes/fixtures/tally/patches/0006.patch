@@ -1,0 +1,20 @@
+From b242f7531cb5789774d80608d467fcf3d66683e4 Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] Revert "feat: dark mode toggle in Settings (#44)"
+
+Contrast fails on the PDF preview; back next release.
+---
+ tally/ui.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tally/ui.py b/tally/ui.py
+index 11fca6e..253e5f1 100644
+--- a/tally/ui.py
++++ b/tally/ui.py
+@@ -1,4 +1,4 @@
+ INVOICES_PAGE_BUTTONS = ["New invoice", "Print", "Export CSV"]
+ INVOICE_VIEW_BUTTONS = ["Download PDF", "Send"]
+-SETTINGS_TOGGLES = ["Email reminders", "Dark mode"]
++SETTINGS_TOGGLES = ["Email reminders"]
+ SETTINGS_FIELDS = ["Company name", "Company logo", "Time zone"]

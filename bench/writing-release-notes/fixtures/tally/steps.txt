@@ -1,0 +1,10 @@
+# How bench runs build the Tally repository from base/ and patches/, one step per line, in order.
+# base/ is committed and tagged v1.4.0 first.
+apply 0001 0002 0003 0004 0005
+branch payments
+apply 0101 0102 0103
+checkout main
+apply 0006 0007 0008 0009 0010 0011
+tag v1.5.0
+apply 0012 0013
+tag v1.5.1

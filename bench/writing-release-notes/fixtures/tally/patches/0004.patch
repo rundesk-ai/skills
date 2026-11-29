@@ -1,0 +1,28 @@
+From 7decceceebc73cfba384e0aeb97107121a070fad Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] fix: CSV export breaks for clients with a comma in their name
+ (#45)
+
+Clients like 'Smith, Jones & Co' split into two columns.
+---
+ tally/export.py | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/tally/export.py b/tally/export.py
+index c415d38..421c175 100644
+--- a/tally/export.py
++++ b/tally/export.py
+@@ -1,5 +1,9 @@
++import csv, io
++
+ def invoices_csv(rows):
+-    out = ["number,client,total,due_date"]
++    buf = io.StringIO()
++    w = csv.writer(buf)
++    w.writerow(["number", "client", "total", "due_date"])
+     for r in rows:
+-        out.append(",".join([r["number"], r["client"]["name"], str(r["total"]), str(r["due_date"])]))
+-    return "\n".join(out)
++        w.writerow([r["number"], r["client"]["name"], r["total"], r["due_date"]])
++    return buf.getvalue()

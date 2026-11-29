@@ -1,0 +1,62 @@
+From afe64c86adf12bac6c741551e313bbba5c13e75c Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] feat: recurring invoices (#43)
+
+Customers can schedule an invoice to repeat every N days.
+---
+ tally/config.py    | 4 +++-
+ tally/recurring.py | 9 +++++++++
+ tally/web.py       | 6 +++++-
+ 3 files changed, 17 insertions(+), 2 deletions(-)
+ create mode 100644 tally/recurring.py
+
+diff --git a/tally/config.py b/tally/config.py
+index 170f100..80d0cc4 100644
+--- a/tally/config.py
++++ b/tally/config.py
+@@ -1 +1,3 @@
+-FLAGS = {}
++FLAGS = {
++    "recurring_invoices": False,  # turn on when billing team signs off
++}
+diff --git a/tally/recurring.py b/tally/recurring.py
+new file mode 100644
+index 0000000..bc9897d
+--- /dev/null
++++ b/tally/recurring.py
+@@ -0,0 +1,9 @@
++from .config import FLAGS
++
++def enabled():
++    return FLAGS.get("recurring_invoices", False)
++
++def schedule(invoice, every_days):
++    if not enabled():
++        raise RuntimeError("recurring invoices are not enabled")
++    return {"invoice": invoice["id"], "every_days": every_days}
+diff --git a/tally/web.py b/tally/web.py
+index 16efd85..39a6b2f 100644
+--- a/tally/web.py
++++ b/tally/web.py
+@@ -1,5 +1,5 @@
+ """Web app routes."""
+-from . import export, invoices, ui
++from . import export, invoices, recurring, ui
+ 
+ def invoices_page(db, account):
+     return {"rows": invoices.list_invoices(db, account), "buttons": ui.INVOICES_PAGE_BUTTONS}
+@@ -13,9 +13,13 @@ def invoices_csv(db, account):
+ def settings_page(db, account):
+     return {"toggles": ui.SETTINGS_TOGGLES, "fields": ui.SETTINGS_FIELDS}
+ 
++def repeat_invoice(db, account, invoice, every_days):
++    return recurring.schedule(invoice, every_days)
++
+ ROUTES = {
+     "/invoices": invoices_page,
+     "/invoices/<id>.pdf": invoice_pdf,
+     "/invoices/export.csv": invoices_csv,
++    "/invoices/<id>/repeat": repeat_invoice,
+     "/settings": settings_page,
+ }

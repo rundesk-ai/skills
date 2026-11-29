@@ -1,0 +1,2 @@
+# Patch format writes a blank context line as a single space.
+*.patch -whitespace

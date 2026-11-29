@@ -1,0 +1,17 @@
+From 4251a22d8802bdc812a1e81f1962695cead85f8d Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Sun, 29 Nov 2026 12:22:52 -0500
+Subject: [PATCH] refactor: start service layer for invoices (#47)
+
+---
+ tally/services/__init__.py | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 tally/services/__init__.py
+
+diff --git a/tally/services/__init__.py b/tally/services/__init__.py
+new file mode 100644
+index 0000000..f530c2d
+--- /dev/null
++++ b/tally/services/__init__.py
+@@ -0,0 +1 @@
++"""Service layer; invoices move here gradually."""
