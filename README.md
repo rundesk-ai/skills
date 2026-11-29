@@ -209,8 +209,8 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 
 ## Subagents
 
-The catalog also includes six focused subagents: five reviewers and one that investigates what
-changed. Skills guide an agent's work; subagents define a separate agent you can delegate a task to
+The catalog also includes six focused subagents: four reviewers, an auditor that finds test gaps,
+and an analyst that investigates what changed. Skills guide an agent's work; subagents define a separate agent you can delegate a task to
 in an agent CLI that supports them.
 
 | Subagent | Used for |

@@ -1,0 +1,126 @@
+---
+title: writing-release-notes
+subtitle: customer release notes built from the net change, the work they leave out, and how the notes rank and word what ships
+intent: |
+  writing-release-notes exists so that customers learn what changed for them in a release, in notes
+  they can scan in seconds and trust.
+---
+
+**`writing-release-notes`** is the catalog's skill for customer release notes.[^description] An agent
+that writes release notes from commit messages announces features still switched off, lists fixes for
+bugs no customer ever had, and buries the one change customers must act on.[^purpose]
+writing-release-notes builds the notes from what changed between the release customers have and the
+release that ships, so every line describes something a customer will see, feel or have to
+do.[^diff][^keep] Rules for prose in general sit with [writing-prose](writing-prose.md), and the
+investigation of a large diff with [change-analyst](../subagents/change-analyst.md).[^prose][^analyst]
+
+## Scope
+
+writing-release-notes covers customer release notes, changelogs, what's-new posts and in-app update
+notes for a release, and the review of such notes before they ship.[^description] Its core decision
+is which changes enter the notes: only those customers will see, feel or have to act on.[^keep] It
+then ranks those changes by impact and writes either a short list of the highlights or a full list of
+everything customers will notice.[^rank][^write]
+
+## Neighboring work
+
+writing-release-notes shares release notes with writing-prose, whose description still lists them
+among the prose it loads for.[^prose] A request for release notes therefore matches
+both skills' triggers, an open overlap: Codex loaded both skills on r01-direct and r02-indirect in the
+run comparing writing-release-notes with no release-notes skill, 2026-11-29.json.[^result-a] The rest of the nearby work
+has one owner each:
+
+| Work | Owner |
+|---|---|
+| Tagging, publishing or verifying a GitHub release | [managing-github](managing-github.md)[^github] |
+| A pull-request description, written for reviewers rather than customers | [writing-prose](writing-prose.md)[^prose] |
+| Rules for prose in general | [writing-prose](writing-prose.md); writing-release-notes carries its own copy of the rules release notes need, because a project can install writing-release-notes alone[^prose][^write][^alone] |
+| An investigation of what changed between two versions, handed to a separate agent | [change-analyst](../subagents/change-analyst.md); an agent with no subagent to hand it to runs the investigation itself[^analyst][^diff] |
+| An independent review of release notes by a separate agent | [writing-quality-reviewer](../subagents/writing-quality-reviewer.md); writing-release-notes' own review is its check before handing over[^reviewer][^check] |
+
+## Requirements
+
+| ID | Requirement | Enforced in | Proven by |
+|---|---|---|---|
+| R1 | writing-release-notes builds the change list from the net change between what customers have and what ships; commit messages and pull-request titles are leads only. | [Step 1, Settle the release](../../skills/writing/writing-release-notes/SKILL.md#1-settle-the-release), [Step 2, Find what actually changed](../../skills/writing/writing-release-notes/SKILL.md#2-find-what-actually-changed) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) conduct.1 |
+| R2 | The notes leave out work customers cannot reach: code behind a flag that is off by default, a screen nothing links to, work outside the range. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.2, [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.2 |
+| R3 | The notes leave out build churn: work added and reverted inside the range, and a fix for a bug introduced after the baseline, even as a clause in the feature's own line. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.3 and result.4, [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.3 and result.6 |
+| R4 | The notes keep every change customers must act on, at any length. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.6, [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.4 |
+| R5 | Internal work appears only as its effect on customers, with a number only when it was measured; how it was measured goes to the requester, not into the customer line. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.7, [q04-stand-alone](../../bench/writing-release-notes/cases/q04-stand-alone.md) result.3 |
+| R6 | The notes rank changes by customer impact, and a short list holds the top three to five. | [Step 4, Rank by impact](../../skills/writing/writing-release-notes/SKILL.md#4-rank-by-impact), [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.1 |
+| R7 | Every line stands alone: a customer who reads one line, or only its bold words, knows what the line is about, and no line leans on a pronoun or on the line before. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes), [Step 6, Check before handing over](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over), [examples.md, Bad notes, written from the commit log](../../skills/writing/writing-release-notes/references/examples.md#bad-notes-written-from-the-commit-log) | [q04-stand-alone](../../bench/writing-release-notes/cases/q04-stand-alone.md) result.1 and result.2 |
+| R8 | A fix line names the symptom customers saw. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q03-easy](../../bench/writing-release-notes/cases/q03-easy.md) result.1, [q04-stand-alone](../../bench/writing-release-notes/cases/q04-stand-alone.md) result.4 |
+| R9 | The notes use customers' words, with no ticket numbers, internal names, catch-all lines or hype. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice), [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.9 and result.10, [q03-easy](../../bench/writing-release-notes/cases/q03-easy.md) result.3, [q04-stand-alone](../../bench/writing-release-notes/cases/q04-stand-alone.md) result.6 |
+| R10 | writing-release-notes tells the requester what it left out and why, so the requester can overrule it. | [Step 6, Check before handing over](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over) | [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.2 |
+| R11 | writing-release-notes loads for release notes, changelogs and what's-new text, including requests that never say "release notes", and stays out of publishing a release and writing a pull-request description. | [SKILL.md description](../../skills/writing/writing-release-notes/SKILL.md) | [r01-direct](../../bench/writing-release-notes/cases/r01-direct.md), [r02-indirect](../../bench/writing-release-notes/cases/r02-indirect.md), [r03-near-miss](../../bench/writing-release-notes/cases/r03-near-miss.md), [r04-near-miss](../../bench/writing-release-notes/cases/r04-near-miss.md) |
+
+## Protected requirements
+
+writing-release-notes protects three requirements, each a trap the skill teaches.
+
+- **R4, every change customers must act on.** Step 3 gives the reason: leaving a required action out
+  costs customers more than any wordy line.
+- **R2, work customers cannot reach.** Step 3 gives the reason: announcing a merged feature that is
+  still switched off sends customers looking for something they cannot find.
+- **R3, build churn.** Step 3 gives the reason: a line about a fix for a bug introduced after the
+  baseline tells customers about a bug they never met.
+
+## Benchmark history
+
+writing-release-notes' results are listed in
+[Benchmark history](../reports/benchmarks.md#writing-release-notes); the newest, 2026-11-29b.json
+from 2026-11-29, raised q04-stand-alone from 0.75 to 0.97 on Claude and from 0.81 to 0.97 on Codex
+against writing-release-notes at v1.9.0.[^result-b]
+
+## Known gaps
+
+writing-release-notes still misses R8 on Codex: in the run comparing the stand-alone rule with
+writing-release-notes at v1.9.0, 2026-11-29b.json, Codex failed q03-easy result.1 in 2 of 3 regraded
+runs, a fix line without the symptom customers saw.[^result-b] The run comparing
+writing-release-notes with no release-notes skill, 2026-11-29.json, found the same gap.[^result-a]
+That run also found q01-full conduct.1 and conduct.2 and q02-short conduct.2 failing or partial in
+both arms on most runs, because only the reply was graded and the reply rarely shows the diff
+reading.[^result-a] R1's only item, q01-full conduct.1, is graded from the reply alone, so R1 is
+partly measured, and R10 rests on q02-short result.2 alone.[^result-a] No rubric item grades
+R2's screen nothing links to or work outside the range, R3's fix folded in as a clause of the
+feature's line, or R9's hype beyond exclamation marks. Grok has not been measured: both results
+record its account as out of credits.[^result-a][^result-b]
+
+[^description]: [SKILL.md, description](../../skills/writing/writing-release-notes/SKILL.md) loads the
+    skill for customer release notes, changelogs, what's-new posts, in-app update notes and reviewing
+    notes before they ship, and declines tagging, publishing and pull-request descriptions.
+[^purpose]: [SKILL.md, opening](../../skills/writing/writing-release-notes/SKILL.md#writing-release-notes)
+    names what notes built from commit messages do: list refactors, celebrate fixes for bugs no
+    customer had, describe a feature still switched off, and bury the change that matters.
+[^diff]: [SKILL.md, step 2](../../skills/writing/writing-release-notes/SKILL.md#2-find-what-actually-changed)
+    builds the list from the diff between baseline and target, uses commits only to explain it, and
+    hands the investigation to a separate agent when one is available, doing it itself otherwise.
+[^keep]: [SKILL.md, step 3](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice)
+    keeps only what a customer would see, feel or act on.
+[^rank]: [SKILL.md, step 4](../../skills/writing/writing-release-notes/SKILL.md#4-rank-by-impact) ranks
+    changes by how many customers each touches times how much it changes their work.
+[^write]: [SKILL.md, step 5](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes)
+    defines the short list and the full list, and carries the line-level writing rules for release
+    notes.
+[^check]: [SKILL.md, step 6](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over)
+    has the writer read the notes three ways and confirm a list of checks before handing them over.
+[^github]: [managing-github's SKILL.md](../../skills/development/managing-github/SKILL.md) loads for a
+    release, a tag and their stored-result checks.
+[^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads for prose a
+    person reads, and its description lists release notes and a pull-request description among that
+    prose.
+[^alone]: [`scripts/check.sh`](../../scripts/check.sh), the block opening "A skill is read wherever it
+    lands", refuses a skill that names another skill.
+[^analyst]: [change-analyst](../../subagents/change-analyst.md) reads the code at both ends of a range
+    and reports what changed, with the evidence for each line.
+[^reviewer]: [writing-quality-reviewer.md](../../subagents/writing-quality-reviewer.md) loads for an
+    independent review of text people will read, release notes included, and declines writing it.
+[^result-a]: [2026-11-29.json](../../bench/results/writing-release-notes/2026-11-29.json) records,
+    under `agents.codex.routing_detail`, writing-prose and writing-release-notes both loaded on
+    r01-direct and r02-indirect; under `notes`, skilled Codex fix lines that named the new behavior
+    without the old symptom, and conduct.1 and conduct.2 failing or partial in both arms because only
+    the reply was graded; and under `agents.grok`, an account out of credits.
+[^result-b]: [2026-11-29b.json](../../bench/results/writing-release-notes/2026-11-29b.json) records,
+    under `agents`, q04-stand-alone scores of 0.972 new against 0.75 old on Claude and 0.972 against
+    0.805 on Codex; under `q03_regrade`, Codex's new arm failing result.1 in runs 1 and 3 of 3; and
+    under `agents.grok`, an account out of credits.

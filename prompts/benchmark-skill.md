@@ -26,7 +26,9 @@ the line above still reads as the instruction to replace it, ask which skill and
    `bench/<skill>/cases/`, with front matter naming the skill, the variant if any, and the rubric. No
    runner exists yet, so you are the runner until one does; before writing one, assess whether
    `claude plugin eval` fits, since it already hosts eval suites with a JSON report and a sandbox.
-4. Read the skill in full, so the cases test what it claims rather than what you assume.
+4. Read the skill in full, so the cases test what it claims rather than what you assume, and its
+   page in `docs/` when it has one: write a case for each requirement marked "Not yet measured", and
+   say in the report which requirements held.
 
 ## What is measured
 

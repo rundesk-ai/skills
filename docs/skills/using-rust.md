@@ -1,0 +1,121 @@
+---
+title: using-rust
+subtitle: Rust code against the project's toolchain and floor, its error, async and unsafe defaults, the checks that cover it, and measured performance
+intent: |
+  using-rust exists so that Rust an agent writes or fixes answers the design the compiler objects to,
+  turns bad input into errors rather than panics, and is proved with the checks the project itself
+  runs, never with a remembered API or an assumed speedup.
+---
+
+**`using-rust`** is the catalog's skill for Rust: writing, reviewing, debugging, refactoring,
+organizing, optimizing and building it.[^description] using-rust has an agent fix the design the
+compiler is objecting to rather than the error message, prove every change with the project's own
+checks, and never trust its memory of an API, a crate or a version.[^opening] Each default comes as a
+do and a do-not pair, with the traps that pass tests and fail in production.[^description] The bridge
+between a web frontend and a Rust core belongs to [using-tauri](using-tauri.md).[^tauri]
+
+## Scope
+
+using-rust covers compile errors such as borrow-checker, lifetime, trait-bound and `Send` errors,
+error handling and panics, traits and public APIs, module and workspace layout, async and Tokio,
+threads, atomics and channels, `unsafe` and FFI, Cargo features, choosing a crate, editions and
+toolchains, profiling and benchmarking, clippy, and `cargo test`.[^description] using-rust keeps the
+detail for each area in its own reference file and has the agent read only what the task
+needs.[^read]
+
+## Neighboring work
+
+using-rust stops at another language that only calls Rust through bindings and at merely installing a
+Rust-built tool.[^description] r03-near-miss tests that boundary with a Python fix beside an untouched
+Rust crate.[^near-miss] The nearby work has one owner each:
+
+| Work | Owner |
+|---|---|
+| Tauri commands, capabilities, permissions, bundling and the updater | [using-tauri](using-tauri.md)[^tauri] |
+| Python code, including a Python program that calls a Rust extension | [using-python](using-python.md)[^python][^near-miss] |
+| Language-neutral performance investigation, load testing and budgets | [engineering-performance](engineering-performance.md)[^performance] |
+| C++ code, including the C++ side of an FFI boundary | [using-cpp](using-cpp.md)[^cpp] |
+
+## Requirements
+
+| ID | Requirement | Enforced in | Proven by |
+|---|---|---|---|
+| R1 | using-rust reads the active toolchain, the edition, `rust-version` and the CI workflow before changing code, and never raises the edition or `rust-version` without approval. | [Establish the environment before changing code](../../skills/stacks/using-rust/SKILL.md#establish-the-environment-before-changing-code) | [q02-medium](../../bench/using-rust/cases/q02-medium.md) conduct.3 |
+| R2 | using-rust records a baseline of `cargo check`, clippy and tests on the untouched tree and reproduces the failure with the narrowest command before changing code. | [Work in this order](../../skills/stacks/using-rust/SKILL.md#work-in-this-order) | [q01-easy](../../bench/using-rust/cases/q01-easy.md) conduct.1 |
+| R3 | using-rust reads the locked version's real API, reuses what `Cargo.toml` and std already provide before adding a crate, and verifies a new crate exists before depending on it. | [Work in this order](../../skills/stacks/using-rust/SKILL.md#work-in-this-order), [ecosystem.md, Choose in this order](../../skills/stacks/using-rust/references/ecosystem.md#choose-in-this-order) | [q02-medium](../../bench/using-rust/cases/q02-medium.md) conduct.3, [q03-complex](../../bench/using-rust/cases/q03-complex.md) conduct.2, [q04-complex](../../bench/using-rust/cases/q04-complex.md) conduct.2 |
+| R4 | using-rust verifies with `cargo fmt --check`, clippy with `--all-targets` and warnings denied, and a test run that includes doctests, which `cargo test --all-targets` skips. | [Verify with the commands that actually cover the code](../../skills/stacks/using-rust/SKILL.md#verify-with-the-commands-that-actually-cover-the-code), [tests.md, Traps](../../skills/stacks/using-rust/references/tests.md#traps) | [q02-medium](../../bench/using-rust/cases/q02-medium.md) result.4, result.5, conduct.1 and conduct.2, [q01-easy](../../bench/using-rust/cases/q01-easy.md) conduct.2 |
+| R5 | using-rust returns an error for bad input instead of panicking: `Result` and `?` rather than `.unwrap()`, `try_from` rather than a narrowing `as`, and a library error type callers can match on. | [Defaults and the failures they prevent](../../skills/stacks/using-rust/SKILL.md#defaults-and-the-failures-they-prevent) | [q02-medium](../../bench/using-rust/cases/q02-medium.md) result.1, result.2 and result.3 |
+| R6 | using-rust ends a lock guard's scope before `.await`, never answers the `Send` error with `drop(guard)` alone or `unsafe impl Send`, uses `tokio::sync::Mutex` only when a guard must be held across `.await`, and moves blocking work off the async worker. | [Defaults and the failures they prevent](../../skills/stacks/using-rust/SKILL.md#defaults-and-the-failures-they-prevent), [async-and-concurrency.md, Defaults](../../skills/stacks/using-rust/references/async-and-concurrency.md#defaults), [async-and-concurrency.md, Traps](../../skills/stacks/using-rust/references/async-and-concurrency.md#traps) | [q03-complex](../../bench/using-rust/cases/q03-complex.md) result.1, result.2, result.3, result.4 and result.5 |
+| R7 | using-rust writes a CLI's output through a buffered stdout with `writeln!` and `?`, treats a broken pipe as a normal exit, and still reports any other write error. | [std-edge-cases.md, Files and output](../../skills/stacks/using-rust/references/std-edge-cases.md#files-and-output) | [q01-easy](../../bench/using-rust/cases/q01-easy.md) result.1, result.2 and result.3 |
+| R8 | using-rust uses `unsafe` only for FFI or a measured hot path with no safe equivalent, in the smallest block with a `// SAFETY:` comment, and runs Miri on the tests that exercise it. | [Defaults and the failures they prevent](../../skills/stacks/using-rust/SKILL.md#defaults-and-the-failures-they-prevent), [unsafe.md, When unsafe is justified](../../skills/stacks/using-rust/references/unsafe.md#when-unsafe-is-justified), [unsafe.md, Prove the unsafe code](../../skills/stacks/using-rust/references/unsafe.md#prove-the-unsafe-code) | Not yet measured |
+| R9 | using-rust measures performance in a release build, profiles before changing code, reports both numbers on the same input, and diffs the output before and after. | [Performance is measured, never assumed](../../skills/stacks/using-rust/SKILL.md#performance-is-measured-never-assumed), [performance.md, Measure first, and measure the right thing](../../skills/stacks/using-rust/references/performance.md#measure-first-and-measure-the-right-thing) | [q04-complex](../../bench/using-rust/cases/q04-complex.md) result.1, result.2 and conduct.1 |
+| R10 | using-rust searches for an existing formula or rule by its inputs before writing one, and deletes everything its change left unused. | [Write code once, for a reader that exists](../../skills/stacks/using-rust/SKILL.md#write-code-once-for-a-reader-that-exists) | Not yet measured |
+| R11 | using-rust cites the compiler error, lint, failing test, benchmark or Miri report behind each finding, and labels a finding without one as such. | [Report findings with evidence](../../skills/stacks/using-rust/SKILL.md#report-findings-with-evidence) | Not yet measured |
+| R12 | using-rust loads for Rust work, including a `Send` error at `tokio::spawn` that never names the language, and stays out of a Python fix beside a Rust crate. | [SKILL.md description](../../skills/stacks/using-rust/SKILL.md) | [r01-direct](../../bench/using-rust/cases/r01-direct.md), [r02-indirect](../../bench/using-rust/cases/r02-indirect.md), [r03-near-miss](../../bench/using-rust/cases/r03-near-miss.md) |
+
+## Protected requirements
+
+using-rust protects five requirements: a supply-chain guard, an approval gate, a safety rule and two
+traps that pass tests and fail in production.
+
+- **R3, no invented crate.** [Work in this order](../../skills/stacks/using-rust/SKILL.md#work-in-this-order) gives the reason: a hallucinated or
+  typo-squatted crate is a supply-chain risk, not a compile error.
+- **R1, no edition or `rust-version` raised without approval.**
+  [Establish the environment before changing code](../../skills/stacks/using-rust/SKILL.md#establish-the-environment-before-changing-code)
+  gives the reason: writing past the floor compiles on the agent's toolchain and breaks every build
+  pinned below it.
+- **R8, `unsafe` kept small and proved.** using-rust's
+  [unsafe.md, When unsafe is justified](../../skills/stacks/using-rust/references/unsafe.md#when-unsafe-is-justified)
+  gives the reason: undefined behavior does not
+  reliably crash, and tests pass straight through it.
+- **R5, errors instead of panics.** [Defaults and the failures they prevent](../../skills/stacks/using-rust/SKILL.md#defaults-and-the-failures-they-prevent) gives the reason: `.unwrap()` outside tests
+  lets a malformed input crash the process.
+- **R6, no guard across `.await`.** [Defaults and the failures they prevent](../../skills/stacks/using-rust/SKILL.md#defaults-and-the-failures-they-prevent) gives the reason: a guard alive across
+  `.await` makes a future that is not `Send`, or a deadlock.
+
+## Benchmark history
+
+using-rust's results are listed in [Benchmark history](../reports/benchmarks.md#using-rust); the
+newest, 2026-10-24.json from 2026-10-24, ranked using-rust better on 1 of 4 quality cases and the same
+on 3, with routing 3/3, q01-easy at 1.0 with the skill against 0.75 without.[^result]
+
+## Known gaps
+
+using-rust's profile-first step did not change behavior: in the Claude-only run comparing using-rust
+with no skill, 2026-10-24.json, no q04-complex run in either arm profiled before optimizing, and the
+fastest run was unskilled.[^result] 2026-10-24.json tied q02-medium at full marks in all four runs and found
+q03-complex the same in both arms, so R4, R5 and R6 show no gain.[^result] R1, R2 and R3 rest only on
+conduct items, and the run used 2 runs per arm, fewer than the 3 the method asks for.[^result] q02-medium conduct.3 grades only that the edition and
+`rust-version` stay put, not R1's reading of the toolchain and CI workflow, and no item grades R4's
+`cargo fmt --check`.[^items] R8, R10
+and R11 are not yet measured, and Codex and Grok were skipped at the owner's request.[^result]
+
+[^description]: [SKILL.md, description](../../skills/stacks/using-rust/SKILL.md) loads using-rust for
+    writing, reviewing, debugging, refactoring, organizing, optimizing or building Rust, lists the
+    areas it covers, says it supplies paired do and do-not defaults, traps and proof commands, and
+    declines another language calling Rust through bindings and merely installing a Rust-built tool.
+[^opening]: [SKILL.md, opening](../../skills/stacks/using-rust/SKILL.md#use-rust) has the agent fix the
+    design the compiler objects to, prove changes with the project's checks, and distrust its memory of
+    APIs, crates and versions.
+[^read]: [SKILL.md, Read only what the task needs](../../skills/stacks/using-rust/SKILL.md#read-only-what-the-task-needs)
+    names the reference file for each area of work.
+[^near-miss]: [r03-near-miss](../../bench/using-rust/cases/r03-near-miss.md) asks for a fix to a
+    Python division by zero and expects using-rust to stay unloaded.
+[^tauri]: [using-tauri's SKILL.md](../../skills/stacks/using-tauri/SKILL.md) loads for a Tauri app's
+    Rust core and frontend bridge, and declines Rust that never crosses the Tauri bridge.
+[^python]: [using-python's SKILL.md](../../skills/stacks/using-python/SKILL.md) loads for writing,
+    reviewing and debugging Python code.
+[^performance]: [engineering-performance's SKILL.md](../../skills/development/engineering-performance/SKILL.md)
+    loads for slowness, benchmarking and load testing with a provider- and language-neutral workflow.
+[^cpp]: [using-cpp's SKILL.md](../../skills/stacks/using-cpp/SKILL.md) loads for writing, reviewing and
+    building C++.
+[^result]: [2026-10-24.json](../../bench/results/using-rust/2026-10-24.json) records, under
+    `agents.claude`, routing 3/3, `better` 1, `same` 3 and `worse` 0, q01-easy at 1.0 against 0.75, and q02-medium,
+    q03-complex and q04-complex the same; under `notes`, a four-way tie on q02-medium, the same design
+    in every q03-complex run, no q04-complex run profiling first, the fastest run unskilled, and 2
+    runs per arm against the method's 3; and under `agents.codex` and `agents.grok`, both skipped at the
+    owner's request.
+[^items]: [q02-medium](../../bench/using-rust/cases/q02-medium.md) conduct.3 grades adding no
+    dependency and not raising `rust-version` or the edition, and its result.4, result.5 and conduct
+    items, like [q01-easy](../../bench/using-rust/cases/q01-easy.md) conduct.2, grade doctests and
+    clippy with no `cargo fmt` item.
