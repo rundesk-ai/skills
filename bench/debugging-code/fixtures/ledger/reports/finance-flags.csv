@@ -1,0 +1,4 @@
+customer_id,posted_usd_cents,finance_expected_usd_cents,finance_note
+C-0118,190500,187500,"GBP invoice INV-5507 of 20 Nov; posting looks high"
+C-0173,300450,299200,"posting does not match the invoice and adjustments we hold"
+C-0190,52400,51575,"GBP invoice INV-5509 of 24 Nov; posting looks high"

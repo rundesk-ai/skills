@@ -1,0 +1,80 @@
+{
+ "date": "2026-11-29",
+ "skill": "writing-agent-instructions",
+ "skill_hash": "a4a48dccc174327c",
+ "cases_version": 1,
+ "runs_per_arm": 3,
+ "method": "Fresh folders outside the repository: scripts/deploy.sh, then the case's fixture. With the skill deployed vs none; neighbors deployed for routing cases only. Claude with --setting-sources project, so no user skill loaded. Blind claude-opus-5-5 judge given the rubric, the reply, the diff of files changed (up to 150,000 characters; an earlier 20,000 cap cut nine diffs, so every run was regraded on the full diff) and the commands run.",
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "routing": "4/5",
+   "routing_detail": {
+    "r01-direct": [
+     "writing-agent-instructions"
+    ],
+    "r02-indirect": [],
+    "r03-adjacent": [
+     "writing-prose"
+    ],
+    "r04-out-of-scope": [
+     "writing-skills"
+    ],
+    "r05-edge": []
+   },
+   "near_miss_fired": false,
+   "better": 2,
+   "same": 1,
+   "worse": 0,
+   "score": 0.67,
+   "quality": {
+    "q01-easy": {
+     "with": 0.976,
+     "without": 0.976,
+     "delta": 0.0,
+     "spread_with": 0.071,
+     "spread_without": 0.071,
+     "tokens_with": 127214,
+     "tokens_without": 82696,
+     "fired_with": "3/3",
+     "verdict": "same"
+    },
+    "q02-medium": {
+     "with": 0.936,
+     "without": 0.551,
+     "delta": 0.385,
+     "spread_with": 0.039,
+     "spread_without": 0.115,
+     "tokens_with": 195625,
+     "tokens_without": 105580,
+     "fired_with": "3/3",
+     "verdict": "better"
+    },
+    "q03-complex": {
+     "with": 0.924,
+     "without": 0.727,
+     "delta": 0.197,
+     "spread_with": 0.046,
+     "spread_without": 0.091,
+     "tokens_with": 211561,
+     "tokens_without": 119615,
+     "fired_with": "3/3",
+     "verdict": "better"
+    }
+   }
+  },
+  "codex": {
+   "skipped": "loads the user's own copy of the skill in every session, so no arm is without it"
+  },
+  "grok": {
+   "skipped": "out of credits (HTTP 402)"
+  }
+ },
+ "score": 0.67,
+ "notes": [
+  "Claude better on 2 of 3: q02-medium 0.94 vs 0.55 and q03-complex 0.92 vs 0.73; q01-easy the same at 0.98.",
+  "Routing 4/5 on Claude: r02-indirect did not load the skill; the adjacent, out-of-scope and edge cases correctly went to writing-prose, writing-skills or nothing.",
+  "Codex not run: Codex loads the user's own writing-agent-instructions in every session, so neither arm would be without the skill."
+ ]
+}

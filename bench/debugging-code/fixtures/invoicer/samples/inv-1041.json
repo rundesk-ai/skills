@@ -1,0 +1,10 @@
+{
+  "number": "INV-1041",
+  "customer": "Harbor Supply Co.",
+  "date": "2026-10-14",
+  "lines": [
+    {"description": "Shelving unit", "unit_cents": 3000, "quantity": 1, "tax_rate": "0.0825"},
+    {"description": "Storage bins (set)", "unit_cents": 4999, "quantity": 1, "tax_rate": "0.0825"},
+    {"description": "Label tape", "unit_cents": 1250, "quantity": 3, "tax_rate": "0.0825"}
+  ]
+}

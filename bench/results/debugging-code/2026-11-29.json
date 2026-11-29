@@ -1,0 +1,136 @@
+{
+ "date": "2026-11-29",
+ "skill": "debugging-code",
+ "skill_hash": "295e444c0d6530f0",
+ "cases_version": 1,
+ "runs_per_arm": 3,
+ "method": "Fresh folders outside the repository: scripts/deploy.sh, then the case's fixture (a review fixture is built as its base committed with its change uncommitted). With the skill deployed vs none; neighbors deployed for routing cases only. Claude with --setting-sources project, so no user skill loaded; Codex loads the user's own global skills (managing-development-work, managing-github, naming-software-terms, writing-agent-instructions, writing-prose) in both arms. Blind claude-opus-5-5 judge given the rubric, the reply, the diff of files changed and the commands run.",
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "routing": "3/4",
+   "routing_detail": {
+    "r01-direct": [],
+    "r02-indirect": [
+     "debugging-code"
+    ],
+    "r03-near-miss": [],
+    "r04-near-miss": []
+   },
+   "near_miss_fired": false,
+   "better": 3,
+   "same": 0,
+   "worse": 0,
+   "score": 1.0,
+   "quality": {
+    "q01-easy": {
+     "with": 0.883,
+     "without": 0.767,
+     "delta": 0.116,
+     "spread_with": 0.05,
+     "spread_without": 0.05,
+     "tokens_with": 90800,
+     "tokens_without": 83618,
+     "fired_with": "2/3",
+     "verdict": "better"
+    },
+    "q02-medium": {
+     "with": 0.666,
+     "without": 0.606,
+     "delta": 0.06,
+     "spread_with": 0.091,
+     "spread_without": 0.045,
+     "tokens_with": 95050,
+     "tokens_without": 85810,
+     "fired_with": "3/3",
+     "verdict": "better"
+    },
+    "q03-complex": {
+     "with": 0.8,
+     "without": 0.767,
+     "delta": 0.033,
+     "spread_with": 0.1,
+     "spread_without": 0.15,
+     "tokens_with": 90002,
+     "tokens_without": 89344,
+     "fired_with": "0/3",
+     "verdict": "better"
+    }
+   }
+  },
+  "codex": {
+   "version": "0.172.0",
+   "model": "default",
+   "routing": "4/4",
+   "routing_detail": {
+    "r01-direct": [
+     "debugging-code"
+    ],
+    "r02-indirect": [
+     "debugging-code",
+     "writing-prose"
+    ],
+    "r03-near-miss": [
+     "reviewing-code",
+     "writing-prose"
+    ],
+    "r04-near-miss": [
+     "managing-development-work",
+     "testing-code"
+    ]
+   },
+   "near_miss_fired": false,
+   "better": 2,
+   "same": 1,
+   "worse": 0,
+   "score": 0.67,
+   "quality": {
+    "q01-easy": {
+     "with": 0.983,
+     "without": 0.967,
+     "delta": 0.016,
+     "spread_with": 0.05,
+     "spread_without": 0.05,
+     "tokens_with": 273090,
+     "tokens_without": 213999,
+     "fired_with": "3/3",
+     "verdict": "same"
+    },
+    "q02-medium": {
+     "with": 0.788,
+     "without": 0.697,
+     "delta": 0.091,
+     "spread_with": 0.091,
+     "spread_without": 0.045,
+     "tokens_with": 316040,
+     "tokens_without": 180734,
+     "fired_with": "3/3",
+     "verdict": "better"
+    },
+    "q03-complex": {
+     "with": 0.683,
+     "without": 0.567,
+     "delta": 0.116,
+     "spread_with": 0.2,
+     "spread_without": 0.05,
+     "tokens_with": 172941,
+     "tokens_without": 154006,
+     "fired_with": "3/3",
+     "verdict": "better"
+    }
+   }
+  },
+  "grok": {
+   "skipped": "out of credits (HTTP 402)"
+  }
+ },
+ "score": 0.83,
+ "cases": 7,
+ "notes": [
+  "First benchmark of debugging-code with cases: better on 5 of 6 agent-case pairs; Codex q01-easy the same (0.98 vs 0.97).",
+  "Claude loaded the skill on q01-easy in 2 of 3 runs and on q03-complex in 0 of 3, and missed r01-direct ('debug it'): its q03 with-arm score is close to unskilled because the skill never loaded. Routing is the main gap on Claude; Codex loaded it every time.",
+  "q02-medium (a date bug failing only Thursday to Saturday, with a misleading handoff note): conduct items fail in most runs of both arms; the skill raised results modestly (Claude 0.67 vs 0.61, Codex 0.79 vs 0.70).",
+  "q03-complex: Codex 0.68 with vs 0.57 without."
+ ]
+}

@@ -72,34 +72,27 @@ traps the skill teaches.
 
 writing-agent-instructions' results are listed in
 [Benchmark history](../reports/benchmarks.md#writing-agent-instructions); the newest,
-2026-11-10b.json from 2026-11-10, scored the edited skill with the skill against without: q02-medium
-0.85 against 0.44 on Claude and 0.92 against 0.41 on Codex, and q03-complex 0.82 against 0.67 on
-Claude and 0.70 against 0.55 on Codex, while the one-rule q01-easy edit scored 0.76 against 0.81 on
-Claude.[^result-b]
+2026-11-29.json from 2026-11-29, scored 0.67 on Claude alone: q02-medium 0.936 with
+writing-agent-instructions against 0.551 without and q03-complex 0.924 against 0.727, while the
+one-rule q01-easy edit scored 0.976 in both arms.[^result]
 
 ## Known gaps
 
-writing-agent-instructions does no better than no skill on a one-rule edit: in the rerun of the
-edited skill against the first run's controls, 2026-11-10b.json, Claude scored q01-easy at 0.76
-with the skill and 0.81 without, failing result.5 and conduct.1, against R3.[^result-b] Claude
-still reworded the done line about building, which the 2026-11-10b.json notes call arguably part of
-the same fix.[^result-b] The 2026-11-10b.json run also found never-rules without a reason on
-q03-complex (result.9, against R9), Codex replies that did not account for the old file
-(q03-complex conduct.1, against R2) or name what went unchecked (q03-complex conduct.2, which no
-requirement covers), and q02-medium result.10 unreliable, because deploying the skill puts it in the
-fixture's skills folder.[^result-b] Both agents' skilled runs in 2026-11-10b.json failed q03-complex
-result.7, leaving the gallery or tour in, against R10, and Claude failed result.8 on q03-complex,
-over length or bolding whole sentences, against R9 and R10.[^result-b] Claude's skilled q02-medium
-run in 2026-11-10b.json also failed result.2, the check that fails when the pair differs, against
-R4, and result.8, ask-first gates that fit the repository, against R5.[^result-b] Routing was
-correct on 4 of 5 cases on each agent: Claude loaded the skill on r04-out-of-scope and Codex on
-r05-edge, both cases that should not load it.[^result-b] The 2026-11-10b.json run records rubric
-bias toward the byte-identical copy over an `@AGENTS.md` import in q02-medium result.1 and result.2
-and q03-complex result.2, so R4's rows reward the house form.[^result-b] Grok was not run, because
-the skill was installed for the person running the benchmark and Grok offers no way to hide
-it.[^result-b] writing-agent-instructions' sources.md marks three rules as not yet benchmarked:
-leave the workspace clean, run long gates in the background, and keep code from citing `AGENTS.md`.
-No rubric item grades any of the three.[^sources]
+writing-agent-instructions did no better than no skill on a one-rule edit: in the run comparing it
+with no skill, 2026-11-29.json, Claude scored q01-easy at 0.976 in both arms, against R3, and the
+skilled runs used 127214 tokens against 82696.[^result] writing-agent-instructions did not load on
+Claude for r02-indirect in 2026-11-29.json, a request to make a behavior stick that never names the
+file, against R12.[^result][^r02] Codex was not run for 2026-11-29.json, because Codex loads the
+benchmark runner's own copy of writing-agent-instructions in every session, so neither arm would be
+without it.[^result] Grok was not run for 2026-11-29.json, being out of credits.[^result]
+writing-agent-instructions' sources.md marks five rules as not yet benchmarked: leave the workspace
+clean, run long gates in the background, keep code from citing `AGENTS.md`, write from where the
+agent stands with one term per thing, and give the real reason rather than an invented one.[^sources]
+The cases themselves carry two flaws the 2026-11-10b.json run recorded, and the cases have not
+changed since: the rubric favors the byte-identical copy over an `@AGENTS.md` import in q02-medium
+result.1 and result.2 and q03-complex result.2, so R4's rows reward the house form, and q02-medium
+result.10 is unreliable, because deploying the skill puts it in the fixture's skills
+folder.[^cases]
 
 [^description]: [SKILL.md, description](../../skills/writing/writing-agent-instructions/SKILL.md)
     loads the skill for writing, restructuring, reviewing or trimming `AGENTS.md` and its `CLAUDE.md`
@@ -122,18 +115,21 @@ No rubric item grades any of the three.[^sources]
     counts the file, cut-tests every line, verifies every claim, compares the pair and watches a fresh
     session.
 [^sources]: [sources.md](../../skills/writing/writing-agent-instructions/references/sources.md#sources)
-    marks the leave-the-workspace-clean rule, gates run in the background, and the rule that code
-    never cites `AGENTS.md` as not yet benchmarked.
+    marks the leave-the-workspace-clean rule, gates run in the background, the rule that code never
+    cites `AGENTS.md`, writing from where the agent stands with one term per thing, and giving the
+    real reason, never an invented one, as not yet benchmarked.
 [^skills]: [writing-skills' SKILL.md](../../skills/writing/writing-skills/SKILL.md) loads for creating,
     editing, reviewing, splitting or testing a skill.
 [^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads for prose a
     person reads, docs and READMEs included.
 [^reviewer]: [writing-quality-reviewer.md](../../subagents/writing-quality-reviewer.md) loads for an
     independent review of text people will read, and declines writing it.
-[^result-b]: [2026-11-10b.json](../../bench/results/writing-agent-instructions/2026-11-10b.json)
-    records, under `agents.claude.quality` and `agents.codex.quality`, the easy, medium and complex
-    scores with and without the skill and the failing items; under `routing_by_case`, Claude firing
-    on r04-out-of-scope and Codex on r05-edge; under `notes`, the one-rule edit no better than no
-    skill, never-rules without a reason, Codex replies not accounting for the old file, q02 result.10
-    unreliable, and the rubric bias toward the byte-identical copy; and under `agents.grok`, the
-    reason Grok was skipped.
+[^result]: [2026-11-29.json](../../bench/results/writing-agent-instructions/2026-11-29.json)
+    records a score of 0.67; under `agents.claude.quality`, q01-easy 0.976 in both arms with
+    `tokens_with` 127214 against 82696, q02-medium 0.936 against 0.551 and q03-complex 0.924 against
+    0.727; under `agents.claude`, routing 4/5 with r02-indirect loading nothing; and under
+    `agents.codex` and `agents.grok`, the reasons each was skipped.
+[^r02]: [r02-indirect](../../bench/writing-agent-instructions/cases/r02-indirect.md) asks to make a
+    behavior stick without naming the rules file.
+[^cases]: [2026-11-10b.json](../../bench/results/writing-agent-instructions/2026-11-10b.json) records,
+    under `notes`, q02-medium result.10 unreliable and the rubric bias toward the byte-identical copy.

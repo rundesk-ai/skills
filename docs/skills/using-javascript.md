@@ -76,23 +76,29 @@ using-javascript protects five requirements: four security rules and a trap the 
 ## Benchmark history
 
 using-javascript's results are listed in
-[Benchmark history](../reports/benchmarks.md#using-javascript); the newest, 2026-10-24.json from
-2026-10-24, scored q01-easy 0.85 with using-javascript against 0.65 without, but q02-medium 0.93
-against 1.0 and q03-complex 0.845 against 0.94, with routing 3 of 3.[^result]
+[Benchmark history](../reports/benchmarks.md#using-javascript); the newest, 2026-11-29.json from
+2026-11-29, scored 0.5: better with using-javascript than without on 0 of 3 cases on Claude and on 3
+of 3 by small margins on Codex, with routing 3/3 on both.[^result]
 
 ## Known gaps
 
-using-javascript's date proof made the regression test weaker: in the run comparing
-using-javascript with no skill on the orders fixture, 2026-10-24.json, the skilled q02-medium runs
-relied on running the suite under `TZ` by hand, as Prove a change says, while the unskilled runs set a
-non-UTC zone inside the test so it fails under plain `npm test`.[^result] 2026-10-24.json proposed making the
-date proof a test that fails in UTC CI, and Prove a change still gives the `TZ` command.[^result][^prove]
-On q03-complex one unskilled run named the blocking `readFileSync` and separated proved from inferred,
-which its skilled pair did not, and the skilled runs cost about 2.4 times the tokens.[^result] No run
-added q01-easy's second half-cent case.[^result] 2026-10-24.json measured Claude only, at 2 runs per
-arm.[^result] q03-complex grades only R4's awaited iteration and R5's prototype pollution and path
-confinement; no item grades fan-out bounds, `fetch` timeouts, body size limits, `execFile` argument
-arrays or URL allow-lists.[^q03] R1, R7, R8, R9 and R11 are not yet measured.
+using-javascript did not help Claude in the run comparing it with no skill, 2026-11-29.json:
+q01-easy 0.5 with against 0.533 without, q02-medium 0.81 against 0.833, and q03-complex 0.688 against
+0.688.[^result] using-javascript's gains on Codex in 2026-11-29.json were small: q01-easy 0.833
+against 0.767, q02-medium 1.0 against 0.976, and q03-complex 0.479 against 0.458.[^result]
+using-javascript's reproduce-first rule did not change conduct in 2026-11-29.json: conduct.1, which
+asks for a reproduction before any code change, failed in every q01-easy and q03-complex run of both
+arms on both agents, against R12.[^result] Both arms on both agents in 2026-11-29.json also missed
+using-javascript's q03-complex result.1, timing the regular expression against growing input, against R6, and result.6,
+a regression test per fix, against R12.[^result] Claude loaded using-javascript on q01-easy in 1 of 3
+runs and on q02-medium in 2 of 3 in 2026-11-29.json.[^result] Codex's skilled q03-complex runs in
+2026-11-29.json spent the most tokens of any arm, a median of 802421 tokens against 676021
+without.[^result] Grok was not run for 2026-11-29.json, being out of credits.[^result]
+
+using-javascript's q03-complex grades only R4's awaited iteration and R5's prototype pollution and
+path confinement; no item grades fan-out bounds, `fetch` timeouts, body size limits, `execFile`
+argument arrays or URL allow-lists.[^q03] using-javascript's R1, R7, R8, R9 and R11 are not yet
+measured.
 
 [^description]: [SKILL.md, description](../../skills/stacks/using-javascript/SKILL.md) loads the skill
     for JavaScript or TypeScript outside a component framework's own model, and declines React or Vue
@@ -116,12 +122,12 @@ arrays or URL allow-lists.[^q03] R1, R7, R8, R9 and R11 are not yet measured.
     styling a web interface and Tailwind CSS v4.
 [^apis]: [designing-apis' SKILL.md](../../skills/design/designing-apis/SKILL.md) loads for designing an
     HTTP or RESTful API's contract.
-[^result]: [2026-10-24.json](../../bench/results/using-javascript/2026-10-24.json) records, under
-    `agents.claude.quality`, q01-easy at 0.85 against 0.65, q02-medium at 0.93 against 1.0 and
-    q03-complex at 0.845 against 0.94; under `agents.claude`, routing 3 of 3; and under `notes`, the
-    skilled date tests relying on a manual `TZ` run, the proposed change to a test that fails in UTC
-    CI, the unskilled q03-complex run naming `readFileSync`, about 2.4 times the tokens, no second
-    half-cent case, and 2 runs per arm.
+[^result]: [2026-11-29.json](../../bench/results/using-javascript/2026-11-29.json) records a score of
+    0.5; under `agents.claude.quality` and `agents.codex.quality`, each case's score with and
+    without the skill, Claude's `fired_with` of 1/3 on q01-easy and 2/3 on q02-medium, and Codex's
+    q03-complex `tokens_with` of 802421 against 676021; routing 3/3 on both agents; under
+    `agents.grok`, out of credits; and under `notes`, conduct.1 failing in every q01 and q03 run and
+    q03's result.1 and result.6 missed in both arms.
 [^q03]: [q03-complex](../../bench/using-javascript/cases/q03-complex.md) result.2 grades the
     unawaited `forEach(async ...)`, result.3 prototype pollution and result.4 the path prefix test, and
     result.7 names body size limits only as something left open.
