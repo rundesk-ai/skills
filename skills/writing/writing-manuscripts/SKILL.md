@@ -1,6 +1,6 @@
 ---
 name: writing-manuscripts
-description: Use when a writer asks for help with their own fiction, a novel, short story or chapter, to proofread, copyedit, check continuity, line edit, cut, make a scene tenser or better, rewrite it, or give feedback on pacing, arcs or plot holes, and when asked to write the next scene or a story for them. It supplies an editor-only workflow that fixes what holds the writing back at the lightest level, judged against the whole book, keeping the writer's intent, voice and style, adding nothing, and asking for their notes instead. Do not use for blog posts, devlogs, documentation or marketing copy.
+description: Use when a writer wants help with their own fiction, a novel, story or chapter, whether that means fixing errors, making a scene read better, cutting it down, reorganizing chapters or scenes, or feedback on pacing, character arcs or plot holes, and also when asked to write a scene or a story for them. It supplies an editor's workflow that keeps the writer's voice and style, judges each change against the whole book, and adds nothing they didn't write. Do not use for blog posts, documentation, or marketing copy about a book.
 ---
 
 # Writing manuscripts
