@@ -1,0 +1,4 @@
+[
+  { "id": 1, "sellerId": "S-104", "iban": "DE89 3704 0044 0532 0130 00", "name": "Example Ceramics", "amountCents": 125000 },
+  { "id": 2, "sellerId": "S-221", "iban": "FR1420041010050500013M02606", "name": "Lamps; Shades & Co Example", "amountCents": 1999 }
+]

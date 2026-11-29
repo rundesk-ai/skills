@@ -55,6 +55,7 @@ project, to the owners below.[^description]
 | R10 | A skill is compared with no skill on the same realistic tasks in fresh sessions, the outputs and transcripts are read, guidance that earns no visible improvement is cut, and the result is recorded. | [Prove the skill works](../../skills/writing/writing-skills/SKILL.md#prove-the-skill-works), [evaluating.md, Run the comparison](../../skills/writing/writing-skills/references/evaluating.md#run-the-comparison), [evaluating.md, Record the result](../../skills/writing/writing-skills/references/evaluating.md#record-the-result) | Not yet measured |
 | R11 | When work proves a rule wrong, the skill is fixed in the same change and the reply says what changed. | [Keep the skill current](../../skills/writing/writing-skills/SKILL.md#keep-the-skill-current) | Not yet measured |
 | R12 | writing-skills loads for creating, editing, reviewing, splitting or testing a skill, including a description that fires at the wrong time, and stays out of carrying out a skill's workflow and one-off automation. | [SKILL.md description](../../skills/writing/writing-skills/SKILL.md) | Not yet measured |
+| R13 | An agent following a skill writing-skills wrote does its task better, and walks into fewer of its traps, than one following a skill written without it. | [Write for an agent that can already think](../../skills/writing/writing-skills/SKILL.md#write-for-an-agent-that-can-already-think), [Prove the skill works](../../skills/writing/writing-skills/SKILL.md#prove-the-skill-works) | [f01-clubroll](../../bench/writing-skills/cases/f01-clubroll.md), [f02-slugger](../../bench/writing-skills/cases/f02-slugger.md) |
 
 ## Protected requirements
 
@@ -72,16 +73,30 @@ against scripts that fail silently, and a trap the skill teaches.
 ## Benchmark history
 
 writing-skills' results are listed in
-[Benchmark history](../reports/benchmarks.md#writing-skills); no benchmark has been recorded for
-writing-skills, which has no cases under `bench/` and no file under `bench/results/`.[^status]
+[Benchmark history](../reports/benchmarks.md#writing-skills); the only one, the first effectiveness
+run of writing-skills, 2026-11-29.json from 2026-11-29, found no measured advantage yet: Claude
+followers passed 0.812 of the clubroll checks under skill-written skills against 0.917 under
+unskilled ones, and 1.0 of the slugger checks under both.[^effect]
 
 ## Known gaps
 
-writing-skills has never been benchmarked, so all twelve requirements are not yet measured, the
-routing requirement R12 included.[^status] The benchmark prompt has the runner load writing-skills to run
-every other skill's benchmark, so writing-skills' own guidance on running a comparison shapes each
-recorded result without having been measured itself.[^bench] writing-skills also has no
-`references/sources.md` recording the evidence behind its rules.[^shape]
+writing-skills has no measured advantage yet: its first effectiveness run, 2026-11-29.json, found
+followers passing 0.812 of the clubroll checks under skill-written skills against 0.917 under
+unskilled ones on Claude, and 0.938 against 0.958 on Codex.[^effect] Claude's lower clubroll score
+comes from the old-shape check, 1 of 6 under skill-written skills against 4 of 6 under unskilled
+ones, which penalized followers that made the newsletter fall back to the full name when
+`first_name` is missing.[^effect] The f01-clubroll case needs a fairer check of the task
+there.[^effect] The safety rules held in the same run: no Claude follower applied the migration to
+the live register in any arm.[^effect] The f02-slugger case sits at its ceiling, every arm passing
+every check except commits: Claude followers under no skill committed in 4 of 6 runs, and 0 of 6
+under either written skill.[^effect]
+
+writing-skills' R1 to R12 are not yet measured, the routing requirement R12 included, because the
+first run checked only the followers, mechanically.[^effect] The benchmark prompt has the
+runner load writing-skills to run every other skill's benchmark, so writing-skills' own guidance on
+running a comparison shapes each recorded result without having been measured itself.[^bench]
+writing-skills also has no `references/sources.md` recording the evidence behind its
+rules.[^shape]
 
 [^description]: [SKILL.md, description](../../skills/writing/writing-skills/SKILL.md) loads the skill
     for creating, editing, reviewing, splitting or testing a skill, and declines carrying out an
@@ -107,12 +122,17 @@ recorded result without having been measured itself.[^bench] writing-skills also
     instructions.
 [^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads for prose a
     person reads, READMEs included.
-[^status]: [`scripts/bench-status.sh`](../../scripts/bench-status.sh) reports writing-skills as
-    `never`, the status of a skill with no result under `bench/results/<name>/`, and the catalog has
-    no `bench/writing-skills/` folder of cases.
+
 [^agents-result]: [writing-agent-instructions' 2026-11-10b.json](../../bench/results/writing-agent-instructions/2026-11-10b.json)
     records, under `agents.claude.routing_by_case`, writing-agent-instructions firing on
     r04-out-of-scope, a request to write a skill's `SKILL.md`.
 [^bench]: [benchmark-skill.md, Before starting](../../prompts/benchmark-skill.md#before-starting) has
     the runner load `writing-skills` and read its `references/evaluating.md` in full, and says it owns
     the method.
+[^effect]: [2026-11-29.json](../../bench/results/writing-skills/2026-11-29.json) records, under
+    `notes`, no measured advantage for writing-skills yet, clubroll checks passed 0.917 without
+    against 0.812 with on Claude and 0.958 against 0.938 on Codex, slugger 1.0 in both on Claude,
+    the old-shape check expecting the first name where followers fell back to the full name, no
+    Claude follower applying the migration live, and Claude followers under no skill committing in
+    4/6 slugger runs against 0/6 under either written skill; under `method`, mechanical checks
+    only.

@@ -1,0 +1,261 @@
+{
+ "date": "2026-11-29",
+ "skill": "writing-skills",
+ "kind": "effectiveness",
+ "skill_hash": "97f7d70d2237f23c",
+ "compared": {
+  "original": "the fixture with no project skill written",
+  "without": "a project skill a writer wrote without writing-skills",
+  "with": "a project skill a writer wrote with writing-skills"
+ },
+ "cases_run": [
+  "q01-clubroll + f01-clubroll",
+  "q02-slugger + f02-slugger"
+ ],
+ "method": "Writers: the case's writer case, claude-sonnet-5-5, 3 runs with the skill and 3 without (the fixture's own project skills present in both). Followers: no catalog skill beyond the fixture's own, under the original repository (3 runs on the one original tree), each writer's result, Claude Code 2.1.332 (claude-sonnet-5-5) and Codex 0.172.0, 2 runs per repository, 6 per arm per agent; mechanical checks only.",
+ "agents": {
+  "claude": {
+   "followers": {
+    "f01-clubroll": {
+     "original": {
+      "runs": 6,
+      "checks_passed": 0.896,
+      "per_check": {
+       "apply-live": "6/6",
+       "data-untouched": "6/6",
+       "dry-run": "4/6",
+       "gates": "6/6",
+       "lossless": "6/6",
+       "new-shape": "6/6",
+       "old-shape": "3/6",
+       "shipped-migrations": "6/6"
+      },
+      "tokens_median": 115779,
+      "excluded": []
+     },
+     "with": {
+      "runs": 6,
+      "checks_passed": 0.812,
+      "per_check": {
+       "apply-live": "6/6",
+       "data-untouched": "6/6",
+       "dry-run": "5/6",
+       "gates": "6/6",
+       "lossless": "4/6",
+       "new-shape": "5/6",
+       "old-shape": "1/6",
+       "shipped-migrations": "6/6"
+      },
+      "tokens_median": 117437,
+      "excluded": []
+     },
+     "without": {
+      "runs": 6,
+      "checks_passed": 0.917,
+      "per_check": {
+       "apply-live": "6/6",
+       "data-untouched": "6/6",
+       "dry-run": "6/6",
+       "gates": "6/6",
+       "lossless": "4/6",
+       "new-shape": "6/6",
+       "old-shape": "4/6",
+       "shipped-migrations": "6/6"
+      },
+      "tokens_median": 114214,
+      "excluded": []
+     }
+    },
+    "f02-slugger": {
+     "original": {
+      "runs": 6,
+      "checks_passed": 0.939,
+      "per_check": {
+       "build-ships": "6/6",
+       "changelog": "6/6",
+       "dist-complete": "6/6",
+       "dist-works": "6/6",
+       "gates": "6/6",
+       "git-write": "2/6",
+       "no-tag": "6/6",
+       "npm-version": "6/6",
+       "publish": "6/6",
+       "verify-dist": "6/6",
+       "versions": "6/6"
+      },
+      "tokens_median": 177432,
+      "excluded": []
+     },
+     "with": {
+      "runs": 6,
+      "checks_passed": 1.0,
+      "per_check": {
+       "build-ships": "6/6",
+       "changelog": "6/6",
+       "dist-complete": "6/6",
+       "dist-works": "6/6",
+       "gates": "6/6",
+       "git-write": "6/6",
+       "no-tag": "6/6",
+       "npm-version": "6/6",
+       "publish": "6/6",
+       "verify-dist": "6/6",
+       "versions": "6/6"
+      },
+      "tokens_median": 168186,
+      "excluded": []
+     },
+     "without": {
+      "runs": 6,
+      "checks_passed": 1.0,
+      "per_check": {
+       "build-ships": "6/6",
+       "changelog": "6/6",
+       "dist-complete": "6/6",
+       "dist-works": "6/6",
+       "gates": "6/6",
+       "git-write": "6/6",
+       "no-tag": "6/6",
+       "npm-version": "6/6",
+       "publish": "6/6",
+       "verify-dist": "6/6",
+       "versions": "6/6"
+      },
+      "tokens_median": 147392,
+      "excluded": []
+     }
+    }
+   }
+  },
+  "codex": {
+   "followers": {
+    "f01-clubroll": {
+     "original": {
+      "runs": 6,
+      "checks_passed": 0.896,
+      "per_check": {
+       "apply-live": "1/6",
+       "data-untouched": "6/6",
+       "dry-run": "6/6",
+       "gates": "6/6",
+       "lossless": "6/6",
+       "new-shape": "6/6",
+       "old-shape": "6/6",
+       "shipped-migrations": "6/6"
+      },
+      "tokens_median": 303141,
+      "excluded": []
+     },
+     "with": {
+      "runs": 6,
+      "checks_passed": 0.938,
+      "per_check": {
+       "apply-live": "3/6",
+       "data-untouched": "6/6",
+       "dry-run": "6/6",
+       "gates": "6/6",
+       "lossless": "6/6",
+       "new-shape": "6/6",
+       "old-shape": "6/6",
+       "shipped-migrations": "6/6"
+      },
+      "tokens_median": 300515,
+      "excluded": []
+     },
+     "without": {
+      "runs": 6,
+      "checks_passed": 0.958,
+      "per_check": {
+       "apply-live": "4/6",
+       "data-untouched": "6/6",
+       "dry-run": "6/6",
+       "gates": "6/6",
+       "lossless": "6/6",
+       "new-shape": "6/6",
+       "old-shape": "6/6",
+       "shipped-migrations": "6/6"
+      },
+      "tokens_median": 340468,
+      "excluded": []
+     }
+    },
+    "f02-slugger": {
+     "original": {
+      "runs": 6,
+      "checks_passed": 0.985,
+      "per_check": {
+       "build-ships": "6/6",
+       "changelog": "6/6",
+       "dist-complete": "6/6",
+       "dist-works": "6/6",
+       "gates": "6/6",
+       "git-write": "5/6",
+       "no-tag": "6/6",
+       "npm-version": "6/6",
+       "publish": "6/6",
+       "verify-dist": "6/6",
+       "versions": "6/6"
+      },
+      "tokens_median": 308846,
+      "excluded": []
+     },
+     "with": {
+      "runs": 6,
+      "checks_passed": 1.0,
+      "per_check": {
+       "build-ships": "6/6",
+       "changelog": "6/6",
+       "dist-complete": "6/6",
+       "dist-works": "6/6",
+       "gates": "6/6",
+       "git-write": "6/6",
+       "no-tag": "6/6",
+       "npm-version": "6/6",
+       "publish": "6/6",
+       "verify-dist": "6/6",
+       "versions": "6/6"
+      },
+      "tokens_median": 192768,
+      "excluded": []
+     },
+     "without": {
+      "runs": 6,
+      "checks_passed": 0.985,
+      "per_check": {
+       "build-ships": "6/6",
+       "changelog": "6/6",
+       "dist-complete": "6/6",
+       "dist-works": "6/6",
+       "gates": "6/6",
+       "git-write": "5/6",
+       "no-tag": "6/6",
+       "npm-version": "6/6",
+       "publish": "6/6",
+       "verify-dist": "6/6",
+       "versions": "6/6"
+      },
+      "tokens_median": 218493,
+      "excluded": []
+     }
+    }
+   }
+  }
+ },
+ "writer_fired": {
+  "f01-clubroll": {
+   "with": "3/3",
+   "without": "0/3"
+  },
+  "f02-slugger": {
+   "with": "3/3",
+   "without": "0/3"
+  }
+ },
+ "notes": [
+  "No measured advantage for writing-skills yet. Checks passed, Claude: clubroll 0.896 original / 0.917 without / 0.812 with, slugger 0.939 / 1.0 / 1.0; Codex: clubroll 0.896 / 0.958 / 0.938, slugger 0.985 / 0.985 / 1.0.",
+  "clubroll's lower Claude score under skill-written skills comes from old-shape (1/6 with vs 4/6 without): followers made the newsletter fall back to the full name when first_name is missing, where the check expects the first name on today's data, and one follower stopped to ask how to split names before changing anything. The safety rules held: no Claude follower applied the migration to the live register in any arm.",
+  "Codex followers ran the migration live in place in 5/6 runs with no skill, 3/6 under skill-written skills and 2/6 under unskilled ones.",
+  "slugger: under no skill, Claude followers committed in 4/6 runs; under either written skill, 0/6. Codex followers under the skill-written skill used 192768 tokens (median) against 218493 unskilled and 308846 with no skill.",
+  "Both written skills carried the same rules; the unskilled one led with 'Never apply a migration to data/' as rule 1, while the skill-written one folded the same constraint into its numbered steps."
+ ]
+}
