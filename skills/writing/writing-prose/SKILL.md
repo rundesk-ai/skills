@@ -93,6 +93,18 @@ you what they are missing, because to you it all reads as obvious.
   reads." is a riddle; "See your word count and reading time." works. A column header names
   what the column holds, not the row's subject by pronoun: "What it does" becomes "Description". The
   section's first sentence stands alone too, without leaning on the heading above it.
+- **Name the thing before any pronoun stands for it.** A reader meets the words in order, so
+  "it", "this", "they", "she" or "he" means nothing until its noun has appeared, earlier in the
+  same sentence or in the one just before. Never put the pronoun first and the name after ("When
+  she logged in, the admin saw…" becomes "When the admin logged in, she saw…"), and never open a
+  paragraph, a bullet, a caption or a reply with a pronoun whose noun sits somewhere else. A bullet
+  is read alone, so each one names its subject even when the bullet above already did: "It also
+  finds a time that suits everyone" becomes "The assistant also finds a time that suits
+  everyone." Once a thing is named, let a pronoun or the short name carry it through the next
+  sentence or two instead of repeating the full name in every sentence; name it again at a new
+  paragraph or bullet, and wherever a second thing of the same kind could take the pronoun.
+  Carrying a thing is not making it the subject of every sentence: "Safekeep backs up… It keeps…
+  It encrypts…" swaps one repetition for another, so let "you" or another actor open some of them.
 - **Write for the least-informed reader you are writing for.** Define a term the first time it
   appears, or replace it with the plain words it stands for.
 
@@ -298,6 +310,11 @@ each C by name, pass or fail, with the passage behind it.
       know what it labels? Rewrite each one that
       leans on a pronoun, a vague verb, wordplay or the text around it, and check the first
       sentence under it the same way.
+- [ ] **Pronoun check.** Find every "it", "this", "that", "they", "them", "she" and "he". Is its
+      noun named before it, in the same sentence or the one just before, and could it point at
+      only one thing? Read each bullet and each paragraph's first sentence alone: does it name
+      what it is about? Then the opposite: rewrite a run where the same full name opens sentence
+      after sentence and a pronoun would read naturally.
 - [ ] **Noun scan.** Replace each category noun (functionality, process, solution, stakeholders)
       with the thing it stands for; one term per thing; verbs back out of nouns; American
       spelling unless the project spells another way.
