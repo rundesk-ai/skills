@@ -61,15 +61,18 @@ Ask of every inventory line: would a customer see it, feel it, or need to act on
   added and then changed is described as it is at the target. A fix for a bug introduced after the
   baseline is no fix to customers, who never had the bug: check whether the broken code exists at
   the baseline (`git show <baseline>:<path>`, `git log -S '<code>'`), and when it does not, the fix
-  is part of the feature and gets no line.
+  is part of the feature: it gets no line of its own and no clause in the feature's line, because
+  "and names with commas now export correctly" tells customers about a bug they never met.
 - **Internal work with no effect a customer would notice:** refactors, tests, build and CI,
   developer tooling, dependency bumps that change no behavior, contributor docs.
 
 Internal work with an effect gets the effect, not the work: "Libraries of 50,000 photos open in two
 seconds instead of nine", not "cached thumbnail metadata". Use a number only when a
-measurement exists (a benchmark in the repository, a pull request, a CI report) and say what it
-measured; without one, state the effect plainly, and only when the code shows it. Never invent a
-figure. Work worth showing that has no single effect gets at most one line naming its areas: "We
+measurement exists (a benchmark in the repository, a pull request, a CI report). The customer line
+carries the result and who it applies to ("on libraries of 50,000 photos"); how it was measured
+(median, run count, staging, the test machine, "in our testing") and its source go to the
+requester, because a customer reading "median of 20 loads on an M1 laptop" asks what that is. Without a measurement, state the effect plainly, and only when
+the code shows it. Never invent a figure. Work worth showing that has no single effect gets at most one line naming its areas: "We
 rebuilt how sync and import run, so both are faster to improve and harder to break." Never write
 "bug fixes and performance improvements": it tells customers nothing, and hides whether the bug
 they reported was fixed.
@@ -109,16 +112,22 @@ A **full list** puts the headline changes first, then every smaller change in on
 
 Use the project's own section names when it has them, and omit an empty section.
 
+- **Every line stands alone.** A customer often reads one bullet, or only its bold words, with
+  nothing above it, so each line names what it is about. No "it", "this", "they" or "them" unless
+  the noun it stands for is in that same line, and no line that carries on from the one before
+  ("Comment on them, too"). "**Read it as printed pages, then export it.**" names nothing; "**See
+  your book as printed pages, and export a PDF.**" says what shipped. The bold name uses the
+  customer's word for the thing, so a reader who reads only the bold words knows what changed.
 - **The customer is the actor.** "You can now share an album with a link from the album's Share
   menu", not "Added album link-sharing functionality".
 - **Lead with the payoff, then the least how:** the one button or command that gets them started.
   A headline that walks through every control, shortcut and option is a manual; it belongs in the
   docs, linked. Cut to what makes them want to try it and where to start.
-- **A fix names the symptom they saw,** now gone: "Photos imported from a phone keep the date they
-  were taken, instead of the day you imported them."
+- **A fix names the symptom they saw,** now gone, even when the fix looks self-explanatory.
+  "Dates display correctly" tells a customer nothing; "Photos imported from a phone keep the date
+  they were taken, instead of the day you imported them" tells them it was their bug.
 - **Excitement comes from the concrete payoff,** never from adjectives ("powerful", "seamless",
-  "exciting new"), exclamation marks or puns. A bold name says what the change is, so a reader who
-  reads only the bold words knows what shipped.
+  "exciting new"), exclamation marks or puns.
 - **Customers' words, not the code's:** the label on the screen, not the component; no ticket
   numbers, branch names, class names or codenames, unless the readers are developers and it is
   their API.
@@ -127,11 +136,14 @@ Use the project's own section names when it has them, and omit an empty section.
 
 ## 6. Check before handing over
 
-Customers scan release notes; few read them through. Two reads decide whether the notes work:
+Customers scan release notes; few read them through. Three reads decide whether the notes work:
 
 - **The scan.** Read only the bold names and the first few words of each line. A customer who
   stops there knows what changed for them and which change matters most. Rewrite any line whose
   opening is a label, a category or a preamble.
+- **The cover-up read.** Cover everything but one line, and read each bold name and each line that
+  way, one at a time. A line whose "it", "this", "they" or "them" has no noun in that line, or
+  that only makes sense after the line above, fails: name the thing.
 - **The "huh?" read.** Read every line as a customer who never saw the code or the tracker. Each
   one says what is different for them in words they use, and why they would care. A line that
   makes them ask "what is that?" (an internal name, a fix to a thing they never saw, a mechanism
@@ -146,7 +158,7 @@ Then confirm:
 - Every required action is present and easy to find.
 - On a short list, could a customer miss any item if it were cut? Cut the ones they would not.
   On a full list, does each headline earn its sentences?
-- Every number has a source you can name.
+- Every number has a source you can name, and its line gives the result, not how it was measured.
 - Nothing private: no customer names, internal URLs or hostnames, and no security detail beyond
   what customers need to act.
 

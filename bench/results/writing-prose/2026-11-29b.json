@@ -1,0 +1,128 @@
+{
+ "date": "2026-11-29",
+ "skill": "writing-prose",
+ "skill_hash": "52f71907b3a01e39",
+ "cases_version": 2,
+ "compared": {
+  "old": "writing-prose at v1.9.0",
+  "new": "the working tree: name the thing before any pronoun stands for it; each bullet and paragraph opening names its subject; once named, a pronoun or short name carries it, without making it the subject of every sentence; a pronoun check",
+  "none": "no skill"
+ },
+ "runs_per_arm": 3,
+ "method": "Claude only (codex always loads the user's own writing-prose, so no clean arm). Old and new arms told 'Use the writing-prose skill for this.', following the 2026-11-21 result; fired 18/18. Round 1 showed q04 and q09 dropping when 'it' opened sentence after sentence; the rule gained a line against that, and round 2 reran new on the final files against round 1's unchanged old and none runs. Blind claude-opus-5-5 judge.",
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "quality": {
+    "q04-product-page": {
+     "none": {
+      "score": 0.917,
+      "spread": 0.0,
+      "tokens": 19004
+     },
+     "old": {
+      "score": 0.972,
+      "spread": 0.083,
+      "tokens": 46197
+     },
+     "new": {
+      "score": 0.945,
+      "spread": 0.083,
+      "tokens": 47012
+     }
+    },
+    "q05-install-step": {
+     "none": {
+      "score": 0.722,
+      "spread": 0.083,
+      "tokens": 18968
+     },
+     "old": {
+      "score": 0.945,
+      "spread": 0.083,
+      "tokens": 46119
+     },
+     "new": {
+      "score": 0.945,
+      "spread": 0.083,
+      "tokens": 46664
+     }
+    },
+    "q09-doc-opening-backups": {
+     "none": {
+      "score": 0.75,
+      "spread": 0.0,
+      "tokens": 19021
+     },
+     "old": {
+      "score": 0.917,
+      "spread": 0.167,
+      "tokens": 46320
+     },
+     "new": {
+      "score": 0.945,
+      "spread": 0.083,
+      "tokens": 46685
+     }
+    },
+    "q10-doc-opening-webhooks": {
+     "none": {
+      "score": 0.805,
+      "spread": 0.083,
+      "tokens": 19074
+     },
+     "old": {
+      "score": 0.861,
+      "spread": 0.084,
+      "tokens": 46242
+     },
+     "new": {
+      "score": 0.889,
+      "spread": 0.084,
+      "tokens": 46783
+     }
+    },
+    "q11-bullets-name-subject": {
+     "none": {
+      "score": 0.722,
+      "spread": 0.083,
+      "tokens": 19285
+     },
+     "old": {
+      "score": 0.778,
+      "spread": 0.083,
+      "tokens": 46182
+     },
+     "new": {
+      "score": 0.861,
+      "spread": 0.084,
+      "tokens": 46958
+     }
+    },
+    "q12-name-then-carry": {
+     "none": {
+      "score": 0.8,
+      "spread": 0.2,
+      "tokens": 18869
+     },
+     "old": {
+      "score": 0.733,
+      "spread": 0.2,
+      "tokens": 46096
+     },
+     "new": {
+      "score": 0.8,
+      "spread": 0.0,
+      "tokens": 46628
+     }
+    }
+   }
+  }
+ },
+ "notes": [
+  "q11 (bullets that lean on pronouns): 0.86 new vs 0.78 old vs 0.72 none; bullets failing to name their subject per run 0.67 new vs 3.33 old vs 4.0 none.",
+  "q12 (pronoun before the name, the name repeated): 0.80 new vs 0.73 old vs 0.80 none; every arm fails result.4 because the case's draft leaves unclear who gets the finished email, a case flaw to fix before the next run.",
+  "Regressions: q04 0.95 vs 0.97 (within spread), q05 0.95 vs 0.95, q09 0.95 vs 0.92, q10 0.89 vs 0.86."
+ ]
+}

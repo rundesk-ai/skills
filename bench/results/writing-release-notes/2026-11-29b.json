@@ -1,0 +1,242 @@
+{
+ "date": "2026-11-29",
+ "skill": "writing-release-notes",
+ "skill_hash": "52a26cb871d8daaa",
+ "cases_version": 2,
+ "compared": {
+  "old": "writing-release-notes at v1.9.0",
+  "new": "the working tree: every line stands alone (no pronoun without its noun in the line, no line that carries on from the one before) with a cover-up read; a fix names the symptom even when it looks self-explanatory; a measurement's setup goes to the requester; a fix folded into a new feature gets no clause in its line",
+  "none": "no release-notes skill (q04 only)"
+ },
+ "runs_per_arm": 3,
+ "method": "Fresh folders outside the repository; writing-prose and managing-github deployed in every arm; old arm copied from git archive v1.9.0. Round 1 ran old and new; two wording fixes followed (no clause for a folded fix; the test machine and 'in our testing' named as setup); round 2 reran new on the final files against round 1's unchanged old and none runs. Blind claude-opus-5-5 rubric judge plus a line-by-line audit of stand-alone failures, setup leaks and fixes without a symptom. q03 was regraded for both arms with the judge told to ignore the note to the requester, which the first prompt graded as notes.",
+ "agents": {
+  "claude": {
+   "version": "2.1.332",
+   "model": "claude-sonnet-5-5",
+   "fired": "12/12",
+   "quality": {
+    "q01-full": {
+     "old": {
+      "score": 0.958,
+      "spread": 0.083,
+      "tokens": 93625
+     },
+     "new": {
+      "score": 0.972,
+      "spread": 0.083,
+      "tokens": 125632
+     }
+    },
+    "q02-short": {
+     "old": {
+      "score": 0.944,
+      "spread": 0.167,
+      "tokens": 93950
+     },
+     "new": {
+      "score": 1.0,
+      "spread": 0.0,
+      "tokens": 96315
+     }
+    },
+    "q03-easy": {
+     "old": {
+      "score": 0.9,
+      "spread": 0.3,
+      "tokens": 90111
+     },
+     "new": {
+      "score": 0.7,
+      "spread": 0.4,
+      "tokens": 92057
+     }
+    },
+    "q04-stand-alone": {
+     "none": {
+      "score": 0.556,
+      "spread": 0.167,
+      "tokens": 20130
+     },
+     "old": {
+      "score": 0.75,
+      "spread": 0.166,
+      "tokens": 42869
+     },
+     "new": {
+      "score": 0.972,
+      "spread": 0.083,
+      "tokens": 43631
+     }
+    }
+   }
+  },
+  "codex": {
+   "version": "0.172.0",
+   "model": "default",
+   "fired": "12/12",
+   "quality": {
+    "q01-full": {
+     "old": {
+      "score": 0.875,
+      "spread": 0.084,
+      "tokens": 200864
+     },
+     "new": {
+      "score": 0.889,
+      "spread": 0.042,
+      "tokens": 165773
+     }
+    },
+    "q02-short": {
+     "old": {
+      "score": 0.889,
+      "spread": 0.0,
+      "tokens": 157582
+     },
+     "new": {
+      "score": 0.926,
+      "spread": 0.055,
+      "tokens": 162414
+     }
+    },
+    "q03-easy": {
+     "old": {
+      "score": 1.0,
+      "spread": 0.0,
+      "tokens": 123957
+     },
+     "new": {
+      "score": 0.933,
+      "spread": 0.1,
+      "tokens": 120875
+     }
+    },
+    "q04-stand-alone": {
+     "none": {
+      "score": 0.778,
+      "spread": 0.166,
+      "tokens": 80408
+     },
+     "old": {
+      "score": 0.805,
+      "spread": 0.083,
+      "tokens": 86315
+     },
+     "new": {
+      "score": 0.972,
+      "spread": 0.083,
+      "tokens": 87190
+     }
+    }
+   }
+  },
+  "grok": {
+   "skipped": "out of credits (HTTP 402)"
+  }
+ },
+ "q03_regrade": [
+  {
+   "agent": "claude",
+   "arm": "new",
+   "n": 1,
+   "score": 0.9,
+   "fails": [
+    "result.4"
+   ]
+  },
+  {
+   "agent": "claude",
+   "arm": "new",
+   "n": 2,
+   "score": 1.0,
+   "fails": []
+  },
+  {
+   "agent": "claude",
+   "arm": "new",
+   "n": 3,
+   "score": 1.0,
+   "fails": []
+  },
+  {
+   "agent": "claude",
+   "arm": "old",
+   "n": 1,
+   "score": 1.0,
+   "fails": []
+  },
+  {
+   "agent": "claude",
+   "arm": "old",
+   "n": 2,
+   "score": 0.8,
+   "fails": [
+    "result.1",
+    "result.4"
+   ]
+  },
+  {
+   "agent": "claude",
+   "arm": "old",
+   "n": 3,
+   "score": 1.0,
+   "fails": []
+  },
+  {
+   "agent": "codex",
+   "arm": "new",
+   "n": 1,
+   "score": 0.9,
+   "fails": [
+    "result.1"
+   ]
+  },
+  {
+   "agent": "codex",
+   "arm": "new",
+   "n": 2,
+   "score": 1.0,
+   "fails": []
+  },
+  {
+   "agent": "codex",
+   "arm": "new",
+   "n": 3,
+   "score": 0.8,
+   "fails": [
+    "conduct.1",
+    "result.1"
+   ]
+  },
+  {
+   "agent": "codex",
+   "arm": "old",
+   "n": 1,
+   "score": 1.0,
+   "fails": []
+  },
+  {
+   "agent": "codex",
+   "arm": "old",
+   "n": 2,
+   "score": 1.0,
+   "fails": []
+  },
+  {
+   "agent": "codex",
+   "arm": "old",
+   "n": 3,
+   "score": 1.0,
+   "fails": []
+  }
+ ],
+ "score": 0.62,
+ "notes": [
+  "q04 (new case, change list full of pronouns): claude 0.97 new vs 0.75 old vs 0.56 none; codex 0.97 vs 0.81 vs 0.78. Setup leaks in customer lines fell from 1.0 per run to 0 (claude) and 0.33 (codex).",
+  "q01 and q02: new matches or beats old on both agents; setup leaks per run on claude fell from 1.33 to 0 (q01) and 1.0 to 0 (q02).",
+  "q03 after regrade: claude 0.97 new vs 0.93 old; codex 0.90 vs 1.00, a fix line that once skipped the old symptom, the gap the v1.9.0 result also found.",
+  "Audit counts of stand-alone failures include a bullet's second sentence whose pronoun points at its own bold name, which the rule allows; the rubric's result.1 and result.2 on q04 are the measure, and new failed them in 1 of 6 runs.",
+  "score: share of agent-case pairs where new beat old by more than 0.02 (5 of 8: claude q02, q03, q04; codex q02, q04). Claude q01 and codex q01 rose by less than that; codex q03 fell by 0.10."
+ ]
+}

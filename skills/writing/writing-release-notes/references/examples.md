@@ -46,7 +46,7 @@ refuse:
 > - **Map view:** Explore your photos on an interactive map.
 > - Added album link-sharing functionality (#201).
 > - Fixed shared album link returning 404 when the album is renamed (#208).
-> - Added comments to shared albums (#212).
+> - **Comment on them, too.** Shared albums now support comments (#212).
 > - Implemented thumbnail metadata caching for improved performance.
 > - Refactored sync into a dedicated worker for better maintainability.
 > - Upgraded image library and updated lint rules.
@@ -61,6 +61,8 @@ What is wrong with it, line by line:
 - **One change split into three lines.** Link sharing, its rename fix and its comments are one new
   thing. The rename fix describes a bug no customer ever had, because sharing did not exist in
   3.2.0.
+- **A line that leans on the one before.** "Comment on them, too" names nothing: a customer who
+  reads only that bold line cannot tell what "them" is. Each line names its own subject.
 - **The work, not the effect.** "Thumbnail metadata caching" and "a dedicated worker" are the
   team's words. The customer's version is "a 50,000-photo library opens in two seconds, down from
   nine", from the benchmark in the change.
