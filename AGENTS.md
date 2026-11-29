@@ -12,21 +12,27 @@ keeps it after a later fix.
 1. **Load the skills the work needs**, in one pass, before editing; an agent that has started
    editing has stopped loading. The table is the floor, not the list; load them again after a
    compaction. When one is not installed in this session, read its `SKILL.md` under `skills/`
-   directly.
+   directly; `writing-docs` comes with Rundesk, not this catalog, and without it `docs/README.md`
+   is enough.
 
    | The work | Load |
    |---|---|
    | Creating, editing, splitting, reviewing or benchmarking a skill | `writing-skills` |
    | `AGENTS.md` and its `CLAUDE.md` copy | `writing-agent-instructions` |
-   | `README.md`, a pull-request body or release notes | `writing-prose` |
+   | `README.md` or a pull-request body | `writing-prose` |
+   | Release notes | `writing-release-notes` + `writing-prose` |
+   | A page in `docs/` | `writing-docs` |
    | A pull request, tag or release | `managing-github` |
-   | Python in `scripts/check.sh` | `using-python` |
+   | Python in `scripts/check.sh` or `bench/harness.py` | `using-python` |
    | A test in `tests/run.sh` | `testing-code` |
 
-2. **Read before you write.** Read `README.md`, then every file of the skill you are changing,
-   `references/sources.md` included, and its page in `docs/` when it has one. Before adding a skill,
-   read the descriptions of every skill in `manifest.json`, and the bodies of the close ones: extend
-   the skill that already owns the work rather than adding a neighbour that splits its trigger.
+2. **Read before you write.** Read `README.md`, then every file of the skill or subagent you are
+   changing, `references/sources.md` included, and its page in `docs/` when it has one. Before
+   writing a page in `docs/`, read `docs/README.md`; where it and `writing-docs` differ, it wins.
+   Before adding a skill, read the `description` of every skill in the catalog (each `SKILL.md`'s
+   frontmatter; `manifest.json` holds only names and paths), and the bodies of the close ones:
+   extend the skill that already owns the work rather than adding a neighbour that splits its
+   trigger.
 3. **Make the smallest complete change.** First list every place it must reach: `manifest.json`,
    the skill's `references/sources.md`, its benchmark cases, its page in `docs/`,
    `THIRD_PARTY_NOTICES.md`, the catalog lists and counts in `README.md`, and any reference link the
@@ -36,7 +42,8 @@ keeps it after a later fix.
    Touch nothing the task did not send you to; improvements are mentioned, not made. Be lazy about
    the wording, never about the change: finish every place on the list, and delete what the change
    leaves unused, such as a reference no link reaches or a case for a rule that is gone. Never cut a
-   safety rule, a data-loss guard, a security or accessibility rule, or a trap a skill teaches.
+   safety rule, a data-loss guard, a security or accessibility rule, a trap a skill teaches, or
+   anything the owner asked for; a rule moved or merged keeps them.
 4. **Do not contradict the owner without evidence.** Investigate, then answer with what you found.
    When the owner says a skill misbehaves, reproduce it in a run before changing it.
 
@@ -61,11 +68,11 @@ The first four need the owner's approval. The rest are not negotiable.
   requirement that lives only in a conversation is lost at the next edit, and the next agent tunes
   it away.
 - **Nothing personal or secret, anywhere.** No credential, account, account ID, endpoint, real email
-  address, private repository, or the name of a real person, client or private project, in a skill,
-  a benchmark case or result, a prompt, or a commit message. Examples use reserved or invented
-  names (`example.com`, `shop.example`, a fictional company). Published content cannot be recalled;
-  `scripts/check.sh` catches credentials, real emails and machine paths, and you inspect the full
-  diff for the rest before every commit.
+  address, private repository, or the name of a real client, private project or person other than
+  the public author of a source a skill cites, in a skill, a benchmark case or result, a prompt, or
+  a commit message. Examples use reserved or invented names (`example.com`, `shop.example`, a
+  fictional company). Published content cannot be recalled; `scripts/check.sh` catches credentials,
+  real emails and machine paths, and you inspect the full diff for the rest before every commit.
 - **Every skill stands alone.** A skill names no other skill, assumes no other skill is installed,
   and needs no integration to work: no MCP server, API key, account, sign-in or service. A tool it
   can use when present is optional, described by what it does, and the skill still works without
@@ -77,7 +84,8 @@ The first four need the owner's approval. The rest are not negotiable.
 - **Change a skill only here.** A skill in a project's `.agents/skills` or `.claude/skills`, or in
   an installed package, is a copy the next release overwrites; an edit there is lost.
 - **Never edit a skill in the same run as its benchmark.** A skill tuned against the cases it was
-  measured on handles those cases and nothing else; measure, report, then change it.
+  measured on handles those cases and nothing else; measure, report, then change it in a later run.
+  Benchmarking a skill you have just written is that order, not a breach.
 - **Leave the checkout clean.** Scratch files and benchmark runs go outside the repository, and you
   delete every branch, worktree and temporary file the task created; list anything else left
   behind for the owner. Never discard or stash work to look clean. A stray file in a public
@@ -136,8 +144,10 @@ manifest.json                         schema, name, version, description, every 
 ./tests/run.sh       # deploy.sh, check.sh and bench-status.sh against fixtures and the catalog
 ```
 
-Both write only to a temporary directory. Benchmark a skill with `prompts/benchmark-skill.md`, in
-scratch directories outside any git checkout; `scripts/deploy.sh` refuses a checkout.
+Both write only to a temporary directory. Run `tests/run.sh` in the background when your runtime
+can, and keep working. Benchmark a skill with
+`prompts/benchmark-skill.md`, and a subagent with `bench/harness.py` (its docstring gives the
+commands), in scratch directories outside any git checkout; `scripts/deploy.sh` refuses a checkout.
 `./scripts/bench-status.sh --due` lists the skills a benchmark is due for; one whose last result
 measured its current files is not run again.
 
