@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-28",
+  "subject": "writing-quality-reviewer",
+  "kind": "subagent",
+  "skill_hash": "db08f2aab77e9839",
+  "compared": {"old": "v1.8.6", "new": "the working tree: a structure pass inside the Fiction form (pacing, arcs, plot holes), only when the request asks for it"},
+  "cases_run": ["w15-structure-asked", "w16-fiction-not-asked", "w01-slop-post", "w04-memo-no-point", "w08-clean-post"],
+  "runs_per_arm": "w15, w16: 2; w01, w04, w08: 1",
+  "agents": {"claude": {
+    "model": "claude-opus-5-5",
+    "w15 structure asked": {"musts_found_of_5": {"new": [5, 5], "old": [5, 5]}, "locked_tower_called_a_hole": {"new": 0, "old": 0}, "runs_drafting_fix_lines": {"new": "0/2", "old": "2/2"}},
+    "w16 chapter review, structure not asked": {"continuity_hole_found": {"new": "2/2", "old": "2/2"}, "unrequested_arc_or_pacing_finding": {"new": "0/2", "old": "2/2"}, "runs_drafting_lines": {"new": "0/2", "old": "2/2"}},
+    "non-fiction regression": {"w01": "same findings both arms", "w04": "same findings both arms", "w08": "old: no changes needed; new: no changes needed plus one optional title note from the heading rule (taste)"},
+    "better": 2, "same": 3, "worse": 0}},
+  "method": "Subagent runs in a scratch folder outside the repository; both arms read their instructions from a file. Counted by hand against the case keys, no blind judge.",
+  "notes": "The pass is scoped: on non-fiction the reviewer behaves as before, and on a fiction chapter review without the ask it now stays out of structure where v1.8.6 added an arc finding and drafted lines both times. The w08 title note comes from the existing heading rule, not this change."
+}

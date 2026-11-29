@@ -53,3 +53,23 @@ The evidence behind this skill. Read it when a rule here is questioned or needs 
   problem is their reflexive repetition. The basis of "Your own words": lead with the point, people
   as actors, varied rhythm, and no stock glue in the report or in any word the editor adds.
 - Wikipedia, Signs of AI writing: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+
+## Structural feedback
+- Editors Canada, Definitions of editorial skills: structural editing is "assessing and shaping draft
+  material to improve its organization and content", including "clarifying plot, characterization,
+  or thematic elements"; manuscript evaluation assesses content and organization and comments in
+  depth on characterization, plot, structure and believability, "to guide the writer or publisher
+  through the process of rewriting". https://editors.ca/hire/skills
+- Editorial Freelancers Association, Editorial services definitions: developmental editors "deal
+  with content, organization, and genre considerations" and may give "an overall critique" or a
+  revision letter "that outlines the big-picture issues and offers suggestions for how to address
+  them". https://www.the-efa.org/editorial-services-definitions/
+- Dwight V. Swain, *Techniques of the Selling Writer* (1965): the scene as goal, conflict and
+  disaster, and the sequel as reaction, dilemma and decision, which turn a scene's outcome into the
+  next goal and set the story's tempo. Summary: https://en.wikipedia.org/wiki/Scene_and_sequel
+- K. M. Weiland, *Creating Character Arcs* (2016): a positive arc moves a character from a Lie they
+  believe to a Truth through choices under pressure; a flat arc keeps a character who already holds
+  the Truth and tests it; negative arcs move the other way.
+  https://www.helpingwritersbecomeauthors.com/write-character-arcs/
+- The owner's direction, 2026-11-28: pacing, arc and plot-hole feedback is given only when the
+  writer asks for it, not reported by default.

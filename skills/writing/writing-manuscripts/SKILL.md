@@ -1,6 +1,6 @@
 ---
 name: writing-manuscripts
-description: Use when a writer asks for help with their own fiction, a novel, short story or chapter, to proofread, copyedit, check continuity, line edit, cut, make a scene tenser or better, or rewrite it, and when asked to write the next scene or a story for them. It supplies an editor-only workflow that fixes what holds the writing back at the lightest level, judged against the whole book, keeping the writer's intent, voice and style, adding nothing, and asking for their notes instead. Do not use for blog posts, devlogs, documentation or marketing copy.
+description: Use when a writer wants help with their own fiction, a novel, story or chapter, whether that means fixing errors, making a scene read better, cutting it down, reorganizing chapters or scenes, or feedback on pacing, character arcs or plot holes, and also when asked to write a scene or a story for them. It supplies an editor's workflow that keeps the writer's voice and style, judges each change against the whole book, and adds nothing they didn't write. Do not use for blog posts, documentation, or marketing copy about a book.
 ---
 
 # Writing manuscripts
@@ -53,7 +53,10 @@ plausible invention.
    - **Line edit:** flow, rhythm, transitions, tightening, clarity, always with the writer's own words,
      offered as suggestions.
    Anything bigger, such as reordering scenes, cutting a subplot or changing point of view, is
-   structural: write a short proposal and wait for a yes before touching the text.
+   structural: write a short proposal and wait for a yes before touching the text. When the writer
+   asks for feedback on pacing, a character's arc, plot holes or whether the book works, read
+   [Structural feedback](references/structural-feedback.md): that is a report, not an edit, and it is
+   given only when asked.
 6. **Edit.** Follow [the one rule](#the-one-rule-author-nothing) and [keep the voice](#keep-the-voice).
    Strip the tells in [AI tells in fiction](references/ai-tells.md) from your own suggestions.
 7. **Trace check before you hand it back.** Compare the edited passage with the original, sentence by
