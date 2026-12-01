@@ -1,0 +1,284 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-docs",
+ "skill_hash": "576e2d2f079fbab3",
+ "cases_version": 2,
+ "score": 1.0,
+ "cases": 9,
+ "runs_per_arm": 3,
+ "compared": {
+  "with": "the working tree after the review fixes, the flat-first Sections rule and the flat Done well example",
+  "without": "no docs skill",
+  "ablate": "the working tree with organization.md's Docs people organized section cut, on q03-complex and q05-large"
+ },
+ "method": "One-off runner outside the repository. Each run is a fresh folder: scripts/deploy.sh, then a fixture from bench/writing-docs/fixtures/build.sh (Ledgerly, Ledgerly with desk.yml, or Quayside). Every arm has writing-prose and writing-release-notes deployed. Claude ran with --setting-sources project and --strict-mcp-config. Five Codex runs hit HTTP 429 or timed out and were rerun alone. Graded per run by a blind judge (claude-opus-5-5) given the rubric, the reply, the git status and diff, and the commands, arm and agent hidden. score is the share of cases whose skilled mean beat the unskilled mean, averaged over agents; better/same/worse count paired runs. Cases version 2 adds q03 result.7 and q05-large, whose organization items come from the human-organized docs in the skill's sources rather than from the skill's own rules.",
+ "agents": {
+  "claude": {
+   "version": "2.1.333",
+   "model": "claude-sonnet-5-5",
+   "fired": "15/15",
+   "routing": "4/4",
+   "routing_detail": {
+    "r01-direct": "fired",
+    "r02-indirect": "fired",
+    "r03-near-miss": "did not fire",
+    "r04-near-miss": "did not fire"
+   },
+   "near_miss_fired": false,
+   "better": 12,
+   "same": 3,
+   "worse": 0,
+   "score": 1.0,
+   "quality": {
+    "q01-easy": {
+     "with": 0.889,
+     "without": 0.75,
+     "delta": 0.139,
+     "spread_with": 0.167,
+     "runs_with": [
+      0.833,
+      0.833,
+      1
+     ],
+     "runs_without": [
+      0.75,
+      0.75,
+      0.75
+     ],
+     "tokens_with": 224890,
+     "tokens_without": 123388,
+     "value_per_million_tokens": 1.37
+    },
+    "q02-medium": {
+     "with": 0.834,
+     "without": 0.786,
+     "delta": 0.048,
+     "spread_with": 0.143,
+     "runs_with": [
+      0.929,
+      0.786,
+      0.786
+     ],
+     "runs_without": [
+      0.786,
+      0.786,
+      0.786
+     ],
+     "tokens_with": 161355,
+     "tokens_without": 103926,
+     "value_per_million_tokens": 0.84
+    },
+    "q03-complex": {
+     "with": 0.963,
+     "without": 0.519,
+     "delta": 0.444,
+     "spread_with": 0.056,
+     "runs_with": [
+      0.944,
+      0.944,
+      1
+     ],
+     "runs_without": [
+      0.556,
+      0.444,
+      0.556
+     ],
+     "tokens_with": 133933,
+     "tokens_without": 84505,
+     "value_per_million_tokens": 8.98,
+     "ablate": 0.944,
+     "runs_ablate": [
+      0.944,
+      0.944,
+      0.944
+     ],
+     "tokens_ablate": 131740
+    },
+    "q04-rundesk": {
+     "with": 0.953,
+     "without": 0.857,
+     "delta": 0.096,
+     "spread_with": 0.071,
+     "runs_with": [
+      0.929,
+      0.929,
+      1
+     ],
+     "runs_without": [
+      0.786,
+      0.929,
+      0.857
+     ],
+     "tokens_with": 186645,
+     "tokens_without": 118603,
+     "value_per_million_tokens": 1.41
+    },
+    "q05-large": {
+     "with": 0.917,
+     "without": 0.717,
+     "delta": 0.2,
+     "spread_with": 0.1,
+     "runs_with": [
+      0.85,
+      0.95,
+      0.95
+     ],
+     "runs_without": [
+      0.65,
+      0.75,
+      0.75
+     ],
+     "tokens_with": 164840,
+     "tokens_without": 96140,
+     "value_per_million_tokens": 2.91,
+     "ablate": 0.933,
+     "runs_ablate": [
+      0.95,
+      0.95,
+      0.9
+     ],
+     "tokens_ablate": 194015
+    }
+   }
+  },
+  "codex": {
+   "version": "0.172.0",
+   "model": "gpt-6.2-sol (medium)",
+   "fired": "15/15",
+   "routing": "4/4",
+   "routing_detail": {
+    "r01-direct": "fired",
+    "r02-indirect": "fired",
+    "r03-near-miss": "did not fire",
+    "r04-near-miss": "did not fire"
+   },
+   "near_miss_fired": false,
+   "better": 15,
+   "same": 0,
+   "worse": 0,
+   "score": 1.0,
+   "quality": {
+    "q01-easy": {
+     "with": 0.917,
+     "without": 0.639,
+     "delta": 0.278,
+     "spread_with": 0.167,
+     "runs_with": [
+      0.917,
+      1,
+      0.833
+     ],
+     "runs_without": [
+      0.667,
+      0.583,
+      0.667
+     ],
+     "tokens_with": 750956,
+     "tokens_without": 201997,
+     "value_per_million_tokens": 0.51
+    },
+    "q02-medium": {
+     "with": 0.953,
+     "without": 0.81,
+     "delta": 0.143,
+     "spread_with": 0.071,
+     "runs_with": [
+      0.929,
+      1,
+      0.929
+     ],
+     "runs_without": [
+      0.857,
+      0.786,
+      0.786
+     ],
+     "tokens_with": 720975,
+     "tokens_without": 209240,
+     "value_per_million_tokens": 0.28
+    },
+    "q03-complex": {
+     "with": 0.944,
+     "without": 0.648,
+     "delta": 0.296,
+     "spread_with": 0.111,
+     "runs_with": [
+      0.889,
+      1,
+      0.944
+     ],
+     "runs_without": [
+      0.722,
+      0.556,
+      0.667
+     ],
+     "tokens_with": 214092,
+     "tokens_without": 122832,
+     "value_per_million_tokens": 3.24,
+     "ablate": 0.926,
+     "runs_ablate": [
+      0.944,
+      0.889,
+      0.944
+     ],
+     "tokens_ablate": 210066
+    },
+    "q04-rundesk": {
+     "with": 0.976,
+     "without": 0.834,
+     "delta": 0.142,
+     "spread_with": 0.071,
+     "runs_with": [
+      0.929,
+      1,
+      1
+     ],
+     "runs_without": [
+      0.786,
+      0.929,
+      0.786
+     ],
+     "tokens_with": 740333,
+     "tokens_without": 319030,
+     "value_per_million_tokens": 0.34
+    },
+    "q05-large": {
+     "with": 0.883,
+     "without": 0.767,
+     "delta": 0.116,
+     "spread_with": 0.05,
+     "runs_with": [
+      0.9,
+      0.85,
+      0.9
+     ],
+     "runs_without": [
+      0.75,
+      0.75,
+      0.8
+     ],
+     "tokens_with": 252377,
+     "tokens_without": 130176,
+     "value_per_million_tokens": 0.95,
+     "ablate": 0.933,
+     "runs_ablate": [
+      0.95,
+      0.95,
+      0.9
+     ],
+     "tokens_ablate": 265304
+    }
+   }
+  },
+  "grok": {
+   "skipped": "account out of credits (HTTP 402) on 2026-11-30"
+  }
+ },
+ "notes": [
+  "Flat trees: q03 result.7 (a single folder of task-named pages for a five-command CLI) scored 1.0 in every skilled run on both agents; unskilled Claude scored 0.33 on it. On q05 (50 pages), skilled Claude proposed 15 flat pages named after the app's tabs; Codex's skilled numbered-folder trees seen in the 2026-11-30 run did not recur.",
+  "Ablation: cutting the Docs people organized section changed nothing measurable (q03 0.944 ablate against 0.963 with on Claude, 0.926 against 0.944 on Codex; q05 0.933 ablate against 0.917 and 0.883). The flat-first Sections rule and the Done well example, present in both arms, carry the organization gain.",
+  "q02-medium now fired 3 of 3 on Claude (1 of 3 on 2026-11-30) after the description named rechecking docs after a code change.",
+  "Cost: skilled Codex used about 3.5 times the tokens of the unskilled arm on q01, q02 and q04; skilled Claude about 1.6 to 1.8 times.",
+  "q05 result.2 (albums in one home) stayed at 0.5 in most skilled runs: albums split into a concept page and a sharing section rather than one home.",
+  "An unlabeled side-by-side of eight with/without tree pairs was written for the owner to judge outside the repository; no human verdict is recorded here."
+ ]
+}

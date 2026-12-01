@@ -12,8 +12,7 @@ keeps it after a later fix.
 1. **Load the skills the work needs**, in one pass, before editing; an agent that has started
    editing has stopped loading. The table is the floor, not the list; load them again after a
    compaction. When one is not installed in this session, read its `SKILL.md` under `skills/`
-   directly; `writing-docs` comes with Rundesk, not this catalog, and without it `docs/README.md`
-   is enough.
+   directly.
 
    | The work | Load |
    |---|---|

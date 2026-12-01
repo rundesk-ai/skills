@@ -77,6 +77,7 @@ job that skill must keep doing.[^docs-block]
 | [writing-agent-instructions](writing-agent-instructions.md) | a repository's AGENTS.md and its CLAUDE.md copy, the house section order, the smallest-complete-change rule, and the checks that prove the file works[^writing-agent-instructions] |
 | [writing-blog-posts](writing-blog-posts.md) | the owner's notes or draft edited into a blog post or devlog, the source ledger behind every claim, the owner's voice, and the editor's report[^writing-blog-posts] |
 | [writing-bug-tickets](writing-bug-tickets.md) | bug tickets and defect reports, their reproduction, tested scope and pass-or-fail fix condition, and what stays a suspicion or a gap[^writing-bug-tickets] |
+| [writing-docs](writing-docs.md) | a project's docs folder written from the code with every statement cited, organized the way a person meets the product, and checked in Rundesk or by hand[^writing-docs] |
 | [writing-implementation-plans](writing-implementation-plans.md) | executable implementation plans grounded in the repository, the least work for each requirement, ordered tasks with observable proof, and the authority a plan never grants[^writing-implementation-plans] |
 | [writing-manuscripts](writing-manuscripts.md) | editing a writer's own fiction at the level asked, judged against the whole book, with nothing authored, manuscript files reordered the app's way, and structural feedback only on request[^writing-manuscripts] |
 | [writing-prose](writing-prose.md) | prose a person reads, and the three C's every piece must pass[^prose] |
@@ -241,3 +242,5 @@ job that skill must keep doing.[^docs-block]
     the work to writing-social-content and the rules the page records.
 [^writing-task-tickets]: [writing-task-tickets' SKILL.md](../../skills/writing/writing-task-tickets/SKILL.md) holds the description that routes
     the work to writing-task-tickets and the rules the page records.
+[^writing-docs]: [writing-docs' SKILL.md](../../skills/writing/writing-docs/SKILL.md) holds the description that routes
+    the work to writing-docs and the rules the page records.
