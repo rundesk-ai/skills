@@ -5,7 +5,7 @@
 **Practical workflows for your coding agent.** Debug a stubborn issue, design an interface, research
 a market, or build a game with reusable guidance for the job.
 
-This open-source catalog contains **75 standalone skills across 8 categories**, plus **6
+This open-source catalog contains **76 standalone skills across 8 categories**, plus **6
 subagents**. Pick the skills your project needs and use them with an agent that supports `SKILL.md`.
 
 **[Get Rundesk →](https://rundesk.app/)** · [Find a skill](#find-a-skill) ·
@@ -125,12 +125,13 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 </details>
 
 <details>
-<summary><strong>Writing · 11 skills</strong> — Turn ideas into clear prose, posts, copy, tickets, plans, release notes, and agent instructions, and edit fiction.</summary>
+<summary><strong>Writing · 12 skills</strong> — Turn ideas into clear prose, project docs, posts, copy, tickets, plans, release notes, and agent instructions, and edit fiction.</summary>
 
 - [Advertising copy](skills/writing/writing-advertising-copy/)
 - [Agent instructions](skills/writing/writing-agent-instructions/)
 - [Blog posts](skills/writing/writing-blog-posts/)
 - [Bug tickets](skills/writing/writing-bug-tickets/)
+- [Docs](skills/writing/writing-docs/)
 - [Implementation plans](skills/writing/writing-implementation-plans/)
 - [Manuscripts](skills/writing/writing-manuscripts/)
 - [Prose for people](skills/writing/writing-prose/)

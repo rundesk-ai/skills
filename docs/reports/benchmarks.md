@@ -97,6 +97,7 @@ record.
 | [writing-agent-instructions](#writing-agent-instructions) | [2026-11-29](../../bench/results/writing-agent-instructions/2026-11-29d.json) | Claude, Codex | followers under the original file, a file written without the skill, and one written with it | Claude followers loaded the skills the file names in 6/6 runs under the skill-written files, against 0/6 under the original and the unskilled rewrites; Codex followers loaded them in every arm |
 | [writing-blog-posts](#writing-blog-posts) | [2026-11-28](../../bench/results/writing-blog-posts/2026-11-28.json) | Claude | with vs without | Words kept in order 1.0 and 1.0 with against 0.919 and 0.925 without |
 | [writing-bug-tickets](#writing-bug-tickets) | [2026-10-22](../../bench/results/writing-bug-tickets/2026-10-22.json) | Claude, Codex | with vs without | Score 0.92; better in 12 of 12 on Claude and 10 of 12 on Codex |
+| [writing-docs](#writing-docs) | [2026-12-01](../../bench/results/writing-docs/2026-12-01.json) | Claude, Codex | with vs without, and ablated | Score 1.0; better in 12 of 15 paired runs on Claude and 15 of 15 on Codex; q03-complex 0.96 with against 0.52 without on Claude |
 | [writing-implementation-plans](#writing-implementation-plans) | [2026-10-22](../../bench/results/writing-implementation-plans/2026-10-22.json) | Claude, Codex (routing only) | with vs without | Score 1.0; q01-plan 1.0 with against 0.67 without on Claude |
 | [writing-manuscripts](#writing-manuscripts) | [2026-11-28n](../../bench/results/writing-manuscripts/2026-11-28n.json) | Claude | three descriptions, routing only | 10 of 10 requests routed correctly in every arm |
 | [writing-prose](#writing-prose) | [2026-11-29b](../../bench/results/writing-prose/2026-11-29b.json) | Claude | new vs v1.9.0 vs none | q11-bullets-name-subject 0.861 new against 0.778 old and 0.722 none |
@@ -519,6 +520,15 @@ writing-bug-tickets' requirements are on [writing-bug-tickets](../skills/writing
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
 | 2026-10-22 | with vs without the skill, cases version 1; the with arm also had writing-task-tickets installed, so routing measures choosing between the two | Claude Code 2.1.308, claude-opus-5-5; Codex 0.163.0, gpt-6-astra (xhigh); judge claude-opus-5-5; Grok not run | Score 0.92. Claude: routing 4/4, better 12, same 0, worse 0, score 1.0; easy 1.0 with, 0.83 without; medium 1.0, 0.48; complex 0.87, 0.2; complex-vague 1.0, 0.67. Codex: routing 4/4, better 10, same 1, worse 1, score 0.83; easy 1.0, 1.0; medium 1.0, 0.5; complex 0.8, 0.73; complex-vague 1.0, 0.67 | [2026-10-22.json](../../bench/results/writing-bug-tickets/2026-10-22.json) |
+
+### writing-docs
+
+writing-docs' requirements are on [writing-docs](../skills/writing-docs.md).
+
+| Date | Compared | Agents and models | Result | Record |
+|---|---|---|---|---|
+| 2026-12-01 | with vs without the skill, cases version 2 (q03 result.7 and q05-large added, so scores do not compare with version 1); on q03 and q05 also the skill with organization.md's Docs people organized section cut; both arms had writing-prose and writing-release-notes installed | Claude Code 2.1.333, claude-sonnet-5-5; Codex 0.172.0, gpt-6.2-sol (medium); judge claude-opus-5-5; Grok not run | Score 1.0. Claude: routing 4/4, fired 15/15, better 12, same 3, worse 0; easy 0.89 with, 0.75 without; medium 0.83, 0.79; complex 0.96, 0.52, ablated 0.94; rundesk 0.95, 0.86; large 0.92, 0.72, ablated 0.93. Codex: routing 4/4, fired 15/15, better 15, same 0, worse 0; easy 0.92, 0.64; medium 0.95, 0.81; complex 0.94, 0.65, ablated 0.93; rundesk 0.98, 0.83; large 0.88, 0.77, ablated 0.93 | [2026-12-01.json](../../bench/results/writing-docs/2026-12-01.json) |
+| 2026-11-30 | with vs without the skill, cases version 1; both arms had writing-prose and writing-release-notes installed | Claude Code 2.1.333, claude-sonnet-5-5; Codex 0.172.0, gpt-6.2-sol (medium); judge claude-opus-5-5; Grok not run, account out of credits | Score 1.0. Claude: routing 4/4, fired 10/12, better 10, same 2, worse 0; easy 0.89 with, 0.69 without; medium 0.83, 0.79; complex 0.96, 0.52; rundesk 0.9, 0.81. Codex: routing 4/4, fired 12/12, better 11, same 1, worse 0; easy 0.89, 0.67; medium 0.95, 0.88; complex 0.94, 0.65; rundesk 0.95, 0.81 | [2026-11-30.json](../../bench/results/writing-docs/2026-11-30.json) |
 
 ### writing-implementation-plans
 

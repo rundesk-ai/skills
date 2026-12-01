@@ -1,0 +1,7 @@
+[project]
+name = "ledgerly"
+version = "2.3.0"
+requires-python = ">=3.11"
+
+[project.scripts]
+ledgerly = "ledgerly.cli:main"

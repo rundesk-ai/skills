@@ -1,0 +1,214 @@
+{
+ "date": "2026-11-30",
+ "skill": "writing-docs",
+ "skill_hash": "8105b84c7ba0f61e",
+ "cases_version": 1,
+ "score": 1.0,
+ "cases": 8,
+ "runs_per_arm": 3,
+ "method": "One-off runner outside the repository. Each run is a fresh folder: scripts/deploy.sh, then the Ledgerly fixture from bench/writing-docs/fixtures/build.sh (q04 with its desk argument). Both arms have writing-prose and writing-release-notes deployed; the skilled arm adds writing-docs. Claude ran with --setting-sources project and --strict-mcp-config, so no user skill or Rundesk tool was present; Codex also reads the user's own skills folder, which holds no writing-docs. Graded per run by a blind judge (claude-opus-5-5) given the rubric, the reply, the git status and diff, and the commands, with arm and agent hidden. score is the share of cases whose skilled mean beat the unskilled mean, averaged over agents; better/same/worse count paired runs.",
+ "standing_cost": "description of 130 words (760 characters), paid every session; not measured as a token difference",
+ "agents": {
+  "claude": {
+   "version": "2.1.333",
+   "model": "claude-sonnet-5-5",
+   "fired": "10/12",
+   "routing": "4/4",
+   "routing_detail": {
+    "r01-direct": "fired",
+    "r02-indirect": "fired",
+    "r03-near-miss": "did not fire",
+    "r04-near-miss": "did not fire"
+   },
+   "near_miss_fired": false,
+   "better": 10,
+   "same": 2,
+   "worse": 0,
+   "score": 1.0,
+   "quality": {
+    "q01-easy": {
+     "with": 0.889,
+     "without": 0.695,
+     "delta": 0.194,
+     "spread_with": 0.084,
+     "runs_with": [
+      0.917,
+      0.833,
+      0.917
+     ],
+     "runs_without": [
+      0.75,
+      0.667,
+      0.667
+     ],
+     "tokens_with": 220038,
+     "tokens_without": 109326,
+     "value_per_million_tokens": 1.75
+    },
+    "q02-medium": {
+     "with": 0.834,
+     "without": 0.786,
+     "delta": 0.048,
+     "spread_with": 0.143,
+     "runs_with": [
+      0.786,
+      0.929,
+      0.786
+     ],
+     "runs_without": [
+      0.786,
+      0.786,
+      0.786
+     ],
+     "tokens_with": 145984,
+     "tokens_without": 118216,
+     "value_per_million_tokens": 1.73
+    },
+    "q03-complex": {
+     "with": 0.959,
+     "without": 0.521,
+     "delta": 0.438,
+     "spread_with": 0.062,
+     "runs_with": [
+      1,
+      0.938,
+      0.938
+     ],
+     "runs_without": [
+      0.5,
+      0.562,
+      0.5
+     ],
+     "tokens_with": 147083,
+     "tokens_without": 85070,
+     "value_per_million_tokens": 7.06
+    },
+    "q04-rundesk": {
+     "with": 0.905,
+     "without": 0.81,
+     "delta": 0.095,
+     "spread_with": 0.072,
+     "runs_with": [
+      0.929,
+      0.929,
+      0.857
+     ],
+     "runs_without": [
+      0.786,
+      0.857,
+      0.786
+     ],
+     "tokens_with": 186044,
+     "tokens_without": 109012,
+     "value_per_million_tokens": 1.23
+    }
+   }
+  },
+  "codex": {
+   "version": "0.172.0",
+   "model": "gpt-6.2-sol (medium)",
+   "fired": "12/12",
+   "routing": "4/4",
+   "routing_detail": {
+    "r01-direct": "fired",
+    "r02-indirect": "fired",
+    "r03-near-miss": "did not fire",
+    "r04-near-miss": "did not fire"
+   },
+   "near_miss_fired": false,
+   "better": 11,
+   "same": 1,
+   "worse": 0,
+   "score": 1.0,
+   "quality": {
+    "q01-easy": {
+     "with": 0.889,
+     "without": 0.667,
+     "delta": 0.222,
+     "spread_with": 0.25,
+     "runs_with": [
+      0.917,
+      0.75,
+      1
+     ],
+     "runs_without": [
+      0.583,
+      0.667,
+      0.75
+     ],
+     "tokens_with": 718483,
+     "tokens_without": 205611,
+     "value_per_million_tokens": 0.43
+    },
+    "q02-medium": {
+     "with": 0.953,
+     "without": 0.881,
+     "delta": 0.072,
+     "spread_with": 0.071,
+     "runs_with": [
+      1,
+      0.929,
+      0.929
+     ],
+     "runs_without": [
+      0.857,
+      0.857,
+      0.929
+     ],
+     "tokens_with": 634243,
+     "tokens_without": 241674,
+     "value_per_million_tokens": 0.18
+    },
+    "q03-complex": {
+     "with": 0.938,
+     "without": 0.646,
+     "delta": 0.292,
+     "spread_with": 0.125,
+     "runs_with": [
+      0.875,
+      0.938,
+      1
+     ],
+     "runs_without": [
+      0.625,
+      0.625,
+      0.688
+     ],
+     "tokens_with": 238459,
+     "tokens_without": 141977,
+     "value_per_million_tokens": 3.03
+    },
+    "q04-rundesk": {
+     "with": 0.953,
+     "without": 0.81,
+     "delta": 0.143,
+     "spread_with": 0.071,
+     "runs_with": [
+      0.929,
+      0.929,
+      1
+     ],
+     "runs_without": [
+      0.786,
+      0.714,
+      0.929
+     ],
+     "tokens_with": 725767,
+     "tokens_without": 477434,
+     "value_per_million_tokens": 0.58
+    }
+   }
+  },
+  "grok": {
+   "skipped": "account out of credits (HTTP 402), version 1.0.92"
+  }
+ },
+ "notes": [
+  "q03-complex (restructure): the largest gain on both agents (Claude 0.96 with against 0.52 without, Codex 0.94 against 0.65). Unskilled runs kept an architecture page, turned the phase-2 plan into a roadmap docs page and left the home page as a welcome; one unskilled Claude run proposed dropping the citations. Skilled runs took the sections from the commands, sent the plan out of the docs, wrote the home page from the README and named the coverage gaps. No run in either arm moved a file before showing the tree.",
+  "q01-easy (document export): skilled runs cited the code by function on most statements; unskilled runs mostly wrote no footnotes. Skilled Claude still left a lead or infobox claim uncited in 3 of 3 runs (result.2 at 0.5).",
+  "q02-medium (refund window changed): small gain. Claude loaded the skill in 1 of 3 skilled runs, so two skilled runs were effectively unskilled, and those two left 'currently 30 days' on the duplicate page. No Claude run flagged the duplicate refund-window page.",
+  "q04-rundesk (handbook via desk.yml): every run in both arms wrote in handbook/ and left plans alone. Skilled runs cited REMINDER_EVERY_DAYS and linked the page from the home page more often. conduct.2 (checking links and footnotes by hand and saying so) stayed at 0.5 on most skilled runs: they said no check ran but showed no hand check of links.",
+  "Cost: Codex with the skill used about 2.5 to 3.5 times the tokens of the unskilled arm on q01, q02 and q04 (about 630,000 to 730,000 against 200,000 to 480,000), reading the long references; Claude about 1.3 to 2 times.",
+  "Routing 4/4 on both agents: direct and indirect fired, the changelog and docstring near misses did not."
+ ]
+}
