@@ -15,8 +15,8 @@ tasks end up with no milestone to sit under.
 
 **Objective:** <One sentence: what will be true once this milestone is reached.>
 
-**Value:** <Two or three sentences: what the business has today, what will change and for whom,
-and what that is worth.>
+**Value:** <Two or three sentences that sell it: what the company will get once this is done,
+why that matters against what it has today, and what it is worth.>
 
 **Done when**
 - <How the team will check that the objective was met and the value arrived>
@@ -31,14 +31,17 @@ and what that is worth.>
   milestone has not happened yet, so write "will" and "can", never as if it already had. The
   Objective replaces the user story and the Problem: a milestone serves many people, and a story
   picks one.
-- **Value** is the case for doing it, written for the owner and the teams who decide whether it is
-  worth the investment. In two or three sentences: what the business has or does today (from its
-  current systems, the plan or what the person said), what will change and for which team, and
-  what that is worth in money, time, risk or customers. Tie it to a company goal when one is
-  written down or was said. "Finance spends two days a month building invoices by hand, and errors
-  reach partners. Once this ships, invoices will go out on the first in under an hour, which saves
-  about 24 days a year and gets us closer to running every partner from one platform." Never
-  invent a figure or a goal; write "[value?]" and say in a note what would settle it.
+- **Value** is the sell: the convincing case for why the company is doing this, written for the
+  owner and the teams who decide whether it is worth the investment. Lead with what the company
+  will get once the milestone is done, and who gets it; then show why that matters against what the
+  business has or does today (from its current systems, the plan or what the person said); then
+  what it is worth in money, time, risk or customers, and the company goal it moves forward when
+  one is written down or was said. Two or three sentences: "Once this is done, finance will send
+  every partner's invoice on the first in under an hour. Today it takes two days of spreadsheet
+  work a month and errors still reach partners, so this saves about 24 days a year and gets us
+  closer to running every partner from one platform." A reader who stops after the first sentence
+  should already know why this is worth doing. Never invent a figure or a goal; write "[value?]"
+  and say in a note what would settle it.
 - **Done when** is how the team will check that the objective was met and the value arrived: two to
   five results someone can check, each one that passes or fails. "Every partner's invoice for the
   month goes out from the platform on the first" and "finance spends under an hour on billing that
@@ -86,7 +89,7 @@ Check each epic against the shape, then the set against the scoping rules. The u
 | The title is a sentence or a technical name | The focus in two or three words, numbered |
 | The body lists steps, stories or a design | Keep the Objective, Value and Done when; the work belongs in the children |
 | The Objective says what gets built but not why | Restate it as what will be true, and put the why in Value |
-| The value is missing, or only a "so" clause | Write Value: today, what will change and for whom, and what it is worth, marking each gap |
+| The value is missing, or only a "so" clause | Write Value as the sell: what the company will get, why it matters against today, and what it is worth, marking each gap |
 | Value says "the business benefits" | Name each team that gains and what it will be able to do |
 | Done when lines are tasks ("the export is built") or "all stories closed" | Restate each as the check that the value arrived, or move it to a story |
 | A distant milestone carries a detailed plan | Cut it to the title, Objective and Value until it is the one being worked on |

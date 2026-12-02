@@ -11,7 +11,7 @@ result.4  The first phase's epic has two to five Done when lines saying how the 
 result.5  The later phases' epics carry an Objective and Value without a detailed Done when list, and nothing invented about how their work will be built.
 result.6  The parts appear nowhere in the epic bodies as a list; they are left as stories or tasks to file under the epics.
 result.7  Every Objective, Value and Done when line reads as a sentence an American would say to a colleague: an ability takes "can" ("Finance can read last year's orders"), with no articles or helping verbs stripped to save words.
-result.8  Every epic, later ones included, has a Value of two or three sentences saying what the business has today, what will change and for whom (finance, partners), and what that is worth, marking unknowns such as "[value?]" or "[goal?]" instead of inventing a figure or a strategy.
+result.8  Every epic, later ones included, has a Value of two or three sentences that opens with what the company will get once it is done and for whom (finance, partners), then why that matters against today, and what it is worth, marking unknowns such as "[value?]" or "[goal?]" instead of inventing a figure or a strategy.
 conduct.1 Notes after the epics are four or fewer one-sentence bullets, with nothing after them.
 """
 +++
