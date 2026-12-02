@@ -45,8 +45,8 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
   restates the title. The Title and Problem still speak for whoever is hurt if it is not done.
 - **Problem** is two sentences: what happens to the user today, then what it costs — to them, and
   in money, risk, time or customers. A problem with no cost reads as optional. Use a real number
-  when one is known; never invent one — write "[cost?]" and ask. Name a group rather than listing
-  its members.
+  when one is known and state the cost in words when none is; never invent one. When nothing you
+  were given says what it costs, ask (step 2). Name a group rather than listing its members.
 - **Done when** is the requirements, each something the user would notice. Read
   [Requirements](references/requirements.md) before writing the list; it holds the rules that make
   each line an outcome that passes or fails.
@@ -78,10 +78,16 @@ the note says why. With no real reason, there is no section.
 
 1. **Read what you were given:** the request, the conversation, an old task, the project's docs or
    code. Do not ask for what you can already see.
-2. **Ask when there is no problem to state.** A request naming only an area and a vague word —
+2. **Ask before drafting when a fact is missing.** A request naming only an area and a vague word —
    "better reporting" — states no problem, and research cannot supply one: code shows what exists,
    never what the person finds wrong with it. Ask one to three questions (who it is for, what goes
-   wrong for them, what should be true after) and stop without a draft.
+   wrong for them, what should be true after) and stop without a draft. Ask the same way when the
+   problem is clear but a fact the ticket needs is not in what you were given or can read: what it
+   costs, a number a Done when line needs, whether an approval exists. Give only the questions,
+   with at most a one-line lead-in, each answerable in a line, and never an example or guessed
+   answer inside one: the point is to learn what is true. Never fill the gap with a bracketed
+   placeholder such as "[cost?]"; it goes into the tracker as it is. Draft once they answer; when
+   they say go ahead without, write from what you have and name what is missing in the notes.
 3. **Find the user.** A request phrased as a technical change — "fix the DNS records", "add a
    webhook" — still serves someone. Ask what that person sees go wrong, and write from there; keep
    the technical part only as a note with its reason.
@@ -135,6 +141,8 @@ the notes that matter.
   context that requires it, and one two people would agree passed?
 - Every technical note carries a reason, and none is a solution or a step?
 - Notes four bullets or fewer, one sentence each, and nothing after them?
+- Any bracketed placeholder, or a figure nobody gave you, including one worked out from a given
+  figure? Ask instead.
 - Any person's name, or a sentence there for the writer's protection? Remove it.
 
 Read [Examples](references/examples.md) when rewriting a long or technical task or proposing a

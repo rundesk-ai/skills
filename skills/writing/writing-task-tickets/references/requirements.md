@@ -18,12 +18,12 @@ the goal and lets nobody argue about whether it was met.
 - **Passes or fails.** Two people checking it reach the same answer, or the task never closes.
   *Clear, easy, fast, reliable, better, properly, nicely, user-friendly* pass nobody's test; write
   what someone would see instead — "the error says the text was not sent and why". When the bar
-  needs a number the person did not give, mark the gap — "Results load within [time?]" — and ask in
-  a note; never invent one. A time is the delay the user lives through — "blocked within one day
+  needs a number the person did not give, ask for it before drafting; never invent one or leave a
+  placeholder in the line. A time is the delay the user lives through — "blocked within one day
   of opting out" — never the system event behind it ("after the next sync"), which hides whether
   the delay is acceptable; the event is a technical note giving the reason.
 - **A rule kept elsewhere is linked.** "Follows the approved contact limits" passes only once that
-  approval exists and can be read; link it, or mark it "[approval?]" and ask.
+  approval exists and can be read; link it, or ask whether it exists before drafting.
 - **One requirement per line**, as many lines as the work holds; merge lines that say the same thing.
 - **Conditions that must not change** get a line only when the user would notice if they broke:
   "Recipients are unchanged."
@@ -42,8 +42,8 @@ the goal and lets nobody argue about whether it was met.
   Keep requested extras — the person decides — but name the smaller first version in a note. The list
   is the gap between today and the goal: a line the system already satisfies is not new work, so
   drop it and say what already exists in a technical note. When you cannot see the system, do not
-  guess — a wrong "already exists" leaves a hole nobody owns. Keep the full expectation, mark the
-  lines you doubt "[exists?]", and ask engineering in a technical note to confirm. Word each line
+  guess — a wrong "already exists" leaves a hole nobody owns. Ask the person; when they cannot say,
+  keep the full expectation and add a technical note asking engineering to confirm what exists. Word each line
   at the lowest bar that meets the goal: "the customer receives the quote" leaves the cheap route
   open; "delivery is tracked in real time" forces a bigger build.
 - **Never trim** compliance (consent, opt-out, Do Not Call), security, data loss or accessibility.

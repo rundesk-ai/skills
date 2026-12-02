@@ -41,9 +41,12 @@ against what it has today, and what it is worth.>
   errors still reach partners, so this saves about 24 days a year and gets us closer to running
   every partner from one platform." Start with the gain itself: Value already describes the
   finished milestone, so "Once this is done" or "When this ships" only delays it. A reader who stops
-  after the first sentence should already know why this is worth doing. Value comes only from
-  what you were told or can read; never invent a figure or a goal, and never leave a bracketed gap
-  in its place: ask first (see [Ask before writing the value](#ask-before-writing-the-value)).
+  after the first sentence should already know why this is worth doing. Keep it to three
+  sentences at most; a fourth usually repeats the third. Value comes only from what you were told
+  or can read: never invent a figure or a goal, never work out a new one from a given figure ("three
+  days at each close" is not "36 days a year" unless the person says so), and never leave a
+  bracketed gap in its place: ask first (see
+  [Ask before writing the value](#ask-before-writing-the-value)).
 - **Done when** is how the team will check that the objective was met and the value arrived: two to
   five results someone can check, each one that passes or fails. "Every partner's invoice for the
   month goes out from the platform on the first" and "finance spends under an hour on billing that
@@ -61,13 +64,13 @@ minutes", not "operations changes routing in minutes".
 A placeholder such as "[value?]" hands the gap back to the reader and goes into the tracker as it
 is. When what you were given and what you can read (the plan, the company's goals, its current
 systems) do not say, for a milestone, what the business has or does today, what the gain is worth,
-or which company goal it serves, ask before drafting, and stop. Ask the fewest questions that would
-let you write every Value, grouped by milestone, each one answerable in a line: "Today, how long do
-the account managers spend answering partners who ask for their numbers?", "Is there a company goal
-this year that partner reporting serves?". Never assume an answer or put a guess in the question for
-the person to confirm: the point is to learn what is actually true. Draft once they answer. When
-they tell you to go ahead without, write each Value from what is known, and say in a note, not in
-the epic, what is still missing.
+or which company goal it serves, ask before drafting, and stop. Give only the questions, grouped by
+milestone, with at most a one-line lead-in: the fewest that would let you write every Value, each
+answerable in a line. "Today, how long do the account managers spend answering partners who ask for
+their numbers?" "Is there a company goal this year that partner reporting serves?" Never put an
+example or guessed answer inside a question, and never assume one: the point is to learn what is
+true. Draft once they answer. When they tell you to go ahead without, write each Value from what is
+known, and say in a note, not in the epic, what is still missing.
 
 ## Detail follows what the team knows
 
