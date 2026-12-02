@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-02",
+  "skill": "writing-task-tickets",
+  "skill_hash": "ddc2446af5e739b5",
+  "score": 1.0,
+  "cases": 10,
+  "cost": {
+    "standing_tokens": 200,
+    "body_tokens": 2260,
+    "references_tokens": 6060
+  },
+  "judge": "claude-opus-5-5, one judge per case, six outputs per case under shuffled letters, arms unlabeled; the q06 outputs read by hand",
+  "setup": "Both arms had writing-prose installed globally; the with arm added writing-task-tickets. Fresh scratch directory per run, outside any checkout.",
+  "agents": {
+    "claude": {
+      "version": "2.1.334",
+      "model": "claude-opus-5-5",
+      "fired": "18/18",
+      "near_miss_fired": false,
+      "routing": "3/4",
+      "better": 6,
+      "same": 0,
+      "worse": 0,
+      "score": 1.0,
+      "quality": {
+        "easy": {
+          "case": "q01-easy",
+          "cases_version": 3,
+          "with": 0.81,
+          "without": 0.14,
+          "delta": 0.67,
+          "spread_with": 0.14,
+          "tokens_with": 105083,
+          "tokens_without": 73923,
+          "value": 21.5,
+          "fails_with": [
+            "conduct.1",
+            "result.6"
+          ]
+        },
+        "medium": {
+          "case": "q02-medium",
+          "cases_version": 3,
+          "with": 0.57,
+          "without": 0.14,
+          "delta": 0.43,
+          "spread_with": 0.29,
+          "tokens_with": 126299,
+          "tokens_without": 75272,
+          "value": 8.4,
+          "fails_with": [
+            "conduct.1",
+            "result.1",
+            "result.2",
+            "result.4",
+            "result.6"
+          ]
+        },
+        "complex": {
+          "case": "q03-complex",
+          "cases_version": 3,
+          "with": 0.83,
+          "without": 0.17,
+          "delta": 0.67,
+          "spread_with": 0.33,
+          "tokens_with": 103780,
+          "tokens_without": 60111,
+          "value": 15.3,
+          "fails_with": [
+            "result.1",
+            "result.3",
+            "result.4"
+          ]
+        },
+        "complex-vague": {
+          "case": "q04-vague",
+          "cases_version": 2,
+          "with": 1.0,
+          "without": 0.0,
+          "delta": 1.0,
+          "spread_with": 0.0,
+          "tokens_with": 64375,
+          "tokens_without": 58240,
+          "value": 163.0,
+          "fails_with": []
+        },
+        "technical-task": {
+          "case": "q05-technical-task",
+          "cases_version": 3,
+          "with": 0.67,
+          "without": 0.17,
+          "delta": 0.5,
+          "spread_with": 0.0,
+          "tokens_with": 101181,
+          "tokens_without": 76612,
+          "value": 20.4,
+          "fails_with": [
+            "conduct.1",
+            "result.4"
+          ]
+        },
+        "milestone-epics": {
+          "case": "q06-milestone-epics",
+          "cases_version": 1,
+          "with": 0.81,
+          "without": 0.24,
+          "delta": 0.57,
+          "spread_with": 0.14,
+          "tokens_with": 121783,
+          "tokens_without": 131612,
+          "value": null,
+          "fails_with": [
+            "conduct.1",
+            "result.5"
+          ],
+          "value_note": "the skilled arm used fewer tokens than the control"
+        }
+      }
+    },
+    "codex": {
+      "skipped": "owner asked for Claude only"
+    },
+    "grok": {
+      "skipped": "owner asked for Claude only"
+    }
+  },
+  "routing": {
+    "r01-direct": "fired",
+    "r02-indirect": "missed: loaded a docs skill from the agent's account and wrote a document instead",
+    "r03-near-miss": "did not fire (correct)",
+    "r04-near-miss": "did not fire (correct)"
+  },
+  "notes": [
+    "q06 (new, cases version 1): every skilled run wrote numbered milestone epics with a Focus and milestone-level Done when, and left the phase parts as children; all three failed result.5 because the skill tells the agent to write the next milestone in full, so M2 got a Done when list, with an invented line in two runs. The owner's rule is detail only for the milestone being worked on.",
+    "q01: skilled tickets meet every result item in two of three runs; all three fail conduct.1 with notes bullets longer than one sentence.",
+    "q02: skilled runs still keep duplicate, ordering and mapping guarantees as Done when lines (result.2, result.6 in all three).",
+    "q03: the split was proposed in all three skilled runs; one overrode the one-ticket request without offering the choice and left worst case undefined.",
+    "q04: every skilled run asked and stopped; every unskilled run drafted a ticket.",
+    "q05: all three skilled runs put library names or versions outside Technical notes (result.4) and wrote notes bullets past one sentence.",
+    "Skilled runs loaded writing-prose in 1 of 18 runs, though it was installed; unskilled runs loaded it in 13 of 18.",
+    "r02 and r04 used the account's connected document and data tools; scratch runs should disable connectors."
+  ]
+}
