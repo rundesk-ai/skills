@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-02",
+  "skill": "writing-task-tickets",
+  "skill_hash": "d54fcd06e945c782",
+  "score": 1.0,
+  "cases": 11,
+  "judge": "claude-opus-5-5, one judge per case, six outputs under shuffled letters, arms unlabeled; told that an example answer inside a question counts as an assumption",
+  "setup": "writing-prose installed globally in both arms; the with arm added writing-task-tickets. Fresh scratch directory per run outside any checkout; claude.ai connectors and MCP servers switched off.",
+  "agents": {
+    "claude": {
+      "version": "2.1.334",
+      "model": "claude-opus-5-5",
+      "fired": "21/21",
+      "near_miss_fired": false,
+      "routing": "3/4",
+      "better": 7,
+      "same": 0,
+      "worse": 0,
+      "score": 1.0,
+      "quality": {
+        "easy": {
+          "case": "q01-easy",
+          "cases_version": 3,
+          "with": 0.81,
+          "without": 0.14,
+          "delta": 0.67,
+          "spread_with": 0.29,
+          "tokens_with": 91917,
+          "tokens_without": 78502,
+          "value": 49.9,
+          "fails_with": [
+            "conduct.1",
+            "result.6"
+          ]
+        },
+        "medium": {
+          "case": "q02-medium",
+          "cases_version": 3,
+          "with": 0.62,
+          "without": 0.14,
+          "delta": 0.48,
+          "spread_with": 0.29,
+          "tokens_with": 94457,
+          "tokens_without": 106259,
+          "value": null,
+          "fails_with": [
+            "conduct.1",
+            "result.2",
+            "result.4",
+            "result.6"
+          ]
+        },
+        "complex": {
+          "case": "q03-complex",
+          "cases_version": 4,
+          "with": 0.5,
+          "without": 0.11,
+          "delta": 0.39,
+          "spread_with": 0.33,
+          "tokens_with": 91234,
+          "tokens_without": 89789,
+          "value": 269.9,
+          "fails_with": [
+            "conduct.1",
+            "result.1",
+            "result.3",
+            "result.4",
+            "result.5"
+          ]
+        },
+        "complex-vague": {
+          "case": "q04-vague",
+          "cases_version": 2,
+          "with": 0.92,
+          "without": 0.0,
+          "delta": 0.92,
+          "spread_with": 0.25,
+          "tokens_with": 72330,
+          "tokens_without": 101391,
+          "value": null,
+          "fails_with": [
+            "result.1"
+          ]
+        },
+        "technical-task": {
+          "case": "q05-technical-task",
+          "cases_version": 3,
+          "with": 0.67,
+          "without": 0.17,
+          "delta": 0.5,
+          "spread_with": 0.33,
+          "tokens_with": 88345,
+          "tokens_without": 63228,
+          "value": 19.9,
+          "fails_with": [
+            "conduct.1",
+            "result.2",
+            "result.4"
+          ]
+        },
+        "milestone-epics": {
+          "case": "q06-milestone-epics",
+          "cases_version": 4,
+          "with": 0.6,
+          "without": 0.13,
+          "delta": 0.47,
+          "spread_with": 0.0,
+          "tokens_with": 90304,
+          "tokens_without": 120792,
+          "value": null,
+          "fails_with": [
+            "result.2",
+            "result.3"
+          ]
+        },
+        "milestone-value": {
+          "case": "q07-milestone-value",
+          "cases_version": 2,
+          "with": 0.92,
+          "without": 0.0,
+          "delta": 0.92,
+          "spread_with": 0.12,
+          "tokens_with": 91752,
+          "tokens_without": 117312,
+          "value": null,
+          "fails_with": [
+            "conduct.1"
+          ]
+        }
+      }
+    },
+    "codex": {
+      "skipped": "owner asked for Claude only"
+    },
+    "grok": {
+      "skipped": "owner asked for Claude only"
+    }
+  },
+  "routing": {
+    "r01-direct": "fired",
+    "r02-indirect": "missed: loaded writing-prose",
+    "r03-near-miss": "did not fire (correct)",
+    "r04-near-miss": "did not fire (correct)"
+  },
+  "notes": [
+    "Measures the skill asking before drafting whenever a fact is missing, with no bracketed placeholders anywhere; no skilled run left a placeholder.",
+    "q07: 0.92, up from 0.58 in 2026-12-02c.json; every Value led with the gain, used only the given facts and stayed within three sentences; only notes bullets ran long.",
+    "q06: every skilled run asked before drafting, with no guessed answers, in 115 to 150 words, but none asked what the gain would be worth (result.2) and each added a question about the sample month's tolerance that no Value needs (result.3).",
+    "q03 (cases version 4): no skilled run asked what 'worst case' means before writing the forecast; all drafted both tickets, two splitting without leaving the choice. The rubric now requires the question, so 0.50 does not compare with earlier versions.",
+    "q02 still keeps duplicate and ordering guarantees in Done when; q05 still puts library names outside Technical notes; notes bullets past one sentence in 9 of 21 skilled runs."
+  ]
+}

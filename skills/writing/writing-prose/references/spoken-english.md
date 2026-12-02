@@ -105,12 +105,12 @@ the voice can't.
 
 Stiff, every line a spec:
 
-> **Focus:** Operations changes routing rules in admin app without release. Opted-out persons not
+> **Objective:** Operations changes routing rules in admin app without release. Opted-out persons not
 > texted. Lead record owned by platform, single source of truth.
 
 As a person says it:
 
-> **Focus:** Every new lead will live in one record we own, and operations will be able to change
+> **Objective:** Every new lead will live in one record we own, and operations will be able to change
 > who gets texted, and by whom, in minutes instead of waiting for a release. Nobody who has opted
 > out will get a text.
 

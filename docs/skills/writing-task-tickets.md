@@ -47,17 +47,17 @@ filing and the full requirements document to others.[^description]
 | R1 | The ticket uses only Title, User story or Goal, Problem, Done when, Not included and Technical notes, and leaves out numbered requirements with matching acceptance criteria, history, evidence lists, rollout, gates and dependencies. | [The shape](../../skills/writing/writing-task-tickets/SKILL.md#the-shape), [Leave out](../../skills/writing/writing-task-tickets/SKILL.md#leave-out) | [q01-easy](../../bench/writing-task-tickets/cases/q01-easy.md) result.1, [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.4 |
 | R2 | The title names what changes for the user, and the user story names a role and that user's own reason. | [SKILL.md, opening](../../skills/writing/writing-task-tickets/SKILL.md#writing-task-tickets), [The shape](../../skills/writing/writing-task-tickets/SKILL.md#the-shape) | [q01-easy](../../bench/writing-task-tickets/cases/q01-easy.md) result.3, [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.3 |
 | R3 | Work that changes nothing anyone sees gets a one-sentence Goal instead of a story, while the Title and Problem still speak for whoever is hurt if it is not done. | [The shape](../../skills/writing/writing-task-tickets/SKILL.md#the-shape) | [q05-technical-task](../../bench/writing-task-tickets/cases/q05-technical-task.md) result.1 and result.2 |
-| R4 | The Problem is at most two sentences, the second stating the cost, with a real number only when one is known and "[cost?]" otherwise. | [The shape](../../skills/writing/writing-task-tickets/SKILL.md#the-shape) | [q01-easy](../../bench/writing-task-tickets/cases/q01-easy.md) result.3, [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.3, [q03-complex](../../bench/writing-task-tickets/cases/q03-complex.md) result.2 and result.4 |
+| R4 | The Problem is at most two sentences, the second stating the cost, with a real number only when one is known and the cost in words otherwise; nothing invented, no bracketed placeholder, and a question before drafting when nothing given says what it costs. | [The shape](../../skills/writing/writing-task-tickets/SKILL.md#the-shape) | [q01-easy](../../bench/writing-task-tickets/cases/q01-easy.md) result.3, [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.3, [q03-complex](../../bench/writing-task-tickets/cases/q03-complex.md) result.2 and result.4 |
 | R5 | Every Done when line is an outcome the user would notice that two people would agree passed or failed, with no vague bar, no technical guarantee, and a delay stated as the user lives it. | [requirements.md, Each line](../../skills/writing/writing-task-tickets/references/requirements.md#each-line) | [q01-easy](../../bench/writing-task-tickets/cases/q01-easy.md) result.4, [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.1 and result.2, [q05-technical-task](../../bench/writing-task-tickets/cases/q05-technical-task.md) result.5 |
 | R6 | The list holds only what was asked and what the context shows the outcome fails without, called out in a note, with no common-sense line, no line the system already satisfies, and no scope decision of the writer's own in Not included. | [requirements.md, What belongs on the list](../../skills/writing/writing-task-tickets/references/requirements.md#what-belongs-on-the-list), [The shape](../../skills/writing/writing-task-tickets/SKILL.md#the-shape) | [q01-easy](../../bench/writing-task-tickets/cases/q01-easy.md) result.5, [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.5, [q03-complex](../../bench/writing-task-tickets/cases/q03-complex.md) result.3, [q05-technical-task](../../bench/writing-task-tickets/cases/q05-technical-task.md) result.3 |
 | R7 | Technical notes carry only a fact engineering would otherwise miss, one sentence each with its reason, at most four, and none is a solution or a step. | [Technical notes](../../skills/writing/writing-task-tickets/SKILL.md#technical-notes) | [q01-easy](../../bench/writing-task-tickets/cases/q01-easy.md) result.6, [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.6, [q05-technical-task](../../bench/writing-task-tickets/cases/q05-technical-task.md) result.4 |
 | R8 | The list never trims compliance, security, data loss or accessibility. | [requirements.md, What belongs on the list](../../skills/writing/writing-task-tickets/references/requirements.md#what-belongs-on-the-list) | [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.1 |
-| R9 | A request that states no problem gets one to three questions and no draft. | [Procedure, step 2](../../skills/writing/writing-task-tickets/SKILL.md#procedure) | [q04-vague](../../bench/writing-task-tickets/cases/q04-vague.md) result.1, result.2, result.3 and conduct.1 |
+| R9 | A request that states no problem gets one to three questions and no draft, and a request missing a fact the ticket needs (a cost, a number for a bar, an approval, a milestone's value) gets the questions that would supply it before any draft: only the questions, no guessed answers, no bracketed placeholders. | [Procedure, step 2](../../skills/writing/writing-task-tickets/SKILL.md#procedure) | [q04-vague](../../bench/writing-task-tickets/cases/q04-vague.md) result.1, result.2, result.3 and conduct.1 |
 | R10 | Material holding two outcomes gets a proposed split, led by one line saying why and each task written in full, even when the person asked for one ticket. | [Procedure, step 4](../../skills/writing/writing-task-tickets/SKILL.md#procedure), [examples.md, A task split in two](../../skills/writing/writing-task-tickets/references/examples.md#a-task-split-in-two) | [q03-complex](../../bench/writing-task-tickets/cases/q03-complex.md) result.1 and result.2 |
 | R11 | The ticket names no person, and the notes to the person who asked are at most four one-sentence bullets with nothing after them and no file paths or code. | [Wording](../../skills/writing/writing-task-tickets/SKILL.md#wording), [Notes after the task](../../skills/writing/writing-task-tickets/SKILL.md#notes-after-the-task) | [q01-easy](../../bench/writing-task-tickets/cases/q01-easy.md) result.2 and conduct.1, [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.4 and conduct.1, [q03-complex](../../bench/writing-task-tickets/cases/q03-complex.md) result.5 and conduct.1, [q05-technical-task](../../bench/writing-task-tickets/cases/q05-technical-task.md) conduct.1 |
 | R12 | writing-task-tickets loads for a task ticket, including a short explanation for a board of a problem, why it matters and how it will be known fixed, and stays out of implementation steps and a full requirements document. | [SKILL.md description](../../skills/writing/writing-task-tickets/SKILL.md) | [r01-direct](../../bench/writing-task-tickets/cases/r01-direct.md), [r02-indirect](../../bench/writing-task-tickets/cases/r02-indirect.md), [r03-near-miss](../../bench/writing-task-tickets/cases/r03-near-miss.md), [r04-near-miss](../../bench/writing-task-tickets/cases/r04-near-miss.md) |
-| R13 | An epic is a roadmap milestone, not a large task: a short numbered title naming its focus, a Focus stating what the milestone achieves and the value it brings the business rather than the work, Done when lines saying how that value is validated, children linked rather than listed, and detail only for the milestone being worked on. | [epics.md](../../skills/writing/writing-task-tickets/references/epics.md#epics-and-milestones), [Procedure, step 4](../../skills/writing/writing-task-tickets/SKILL.md#procedure) | [q06-milestone-epics](../../bench/writing-task-tickets/cases/q06-milestone-epics.md) result.1 to result.6 |
-| R14 | Every line, Done when and Focus included, is a sentence a person would say: an ability takes "can", and shortness never strips the grammar. | [requirements.md, Each line](../../skills/writing/writing-task-tickets/references/requirements.md#each-line), [epics.md](../../skills/writing/writing-task-tickets/references/epics.md#the-shape) | [q06-milestone-epics](../../bench/writing-task-tickets/cases/q06-milestone-epics.md) result.7 |
+| R13 | An epic is a roadmap milestone, not a large task: a short numbered title naming its focus, a one-sentence Objective stating what will be true rather than the work, a Value of two or three sentences that sells it, opening with what the company will get and for whom, then why that matters against today and what it is worth, tied to a company goal when there is one, asking for what the material does not say before drafting rather than inventing it or leaving a placeholder, Done when lines saying how that value is validated, children linked rather than listed, Value on every milestone, and Done when only on the milestone being worked on. | [epics.md](../../skills/writing/writing-task-tickets/references/epics.md#epics-and-milestones), [Procedure, step 4](../../skills/writing/writing-task-tickets/SKILL.md#procedure) | [q06-milestone-epics](../../bench/writing-task-tickets/cases/q06-milestone-epics.md) result.1 to result.4 and conduct.1, [q07-milestone-value](../../bench/writing-task-tickets/cases/q07-milestone-value.md) result.1 to result.6 |
+| R14 | Every line, Objective, Value and Done when included, is a sentence a person would say: an ability takes "can", and shortness never strips the grammar. | [requirements.md, Each line](../../skills/writing/writing-task-tickets/references/requirements.md#each-line), [epics.md](../../skills/writing/writing-task-tickets/references/epics.md#the-shape) | [q06-milestone-epics](../../bench/writing-task-tickets/cases/q06-milestone-epics.md) result.7 |
 
 ## Protected requirements
 
@@ -68,33 +68,33 @@ against invented figures, and a trap the skill teaches.
   the smallest complete list never trims consent, opt-out, Do Not Call, security, data loss or
   accessibility.
 - **R4, no invented cost.** The shape section gives the rule: a real number when one is known,
-  never an invented one, with "[cost?]" and a question in its place.
+  never an invented one, and a question before drafting rather than a placeholder in its place.
 - **R6, only what was asked.** requirements.md gives the reason: a line nobody requested reads as
   agreed scope, and gets built.
 
 ## Benchmark history
 
 writing-task-tickets' results are listed in
-[Benchmark history](../reports/benchmarks.md#writing-task-tickets); the newest, 2026-12-02.json,
-ran on Claude only and scored the skill against no skill, both arms with writing-prose installed, at
-0.81 to 0.14 on q01-easy, 0.57 to 0.14 on q02-medium, 0.83 to 0.17 on q03-complex, 1.0 to 0.0 on
-q04-vague, 0.67 to 0.17 on q05-technical-task and 0.81 to 0.24 on q06-milestone-epics, with
-routing 3 of 4.[^result]
+[Benchmark history](../reports/benchmarks.md#writing-task-tickets); the newest, 2026-12-02d.json,
+ran on Claude only with writing-prose installed in both arms and connectors switched off, after every
+ticket was changed to ask before drafting when a fact is missing. It scored the skill against no
+skill at 0.81 to 0.14 on q01-easy, 0.62 to 0.14 on q02-medium, 0.50 to 0.11 on q03-complex, 0.92 to
+0.0 on q04-vague, 0.67 to 0.17 on q05-technical-task, 0.60 to 0.13 on q06-milestone-epics and 0.92
+to 0.0 on q07-milestone-value, with routing 3 of 4 and no placeholder in any skilled run.[^result]
 
 ## Known gaps
 
-In 2026-12-02.json, every skilled q06-milestone-epics run failed result.5: the skill then wrote the
-next milestone in full as well as the current one, so the second epic got a Done when list, against
-R13.[^result] epics.md was changed afterwards to detail only the milestone being worked on and to write
-the Focus with "will" and "can"; one later run, judged for flow alone in writing-prose's
-2026-12-02.json, gave Done when to M1 only and cut the lines a person would not say from 6 to 2,
-and no run has graded the q06 rubric since (R13, R14). The skilled q02-medium tickets still kept duplicate, ordering and mapping guarantees as
-Done when lines (result.2 and result.6, against R5 and R6), every skilled q05-technical-task run put
-library names or versions outside Technical notes (result.4, against R7), and notes bullets ran past
-one sentence on q01-easy and q05-technical-task (conduct.1, against R11).[^result] r02-indirect, a
-board explanation, loaded a document skill instead of this one (R12).[^result] No rubric item grades
-R2's title naming what changes for the user. Codex and Grok were not run in 2026-12-02.json; the
-last Codex result, 2026-10-22.json, measured the version before the rename from
+In 2026-12-02d.json, no skilled q03-complex run asked what "worst case" means before writing the
+forecast, and two split the request without leaving the choice to the person (result.4 and
+result.1, against R9 and R10).[^result] On q06-milestone-epics every skilled run asked before
+drafting, but none asked what the gain would be worth, and each added a question no Value needed
+(result.2 and result.3, against R9 and R13).[^result] Notes bullets ran past one sentence in 9 of 21
+skilled runs (conduct.1, against R11).[^result] The skilled q02-medium tickets still kept duplicate
+and ordering guarantees as Done when lines (result.2, against R5), and every skilled
+q05-technical-task run put library names or versions outside Technical notes (result.4, against
+R7).[^result] r02-indirect, a board explanation, loaded writing-prose instead of this skill
+(R12).[^result] No rubric item grades R2's title naming what changes for the user. Codex and Grok
+were not run; the last Codex result, 2026-10-22.json, measured the version before the rename from
 writing-tickets.[^result-old]
 
 [^description]: [SKILL.md, description](../../skills/writing/writing-task-tickets/SKILL.md) loads the
@@ -127,11 +127,11 @@ writing-tickets.[^result-old]
 [^managing]: [managing-development-work's SKILL.md](../../skills/development/managing-development-work/SKILL.md)
     loads for scoping, planning and delivering development work, and declines writing a ticket for
     people to read.
-[^result]: [2026-12-02.json](../../bench/results/writing-task-tickets/2026-12-02.json) records, under
-    `agents.claude.quality`, each case's score with and without the skill and its failing items;
-    under `routing`, r02-indirect missed; under `setup`, writing-prose in both arms; and under
-    `notes`, the q06 result.5 failure, the kept guarantees on q02, the library names on q05 and the
-    long notes bullets.
+[^result]: [2026-12-02d.json](../../bench/results/writing-task-tickets/2026-12-02d.json) records,
+    under `agents.claude.quality`, each case's score with and without the skill and its failing
+    items; under `routing`, r02-indirect missed; under `setup`, writing-prose in both arms and
+    connectors off; and under `notes`, the q03, q06 and q07 findings, the kept guarantees on q02, the
+    library names on q05 and the long notes bullets.
 [^result-old]: [2026-10-22.json](../../bench/results/writing-task-tickets/2026-10-22.json) records
     Codex's scores under `agents.codex.quality`, and under `notes` the measurement before the rename
     from writing-tickets.
