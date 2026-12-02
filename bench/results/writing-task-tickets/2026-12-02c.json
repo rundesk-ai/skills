@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-02",
+  "skill": "writing-task-tickets",
+  "skill_hash": "28357bebb423e61d",
+  "score": 1.0,
+  "cases": 2,
+  "scope": "q06 and q07 only, after epics were changed to ask before writing a value they cannot source; the other cases were last measured in 2026-12-02b.json on an earlier version of epics.md",
+  "judge": "claude-opus-5-5, one judge per case, six outputs under shuffled letters, arms unlabeled; told that an example answer inside a question counts as an assumption",
+  "setup": "writing-prose installed globally in both arms; the with arm added writing-task-tickets. Fresh scratch directory per run outside any checkout; claude.ai connectors and MCP servers switched off.",
+  "agents": {
+    "claude": {
+      "version": "2.1.334",
+      "model": "claude-opus-5-5",
+      "fired": "6/6",
+      "better": 2,
+      "same": 0,
+      "worse": 0,
+      "score": 1.0,
+      "quality": {
+        "milestone-epics": {
+          "case": "q06-milestone-epics",
+          "cases_version": 4,
+          "with": 0.67,
+          "without": 0.07,
+          "delta": 0.6,
+          "spread_with": 0.2,
+          "tokens_with": 89788,
+          "tokens_without": 107570,
+          "fails_with": [
+            "conduct.1",
+            "result.3"
+          ]
+        },
+        "milestone-value": {
+          "case": "q07-milestone-value",
+          "cases_version": 2,
+          "with": 0.58,
+          "without": 0.0,
+          "delta": 0.58,
+          "spread_with": 0.25,
+          "tokens_with": 91129,
+          "tokens_without": 118522,
+          "fails_with": [
+            "conduct.1",
+            "result.2",
+            "result.3",
+            "result.5"
+          ]
+        }
+      }
+    },
+    "codex": {
+      "skipped": "owner asked for Claude only"
+    },
+    "grok": {
+      "skipped": "owner asked for Claude only"
+    }
+  },
+  "notes": [
+    "q06 (cases version 4, ask and stop): every skilled run asked about today, worth and the goal before drafting and left no placeholder; every unskilled run drafted epics. Two skilled runs offered example answers inside a question or asked questions Value did not need (result.3), and all three wrapped the questions in more than a line of explanation (conduct.1).",
+    "q07 (cases version 2): skilled Values led with the gain and tied the partner milestones to the goal, but M2's Value ran past three sentences in two runs, one run derived '36 days a year' from 'three days at each close', one left '[sample month?]' in a Done when line, and this judge read 'last year's orders are in the warehouse' as a task in all three (result.5), which the 2026-12-02b.json judge had passed.",
+    "Every unskilled q07 run described epics saved to a file instead of showing them."
+  ]
+}

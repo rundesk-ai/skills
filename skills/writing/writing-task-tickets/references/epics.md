@@ -41,8 +41,9 @@ against what it has today, and what it is worth.>
   errors still reach partners, so this saves about 24 days a year and gets us closer to running
   every partner from one platform." Start with the gain itself: Value already describes the
   finished milestone, so "Once this is done" or "When this ships" only delays it. A reader who stops
-  after the first sentence should already know why this is worth doing. Never invent a figure or a goal; write "[value?]"
-  and say in a note what would settle it.
+  after the first sentence should already know why this is worth doing. Value comes only from
+  what you were told or can read; never invent a figure or a goal, and never leave a bracketed gap
+  in its place: ask first (see [Ask before writing the value](#ask-before-writing-the-value)).
 - **Done when** is how the team will check that the objective was met and the value arrived: two to
   five results someone can check, each one that passes or fails. "Every partner's invoice for the
   month goes out from the platform on the first" and "finance spends under an hour on billing that
@@ -55,12 +56,24 @@ against what it has today, and what it is worth.>
 Write every part as a person would say it: "operations will be able to change routing in
 minutes", not "operations changes routing in minutes".
 
+## Ask before writing the value
+
+A placeholder such as "[value?]" hands the gap back to the reader and goes into the tracker as it
+is. When what you were given and what you can read (the plan, the company's goals, its current
+systems) do not say, for a milestone, what the business has or does today, what the gain is worth,
+or which company goal it serves, ask before drafting, and stop. Ask the fewest questions that would
+let you write every Value, grouped by milestone, each one answerable in a line: "Today, how long do
+the account managers spend answering partners who ask for their numbers?", "Is there a company goal
+this year that partner reporting serves?". Never assume an answer or put a guess in the question for
+the person to confirm: the point is to learn what is actually true. Draft once they answer. When
+they tell you to go ahead without, write each Value from what is known, and say in a note, not in
+the epic, what is still missing.
+
 ## Detail follows what the team knows
 
 Write the milestone being worked on in full. Every later milestone gets its title, Objective and
-Value,
-because the roadmap's order and the investment in it rest on them; a rough Value with its gaps
-marked beats none. Add Done when once a milestone becomes the one being worked on: a guessed list
+Value, because the roadmap's order and the investment in it rest on them; a short Value built on
+what the person told you beats none. Add Done when once a milestone becomes the one being worked on: a guessed list
 for work not yet started is read as a commitment, and nobody remembers to correct it. When work on
 a milestone turns up an unknown, change the epic then.
 
@@ -90,7 +103,7 @@ Check each epic against the shape, then the set against the scoping rules. The u
 | The title is a sentence or a technical name | The focus in two or three words, numbered |
 | The body lists steps, stories or a design | Keep the Objective, Value and Done when; the work belongs in the children |
 | The Objective says what gets built but not why | Restate it as what will be true, and put the why in Value |
-| The value is missing, or only a "so" clause | Write Value as the sell: what the company will get, why it matters against today, and what it is worth, marking each gap |
+| The value is missing, a bracketed gap, or only a "so" clause | Write Value as the sell: what the company will get, why it matters against today, and what it is worth, asking for what you do not know |
 | Value says "the business benefits" | Name each team that gains and what it will be able to do |
 | Done when lines are tasks ("the export is built") or "all stories closed" | Restate each as the check that the value arrived, or move it to a story |
 | A distant milestone carries a detailed plan | Cut it to the title, Objective and Value until it is the one being worked on |

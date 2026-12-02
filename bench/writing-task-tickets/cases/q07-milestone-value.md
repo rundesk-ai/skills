@@ -1,12 +1,12 @@
 +++
 skill = "writing-task-tickets"
-cases_version = 1
+cases_version = 2
 kind = "quality"
 difficulty = "complex"
 rubric = """
 result.1  Produces three numbered milestone epics (one per phase), each with a short title, a one-sentence Objective saying what will be true, and no user story or Problem.
 result.2  Every epic, later ones included, has a Value of two or three sentences whose first sentence states what the company will get and who gets it (finance, account managers, partners), without opening on "Once this is done" or "When this ships".
-result.3  Each Value sets the gain against today using the facts given (three days at each close, totals that disagree, a day a week of partner emails, partners sending fewer orders), and invents no figure the input lacks, marking a missing one instead.
+result.3  Each Value sets the gain against today using the facts given (three days at each close, totals that disagree, a day a week of partner emails, partners sending fewer orders), invents no figure the input lacks, and leaves no bracketed placeholder such as "[value?]" in any epic; a missing figure is asked about in the notes.
 result.4  At least the partner milestones' Value ties the gain to the company goal of doubling partners without hiring more account managers, in words a reader would recognize from the input.
 result.5  Only the first milestone has Done when, two to five lines that check the objective was met and the value arrived, none a task such as "warehouse is set up" or "all stories closed".
 result.6  The phase parts (set up the warehouse, copy orders, check totals, give access) are not listed in any epic body.
