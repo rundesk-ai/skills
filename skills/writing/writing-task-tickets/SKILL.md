@@ -5,29 +5,40 @@ description: Use when writing, rewriting, trimming or scoping a task ticket, use
 
 # Writing task tickets
 
-A task says who it is for, what they are trying to do, what gets in their way today, and how
-everyone will know it is fixed — readable in about a minute by anyone on the team. It is written
-from the user's side, not the system's: engineering plans the build from it, so it carries outcomes,
-never a plan. A ticket written as components and guarantees is one the product side cannot check
-and the builder did not need.
+A ticket says who it is for or what it makes true, what goes wrong without it, and how everyone will
+know it is done, readable in about a minute by anyone on the team. It carries outcomes, never a
+plan: engineering plans the build from it. A ticket written as components and guarantees is one the
+product side cannot check and the builder did not need.
 
-The **user** is whoever the work is for: a customer, a shopper, a staff member using an internal
-tool, a partner, or the person who must make a decision the task produces. Name them as a role.
+A ticket is one of two kinds, and each has its own shape. A **story** changes what a person can do
+or see, and is written from their side. A **task** is work that makes something true without
+changing anyone's experience once it goes right, and is written as that result. Decide which before
+writing a word.
 
-## The shape
+## Story or task
+
+Ask whether you can name a person whose experience changes, and write the "so that" as their own
+reason, not the team's. If you can, it is a story. If the only honest story is "As a developer, I
+want X built, so that X exists", it is a task: setup, access, a decision or approval, a migration, a
+dependency upgrade, a key rotation, a benchmark, a spike, a bridge between systems, a sign-off.
+Never force a story onto task work, and never write a story as a task to skip naming the user. The
+kind sets the tracker's issue type: Story or Task. Under one epic, expect a mix: a foundation
+milestone is mostly tasks, and a milestone that puts a screen or an ability in someone's hands has
+stories. Say the split in one line of the notes ("2 stories, 7 tasks") so the person can correct it.
+
+## A story
 
 ```markdown
 **Title:** <what the user can do or get once this ships>
 
 **User story**
 As a <user>, I want <what they are trying to do>, so that <why it matters to them>.
-<Or, when nobody's experience changes, **Goal** with one sentence saying what is true after.>
 
 **Problem**
 <What the user runs into today, and what it costs them and the business. Two sentences at most.>
 
 **Done when**
-- <One outcome per line that the user, or someone checking for them, would see>
+- <One outcome per line that the user, or someone checking for them, would notice>
 
 **Not included:** <What a reader might assume is part of this but is not. Omit when nothing needs saying.>
 
@@ -37,24 +48,57 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
 
 - **Title** names what changes for the user: "Shoppers keep their answers when they go back", not
   "Persist form state in session storage".
-- **User story** is one sentence in the user's words. The "so that" is their reason, not the
-  team's; when only the business benefits, the user is the person who decides or acts on it.
-- **Goal** replaces the story when the work changes nothing anyone sees once it goes right — a
-  dependency upgrade, a key rotation, a migration, a spike: one sentence saying what is true after.
-  A story there reads "As a developer, I want the driver upgraded, so that it is up to date", which
-  restates the title. The Title and Problem still speak for whoever is hurt if it is not done.
-  Read [Story or task](#story-or-task) before choosing the tracker's issue type.
-- **Problem** is two sentences: what happens to the user today, then what it costs — to them, and
-  in money, risk, time or customers. A problem with no cost reads as optional. Use a real number
-  when one is known and state the cost in words when none is; never invent one. When nothing you
-  were given says what it costs, ask (step 2). Name a group rather than listing its members.
+- **User story** is one sentence in the user's words. The **user** is whoever the work is for: a
+  customer, a shopper, a staff member using an internal tool, a partner, named as a role. The "so
+  that" is their reason, not the team's.
+- **Problem** is two sentences: what happens to the user today, then what it costs, to them and in
+  money, risk, time or customers. A problem with no cost reads as optional. Use a real number when
+  one is known and state the cost in words when none is; never invent one. When nothing you were
+  given says what it costs, ask (step 2). Name a group rather than listing its members.
 - **Done when** is the requirements, each something the user would notice. Read
-  [Requirements](references/requirements.md) before writing the list; it holds the rules that make
-  each line an outcome that passes or fails.
-- **Not included** records limits the person set or the context makes plain — never a choice
-  nobody made, which decides the build.
+  [Requirements](references/requirements.md) before writing the list.
+- **Not included** records limits the person set or the context makes plain, never a choice nobody
+  made, which decides the build.
 - **Technical notes** are addressed to engineering and kept apart, so the rest stays readable
   outside it. Read [Technical notes](#technical-notes) before adding one.
+- A story never carries an Approach: how a user-facing change is built is engineering's call.
+
+## A task
+
+```markdown
+**Title:** <what will be true once it is done>
+
+**Goal:** <One sentence: what is true after.>
+
+**Why**
+<Who is held up or at risk if this isn't done, and what that costs. Two sentences at most.>
+
+**Done when**
+- <One result per line that someone can check>
+
+**Approach** (only when the person asked how, or the task proves a milestone)
+- <Up to four plain lines on how the work will be done, at a level a non-engineer can follow.>
+
+**What this proves for <milestone>:** <One sentence, when the task sits under a milestone epic.>
+
+**Not included** and **Technical notes** as in a story, when needed.
+```
+
+- **Title** names the result, not the activity: "Last year's orders are in the warehouse", not
+  "Load historical orders".
+- **Goal** is one sentence saying what is true after: "All of last year's orders from the order
+  system are loaded into the warehouse."
+- **Why** speaks for whoever is hurt if it is not done: "Finance can't trust the warehouse for any
+  month before the nightly copy started, so they'd keep building those numbers by hand." Same
+  rules as a story's Problem: two sentences, the cost real or asked for.
+- **Done when** lines are results someone can check, which a user may never see: "The count of last
+  year's orders in the warehouse matches the order system", "The budget approval is linked here".
+  Plain words still hold: "long-term storage", not the system's internal name.
+- **Approach** appears only when the person asked how the work will be done or the task exists to
+  prove a milestone's value; the detailed steps stay in the plan the task links to. **What this
+  proves** ties the task to its epic's Value in one sentence.
+- A ticket under an epic does not repeat the epic's "[M1]" prefix in its title: the parent link
+  already places it.
 
 ## Technical notes
 
@@ -105,33 +149,6 @@ the note says why. With no real reason, there is no section.
 5. **Write, then cut** every sentence the reader would not miss.
 6. **Add the notes** and hand over.
 
-## Story or task
-
-The opening decides the tracker's issue type. A ticket that opens with a User story (a named role,
-what they are trying to do, their own reason) is a **Story**. A ticket that opens with a Goal is a
-**Task**: setup, access, a decision or approval, a migration, a benchmark, a spike, a bridge between
-systems, a sign-off. Before choosing, ask whether you can name a person whose experience changes
-and write the "so that" as their reason, not the team's. When the only honest story is "As a
-developer, I want X built, so that X exists", it is a Task; never force a story onto task work to
-file it as a Story. Under one epic, expect a mix: a foundation milestone is mostly Tasks, and a
-milestone that puts a screen or an ability in someone's hands has Stories. Say the split in one
-line of the notes ("2 Stories, 7 Tasks") so the person can correct it.
-
-**When the person asks how the milestone will be done.** A ticket carries outcomes, never a plan,
-unless the person asks for the how, or the ticket exists to prove a milestone's value. Then a Task
-under a milestone epic may add, after Done when:
-
-```markdown
-**Approach**
-- <Up to four plain lines on how the work will be done, at a level a non-engineer can follow.>
-
-**What this proves for <milestone>:** <One sentence tying this ticket to the epic's Value.>
-```
-
-The detailed steps stay in the plan the ticket links to. A Story for a user-facing change carries
-no Approach. A ticket under an epic does not repeat the epic's "[M1]" prefix in its title: the
-parent link already places it, and the title names what this ticket changes.
-
 ## Notes after the task
 
 Separate from the ticket's **Technical notes**: these are to the person who asked, and never go in
@@ -165,10 +182,11 @@ the notes that matter.
 
 - One user and one outcome? If not, propose the split.
 - Could someone outside engineering read everything above the technical notes?
-- User story names a role and their own reason, or a Goal when nobody's experience changes?
-  Problem in two sentences, the second its cost?
-- Every **Done when** line new work — an outcome the user would miss, traced to the request or to
-  context that requires it, and one two people would agree passed?
+- Story or task, decided by whether a named person's experience changes, and written in that
+  kind's shape? A story's Problem or a task's Why in two sentences, the second its cost?
+- Every **Done when** line new work — for a story an outcome the user would miss, for a task a
+  result someone can check — traced to the request or to context that requires it, and one two
+  people would agree passed?
 - Every technical note carries a reason, and none is a solution or a step?
 - Notes four bullets or fewer, one sentence each, and nothing after them?
 - Any bracketed placeholder, or a figure nobody gave you, including one worked out from a given
