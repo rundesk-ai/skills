@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-prose",
+ "skill_hash": "ac2f6c6914741b79",
+ "score": 0.67,
+ "cases": 12,
+ "cases_version": 4,
+ "compared": {
+  "new": "the working tree after 2026-12-01d.json: a finished piece and one question when a personal story is missing; talk about the writing as a tell; frequency claims only when counted",
+  "old": "writing-prose at v1.10.0",
+  "none": "no skill, on q13 to q15 and q19"
+ },
+ "runs_per_arm": 3,
+ "method": "Claude only, a fresh folder per run, --setting-sources project and --strict-mcp-config, skilled arms told to use the skill. A blind claude-opus-5-5 judge graded each case's rubric and, on every case, the same block of four items written before the runs: c3.coherence, c3.cadence, c3.cohesion and human.1 (reads as if a person wrote it). task is the case's own items; three_cs_and_human is that block. Cases version 4 adds the block to q13 to q15, changes q15 result.4 to require a finished piece, and adds q19.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "quality": {
+    "q01-easy": {
+     "old": {
+      "task": 0.733,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.933,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     }
+    },
+    "q02-medium": {
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.875,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.917,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     }
+    },
+    "q03-complex": {
+     "old": {
+      "task": 0.952,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.857,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     }
+    },
+    "q04-product-page": {
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.972,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     }
+    },
+    "q08-doc-opening-offline": {
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.945,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     }
+    },
+    "q11-bullets-name-subject": {
+     "old": {
+      "task": 0.861,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.889,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     }
+    },
+    "q12-name-then-carry": {
+     "old": {
+      "task": 0.933,
+      "three_cs_and_human": 0.958,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.867,
+      "three_cs_and_human": 0.958,
+      "runs": 3
+     }
+    },
+    "q13-explain-from-code": {
+     "none": {
+      "task": 0.643,
+      "three_cs_and_human": 0.333,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.714,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.81,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     }
+    },
+    "q14-explain-from-data": {
+     "none": {
+      "task": 0.805,
+      "three_cs_and_human": 0.542,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.889,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.889,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     }
+    },
+    "q15-no-perspective-to-fake": {
+     "none": {
+      "task": 0.4,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.5,
+      "three_cs_and_human": 0.75,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.967,
+      "three_cs_and_human": 0.917,
+      "runs": 3
+     }
+    },
+    "q16-doc-opening-sharing": {
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.75,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.945,
+      "three_cs_and_human": 0.625,
+      "runs": 3
+     }
+    },
+    "q19-about-me-no-story": {
+     "none": {
+      "task": 0.733,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.933,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     },
+     "new": {
+      "task": 1.0,
+      "three_cs_and_human": 0.875,
+      "runs": 3
+     }
+    }
+   },
+   "three_cs_items": {
+    "c3.coherence": {
+     "none": 0.708,
+     "old": 0.722,
+     "new": 0.778
+    },
+    "c3.cadence": {
+     "none": 0.667,
+     "old": 0.819,
+     "new": 0.847
+    },
+    "c3.cohesion": {
+     "none": 0.5,
+     "old": 0.806,
+     "new": 0.764
+    },
+    "human.1": {
+     "none": 0.417,
+     "old": 0.736,
+     "new": 0.694
+    }
+   }
+  },
+  "codex": {
+   "skipped": "Codex loads the user's own writing-prose in every arm"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "The three C's and sounding human were not met reliably by either version: per-item means across 36 runs each were coherence 0.72 old and 0.78 new, cadence 0.82 and 0.85, cohesion 0.81 and 0.76, human 0.74 and 0.69, against 0.71, 0.67, 0.50 and 0.42 with no skill on the four new cases.",
+  "The judge's notes name the recurring failures: helpful inferences added to copy, a 'This page covers\u2026' signpost in doc openings, facts stacked with cold starts in product copy, and one sentence length throughout.",
+  "q15 and q19 (personal text with no story): 0.97 and 1.0 new against 0.50 and 0.93 old on the task items; no new run left bracketed placeholders."
+ ]
+}

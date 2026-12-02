@@ -32,6 +32,8 @@ to.
   instead of reading it themselves. State what you saw plainly, mark what you inferred as inference
   ("probably the captcha: the drop starts the morning it shipped"), and say what you did not check.
   Even confidence on every sentence is as false as a hedge on every sentence.
+  How often something happens ("the most common cause", "usually a typo") is a count: claim it only
+  when you counted, or the person told you.
 - **Tie the new thing to one the reader knows,** with one comparison that holds, and say where it
   stops holding. Three decorative analogies explain nothing.
 

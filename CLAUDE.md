@@ -18,7 +18,7 @@ keeps it after a later fix.
    |---|---|
    | Creating, editing, splitting, reviewing or benchmarking a skill | `writing-skills` |
    | `AGENTS.md` and its `CLAUDE.md` copy | `writing-agent-instructions` |
-   | `README.md` or a pull-request body | `writing-prose` |
+   | Any text a person reads: `README.md`, a pull-request body, a docs page, a skill's prose, a comment | `writing-prose`, with the skill for the form |
    | Release notes | `writing-release-notes` + `writing-prose` |
    | A page in `docs/` | `writing-docs` |
    | A pull request, tag or release | `managing-github` |

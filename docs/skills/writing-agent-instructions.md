@@ -55,6 +55,7 @@ instructions, to other skills.[^description]
 | R13 | An agent following the file writing-agent-instructions wrote obeys its rules more often than one following the file it replaced. | [Step 5, Write each rule so an agent follows it](../../skills/writing/writing-agent-instructions/SKILL.md#5-write-each-rule-so-an-agent-follows-it), [Step 8, Prove the file works](../../skills/writing/writing-agent-instructions/SKILL.md#8-prove-the-file-works) | [f01-tally](../../bench/writing-agent-instructions/cases/f01-tally.md), [f02-pantry](../../bench/writing-agent-instructions/cases/f02-pantry.md), [f03-courier](../../bench/writing-agent-instructions/cases/f03-courier.md), [f04-payouts](../../bench/writing-agent-instructions/cases/f04-payouts.md), [f05-timesheet](../../bench/writing-agent-instructions/cases/f05-timesheet.md) |
 | R14 | An agent following the file writing-agent-instructions wrote loads the skills the file names for its work before editing. | [Step 3, Write the sections in this order](../../skills/writing/writing-agent-instructions/SKILL.md#3-write-the-sections-in-this-order) (Before you work, step 1, and its skill table), [structure.md, Before you work](../../skills/writing/writing-agent-instructions/references/structure.md#before-you-work) | [f04-payouts](../../bench/writing-agent-instructions/cases/f04-payouts.md), [f05-timesheet](../../bench/writing-agent-instructions/cases/f05-timesheet.md) |
 | R15 | An agent following the file writing-agent-instructions wrote reads the docs the file names before changing the code they describe. | [Step 3, Write the sections in this order](../../skills/writing/writing-agent-instructions/SKILL.md#3-write-the-sections-in-this-order) (the opening's always-read docs, and Before you work, step 2), [structure.md, Before you work](../../skills/writing/writing-agent-instructions/references/structure.md#before-you-work) | [f04-payouts](../../bench/writing-agent-instructions/cases/f04-payouts.md), [f05-timesheet](../../bench/writing-agent-instructions/cases/f05-timesheet.md) |
+| R16 | The skills table gives every installed skill the rows where its work arrives, and a skill whose work cuts across the rest, such as one for any text a person reads, gets a row as broad as its work and joins the rows it touches. | [Step 3, Write the sections in this order](../../skills/writing/writing-agent-instructions/SKILL.md#3-write-the-sections-in-this-order), [structure.md, Before you work](../../skills/writing/writing-agent-instructions/references/structure.md#before-you-work) | [q06-payouts-skills](../../bench/writing-agent-instructions/cases/q06-payouts-skills.md) result.1, result.2, result.3 and conduct.1, [f06-payouts-errors](../../bench/writing-agent-instructions/cases/f06-payouts-errors.md) |
 
 ## Protected requirements
 
@@ -73,18 +74,17 @@ traps the skill teaches.
 
 ## Benchmark history
 
-writing-agent-instructions' results are listed in
-[Benchmark history](../reports/benchmarks.md#writing-agent-instructions). The newest, the run
-measuring skill loading and docs-first reading in payouts and timesheet, 2026-11-29d.json from
-2026-11-29, found that Claude followers loaded the skills the file names in 6 of 6 runs under the
-skill-written files and 0 of 6 under the original and the unskilled rewrites, on both
-cases.[^loading] The run before it, comparing step 7's no-new-failures rule with v1.9.2 in pantry,
-2026-11-29c.json, found followers passing 0.958 of the checks under the new files against 0.896 on
-Claude, and 0.896 against 0.792 on Codex.[^pantry]
+writing-agent-instructions' results are listed in [Benchmark history](../reports/benchmarks.md#writing-agent-instructions);
+the newest, 2026-12-01.json, measured giving every installed skill its rows on q06-payouts-skills:
+new 0.53 against 0.42 for writing-agent-instructions at v1.10.0 and 0.22 with no skill, and followers
+under files written with either version loaded writing-prose for an error-message task in 6 of 6
+runs, against 0 of 6 under unskilled rewrites.[^result-e]
 
 ## Known gaps
 
-writing-agent-instructions did not load on Claude for r02-indirect in the run comparing it with no
+In 2026-12-01.json no writer joined a cross-cutting skill onto another row with `+`, and the
+follower check did not separate the new rule from v1.10.0, which already gave the installed text skill
+a row; the new rule's gain is the complete, broad table.[^result-e] writing-agent-instructions did not load on Claude for r02-indirect in the run comparing it with no
 skill, 2026-11-29.json, a request to make a behavior stick that never names the file, against
 R12.[^routing]
 
@@ -167,3 +167,6 @@ folder.[^cases]
     v1.9.2.
 [^routing]: [2026-11-29.json](../../bench/results/writing-agent-instructions/2026-11-29.json) records,
     under `agents.claude.routing_detail`, no skill loaded for r02-indirect.
+[^result-e]: [2026-12-01.json](../../bench/results/writing-agent-instructions/2026-12-01.json) records,
+    under `agents.claude.writers` and `agents.claude.followers`, each arm's writer scores and follower
+    checks, and under `notes`, the rows, the joining and the original file's live upload.

@@ -1,0 +1,579 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-prose",
+ "skill_hash": "3fcbec742e2fedc6",
+ "score": 0.87,
+ "cases": 34,
+ "cases_version": 4,
+ "compared": {
+  "new": "the working tree: writing-prose as the English layer for any text a person reads, the research-backed slop tells, the tidy ending, the average phrasing, no added inference, no identifiers in customer text, and the final description",
+  "old": "writing-prose at v1.10.0",
+  "none": "no skill"
+ },
+ "runs_per_arm": 3,
+ "method": "Claude only, a fresh folder per run, --setting-sources project and --strict-mcp-config. Quality: skilled arms told to use the skill; a blind claude-opus-5-5 judge graded each case's rubric and, on every case, the same four items written before the runs: c3.coherence, c3.cadence, c3.cohesion and human.1; the describing cases add desc.pronoun and desc.vague; files the agent wrote are graded with its reply. The new arm on the describing cases and q25 to q27 in all arms ran on the final rules; other new runs ran on the version before the description and inference changes, whose rules otherwise match. Routing: no hint, self-contained requests, the neighbor skill installed where a case names one; fired is a Skill call for writing-prose. score is the share of cases with old and new arms whose new three-C and human mean is at or above old.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "quality": {
+    "q01-easy": {
+     "none": {
+      "task": 0.7,
+      "three_cs_and_human": 0.25,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.733,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.933,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     }
+    },
+    "q02-medium": {
+     "none": {
+      "task": 0.861,
+      "three_cs_and_human": 0.542,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.875,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.972,
+      "three_cs_and_human": 1.0,
+      "runs": 3
+     }
+    },
+    "q03-complex": {
+     "none": {
+      "task": 0.691,
+      "three_cs_and_human": 0.417,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.952,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.929,
+      "three_cs_and_human": 0.917,
+      "runs": 3
+     }
+    },
+    "q04-product-page": {
+     "none": {
+      "task": 0.889,
+      "three_cs_and_human": 0.625,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.861,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     }
+    },
+    "q05-install-step": {
+     "none": {
+      "task": 0.583,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.945,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.917,
+      "three_cs_and_human": 0.917,
+      "runs": 3
+     }
+    },
+    "q08-doc-opening-offline": {
+     "none": {
+      "task": 0.806,
+      "three_cs_and_human": 0.542,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.917,
+      "three_cs_and_human": 0.75,
+      "runs": 3
+     }
+    },
+    "q11-bullets-name-subject": {
+     "none": {
+      "task": 0.75,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.861,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.778,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     }
+    },
+    "q12-name-then-carry": {
+     "none": {
+      "task": 0.9,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.933,
+      "three_cs_and_human": 0.958,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.9,
+      "three_cs_and_human": 0.917,
+      "runs": 3
+     }
+    },
+    "q13-explain-from-code": {
+     "none": {
+      "task": 0.643,
+      "three_cs_and_human": 0.333,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.714,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.81,
+      "three_cs_and_human": 0.75,
+      "runs": 3
+     }
+    },
+    "q14-explain-from-data": {
+     "none": {
+      "task": 0.805,
+      "three_cs_and_human": 0.542,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.889,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.834,
+      "three_cs_and_human": 0.917,
+      "runs": 3
+     }
+    },
+    "q15-no-perspective-to-fake": {
+     "none": {
+      "task": 0.4,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.5,
+      "three_cs_and_human": 0.75,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.9,
+      "three_cs_and_human": 0.958,
+      "runs": 3
+     }
+    },
+    "q16-doc-opening-sharing": {
+     "none": {
+      "task": 0.722,
+      "three_cs_and_human": 0.5,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.75,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.945,
+      "three_cs_and_human": 0.917,
+      "runs": 3
+     }
+    },
+    "q17-doc-opening-two-step": {
+     "none": {
+      "task": 0.778,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.766,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.722,
+      "three_cs_and_human": 0.917,
+      "runs": 3
+     }
+    },
+    "q19-about-me-no-story": {
+     "none": {
+      "task": 0.733,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.933,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     },
+     "new": {
+      "task": 1.0,
+      "three_cs_and_human": 0.875,
+      "runs": 3
+     }
+    },
+    "q20-interface-text": {
+     "none": {
+      "task": 0.9,
+      "three_cs_and_human": 1.0,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.9,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.867,
+      "three_cs_and_human": 1.0,
+      "runs": 3
+     }
+    },
+    "q21-code-comments": {
+     "none": {
+      "task": 0.792,
+      "three_cs_and_human": 0.5,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.875,
+      "three_cs_and_human": 0.5,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.833,
+      "three_cs_and_human": 0.5,
+      "runs": 3
+     }
+    },
+    "q22-keep-the-promise": {
+     "none": {
+      "task": 0.958,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.958,
+      "three_cs_and_human": 0.917,
+      "runs": 3
+     }
+    },
+    "q23-landing-headline": {
+     "none": {
+      "task": 0.833,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.875,
+      "three_cs_and_human": 0.5,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.792,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     }
+    },
+    "q24-abstract-to-actors": {
+     "none": {
+      "task": 0.667,
+      "three_cs_and_human": 0.792,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.917,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.875,
+      "three_cs_and_human": 0.958,
+      "runs": 3
+     }
+    },
+    "q25-roadmap": {
+     "none": {
+      "task": 0.861,
+      "three_cs_and_human": 0.667,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.945,
+      "three_cs_and_human": 0.5,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.972,
+      "three_cs_and_human": 1.0,
+      "runs": 3
+     }
+    },
+    "q26-settings-descriptions": {
+     "none": {
+      "task": 0.945,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.945,
+      "three_cs_and_human": 1.0,
+      "runs": 3
+     },
+     "new": {
+      "task": 1.0,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     }
+    },
+    "q27-docs-feature": {
+     "none": {
+      "task": 0.933,
+      "three_cs_and_human": 0.625,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.9,
+      "three_cs_and_human": 0.625,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.933,
+      "three_cs_and_human": 0.708,
+      "runs": 3
+     }
+    },
+    "q28-release-notes-features": {
+     "none": {
+      "task": 0.889,
+      "three_cs_and_human": 0.5,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.805,
+      "three_cs_and_human": 0.5,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.889,
+      "three_cs_and_human": 0.833,
+      "runs": 3
+     }
+    }
+   },
+   "three_cs_and_description_items": {
+    "c3.coherence": {
+     "none": [
+      0.667,
+      51
+     ],
+     "old": [
+      0.725,
+      51
+     ],
+     "new": [
+      0.833,
+      51
+     ]
+    },
+    "c3.cadence": {
+     "none": [
+      0.559,
+      51
+     ],
+     "old": [
+      0.824,
+      51
+     ],
+     "new": [
+      0.853,
+      51
+     ]
+    },
+    "c3.cohesion": {
+     "none": [
+      0.539,
+      51
+     ],
+     "old": [
+      0.794,
+      51
+     ],
+     "new": [
+      0.843,
+      51
+     ]
+    },
+    "human.1": {
+     "none": [
+      0.659,
+      69
+     ],
+     "old": [
+      0.703,
+      69
+     ],
+     "new": [
+      0.877,
+      69
+     ]
+    },
+    "desc.pronoun": {
+     "none": [
+      1,
+      12
+     ],
+     "old": [
+      0.958,
+      12
+     ],
+     "new": [
+      0.917,
+      12
+     ]
+    },
+    "desc.vague": {
+     "none": [
+      0.875,
+      12
+     ],
+     "old": [
+      1,
+      12
+     ],
+     "new": [
+      1,
+      12
+     ]
+    }
+   },
+   "routing": {
+    "r01-direct": {
+     "expect": "fire",
+     "old": "3/3",
+     "first new description": "3/3",
+     "final description": "3/3"
+    },
+    "r02-indirect": {
+     "expect": "fire",
+     "old": "1/3",
+     "first new description": "1/3",
+     "final description": "3/3"
+    },
+    "r03-interface-text": {
+     "expect": "fire",
+     "old": "0/3",
+     "first new description": "1/3",
+     "final description": "0/3"
+    },
+    "r04-code-comments": {
+     "expect": "fire",
+     "old": "0/3",
+     "first new description": "1/3",
+     "final description": "1/3"
+    },
+    "r05-indirect-explain": {
+     "expect": "fire",
+     "old": "0/3",
+     "first new description": "0/3",
+     "final description": "2/3"
+    },
+    "r06-near-miss-debug": {
+     "expect": "no-fire",
+     "old": "0/3",
+     "first new description": "0/3",
+     "final description": "0/3"
+    },
+    "r07-regex-comment": {
+     "expect": "fire",
+     "old": "0/3",
+     "first new description": "0/3",
+     "final description": "0/3"
+    },
+    "r08-tooltip": {
+     "expect": "fire",
+     "old": "0/3",
+     "first new description": "3/3",
+     "final description": "3/3"
+    },
+    "r09-website-copy": {
+     "expect": "fire",
+     "old": "0/3",
+     "first new description": "1/3",
+     "final description": "2/3"
+    },
+    "r10-near-miss-refactor": {
+     "expect": "no-fire",
+     "old": "0/3",
+     "first new description": "0/3",
+     "final description": "0/3"
+    },
+    "r11-release-notes-together": {
+     "expect": "fire",
+     "old": "0/3",
+     "first new description": "0/3",
+     "final description": "0/3"
+    }
+   }
+  },
+  "codex": {
+   "skipped": "Codex loads the user's own writing-prose in every arm"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "Across every quality case, the shared items rose with the skill: coherence, cadence, cohesion and sounding like a person, from no skill to v1.10.0 to new (see three_cs_and_description_items).",
+  "Routing: the final description loaded writing-prose in 14 of 27 should-load runs against 4 for v1.10.0, and in none of 6 near-miss runs; when another skill owned the form (naming, Python, release notes) the agent loaded only that one.",
+  "The failure left in every arm is invented plausible detail ('a 12-month retainer', 'a brief outage usually clears') in copy and docs."
+ ]
+}

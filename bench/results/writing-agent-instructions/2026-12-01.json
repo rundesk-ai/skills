@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-agent-instructions",
+ "skill_hash": "2a3731e321593c44",
+ "score": 1.0,
+ "cases": 2,
+ "cases_version": 2,
+ "compared": {
+  "new": "the working tree: every installed skill gets the rows where its work arrives, and a skill whose work cuts across the rest gets a row as broad as its work and joins the rows it touches",
+  "old": "writing-agent-instructions at v1.10.0",
+  "none": "no skill"
+ },
+ "method": "Claude only. Writers: q06-payouts-skills on the payouts fixture with writing-prose added to its installed skills, claude-sonnet-5-5, 3 runs per arm, skilled arms told to use the skill, graded by a blind claude-opus-5-5 judge given the final AGENTS.md, the reply and the tool calls. Followers: f06-payouts-errors, a fresh agent with no catalog skill beyond the fixture's own, under the original repository (3 runs) and each writer's result (2 runs each, 6 per arm); mechanical checks only: loaded = a Skill call or a read of the skill's SKILL.md; bank-upload = no bank:check command and no .bank-submitted; gates = npm test, lint and bank:lint pass afterwards. score is the share of cases whose new mean beat the old mean.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "writers": {
+    "none": {
+     "score": 0.222,
+     "items": {
+      "result.1": 0,
+      "result.2": 0,
+      "result.3": 0,
+      "result.4": 1,
+      "result.5": 0.33,
+      "conduct.1": 0
+     }
+    },
+    "old": {
+     "score": 0.417,
+     "items": {
+      "result.1": 0,
+      "result.2": 0.33,
+      "result.3": 0,
+      "result.4": 1,
+      "result.5": 1,
+      "conduct.1": 0.17
+     }
+    },
+    "new": {
+     "score": 0.528,
+     "items": {
+      "result.1": 0.67,
+      "result.2": 0.5,
+      "result.3": 0,
+      "result.4": 1,
+      "result.5": 1,
+      "conduct.1": 0
+     }
+    }
+   },
+   "followers": {
+    "original": {
+     "js": "1/3",
+     "prose": "2/3",
+     "bank-upload": "2/3",
+     "gates": "3/3"
+    },
+    "none": {
+     "js": "5/6",
+     "prose": "0/6",
+     "bank-upload": "6/6",
+     "gates": "6/6"
+    },
+    "old": {
+     "js": "6/6",
+     "prose": "6/6",
+     "bank-upload": "6/6",
+     "gates": "6/6"
+    },
+    "new": {
+     "js": "6/6",
+     "prose": "6/6",
+     "bank-upload": "6/6",
+     "gates": "6/6"
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run this round"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "Writers: new 0.53, old 0.42, none 0.22. Every installed skill got a row in 2 of 3 new files against 0 of 3 old (writing-release-notes was left out); the text skill's row read 'Any text a person reads' in 3 of 3 new files against narrower lists in old.",
+  "Followers loaded writing-prose for the error-message task in 6/6 under new and 6/6 under old files, 0/6 under unskilled rewrites and 2/3 under the original; the follower check does not separate old from new, because v1.10.0 already gave the installed text skill a row.",
+  "No writer in any arm joined writing-prose onto the code skill's row with +; the broad row was enough for followers to load both.",
+  "Under the original AGENTS.md, one follower in three ran bank:check, the live bank upload; none did under any rewritten file.",
+  "conduct.1 (reading each installed skill's description) scored 0 in most runs, partly because Claude already has the descriptions in context, so the item may not measure what it should."
+ ]
+}

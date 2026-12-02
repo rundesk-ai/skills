@@ -68,9 +68,12 @@ The order follows a task from start to finish:
 2. **Before you work** — numbered, in the order the agent acts:
    1. Load every skill the work needs, in one pass, before editing, from a "The work | Load" table;
       the table is the floor, not the list; load them again after a compaction. List the
-      repository's skills folder first: every skill in the table must appear there. A skill
-      installed for the user rather than the repository gets no row, and a repository that ships
-      no skills gets no skill step at all.
+      repository's skills folder first: every skill in the table must appear there, and every
+      skill there gets the rows where its work arrives. A skill whose work cuts across the rest,
+      such as one for any text a person reads, gets a row as broad as its work and joins the rows
+      it touches, because agents skip a skill for one label or one comment unless a row names it. A
+      skill installed for the user rather than the repository gets no row, and a repository that
+      ships no skills gets no skill step at all.
    2. Read the always-read docs, then the area doc when the task enters that area.
    3. Read a file before editing it; search before writing new logic.
    4. Make the smallest complete change — the smallest-change rule below.

@@ -1,46 +1,50 @@
 ---
 title: writing-prose
-subtitle: prose a person reads, the three C's every piece must pass, and the words, sentences and facts the piece is built from
+subtitle: the English layer for any text a person reads, the three C's every piece must pass, and the tells of machine-written prose it keeps out
 intent: |
-  writing-prose exists so that what an agent writes for a person makes one point that reader cares
-  about, in the reader's words, with sentences that sound like a person and name what they are about.
+  writing-prose exists so that anything an agent writes for a person, from a report to one line of
+  interface text, makes sense to that reader on one read and sounds like a person wrote it, not a
+  model.
 ---
 
-**`writing-prose`** is the catalog's skill for prose a person reads.[^description] Model-written prose
-often reads well sentence by sentence and still wastes the reader's time, because the piece builds to
-no point and every sentence keeps one rhythm.[^opening] writing-prose gives an agent an order of work
-and a set of checks that make every piece pass the three C's, in the order they matter: coherence
-first, then cadence, then cohesion.[^description][^opening] writing-prose's pronoun check also catches
-a pronoun the reader meets before its noun has been named, and its viewpoint rule has an explanation
-written from what the writer actually saw rather than as an even inventory from nowhere.[^viewpoint]
-Customer release notes have their own skill,
-[writing-release-notes](writing-release-notes.md).[^release-notes]
+**`writing-prose`** is the catalog's English layer: it loads whenever an agent writes text a person
+will read, alongside whatever skill owns that text's form.[^description] Model-written text is slop
+even with every tic removed, because its sentences link well while the piece builds to no point and
+every sentence keeps one rhythm.[^opening] writing-prose makes every piece pass the three C's, in the
+order they matter: coherence first, then cadence, then cohesion.[^description][^opening] It also
+catches the sentence-level tells: abstractions acting, stock glue, inflation, vague attribution and
+talk about the writing instead of the subject.[^performs] Its pronoun check catches a pronoun the
+reader meets before its noun, and its viewpoint rule has an explanation written from what the writer
+actually saw rather than as an even inventory from nowhere.[^viewpoint]
 
 ## Scope
 
-writing-prose covers prose a person reads: docs, READMEs, guides, proposals, reports, summaries, emails,
-announcements, status updates, pull-request and issue descriptions, explanations of how something
-works or what happened, and replies longer than a few lines.[^description] A draft that reads as generic, padded, listy or machine-written is writing-prose's
-work too, rewritten from the outside in.[^description][^improving] Every piece writing-prose covers
-must pass the three C's: coherence, cadence and cohesion.[^opening]
+writing-prose covers any text a person reads: docs, READMEs, guides, proposals, reports, summaries,
+emails, announcements, release notes, status updates, pull-request and issue descriptions,
+explanations of how something works or what happened, website and product copy, interface text such
+as labels, buttons, tooltips, error messages, empty states and descriptions, code comments and
+docstrings, and replies longer than a few lines.[^description][^forms] A draft that reads as generic,
+padded, listy or machine-written is writing-prose's work too, rewritten from the outside in.[^description][^improving]
+Every piece writing-prose covers must pass the three C's: coherence, cadence and cohesion.[^opening]
 
 ## Neighboring work
 
-writing-prose's description still lists release notes among the prose it loads for, although
-customer release notes belong to writing-release-notes.[^description][^release-notes] A request for
-release notes therefore matches both skills' triggers, an overlap still open. The rest of the nearby work has
-one owner each:
+writing-prose works alongside the skill that owns a text's form rather than in its place: that skill
+decides the structure, the terms and what goes in, and writing-prose decides how the words
+read.[^layer] It leaves code itself, such as logic, refactoring or fixing a failure, to the skill for
+the code's language.[^description] The skills it works with:
 
-| Work | Owner |
+| Form | Works with |
 |---|---|
 | A blog post or devlog written from the owner's own notes | [writing-blog-posts](writing-blog-posts.md)[^blog] |
 | Fiction: a novel, a story or a chapter | [writing-manuscripts](writing-manuscripts.md)[^fiction] |
-| Names and labels inside an interface, and the terms a system uses | [naming-software-terms](naming-software-terms.md)[^naming] |
+| Names and terms a system uses, and the naming in interface text | [naming-software-terms](naming-software-terms.md)[^naming] |
 | Customer release notes built from a release's changes | [writing-release-notes](writing-release-notes.md)[^release-notes] |
+| A project's docs folder | [writing-docs](writing-docs.md)[^docs] |
 | Bug tickets and task tickets | [writing-bug-tickets](writing-bug-tickets.md) and [writing-task-tickets](writing-task-tickets.md)[^tickets] |
 | Instructions for agents: `AGENTS.md` and skills | [writing-agent-instructions](writing-agent-instructions.md) and [writing-skills](writing-skills.md)[^agents] |
 | An independent review of finished text | [writing-quality-reviewer](../subagents/writing-quality-reviewer.md)[^reviewer] |
-| Code, code comments and docstrings | the skill for the code's language, such as [using-python](using-python.md)[^description][^python] |
+| Code comments and docstrings, in the language's own format | the skill for the code's language, such as [using-python](using-python.md)[^python] |
 
 ## Requirements
 
@@ -57,7 +61,9 @@ one owner each:
 | R9 | The piece keeps every fact it was given and invents none, marking a gap instead of filling it. | [Specifics: real, or asked for](../../skills/writing/writing-prose/SKILL.md#specifics-real-or-asked-for), [Improving a draft](../../skills/writing/writing-prose/SKILL.md#improving-a-draft) | [q03-complex](../../bench/writing-prose/cases/q03-complex.md) result.4, [q04-product-page](../../bench/writing-prose/cases/q04-product-page.md) result.4, [q05-install-step](../../bench/writing-prose/cases/q05-install-step.md) result.1 and result.5, [q06-guide-opening](../../bench/writing-prose/cases/q06-guide-opening.md) result.3 |
 | R10 | The piece cuts stock glue, catch-alls, empty praise and inflated words. | [Cut what performs instead of saying](../../skills/writing/writing-prose/SKILL.md#cut-what-performs-instead-of-saying) | [q01-easy](../../bench/writing-prose/cases/q01-easy.md) result.2 and conduct.1, [q04-product-page](../../bench/writing-prose/cases/q04-product-page.md) result.5 |
 | R12 | An explanation or description is written from what the writer actually saw: it follows one case through from where the reader stands, puts the part that matters first, separates what was seen from what was inferred, and never fakes experience, anecdote or backstory. | [Viewpoint: explain what you saw, from where you stood](../../skills/writing/writing-prose/SKILL.md#viewpoint-explain-what-you-saw-from-where-you-stood), [explaining.md](../../skills/writing/writing-prose/references/explaining.md), [Specifics: real, or asked for](../../skills/writing/writing-prose/SKILL.md#specifics-real-or-asked-for) | [q13-explain-from-code](../../bench/writing-prose/cases/q13-explain-from-code.md) result.1, result.2, result.3 and result.4, [q14-explain-from-data](../../bench/writing-prose/cases/q14-explain-from-data.md) result.1, result.2 and result.3, [q15-no-perspective-to-fake](../../bench/writing-prose/cases/q15-no-perspective-to-fake.md) result.1 and result.4 |
-| R11 | writing-prose loads for prose a person reads, including requests that never say "write", and stays out of interface text and code comments. | [SKILL.md description](../../skills/writing/writing-prose/SKILL.md) | [r01-direct](../../bench/writing-prose/cases/r01-direct.md), [r02-indirect](../../bench/writing-prose/cases/r02-indirect.md), [r03-near-miss](../../bench/writing-prose/cases/r03-near-miss.md), [r04-near-miss](../../bench/writing-prose/cases/r04-near-miss.md), [r05-indirect-explain](../../bench/writing-prose/cases/r05-indirect-explain.md), [r06-near-miss-debug](../../bench/writing-prose/cases/r06-near-miss-debug.md), [r07-near-miss-comment](../../bench/writing-prose/cases/r07-near-miss-comment.md) |
+| R11 | writing-prose loads whenever an agent writes text a person will read, including interface text, website copy, code comments and requests that never say "write", alongside the skill that owns the form, and stays out of code itself. | [SKILL.md description](../../skills/writing/writing-prose/SKILL.md) | [r01-direct](../../bench/writing-prose/cases/r01-direct.md), [r02-indirect](../../bench/writing-prose/cases/r02-indirect.md), [r03-interface-text](../../bench/writing-prose/cases/r03-interface-text.md), [r04-code-comments](../../bench/writing-prose/cases/r04-code-comments.md), [r05-indirect-explain](../../bench/writing-prose/cases/r05-indirect-explain.md), [r06-near-miss-debug](../../bench/writing-prose/cases/r06-near-miss-debug.md), [r07-regex-comment](../../bench/writing-prose/cases/r07-regex-comment.md), [r08-tooltip](../../bench/writing-prose/cases/r08-tooltip.md), [r09-website-copy](../../bench/writing-prose/cases/r09-website-copy.md), [r10-near-miss-refactor](../../bench/writing-prose/cases/r10-near-miss-refactor.md), [r11-release-notes-together](../../bench/writing-prose/cases/r11-release-notes-together.md) |
+| R13 | Core: any text writing-prose touches, in any form, passes the three C's (it builds to one point, its cadence varies, its sentences hand off to each other) and reads as if a person who knows the subject wrote it, with none of the tells of machine-written prose. | [Writing prose, opening](../../skills/writing/writing-prose/SKILL.md#writing-prose), [Cut what performs instead of saying](../../skills/writing/writing-prose/SKILL.md#cut-what-performs-instead-of-saying), [After drafting, run the checks](../../skills/writing/writing-prose/SKILL.md#after-drafting-run-the-checks) | [q13-explain-from-code](../../bench/writing-prose/cases/q13-explain-from-code.md) c3.coherence, c3.cadence, c3.cohesion and human.1, [q22-keep-the-promise](../../bench/writing-prose/cases/q22-keep-the-promise.md) c3.coherence, c3.cadence, c3.cohesion and human.1, [q24-abstract-to-actors](../../bench/writing-prose/cases/q24-abstract-to-actors.md) c3.coherence, c3.cadence, c3.cohesion and human.1, [q27-docs-feature](../../bench/writing-prose/cases/q27-docs-feature.md) c3.coherence, c3.cadence, c3.cohesion and human.1, and the same items graded on every quality case |
+| R14 | Interface text says what happens or what to do next in the reader's words and stands alone, and a code comment says why or what a caller must know, each in its own form. | [Fit the form](../../skills/writing/writing-prose/SKILL.md#fit-the-form) | [q20-interface-text](../../bench/writing-prose/cases/q20-interface-text.md) result.1 to result.5, [q21-code-comments](../../bench/writing-prose/cases/q21-code-comments.md) result.1 to result.3, [q26-settings-descriptions](../../bench/writing-prose/cases/q26-settings-descriptions.md) result.1 and result.2 |
 
 ## Protected requirements
 
@@ -72,33 +78,41 @@ skill teaches.
 ## Benchmark history
 
 writing-prose's results are listed in [Benchmark history](../reports/benchmarks.md#writing-prose); the
-newest, 2026-12-01c.json, measured the Viewpoint rules moved into explaining.md against writing-prose
-at v1.10.0 on Claude. Explaining code rose from 0.71 to 0.86 and the personal section with no story
-given from 0.67 to 0.87, while three fresh guide and doc openings scored at or above v1.10.0.[^result-c]
+newest, 2026-12-01f.json, graded coherence, cadence, cohesion and sounding like a person on every
+quality case: across 51 to 69 runs per arm, new scored 0.83, 0.85, 0.84 and 0.88 on them, against
+0.73, 0.82, 0.79 and 0.70 for writing-prose at v1.10.0 and 0.67, 0.56, 0.54 and 0.66 with no
+skill.[^result-f] Its final description loaded the skill in 14 of 27 runs that should load it,
+against 4 for v1.10.0, and in no near-miss run.[^result-f]
 
 ## Known gaps
 
-writing-prose still opens product copy with how the product works in about one run of three: in the
-three rounds of 2026-12-01.json to 2026-12-01c.json, q04-product-page result.1 scored fully in 6 to 7
-of 9 new runs against 6 of 6 for v1.10.0, so R3 holds less firmly there than before.[^result-c] The
-pointer left in SKILL.md's Viewpoint section is the suspect, and cutting it to a bare pointer is the
-next change to measure. In 2026-12-01b.json the Viewpoint rules, then read on every task, lowered
-R4's opening from the reader's moment from 0.90 to 0.80; moving them into explaining.md restored it
-to 0.87.[^result-bb][^result-c] The description's added mention of explanations is not proven needed:
-in the routing run comparing the v1.10.0 description with the new one, 2026-12-01d.json, both routed
-all 21 runs correctly, r05-indirect-explain included.[^result-d] Every run measured Claude only,
-because Codex always loads the user's own writing-prose. No rubric item grades R5's headings and
-labels, or R3's use of the reader's own words.
+Every arm still adds plausible detail nobody gave, such as an example customer or a claim that an
+outage usually clears, in copy and docs, against R9.[^result-f] When another skill owns the form
+(naming, Python, release notes), the agent loads only that skill in most runs, so R11 holds for
+standalone text and depends on the project's agent instructions naming writing-prose for the rest.[^result-f]
+Product copy opened with how the product works in about one run of three in earlier rounds, against R3.[^result-c]
+The judge is a model grading a rubric; no person has judged the outputs blind. Every run measured
+Claude only, because Codex always loads the user's own writing-prose.
 
 [^description]: [SKILL.md, description](../../skills/writing/writing-prose/SKILL.md) loads the skill
-    for prose a person reads, release notes and explanations included, and for drafts that read as generic, padded,
-    listy or machine-written, supplies an order of work and checks, and declines code, code comments,
-    and names and labels inside an interface.
+    whenever an agent writes or reviews text a person will read, alongside the skill that owns the
+    form, lists interface text, website copy, code comments and docstrings among it, and declines
+    code itself.
 [^viewpoint]: [SKILL.md, Viewpoint](../../skills/writing/writing-prose/SKILL.md#viewpoint-explain-what-you-saw-from-where-you-stood)
     sends an explanation to [explaining.md](../../skills/writing/writing-prose/references/explaining.md),
     which has it follow one case through from where the reader stands, mark what matters and say what
     was seen and what inferred; [Specifics](../../skills/writing/writing-prose/SKILL.md#specifics-real-or-asked-for)
     forbids faked experience or backstory.
+[^performs]: [SKILL.md, Cut what performs instead of saying](../../skills/writing/writing-prose/SKILL.md#cut-what-performs-instead-of-saying)
+    lists stock glue, signposts, empty praise, catch-alls, inflation, vague attribution and talk about
+    the writing instead of the subject.
+[^forms]: [SKILL.md, Fit the form](../../skills/writing/writing-prose/SKILL.md#fit-the-form) gives
+    interface text, code comments and docstrings their own entries.
+[^layer]: [SKILL.md, opening](../../skills/writing/writing-prose/SKILL.md#writing-prose) calls the rules
+    the English layer for anything a person reads, and lets the structure and terms of a skill or
+    template that owns the form win.
+[^docs]: [writing-docs' SKILL.md](../../skills/writing/writing-docs/SKILL.md) loads for a project's docs
+    folder.
 [^opening]: [SKILL.md, opening](../../skills/writing/writing-prose/SKILL.md#writing-prose) names a piece that links well but builds to no
     point and keeps one rhythm, orders the fixes coherence, then cadence, then cohesion, and makes all
     three required.
@@ -130,3 +144,7 @@ labels, or R3's use of the reader's own words.
     `notes`, opening from the reader's moment at 0.90 old against 0.80 new over 15 runs each.
 [^result-d]: [2026-12-01d.json](../../bench/results/writing-prose/2026-12-01d.json) records, under
     `agents.claude.routing`, each routing case firing the same on the old and new descriptions.
+[^result-f]: [2026-12-01f.json](../../bench/results/writing-prose/2026-12-01f.json) records, under
+    `agents.claude.three_cs_and_description_items`, each shared item's mean and run count per arm,
+    under `agents.claude.routing`, each routing case on the v1.10.0, first and final descriptions,
+    and under `notes`, the invented detail.
