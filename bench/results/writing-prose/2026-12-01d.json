@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-prose",
+ "skill_hash": "9fd0a7b85c3af572",
+ "score": 1.0,
+ "cases": 7,
+ "cases_version": 3,
+ "compared": {
+  "new": "the description in the working tree, which adds 'an explanation of how something works or what happened' and 'from what the writer actually saw'",
+  "old": "the v1.10.0 description"
+ },
+ "runs_per_arm": 3,
+ "method": "Routing only, Claude only: every routing case, old and new, three runs each, in a fresh folder with only writing-prose deployed, --setting-sources project and --strict-mcp-config, no hint. Fired is read from the Skill tool call in the transcript. r06-near-miss-debug and r07-near-miss-comment are new near misses aimed at what the added explanation wording could take from debugging and code comments. score is the share of cases the new description routed correctly.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "routing": {
+    "r01-direct": {
+     "expect": "fire",
+     "old": "3/3",
+     "new": "3/3"
+    },
+    "r02-indirect": {
+     "expect": "fire",
+     "old": "3/3",
+     "new": "3/3"
+    },
+    "r03-near-miss": {
+     "expect": "no-fire",
+     "old": "0/3",
+     "new": "0/3"
+    },
+    "r04-near-miss": {
+     "expect": "no-fire",
+     "old": "0/3",
+     "new": "0/3"
+    },
+    "r05-indirect-explain": {
+     "expect": "fire",
+     "old": "3/3",
+     "new": "3/3"
+    },
+    "r06-near-miss-debug": {
+     "expect": "no-fire",
+     "old": "0/3",
+     "new": "0/3"
+    },
+    "r07-near-miss-comment": {
+     "expect": "no-fire",
+     "old": "0/3",
+     "new": "0/3"
+    }
+   },
+   "correct": "old 21/21, new 21/21"
+  },
+  "codex": {
+   "skipped": "Codex loads the user's own writing-prose in every arm"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "Both descriptions routed all 21 runs correctly: the three fire cases fired 3 of 3 and the four near misses 0 of 3, on old and new alike. The description change breaks no routing case and takes nothing from debugging or code comments."
+ ]
+}
