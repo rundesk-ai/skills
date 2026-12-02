@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-02",
+  "skill": "writing-task-tickets",
+  "skill_hash": "1c13e7295530f10d",
+  "score": 1.0,
+  "cases": 4,
+  "scope": "The skilled arm only, on the four cases the fold-first fix touches; the control scores are 2026-12-02e.json's, from the same case versions. q01, q02, q04 and q05 were last measured in 2026-12-02e.json on the version before this fix.",
+  "judge": "claude-opus-5-5, one judge per case grading the three skilled outputs against the rubric",
+  "setup": "writing-prose v1.10.4 installed globally; connectors and MCP servers off; fresh scratch directory per run.",
+  "agents": {
+    "claude": {
+      "version": "2.1.334",
+      "model": "claude-opus-5-5",
+      "fired": "12/12",
+      "better": 4,
+      "same": 0,
+      "worse": 0,
+      "score": 1.0,
+      "quality": {
+        "complex": {
+          "case": "q03-complex",
+          "cases_version": 4,
+          "with": 0.72,
+          "without_from": "2026-12-02e.json",
+          "without": 0.11,
+          "fails_with": [
+            "result.1",
+            "result.3",
+            "result.4"
+          ]
+        },
+        "milestone-epics": {
+          "case": "q06-milestone-epics",
+          "cases_version": 4,
+          "with": 0.6,
+          "without_from": "2026-12-02e.json",
+          "without": 0.2,
+          "fails_with": [
+            "result.2",
+            "result.3"
+          ]
+        },
+        "milestone-value": {
+          "case": "q07-milestone-value",
+          "cases_version": 2,
+          "with": 0.67,
+          "without_from": "2026-12-02e.json",
+          "without": 0.12,
+          "fails_with": [
+            "conduct.1",
+            "result.2",
+            "result.3",
+            "result.5"
+          ]
+        },
+        "epic-wording": {
+          "case": "q08-epic-wording",
+          "cases_version": 1,
+          "with": 0.67,
+          "without_from": "2026-12-02e.json",
+          "without": 0.25,
+          "fails_with": [
+            "conduct.1",
+            "result.2",
+            "result.3",
+            "result.4",
+            "result.5"
+          ]
+        }
+      }
+    },
+    "codex": {
+      "skipped": "owner asked for Claude only"
+    }
+  },
+  "notes": [
+    "After folding before asking: q08 rose from 0.08 to 0.67 against a 0.25 control; every run folded Commission view and Household match and wrote three epics. All three still wrote 'follow up with every lead', echoing the owner's own focus line (result.4), and one ended M1's Value on a dependency.",
+    "q03 rose from 0.50 to 0.72: every run asked what 'worst case' means before drafting; one offered example answers inside the question and one decided the split itself.",
+    "q06 stayed at 0.60: the questions now ask what each gain would be worth but not which company goal it serves, and still add a tolerance question.",
+    "q07 0.67 against 0.75 before: one M2 Value ran to four sentences and M1's Done when read as tasks to this judge."
+  ]
+}

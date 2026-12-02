@@ -13,14 +13,19 @@ sit under.
 1. **Test the set.** List every milestone first, inherited ones included: a phase in a plan is not
    automatically an epic. For each, ask whether it is a big, separate outcome the business would
    name on its own. A milestone whose work fits in one story is a story under its neighbor. When two
-   Objectives could swap their Values, they are one milestone. Fold the small ones before polishing
-   any wording; good wording on a milestone that should not exist is wasted.
+   Objectives could swap their Values, they are one milestone. Fold the small ones yourself, with one
+   line in the notes saying why, before asking anything or polishing any wording: a question about
+   a milestone that should not exist wastes the person's time, and so does good wording on one. A
+   folded piece whose purpose you cannot tell goes in the notes as a story to place, not as a
+   question that holds up the rest.
 2. **Get each focus in the person's own words.** For a roadmap, ask the person who owns it to say
    each milestone's focus in one line, the way they would say it out loud ("Foundation is to prove
    the system can work and scale"). Build the Objective from that line. A plan's pages are more
    precise and less true to how the people running the work think about it.
-3. **Ask for the value you cannot source** (see
-   [Ask before writing the value](#ask-before-writing-the-value)).
+3. **Ask only about what remains.** When a milestone left after folding has nothing in what you
+   were given to build its Value from, ask (see
+   [Ask before writing the value](#ask-before-writing-the-value)). When every remaining milestone
+   has a focus line or facts to work from, write the set now; partial facts are enough.
 
 ## The shape
 
@@ -93,7 +98,7 @@ against what it has today, and what it is worth.>
 
 A placeholder such as "[value?]" hands the gap back to the reader and goes into the tracker as it
 is. When what you were given and what you can read (the plan, the company's goals, its current
-systems) do not say, for a milestone, what the team has or does today, what the gain would be
+systems) do not say, for a milestone that remains after folding, what the team has or does today, what the gain would be
 worth, or which company goal it serves, ask before drafting, and stop. Give only the questions,
 grouped by milestone, with at most a one-line lead-in: the fewest that would let you write every
 Value, each answerable in a line, and none about anything else. Always ask what the gain would be
