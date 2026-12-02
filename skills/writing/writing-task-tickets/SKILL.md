@@ -113,8 +113,11 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
 ```
 
 - **Title** names the job the way someone on the team would say it, with its specific object:
-  "Restore the order system's database from a backup", "Load last year's orders into the
-  warehouse". A title that can only name a category ("The decisions and access M2 waits on are in
+  "Check that the order system's database backup works", "Load last year's orders into the
+  warehouse". When the bare action would read as a risky operation on a live system (restore,
+  delete, switch off, migrate, reset), the title names what the job is for instead: a test says it
+  is a test. "Restore the order system's database from a backup" reads as an order to overwrite
+  production, when the job is to prove a backup can be restored into a separate copy. A title that can only name a category ("The decisions and access M2 waits on are in
   hand", "Setup", "Sign-off") marks a bucket, not a task: split it into the actual jobs, each with
   its own title. So does a title that lists several jobs or decisions ("Choose the Postgres
   version, the storage provider and the new dependencies"). The other way round, a piece too small
