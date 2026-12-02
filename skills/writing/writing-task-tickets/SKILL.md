@@ -21,8 +21,10 @@ we ran", not "the count the owner ran". In a story, the user story sentence keep
 and the Problem says what the user runs into and what it costs us.
 
 **Each ticket is read alone.** Someone opens one ticket from the board, without the epic or its
-neighbors in front of them. A term the epic or another ticket introduced ("the bridge", "insights",
-"the baseline") is unknown inside this one: introduce it here in a few words, or leave it out.
+neighbors in front of them. A term only the plan or another ticket explains ("the bridge", "the
+baseline", "the lag limit") is unknown inside this one: introduce it here in a few words, or leave
+it out. The names everyone on the board already uses, such as the product the whole project builds,
+need no introduction; repeating a definition of those in every ticket is padding.
 
 **A ticket is one argument, not a form to fill.** The fields are links in one chain: the Problem
 says what is wrong today, the story or Goal says what will be true instead, and every Done when line
