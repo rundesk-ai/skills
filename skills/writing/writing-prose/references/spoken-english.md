@@ -105,15 +105,16 @@ the voice can't.
 
 Stiff, every line a spec:
 
-> **Objective:** Operations changes routing rules in admin app without release. Opted-out persons not
-> texted. Lead record owned by platform, single source of truth.
+> **Objective:** Operations changes routing rules in admin app without release. Opted-out persons
+> not texted. Lead record owned by platform, single source of truth.
 
 As a person says it:
 
-> **Objective:** Every new lead will live in one record we own, and operations will be able to change
-> who gets texted, and by whom, in minutes instead of waiting for a release. Nobody who has opted
-> out will get a text.
+> **Objective:** Every new lead will live in one record the company owns, and operations will be
+> able to change which provider follows up with each lead in minutes, instead of waiting for a
+> release. The system will check each lead's consent and the opt-out list before a text message is
+> sent.
 
 What changed: "will" for a milestone that hasn't happened yet, the small words back in, "single
-source of truth" said as what it means, and three fragments joined into two sentences that lean on
-each other.
+source of truth" said as what it means, and the opt-out line says what the system will check
+instead of promising that nobody will ever get a text.
