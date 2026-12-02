@@ -41,6 +41,49 @@ $active = User::active()->get();
 $articles = Article::whereHas('user', fn ($q) => $q->active())->get();
 ```
 
+## Find How a Relation Is Read Before Changing It
+
+A relation is where "which record" is defined, so a new rule narrowing it looks like it belongs
+there. But a rule inside a relation can only be a query constraint, and one that compares rows,
+such as "skip it when a newer related row exists", becomes a correlated subquery: a table alias,
+`whereColumn`, raw values and soft-delete checks written by hand. That cost pays off only when the
+relation is eager-loaded across many parents, where the rule must run inside the one query.
+
+Search for every reader first: property access (`->subscription`), method calls (`subscription()`),
+eager loads (`with`, `load`, `loadMissing`), `whereHas`/`withCount`, and API resources or
+serialization. When it is read lazily, in a few places, put the rule in a named scope and apply it
+where the record is resolved; the relation stays as it was.
+
+Incorrect: the relation is read in two services and never eager-loaded.
+```php
+public function subscription(): HasOne
+{
+    return $this->hasOne(Subscription::class)
+        ->whereNotExists(fn ($q) => $q->from('cancellations as c')
+            ->whereColumn('c.team_id', 'subscriptions.team_id')
+            ->whereColumn('c.id', '>', 'subscriptions.id'));
+}
+```
+
+Correct:
+```php
+#[Scope]
+protected function cancelled(Builder $query): void
+{
+    $query->where('status', SubscriptionStatus::Cancelled);
+}
+
+// Where the service resolves it
+$subscription = $team->subscription;
+if ($subscription && $team->subscriptions()->cancelled()->where('id', '>', $subscription->id)->exists()) {
+    $subscription = null;
+}
+```
+
+When the relation is eager-loaded for a list of parents, or a measured query count or plan shows the
+extra query matters, the subquery in the relation is the right tool; see
+[`advanced-queries.md`](advanced-queries.md).
+
 ## Apply Global Scopes Sparingly
 
 Global scopes silently modify every query on the model, making debugging difficult. Prefer local scopes and reserve global scopes for truly universal constraints like soft deletes or multi-tenancy.

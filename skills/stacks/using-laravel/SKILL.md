@@ -25,8 +25,9 @@ not overrides.
 
 1. Check the changed files, nearby code, project configuration, and relevant tests for established
    patterns. Deviate only for a correctness or security defect, and call the deviation out.
-2. Map every affected concern to the rule index below. Read each mapped rule file before editing.
-   Skip unrelated rule files.
+2. Map every affected concern to the rule index below, and open each mapped rule file before
+   editing. This page only names the files; the rules are in them, so loading this page is not
+   having read them. Skip unrelated rule files.
 3. Make the smallest coherent change. Keep the application's architecture and naming instead of
    introducing a second pattern for the same job.
 4. Verify version-sensitive Laravel APIs against the installed framework or the documentation for
@@ -95,6 +96,12 @@ kind of reader appears and the paired examples.
 
 ## Decision Rules
 
+- **Before putting a rule into a relation, find how the relation is read.** Search for its callers
+  and eager-load sites (`->subscription`, `subscription()`, `with('subscription')`, `load(…)`,
+  `whereHas(…)`, resources). Read lazily in a few places, the rule goes in a named scope applied
+  where the relation is read, and the relation keeps its meaning. A correlated subquery inside the
+  relation is for a relation eager-loaded across many parents, or a measured query count or plan.
+  Open [`references/eloquent.md`](references/eloquent.md) first.
 - Prefer framework features and existing application abstractions over new helpers or dependencies.
 - Avoid speculative abstractions. Extract code when it creates a clear domain boundary, removes
   meaningful duplication, or makes behavior independently testable.

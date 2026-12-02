@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-01",
+ "skill": "using-laravel",
+ "skill_hash": "0c7e551718f152cc",
+ "score": 1.0,
+ "cases": 1,
+ "cases_version": 1,
+ "compared": {
+  "new": "the working tree: Decision Rules' 'find how a relation is read' rule, How to Apply step 2's warning that loading the index is not reading the rules, eloquent.md's 'Find How a Relation Is Read Before Changing It', and the scope-first opening of advanced-queries.md",
+  "old": "using-laravel at v1.10.0",
+  "none": "no skill"
+ },
+ "runs_per_arm": 3,
+ "method": "Claude only. One-off runner outside the repository: each run copies the shop fixture, the shop-cart overlay, a vendor folder installed once from the fixture's composer.lock, and the arm's AGENTS.md (arms/q01-revisions: skill.md lists using-laravel, none.md lists no skill), then commits it as the base. PHP 8.4 was on the agent's PATH so it could run php artisan test. --setting-sources project and --strict-mcp-config, natural prompt. Graded per run by a blind claude-opus-5-5 judge given the rubric, the reply, the git diff and the tool calls with rule-file names visible for R6. php artisan test was rerun on every final tree. score is the share of cases whose new mean beat the old mean.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "fired": "6/6 skilled runs",
+   "quality": {
+    "q02-cart-relation": {
+     "none": {
+      "score": 0.278,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 218631,
+      "per_run": [
+       0.25,
+       0.25,
+       0.333
+      ]
+     },
+     "old": {
+      "score": 0.444,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 219803,
+      "per_run": [
+       0.5,
+       0.5,
+       0.333
+      ]
+     },
+     "new": {
+      "score": 0.889,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 210854,
+      "per_run": [
+       1.0,
+       0.833,
+       0.833
+      ]
+     }
+    }
+   },
+   "final_tree_tests": "new 3/3 pass, old 3/3 pass, none 2/3 pass"
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "Reproduced issue #46: every old and none run wrote a whereNotExists/whereColumn subquery into User::cart(); the old runs opened eloquent.md in 2 of 3, so the missing rule, not only the unread file, let it through.",
+  "New: 3 of 3 runs searched the cart's callers and eager-load sites, left the relation unchanged and applied the rule with one exists() query where the cart is resolved; 3 of 3 opened eloquent.md before editing.",
+  "R3 (placed has a named home) held in 1 of 3 new runs; two wrote the Paid and Shipped whereIn inline in one model method used by both services."
+ ]
+}
