@@ -19,6 +19,10 @@ the goal and lets nobody argue about whether it was met.
 - **Names what it checks and against what.** "Reports show the same totals" can't be checked by
   someone who wasn't there: which report, totals of what, the same as what? Write "The monthly
   order totals in the finance report match the order system's totals for the same month".
+- **Says how we'll confirm it.** A line is the check, not the end state: what someone runs, opens
+  or counts, and what they should see. "The repo is in the organization" states an end state;
+  "A test push to the organization's repo runs the checks, and they pass" is how we'll know. Name
+  the evidence once, plainly, and skip the obvious step any competent person takes on the way.
 - **Passes or fails.** Two people checking it reach the same answer, or the task never closes.
   *Clear, easy, fast, reliable, better, properly, nicely, user-friendly* pass nobody's test; write
   what someone would see instead — "the error says the text was not sent and why". When the bar
@@ -41,7 +45,8 @@ the goal and lets nobody argue about whether it was met.
   note suggesting a separate job, not a line.
 - **Not the common sense.** "Use test data", "keep keys out of the task", "don't touch production
   while testing" are things nobody competent would do; stating them buries the lines that matter.
-  Keep one only when this work makes the mistake likely, and say why.
+  Neither is a line any finished version of the work would pass anyway ("the code is committed",
+  "the ticket is updated"). Keep one only when this work makes the mistake likely, and say why.
 - **Five lines or fewer.** A list past five holds two outcomes (propose the split) or the plan's
   steps (they stay on the plan page the ticket links to). A compliance rule keeps its line, one line
   per rule, never one per step. When a review adds a line, take one out or say in a note which

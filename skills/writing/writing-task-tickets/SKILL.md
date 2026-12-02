@@ -157,7 +157,7 @@ wrong, or spend time rediscovering:
 - a technical fact the person supplied that locates the work: "The domain's DNS is managed in
   Cloudflare".
 
-One sentence each, the reason included, at most four. A note states a fact or a limit, never a
+One sentence each, the reason included and where the fact was confirmed, at most four. A note states a fact or a limit, never a
 solution, steps, estimates or guarantees the build derives — formats, retries, schemas, test
 suites. A technical constraint the user would also notice belongs in **Done when** in their words;
 the note says why. With no real reason, there is no section.
@@ -166,6 +166,21 @@ the note says why. With no real reason, there is no section.
 
 1. **Read what you were given:** the request, the conversation, an old task, the project's docs or
    code. Do not ask for what you can already see.
+   **Confirm how things work today before you write about it.** Every sentence about today ("we
+   don't have X", "today it takes three days", "the service runs on Y") is a claim someone will act
+   on. Check it where it lives: the code, the config, the data, the docs, a command you can run.
+   Then give the reader the context that makes it true, in a few words: where it runs, how it works
+   now, what you looked at. A claim you can't confirm is a question for the person, not a sentence
+   in the ticket. Leave out what everyone on the team already knows; confirm and explain only what
+   a teammate might get wrong.
+   **Everything you write about the system can be backed up.** Trace each claim to a source you
+   can point to: a file and line, a command and its output, the plan page, another ticket, or what
+   the person said. Trace the path too: what has to change to get from today to the state the
+   ticket asks for, so the ticket knows the way rather than guessing at it. This is the slow part,
+   and it is the work: don't stop at the first plausible answer when a check is one command away.
+   In the ticket, each Technical note names where its fact was confirmed ("the deploy job in
+   .github/workflows/deploy.yml runs only on main"); in the notes to the person, one line says what
+   you checked and where, so they can audit it.
 2. **Ask before drafting when a fact is missing.** A request naming only an area and a vague word —
    "better reporting" — states no problem, and research cannot supply one: code shows what exists,
    never what the person finds wrong with it. Ask one to three questions (who it is for, what goes
