@@ -70,8 +70,8 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
 
 **Goal:** <One sentence: what is true after.>
 
-**Why**
-<Who is held up or at risk if this isn't done, and what that costs. Two sentences at most.>
+**Problem**
+<What goes wrong while this isn't done, and what it costs. Two sentences at most.>
 
 **Done when**
 - <One result per line that someone can check>
@@ -88,9 +88,9 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
   "Load historical orders".
 - **Goal** is one sentence saying what is true after: "All of last year's orders from the order
   system are loaded into the warehouse."
-- **Why** speaks for whoever is hurt if it is not done: "Finance can't trust the warehouse for any
-  month before the nightly copy started, so they'd keep building those numbers by hand." Same
-  rules as a story's Problem: two sentences, the cost real or asked for.
+- **Problem** says what goes wrong while the task isn't done, for whoever it hurts: "Finance can't
+  trust the warehouse for any month before the nightly copy started, so they'd keep building those
+  numbers by hand." Same rules as a story's Problem: two sentences, the cost real or asked for.
 - **Done when** lines are results someone can check, which a user may never see: "The count of last
   year's orders in the warehouse matches the order system", "The budget approval is linked here".
   Plain words still hold: "long-term storage", not the system's internal name.
@@ -183,7 +183,7 @@ the notes that matter.
 - One user and one outcome? If not, propose the split.
 - Could someone outside engineering read everything above the technical notes?
 - Story or task, decided by whether a named person's experience changes, and written in that
-  kind's shape? A story's Problem or a task's Why in two sentences, the second its cost?
+  kind's shape? Problem in two sentences, the second its cost?
 - Every **Done when** line new work — for a story an outcome the user would miss, for a task a
   result someone can check — traced to the request or to context that requires it, and one two
   people would agree passed?
