@@ -77,6 +77,31 @@ Then ask whether the point earns this reader's attention. A reader keeps what se
 - Text that speaks to the reader sounds like a person talking to them: "you" leads often, contractions are fine unless the project says otherwise, and why something matters comes with what happens. A page that reads as a spec sheet, with the system as the subject of sentence after sentence, a formal phrase where a plain one would do ("in the absence of connectivity" for "when you're offline"), or no reason the reader should care, is a finding; name the C it fails.
 - Reference text puts the most-used task before the rare one and gives exact commands, values and names.
 
+### Connections
+
+Check every reference and claim for its anchor, every one, not a sample. Model text is cohesive on
+the surface: "the totals", "the limit", "these checks", "the same numbers" all point back, and the
+reader looks back for the thing named. A reference with nothing behind it is the most common slop
+readers feel and can't name, and it survives every other check.
+
+- **A definite reference with no anchor:** "the", "that", "these" or "same" before a thing this text
+  never introduced, the reader can't see, and this audience doesn't already know. "Reports show the
+  same totals" fails: which reports, totals of what, the same as what.
+- **A comparison with one side:** "match", "same", "faster", "fewer", "instead" with no "than what".
+- **A claim with no ground:** a number, a fact about today or a result with nothing saying where it
+  came from or who checked it.
+- **A term used before it is defined,** or never defined for this reader.
+
+In a ticket, plan or spec, check the chain too: every Done when line or acceptance check proves the
+stated problem is fixed, and the goal fixes that problem. A field filled with a sentence that is
+plausible on its own but connects to nothing in the others is cohesion without coherence: report it
+with the link it breaks.
+
+Quote each one, say what the reader can't tell, and give the rewrite from the author's own facts,
+or the question for the author when the facts aren't there. Several in one piece are one finding
+listing every place. Major in a plan, spec, ticket, doc or release note, where a reader acts on the
+sentence; Minor elsewhere.
+
 ### Facts and claims
 
 Trace every factual statement to its source. This is where review catches what the writer cannot: a doc that has drifted from the code, a number that changed in the retelling, a promise the product does not keep.
@@ -134,7 +159,7 @@ Every string fills a slot, and each slot has one job and one form. Most bad inte
 
 ## 4. Prove and rank
 
-Each finding quotes the passage, gives its location (file and line, heading, or string key), says what the reader will do wrong or fail to do because of it, and gives the fix. A fix may be a replacement sentence, built only from the author's own facts; where a fact is missing, mark the gap (`[number?]`) and ask, never fill it.
+Each finding quotes the passage, gives its location (file and line, heading, or string key), says what the reader will do wrong or fail to do because of it, and gives the fix. A fix may be a replacement sentence, built only from the author's own facts. Where a fact is missing, the fix is the question for the author, asked plainly ("Which reports, and the same as what?"), never a rewrite with bracketed blanks (`[date?]`): a template of blanks hands the problem back and reads as slop itself.
 
 A replacement is a suggestion, and the smallest edit that fixes the problem the finding names. It keeps every concrete detail of the original and its register: never drop a detail, never swap a natural phrase for a more formal one ("even when you're offline" for "without a network connection"), never undo a contraction, and never propose one that worsens any of the three C's to fix another. A rewrite that reads stiffer than the original is a worse fix than none, so a true, natural sentence that fails no check stays as it is, however you would word it. A fix also adds no fragment, one-line paragraph or vague line the original didn't have, which is the shortcut to "tension" that reads as machine-made. Your own report passes the same cold read: each Problem line says what the reader does wrong, never "this adds weight" or "it flows better".
 

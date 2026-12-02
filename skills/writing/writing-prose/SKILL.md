@@ -116,7 +116,39 @@ you what they are missing, because to you it all reads as obvious.
 - **Write for the least-informed reader you are writing for.** Define a term the first time it
   appears, or replace it with the plain words it stands for.
 
+## Connections: every word points at something the reader has
+
+Cohesion is callbacks between nearby words, and model text is full of them: "the totals", "the
+limit", "these checks", "the same numbers". Each one tells the reader to look back for the thing it
+names. When nothing is there, the sentence sounds connected and says nothing: "Reports show the same
+totals" leaves the reader asking which reports, totals of what, and the same as what. This is the
+slop a reader feels without being able to say why, and it survives every other check.
+
+- **Every "the", "that", "these" and "same" resolves.** The thing it names was introduced earlier in
+  this text, or the reader can see it, or everyone in this audience already knows it. If not,
+  introduce it where it first appears, by what it is and where it comes from: "the monthly order
+  totals in the finance report match the order system's totals for the same month".
+- **Every comparison names both sides.** "Same", "match", "faster", "fewer", "more", "instead"
+  say compared with what.
+- **Every claim connects to its ground,** the way a citation does: where the number came from, what
+  was checked, who said it, stated where the claim is made. "Finance spends three days at each
+  close" needs the reader to know that's what finance reported, or the text to say so.
+- **Every term is defined the first time,** in the reader's words, or replaced by them.
+
+Ask of every noun phrase and every claim: which one, from where, compared with what? If the text
+above it doesn't answer, rewrite the sentence; never leave it for the reader to work out. When you
+can't answer it yourself, because the notes say "the bridge" and never what it is, you don't know
+the thing yet. Ask before drafting, or leave it out; never name it bare for a reader who knows
+even less, and never paper over it with a bracket.
+
 ## Viewpoint: explain what you saw, from where you stood
+
+**Write as a participant when you are one.** In a ticket, a plan, a status update or anything else
+written from inside the team, you are one of the people doing the work: say "we", say what we
+checked and what we don't know yet. "We haven't restored this database from a backup" is a
+teammate; "the team doesn't know of a tested backup" is a narrator watching from the side, and
+readers hear it at once. Keep the third person for people you are not: "Finance spends three days
+at each close".
 
 A person explaining something has looked at it: they start where the reader will start, say which
 part matters, mention what they noticed and how sure they are. Model text explains from nowhere,
@@ -175,7 +207,7 @@ platform"), a stack of nouns hiding a process ("routing by learned value"), or a
 about the system's insides that means nothing to this reader. Rewrite it as the plain event and
 what it means for them: "routing sends each lead to the partner whose leads bound most often, so a
 partner's share grows as their leads bind". When you cannot, you do not yet know what happens or
-why it matters to them; find out, or mark the gap.
+why it matters to them; find out before writing the sentence.
 
 ## Nouns: the reader's words for concrete things
 
@@ -268,8 +300,9 @@ Readers skim long sentences and slow down on short ones. Use that on purpose.
 it. "Creates friction" cannot be, and that is why it says nothing. Replace a vague claim with the
 concrete fact from your context: the number, the name, the file, the date, the person's role.
 **Never invent a specific** to make a sentence land. A made-up figure presented as fact misleads a
-reader who will act on it. When the real figure isn't in your context, write the claim without it
-and ask, or mark the gap ("[conversion rate?]"). A helpful inference is a specific too: "so nobody
+reader who will act on it. When the real figure isn't in your context, ask before drafting, or
+write the claim without it. Never leave a bracketed placeholder ("[conversion rate?]") in text
+someone will read: it goes out as it is. A helpful inference is a specific too: "so nobody
 at the company can read your files" added to copy the requester did not write that way is a new
 claim, and so is "sent as an email attachment" when nobody said how it is sent. The test: if you
 would mark it "check this" in your note to the requester, it is not in the text. Suggest it beside
@@ -354,7 +387,7 @@ Work from the outside in, and don't polish a paragraph you may cut.
    mostly by replacing a vague phrase with the plain or specific one and by cutting what restates;
    add words only to bring in a specific.
 5. **Keep what is the author's:** their point, their facts and their voice. Never add a claim,
-   number or name they did not give; mark the gap instead. Change only what fails a rule, with the
+   number or name they did not give; ask for it instead. Change only what fails a rule, with the
    smallest edit that fixes it, and leave a true, natural sentence as it is. An edit keeps every
    concrete detail and the author's register: "notarized, with its own notarization ticket, so it
    opens even when you are offline" must not become "notarized, so it opens without a network
@@ -393,6 +426,10 @@ reviewing, report each C by name, pass or fail, with the passage behind it.
       know what it labels? Rewrite each one that
       leans on a pronoun, a vague verb, wordplay or the text around it, and check the first
       sentence under it the same way.
+- [ ] **Connection check.** For every "the", "that", "these" and "same", every comparison and
+      every claim, ask which one, from where, compared with what. Is the answer in the text above
+      it, in what the reader can see, or in what this audience already knows? Rewrite each one
+      where it isn't. Don't sample: check every one.
 - [ ] **Pronoun check.** Find every "it", "this", "that", "they", "them", "she" and "he". Is its
       noun named before it, in the same sentence or the one just before, and could it point at
       only one thing? Read each bullet and each paragraph's first sentence alone: does it name

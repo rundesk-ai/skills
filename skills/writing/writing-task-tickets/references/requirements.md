@@ -16,6 +16,9 @@ the goal and lets nobody argue about whether it was met.
   partner's reason on each returned lead", "Operations can change a routing rule without a
   release". An ability takes "can"; "Operations changes a routing rule" is a spec line, not
   English. Past fifteen words it is usually two lines or carrying detail.
+- **Names what it checks and against what.** "Reports show the same totals" can't be checked by
+  someone who wasn't there: which report, totals of what, the same as what? Write "The monthly
+  order totals in the finance report match the order system's totals for the same month".
 - **Passes or fails.** Two people checking it reach the same answer, or the task never closes.
   *Clear, easy, fast, reliable, better, properly, nicely, user-friendly* pass nobody's test; write
   what someone would see instead — "the error says the text was not sent and why". When the bar
@@ -39,6 +42,10 @@ the goal and lets nobody argue about whether it was met.
 - **Not the common sense.** "Use test data", "keep keys out of the task", "don't touch production
   while testing" are things nobody competent would do; stating them buries the lines that matter.
   Keep one only when this work makes the mistake likely, and say why.
+- **Five lines or fewer.** A list past five holds two outcomes (propose the split) or the plan's
+  steps (they stay on the plan page the ticket links to). A compliance rule keeps its line, one line
+  per rule, never one per step. When a review adds a line, take one out or say in a note which
+  outcome it belongs to.
 - **The smallest complete list.** Judge each requested line by whether the goal fails without it.
   Keep requested extras — the person decides — but name the smaller first version in a note. The list
   is the gap between today and the goal: a line the system already satisfies is not new work, so
