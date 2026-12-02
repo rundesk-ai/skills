@@ -1,6 +1,6 @@
 ---
 name: writing-task-tickets
-description: Use when writing, rewriting, trimming or scoping a task ticket, user story, or an epic or milestone on a roadmap, in a tracker such as Jira or Linear that product people and engineering read to understand what needs doing and why — including turning a stated problem or a technical spec into a ticket, cutting a long or process-heavy one down, deciding whether one should be split, or laying out or reviewing a roadmap's epics. It supplies a user-story shape written from the user's side, outcome-level pass-or-fail requirements, where technical context for engineering goes, epics as milestones that state the value they bring and how it is validated, and what to leave out. Do not use for a bug report, a GitHub issue, an implementation plan or build steps, or a full product requirements document.
+description: Use when writing, rewriting, trimming or scoping a task ticket, user story, or an epic or milestone on a roadmap, in a tracker such as Jira or Linear that product people and engineering read to understand what needs doing and why — including turning a stated problem or a technical spec into a ticket, cutting a long or process-heavy one down, deciding whether one should be split or whether it is a story or a task, writing the tickets under a milestone epic, or laying out or reviewing a roadmap's epics. It supplies a user-story shape written from the user's side, outcome-level pass-or-fail requirements, where technical context for engineering goes, epics as milestones that state the value they bring and how it is validated, and what to leave out. Do not use for a bug report, a GitHub issue, an implementation plan or build steps, or a full product requirements document.
 ---
 
 # Writing task tickets
@@ -43,6 +43,7 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
   dependency upgrade, a key rotation, a migration, a spike: one sentence saying what is true after.
   A story there reads "As a developer, I want the driver upgraded, so that it is up to date", which
   restates the title. The Title and Problem still speak for whoever is hurt if it is not done.
+  Read [Story or task](#story-or-task) before choosing the tracker's issue type.
 - **Problem** is two sentences: what happens to the user today, then what it costs — to them, and
   in money, risk, time or customers. A problem with no cost reads as optional. Use a real number
   when one is known and state the cost in words when none is; never invent one. When nothing you
@@ -104,6 +105,33 @@ the note says why. With no real reason, there is no section.
 5. **Write, then cut** every sentence the reader would not miss.
 6. **Add the notes** and hand over.
 
+## Story or task
+
+The opening decides the tracker's issue type. A ticket that opens with a User story (a named role,
+what they are trying to do, their own reason) is a **Story**. A ticket that opens with a Goal is a
+**Task**: setup, access, a decision or approval, a migration, a benchmark, a spike, a bridge between
+systems, a sign-off. Before choosing, ask whether you can name a person whose experience changes
+and write the "so that" as their reason, not the team's. When the only honest story is "As a
+developer, I want X built, so that X exists", it is a Task; never force a story onto task work to
+file it as a Story. Under one epic, expect a mix: a foundation milestone is mostly Tasks, and a
+milestone that puts a screen or an ability in someone's hands has Stories. Say the split in one
+line of the notes ("2 Stories, 7 Tasks") so the person can correct it.
+
+**When the person asks how the milestone will be done.** A ticket carries outcomes, never a plan,
+unless the person asks for the how, or the ticket exists to prove a milestone's value. Then a Task
+under a milestone epic may add, after Done when:
+
+```markdown
+**Approach**
+- <Up to four plain lines on how the work will be done, at a level a non-engineer can follow.>
+
+**What this proves for <milestone>:** <One sentence tying this ticket to the epic's Value.>
+```
+
+The detailed steps stay in the plan the ticket links to. A Story for a user-facing change carries
+no Approach. A ticket under an epic does not repeat the epic's "[M1]" prefix in its title: the
+parent link already places it, and the title names what this ticket changes.
+
 ## Notes after the task
 
 Separate from the ticket's **Technical notes**: these are to the person who asked, and never go in
@@ -131,7 +159,7 @@ the notes that matter.
 | History, source documents, versions, meeting timestamps | Link them in the tracker. |
 | Evidence lists, rollout, readiness, approval gates | Process the team already follows; **Not included** marks the edge. |
 | Dependencies and blockers | The tracker's blocked-by link. |
-| Solutions, estimates, technical guarantees — formats, retries, mappings, test suites | The implementation planning derives them from the outcome; a real constraint is a technical note. |
+| Solutions, estimates, technical guarantees — formats, retries, mappings, test suites | The implementation planning derives them from the outcome; a real constraint is a technical note. When the person asks for the how, a Task gets a short **Approach**, never the full steps. |
 
 ## Check before handing over
 

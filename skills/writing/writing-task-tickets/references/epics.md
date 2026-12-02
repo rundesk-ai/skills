@@ -86,7 +86,10 @@ against what it has today, and what it is worth.>
   that epic: cut it rather than rewording it.
 - **No "nobody", "never" or "every" promise.** "Follow up with every lead", "nobody who has opted
   out will get a text", "nobody has to upload it by hand" and "nobody can see in one place" promise
-  an outcome nobody can guarantee, even when the person said them. Say what the system will check or
+  an outcome nobody can guarantee, even when the person said them. Full scope that is the
+  milestone's point is different: "the team will move all twelve partners to send their data
+  directly" names what the team will do to a set it controls, and stays. The line to cut is a
+  promise about what will or won't happen to people. Say what the system will check or
   do ("The system will check each lead's consent and the opt-out list before a text message is sent,
   and won't send one that fails"), or what is missing ("There isn't one place where all of this can
   be seen").
