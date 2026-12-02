@@ -112,12 +112,15 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
 **Not included** and **Technical notes** as in a story, when needed.
 ```
 
-- **Title** names the job the way someone on the team would say it, with its specific object:
-  "Check that the order system's database backup works", "Load last year's orders into the
-  warehouse". When the bare action would read as a risky operation on a live system (restore,
-  delete, switch off, migrate, reset), the title names what the job is for instead: a test says it
-  is a test. "Restore the order system's database from a backup" reads as an order to overwrite
-  production, when the job is to prove a backup can be restored into a separate copy. A title that can only name a category ("The decisions and access M2 waits on are in
+- **Title** names what we're after, the way someone on the team would say it, with its specific
+  object: "Check that the order system's database backup works", "Load last year's orders into the
+  warehouse". Name the bare action only when the action is the point. The step we take is not the
+  job: restoring a backup is the step, finding out whether the backup works is the job, and a title
+  built from the step drops the purpose. When the job is a test, trial, check or rehearsal, the
+  title says so. Then read the title cold, as one row on a board with nothing else visible, and ask
+  what someone who knows nothing else would think is about to happen to a live system: "Restore the
+  order system's database from a backup" reads as an order to overwrite production, whatever the
+  body says. A title that can only name a category ("The decisions and access M2 waits on are in
   hand", "Setup", "Sign-off") marks a bucket, not a task: split it into the actual jobs, each with
   its own title. So does a title that lists several jobs or decisions ("Choose the Postgres
   version, the storage provider and the new dependencies"). The other way round, a piece too small
@@ -219,6 +222,8 @@ the notes that matter.
 ## Check before handing over
 
 - One user and one outcome? If not, propose the split.
+- Each title read alone as a board row: does it name what we're after, and could anyone read it
+  as an order to change a live system when the job only tests or checks it?
 - Could someone outside engineering read everything above the technical notes?
 - One chain: does every Done when line prove what the Problem says is wrong is now fixed, and does
   every thing a sentence names ("the totals", "the limit", "the bridge") appear earlier in this
