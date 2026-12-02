@@ -16,8 +16,13 @@ we checked and what we don't know yet as our own: "We're about to add triggers t
 database we've never restored", not "the team doesn't know of a tested backup". A narrator writes
 about a team from outside ("the team will have…", "work that starts without them stops partway");
 nobody on the team talks like that. Name a group by role when it is them, not us: "Finance spends
-three days at each close". In a story, the user story sentence keeps the user's role, and the
-Problem says what the user runs into and what it costs us.
+three days at each close". Never "the owner" or a person's title as the one who acted: "the count
+we ran", not "the count the owner ran". In a story, the user story sentence keeps the user's role,
+and the Problem says what the user runs into and what it costs us.
+
+**Each ticket is read alone.** Someone opens one ticket from the board, without the epic or its
+neighbors in front of them. A term the epic or another ticket introduced ("the bridge", "insights",
+"the baseline") is unknown inside this one: introduce it here in a few words, or leave it out.
 
 **A ticket is one argument, not a form to fill.** The fields are links in one chain: the Problem
 says what is wrong today, the story or Goal says what will be true instead, and every Done when line
@@ -109,7 +114,10 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
   "Restore the order system's database from a backup", "Load last year's orders into the
   warehouse". A title that can only name a category ("The decisions and access M2 waits on are in
   hand", "Setup", "Sign-off") marks a bucket, not a task: split it into the actual jobs, each with
-  its own title.
+  its own title. So does a title that lists several jobs or decisions ("Choose the Postgres
+  version, the storage provider and the new dependencies"). The other way round, a piece too small
+  to track on its own (setting one number, one decision another ticket waits on) is a Done when
+  line in the ticket that needs it, not a ticket.
 - **Goal** is one sentence saying what is true after: "All of last year's orders from the order
   system are in the warehouse."
 - **Problem** says the specific thing we can't do or are about to risk, and how we know, not a
@@ -208,8 +216,9 @@ the notes that matter.
 - One user and one outcome? If not, propose the split.
 - Could someone outside engineering read everything above the technical notes?
 - One chain: does every Done when line prove what the Problem says is wrong is now fixed, and does
-  every thing a sentence names ("the totals", "the limit") appear earlier in the ticket or in
-  what the reader already knows?
+  every thing a sentence names ("the totals", "the limit", "the bridge") appear earlier in this
+  same ticket or in what the reader already knows? Read each ticket alone, not as part of the set.
+- Does any title list several jobs, or any ticket hold only one small piece another ticket needs?
 - Story or task, decided by whether a named person's experience changes, and written in that
   kind's shape? Problem in two sentences, the second its cost?
 - Every **Done when** line new work — for a story an outcome the user would miss, for a task a
