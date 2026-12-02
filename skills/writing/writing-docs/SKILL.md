@@ -286,6 +286,11 @@ It is not a loose README, a task list or a log of what was built. Its parts are 
 **Answer first, detail after**, at every level: the lead answers the page, a section's first sentence
 answers the question a reader brought to it, a sentence's first clause answers the sentence.
 
+**A page that explains how something works or when it happens follows one case through**, such as one
+invoice from creation to its last reminder, in the order a reader meets it, and says which step
+decides the outcome the reader came about. A list of the parts at even weight, each true of any
+system, leaves the reader to assemble the machine; each step still cites its code.
+
 **The sections build toward the intent, in the order a reader meets the subject**: what it does in
 ordinary use, then its limits, then how it fails. Each holds only its own aspect, so a fact about
 output never closes a section about resizing. A page whose sections could be shuffled with nothing lost
@@ -454,7 +459,8 @@ Read the page once for each line before calling it done.
 9. Read every sentence as the reader would, someone who was not there: can they say who does what, to
    what, and what it means for them? Rewrite the usual failures as the plain event: software given a
    mind, a metaphor in place of the mechanism ("the brain of the platform"), and a noun stack hiding a
-   process ("routing by learned value").
+   process ("routing by learned value"). A page explaining how something works follows one case
+   through and marks the step that decides the outcome, rather than listing parts at even weight.
 10. No stock glue or category noun is left from [Naming and grammar](references/naming-and-grammar.md);
     no sentence runs past about thirty words, and each shortest one carries a fact the reader must not
     miss.

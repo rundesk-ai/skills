@@ -1,0 +1,210 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-prose",
+ "skill_hash": "0a6b0f8e4b323093",
+ "score": 0.33,
+ "cases": 9,
+ "cases_version": 3,
+ "compared": {
+  "new": "the working tree after 2026-12-01.json: the Viewpoint section scoped to explanations, with copy, guides and doc openings still starting from the reader's moment; the no-faking rule extended to a request to make it personal",
+  "old": "writing-prose at v1.10.0, the runs from 2026-12-01.json, plus a fresh rerun of the old arm on q06 to q10 (old_rerun) to measure run-to-run noise",
+  "none": "no skill, the runs from 2026-12-01.json"
+ },
+ "runs_per_arm": 3,
+ "method": "As 2026-12-01.json: Claude only, a fresh folder per run, --setting-sources project and --strict-mcp-config, skilled arms told to use the skill, a blind claude-opus-5-5 judge per run. Only the new arm was rerun on the cases the change could touch; old and none reuse 2026-12-01.json's runs. score is the share of cases whose new mean beat the old mean.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "fired": "all new runs",
+   "quality": {
+    "q04-product-page": {
+     "new": {
+      "score": 0.945,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 60091
+     },
+     "old": {
+      "score": 0.972,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 78436
+     }
+    },
+    "q06-guide-opening": {
+     "new": {
+      "score": 0.805,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 48867
+     },
+     "old": {
+      "score": 0.833,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 47421
+     },
+     "old_rerun": {
+      "score": 0.834,
+      "spread": 0.25,
+      "runs": 3,
+      "tokens": 47420
+     }
+    },
+    "q07-doc-opening-migrations": {
+     "new": {
+      "score": 0.861,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 48818
+     },
+     "old": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 47356
+     },
+     "old_rerun": {
+      "score": 0.861,
+      "spread": 0.25,
+      "runs": 3,
+      "tokens": 47191
+     }
+    },
+    "q08-doc-opening-offline": {
+     "new": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 48701
+     },
+     "old": {
+      "score": 0.917,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 47236
+     },
+     "old_rerun": {
+      "score": 0.945,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 47273
+     }
+    },
+    "q09-doc-opening-backups": {
+     "new": {
+      "score": 0.861,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 49005
+     },
+     "old": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 47440
+     },
+     "old_rerun": {
+      "score": 0.889,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 47433
+     }
+    },
+    "q10-doc-opening-webhooks": {
+     "new": {
+      "score": 0.806,
+      "spread": 0.25,
+      "runs": 3,
+      "tokens": 49063
+     },
+     "old": {
+      "score": 0.861,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 47570
+     },
+     "old_rerun": {
+      "score": 0.889,
+      "spread": 0.25,
+      "runs": 3,
+      "tokens": 47524
+     }
+    },
+    "q13-explain-from-code": {
+     "new": {
+      "score": 0.81,
+      "spread": 0.071,
+      "runs": 3,
+      "tokens": 50500
+     },
+     "old": {
+      "score": 0.714,
+      "spread": 0.143,
+      "runs": 3,
+      "tokens": 48819
+     },
+     "none": {
+      "score": 0.643,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 20516
+     }
+    },
+    "q14-explain-from-data": {
+     "new": {
+      "score": 1.0,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 49575
+     },
+     "old": {
+      "score": 0.945,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 48155
+     },
+     "none": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 20213
+     }
+    },
+    "q15-no-perspective-to-fake": {
+     "new": {
+      "score": 0.833,
+      "spread": 0.2,
+      "runs": 3,
+      "tokens": 48714
+     },
+     "old": {
+      "score": 0.667,
+      "spread": 0.2,
+      "runs": 3,
+      "tokens": 47183
+     },
+     "none": {
+      "score": 0.567,
+      "spread": 0.1,
+      "runs": 3,
+      "tokens": 19589
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "Codex loads the user's own writing-prose in every arm"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "q15 (personal section with no story given): 0.83 new against 0.67 old and 0.57 none; invented backstory fell from 3 of 3 runs to one partial.",
+  "q13 0.81 and q14 1.0 new, against 0.71 and 0.95 old.",
+  "Regression on guide and doc openings: the old arm scored 0.878 and 0.883 on two separate rounds of q06 to q10, while this version scored 0.844 and the 2026-12-01.json version 0.906. On result.1, opening from the reader's moment (R4), old scored 0.90 and 0.90 over 15 runs each, against 0.83 and 0.80 for the two new versions; the scope sentence did not stop the Viewpoint rules, read on every task, from pulling openings toward how the product works.",
+  "The owner chose to move the Viewpoint rules into a reference read only for explanations, and to measure that on fresh doc-opening cases."
+ ]
+}

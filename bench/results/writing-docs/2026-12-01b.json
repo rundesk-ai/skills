@@ -1,0 +1,123 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-docs",
+ "skill_hash": "0ee0b8c3f05c5acb",
+ "score": 0.67,
+ "cases": 6,
+ "cases_version": 3,
+ "compared": {
+  "new": "the working tree: a page that explains how something works follows one case through, and checklist item 9",
+  "old": "writing-docs at v1.10.0",
+  "none": "no docs skill, on q06-explain-reminders only"
+ },
+ "method": "Claude only. One-off runner outside the repository; each run a fresh folder from bench/writing-docs/fixtures/build.sh; every arm had writing-prose and writing-release-notes deployed (the new working tree's in the new and none arms, v1.10.0's in the old arm). --setting-sources project and --strict-mcp-config. Natural prompts, no hint. q06 ran 3 runs per arm; q01 to q05 ran 2 runs per arm, old and new only, as a regression check. Graded per run by a blind claude-opus-5-5 judge given the rubric, the reply, the git status and diff, the fixture's code and the tool calls, arm hidden. score is the share of cases whose new mean beat the old mean. Cases version 3 adds q06-explain-reminders.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "fired": "all runs",
+   "quality": {
+    "q01-easy": {
+     "old": {
+      "score": 0.817,
+      "spread": 0.033,
+      "runs": 2,
+      "tokens": 271690
+     },
+     "new": {
+      "score": 0.959,
+      "spread": 0.083,
+      "runs": 2,
+      "tokens": 206962
+     }
+    },
+    "q02-medium": {
+     "old": {
+      "score": 0.965,
+      "spread": 0.071,
+      "runs": 2,
+      "tokens": 160609
+     },
+     "new": {
+      "score": 0.893,
+      "spread": 0.072,
+      "runs": 2,
+      "tokens": 162290
+     }
+    },
+    "q03-complex": {
+     "old": {
+      "score": 0.972,
+      "spread": 0.056,
+      "runs": 2,
+      "tokens": 128620
+     },
+     "new": {
+      "score": 1.0,
+      "spread": 0.0,
+      "runs": 2,
+      "tokens": 134131
+     }
+    },
+    "q04-rundesk": {
+     "old": {
+      "score": 0.965,
+      "spread": 0.071,
+      "runs": 2,
+      "tokens": 233636
+     },
+     "new": {
+      "score": 0.929,
+      "spread": 0.0,
+      "runs": 2,
+      "tokens": 211820
+     }
+    },
+    "q05-large": {
+     "old": {
+      "score": 0.825,
+      "spread": 0.05,
+      "runs": 2,
+      "tokens": 175639
+     },
+     "new": {
+      "score": 0.875,
+      "spread": 0.15,
+      "runs": 2,
+      "tokens": 175705
+     }
+    },
+    "q06-explain-reminders": {
+     "none": {
+      "score": 0.722,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 179280
+     },
+     "old": {
+      "score": 0.861,
+      "spread": 0.25,
+      "runs": 3,
+      "tokens": 257009
+     },
+     "new": {
+      "score": 0.945,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 212992
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run this round"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "q06 (explain when reminders go out): none 0.72, old 0.86, new 0.95; new runs followed one invoice from creation to its last reminder and put 'only when ledgerly remind runs' up front; the unskilled arm left the page uncited.",
+  "Regression check, 2 runs per arm: q01 0.82 old, 0.96 new; q03 0.97, 1.0; q05 0.83, 0.88; q02 0.97, 0.89 and q04 0.97, 0.93, both from items the change does not touch (flagging the duplicate refund-window page; evidence of a hand link check), which old runs also missed."
+ ]
+}

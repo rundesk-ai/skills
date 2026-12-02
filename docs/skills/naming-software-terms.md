@@ -13,8 +13,9 @@ the model `isCustomer`, the API `customer_type` and the screen `Client`, every e
 and user pays a translation tax, and every new agent session invents a fifth name.[^canonical]
 naming-software-terms has the agent look up the term the codebase already uses, name each value for
 what it is and each operation for its outcome, and keep one canonical term across layers while
-preserving the mappings a contract fixes.[^opening][^lookup] General prose belongs to
-[writing-prose](writing-prose.md), and marketing copy to
+preserving the mappings a contract fixes.[^opening][^lookup] How the words of any text read, interface
+text included, is [writing-prose](writing-prose.md)'s work alongside naming-software-terms, and
+marketing copy belongs to
 [writing-advertising-copy](writing-advertising-copy.md).[^description][^prose][^ads]
 
 ## Scope
@@ -38,7 +39,7 @@ The rest of the nearby work has one owner each:
 
 | Work | Owner |
 |---|---|
-| Prose a person reads: docs, guides, emails, descriptions | [writing-prose](writing-prose.md)[^description][^prose] |
+| How any text a person reads sounds, interface text included, while naming-software-terms decides its terms | [writing-prose](writing-prose.md), loaded alongside[^description][^prose] |
 | Paid advertising copy | [writing-advertising-copy](writing-advertising-copy.md)[^ads] |
 | A campaign landing page | [designing-landing-pages](designing-landing-pages.md); naming-software-terms keeps marketing voice out of the product[^constraints][^landing] |
 | Data modeling: normalization, keys, relationships and a table's shape | [designing-databases](designing-databases.md); naming-software-terms names the model once it is chosen[^references][^databases] |
@@ -118,8 +119,9 @@ benchmark.[^forward]
     framework schema conventions and HTTP resource and payload design to that work's own guidance.
 [^constraints]: [SKILL.md, Respect established constraints](../../skills/development/naming-software-terms/SKILL.md#respect-established-constraints)
     puts marketing and landing pages out of scope and keeps that voice out of the product.
-[^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads for prose a
-    person reads, and declines names and labels inside an interface.
+[^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads whenever an
+    agent writes text a person will read, interface text included, alongside the skill that owns the
+    form.
 [^ads]: [writing-advertising-copy's SKILL.md](../../skills/writing/writing-advertising-copy/SKILL.md)
     loads for paid advertising copy such as search-ad headlines and paid social copy.
 [^landing]: [designing-landing-pages' SKILL.md](../../skills/design/designing-landing-pages/SKILL.md)

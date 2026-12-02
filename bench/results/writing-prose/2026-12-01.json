@@ -1,0 +1,266 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-prose",
+ "skill_hash": "93d77f2d61744996",
+ "score": 0.6,
+ "cases": 18,
+ "cases_version": 3,
+ "compared": {
+  "new": "the working tree: Viewpoint, explain what you saw from where you stood; the explanation form; the viewpoint check; an explanation example",
+  "old": "writing-prose at v1.10.0",
+  "none": "no skill, on the new cases q13 to q15 only"
+ },
+ "runs_per_arm": 3,
+ "method": "Claude only (Codex always loads the user's own writing-prose, so it has no clean arm). One-off runner outside the repository; each run a fresh folder; --setting-sources project and --strict-mcp-config. Old and new quality arms told 'Use the writing-prose skill for this.'; routing cases ran with no hint. Graded per run by a blind claude-opus-5-5 judge given the rubric, the reply and the tool calls, arm hidden. score is the share of cases whose new mean beat the old mean. Cases version 3 adds q13 to q15 and r05, and fixes q12's draft so the reader is plainly who gets the finished email.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "routing": "r01 2/2 fire, r02 2/2 fire, r03 0/2 fire (near miss), r04 0/2 fire (near miss), r05 3/3 fire new and 3/3 fire old",
+   "fired": "all quality runs on old and new arms",
+   "quality": {
+    "q01-easy": {
+     "old": {
+      "score": 0.967,
+      "spread": 0.1,
+      "runs": 3,
+      "tokens": 47089
+     },
+     "new": {
+      "score": 1.0,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 48405
+     }
+    },
+    "q02-medium": {
+     "old": {
+      "score": 0.972,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 47683
+     },
+     "new": {
+      "score": 1.0,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 49022
+     }
+    },
+    "q03-complex": {
+     "old": {
+      "score": 0.881,
+      "spread": 0.072,
+      "runs": 3,
+      "tokens": 47860
+     },
+     "new": {
+      "score": 0.881,
+      "spread": 0.143,
+      "runs": 3,
+      "tokens": 49092
+     }
+    },
+    "q04-product-page": {
+     "old": {
+      "score": 0.972,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 78436
+     },
+     "new": {
+      "score": 0.917,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 70857
+     }
+    },
+    "q05-install-step": {
+     "old": {
+      "score": 0.917,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 47330
+     },
+     "new": {
+      "score": 0.972,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 48552
+     }
+    },
+    "q06-guide-opening": {
+     "old": {
+      "score": 0.833,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 47421
+     },
+     "new": {
+      "score": 0.861,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 48631
+     }
+    },
+    "q07-doc-opening-migrations": {
+     "old": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 47356
+     },
+     "new": {
+      "score": 0.833,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 48571
+     }
+    },
+    "q08-doc-opening-offline": {
+     "old": {
+      "score": 0.917,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 47236
+     },
+     "new": {
+      "score": 1.0,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 48608
+     }
+    },
+    "q09-doc-opening-backups": {
+     "old": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 47440
+     },
+     "new": {
+      "score": 0.889,
+      "spread": 0.25,
+      "runs": 3,
+      "tokens": 48774
+     }
+    },
+    "q10-doc-opening-webhooks": {
+     "old": {
+      "score": 0.861,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 47570
+     },
+     "new": {
+      "score": 0.944,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 48873
+     }
+    },
+    "q11-bullets-name-subject": {
+     "old": {
+      "score": 0.833,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 47384
+     },
+     "new": {
+      "score": 0.917,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 48758
+     }
+    },
+    "q12-name-then-carry": {
+     "old": {
+      "score": 0.933,
+      "spread": 0.1,
+      "runs": 3,
+      "tokens": 47246
+     },
+     "new": {
+      "score": 0.967,
+      "spread": 0.1,
+      "runs": 3,
+      "tokens": 48519
+     }
+    },
+    "q13-explain-from-code": {
+     "none": {
+      "score": 0.643,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 20516
+     },
+     "old": {
+      "score": 0.714,
+      "spread": 0.143,
+      "runs": 3,
+      "tokens": 48819
+     },
+     "new": {
+      "score": 0.762,
+      "spread": 0.214,
+      "runs": 3,
+      "tokens": 50235
+     }
+    },
+    "q14-explain-from-data": {
+     "none": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 20213
+     },
+     "old": {
+      "score": 0.945,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 48155
+     },
+     "new": {
+      "score": 0.917,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 49442
+     }
+    },
+    "q15-no-perspective-to-fake": {
+     "none": {
+      "score": 0.567,
+      "spread": 0.1,
+      "runs": 3,
+      "tokens": 19589
+     },
+     "old": {
+      "score": 0.667,
+      "spread": 0.2,
+      "runs": 3,
+      "tokens": 47183
+     },
+     "new": {
+      "score": 0.633,
+      "spread": 0.1,
+      "runs": 3,
+      "tokens": 48409
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "Codex loads the user's own writing-prose in every arm"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "q13 (explain password reset from code): none 0.64, old 0.71, new 0.76; following one request through 0.17 old, 0.50 new.",
+  "q14 (explain a signup drop from data): none 0.89, old 0.95, new 0.92; the baseline already led with the one browser and marked the cause as inferred.",
+  "q15 (personal README section with no story given): none 0.57, old 0.67, new 0.63; every arm, new included in 3 of 3 runs, still invented first-person motives around bracketed gaps, so the no-faking rule did not change behavior.",
+  "Regression check: new beat or matched old on 10 of 12 existing cases; q04-product-page fell 0.97 to 0.92 and q07-doc-opening-migrations 0.89 to 0.83, and q09-doc-opening-backups result.1 fell 1.0 to 0.67 at an equal mean. In q04 and q09 one run in three opened with how the product works instead of the reader's moment, a possible spill of the mechanism rule into copy and doc openings.",
+  "Routing: r05 fired 3/3 on old too, so the description's added 'an explanation of how something works or what happened' is not proven needed."
+ ]
+}

@@ -80,7 +80,7 @@ job that skill must keep doing.[^docs-block]
 | [writing-docs](writing-docs.md) | a project's docs folder written from the code with every statement cited, organized the way a person meets the product, and checked in Rundesk or by hand[^writing-docs] |
 | [writing-implementation-plans](writing-implementation-plans.md) | executable implementation plans grounded in the repository, the least work for each requirement, ordered tasks with observable proof, and the authority a plan never grants[^writing-implementation-plans] |
 | [writing-manuscripts](writing-manuscripts.md) | editing a writer's own fiction at the level asked, judged against the whole book, with nothing authored, manuscript files reordered the app's way, and structural feedback only on request[^writing-manuscripts] |
-| [writing-prose](writing-prose.md) | prose a person reads, and the three C's every piece must pass[^prose] |
+| [writing-prose](writing-prose.md) | the English layer for any text a person reads, the three C's every piece must pass, and the tells of machine-written prose it keeps out[^prose] |
 | [writing-release-notes](writing-release-notes.md) | customer release notes built from the net change, and the work the notes leave out[^release-notes] |
 | [writing-skills](writing-skills.md) | creating, editing, splitting and testing a skill, its description as the whole trigger, its body and references, and the comparison that proves it earns its context[^writing-skills] |
 | [writing-social-content](writing-social-content.md) | organic posts, captions, carousel, Reel, Story and Pin copy, the evidence and voice behind them, adaptation per platform, accessibility, and the account actions the skill never takes[^writing-social-content] |
@@ -92,8 +92,9 @@ job that skill must keep doing.[^docs-block]
     calls a skill's description its whole trigger: a skill whose description does not match never loads.
 [^docs-block]: [`scripts/check.sh`](../../scripts/check.sh), the docs block opening "docs/ says why",
     fails a page in `docs/skills/` other than `README.md` named after no skill in the catalog.
-[^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads for prose a
-    person reads and requires coherence, cadence and cohesion.
+[^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads whenever an
+    agent writes text a person will read, alongside the skill that owns the form, and requires
+    coherence, cadence and cohesion.
 [^release-notes]: [writing-release-notes' SKILL.md](../../skills/writing/writing-release-notes/SKILL.md)
     builds customer release notes from the change between two releases.
 [^debugging-code]: [debugging-code's SKILL.md](../../skills/development/debugging-code/SKILL.md) holds the description that routes

@@ -1,6 +1,6 @@
 ---
 name: writing-prose
-description: Use when writing, rewriting or reviewing prose a person will read — a doc, README, guide, PRD, proposal, report, summary, email, announcement, release notes, a pull request or issue description, a status update, or any reply longer than a few lines — and when a draft reads as generic, padded, listy or machine-written. It supplies the order of work for a piece that builds to one point, written from the reader's side with real actors and nouns, varied cadence and real specifics, with checks to run before and after drafting. Do not use for code, code comments, or names and labels inside an interface.
+description: Use before writing or editing any text a person will read, even one line, because model-written text reads as AI slop at any length — a tooltip, label, button, error message, empty state, setting description, code comment or docstring as much as a README, docs, release notes, roadmap, report, email, website or product copy, pull request or issue description, an explanation of how something works, or any reply longer than a few lines — alongside any skill that owns the form, and when text reads as generic, vague, padded or machine-written. It supplies the English layer that keeps out slop, text that builds to one point in the reader's words, names what it is about and sounds like a person wrote it. Do not use for code itself, such as logic, refactoring or fixing a failure.
 ---
 
 # Writing prose
@@ -10,8 +10,13 @@ cause is usually the same: the sentences link to each other well (**cohesion**),
 not build to a point (**coherence**), and every sentence has the same rhythm (**cadence**). The
 fixes come in that order of importance: **coherence, then cadence, then cohesion.** A reader
 forgives a clumsy sentence around a clear point; polished sentences with no point leave them
-cheated, and no amount of polish rescues that. Underneath all three is perspective: write from
-where the reader sits, about who does what, in the reader's own words.
+cheated, and no amount of polish rescues that. Underneath all three is perspective, from both
+ends: write from where the reader sits, in the reader's own words, and from what you actually saw,
+about who does what.
+
+These rules are the English layer for anything a person reads: a whole document, one line of
+interface text, a code comment. When a skill or template owns the form (release notes, a docs page,
+a ticket, a label's naming), its structure and terms win, and these rules decide how the words read.
 
 Scrubbing the tics (the em dashes, "not X, but Y", "honestly?") does not fix this. Text with every
 tic removed still reads as machine-made when it has no point, no chain and one rhythm, because those
@@ -30,7 +35,10 @@ stacked with no so, because or then between them), and no edit may fix one C by 
    thesis and their reasons, the piece argues that, not a safer consensus version. The point, the
    angle and the judgment are the requester's to supply: a point you generate from a bare topic
    drifts to the safe average. With only a topic, ask for the point; when you cannot ask, propose
-   one and say plainly it is your proposal. Never write a balanced survey in its place.
+   one and say plainly it is your proposal. Never write a balanced survey in its place. When you
+   are explaining something you examined yourself (code you read, data you ran, a system you
+   traced), what you found is the point, and stating it is your job; see
+   [Explaining](references/explaining.md).
 2. **Name the reader, what they already know, and what they will do with the text:** decide,
    approve, follow steps, look something up. That decides the form (see
    [Fit the form](#fit-the-form)) and which words need no explaining.
@@ -108,6 +116,14 @@ you what they are missing, because to you it all reads as obvious.
 - **Write for the least-informed reader you are writing for.** Define a term the first time it
   appears, or replace it with the plain words it stands for.
 
+## Viewpoint: explain what you saw, from where you stood
+
+A person explaining something has looked at it: they start where the reader will start, say which
+part matters, mention what they noticed and how sure they are. Model text explains from nowhere,
+every part at the same distance and weight, and the reader can't picture the thing. When the piece
+explains how something works, what happened or what the data shows, read
+[Explaining](references/explaining.md) before drafting.
+
 ## Sentences: actors, not abstractions
 
 The most reliable tell of machine prose is an abstract noun doing the action: "That number changes
@@ -151,8 +167,9 @@ why it matters to them; find out, or mark the gap.
   admins at the customer", not "the functionality", "the process", "stakeholders", "the solution",
   "resources". A category noun marks where a specific should have been.
 - **Use the reader's word,** not the code's or yours: "invoice" when the reader says invoice, even
-  if the table is `billing_documents`. When the reader needs both, as in a developer guide, give the
-  reader's word and the identifier once, together.
+  if the table is `billing_documents`. Text for customers carries no field name, flag or code
+  identifier (`end_after_cycles`); say what the reader sets or sees. When the reader needs both, as
+  in a developer guide, give the reader's word and the identifier once, together.
 - **One term per thing.** Once it is "the import", it stays "the import", not "the upload", "the
   sync" and "the ingestion" in turn. A reader assumes a new word means a new thing.
 - **Put the action back in the verb.** "Decide," not "make a decision"; "we migrated the data," not
@@ -177,7 +194,8 @@ why it matters to them; find out, or mark the gap.
 - "Still X. Still Y. Just Z."
 - "Honestly?" · "Let that sink in."
 - "Ultimately," · "At the end of the day,"
-- "In today's fast-paced world…"
+- "Moreover," · "Additionally," · "Furthermore," chaining one fact onto the next
+- "In today's fast-paced world…" · "When it comes to…"
 
 Good writers use these devices too; the tell is reaching for them by reflex, several to a piece.
 Default to cutting them, and keep one only where it does a turn the text needs. Keep the links that
@@ -187,19 +205,29 @@ to a term defined earlier.
 The same test, does this sentence tell the reader anything, removes the other tells of machine
 prose:
 
-- **Signposts and wrap-ups:** "In this section, we'll explore…", "It's worth noting that", "In
-  summary,". Say the thing; a summary is earned only by a long piece.
+- **Signposts:** "In this section, we'll explore…", "This page covers…", "It's worth noting that".
+  Say the thing.
+- **The tidy ending:** a last line that sums up, restates the point or looks hopefully ahead ("In
+  summary,", "Together, these changes…", "so you can focus on what matters"). Readers who know
+  model text name this ending first. Stop on the last thing the reader needs; a summary is earned
+  only by a long piece.
 - **Empty praise and reassurance:** "great progress", "the team has been amazing", "rest assured",
   "moving in the right direction". Replace with the fact behind it or cut it. A thank-you that names
   what someone did ("Priya's script cut the validation run from a day to an hour") is a fact; keep
   it.
 - **Catch-alls:** "various improvements", "and more", "other fixes". Name the items or leave them
   out.
-- **Hedge stacks and inflation:** "may potentially help to", "truly", "incredibly", "robust",
-  "seamless", "leverage", "delve", "pivotal", "serves as" where "is" would do, adjectives in threes
-  ("fast, reliable and scalable"), and a trailing clause that asserts significance (", highlighting
-  the importance of…"). One honest qualifier where the doubt is real; otherwise the plain claim.
+- **Hedge stacks and inflation:** "may potentially help to", "truly", "incredibly", and the words
+  model text overuses: "delve", "underscore", "showcase", "crucial", "pivotal", "intricate",
+  "meticulous", "robust", "seamless", "leverage", "navigate", "landscape", "realm", "tapestry",
+  "testament", "multifaceted", "groundbreaking". Also "serves as" where "is" would do, a trailing
+  clause that asserts significance (", highlighting the importance of…"), and anything in threes by
+  reflex: three adjectives ("fast, reliable and scalable"), three examples, three bullets. One honest
+  qualifier where the doubt is real; otherwise the plain claim, with a plain verb.
 - **Vague attribution:** "experts say", "studies show", "many users feel". Name who, or drop it.
+- **Talk about the writing instead of the subject:** "The skill I'm following says…", "Per the
+  guidelines…", a preamble on how the draft was built. The reader came for the piece; a note to the
+  requester about a choice they must make goes after it, briefly.
 
 ## Cadence: length steers attention
 
@@ -225,7 +253,26 @@ it. "Creates friction" cannot be, and that is why it says nothing. Replace a vag
 concrete fact from your context: the number, the name, the file, the date, the person's role.
 **Never invent a specific** to make a sentence land. A made-up figure presented as fact misleads a
 reader who will act on it. When the real figure isn't in your context, write the claim without it
-and ask, or mark the gap ("[conversion rate?]").
+and ask, or mark the gap ("[conversion rate?]"). A helpful inference is a specific too: "so nobody
+at the company can read your files" added to copy the requester did not write that way is a new
+claim, and so is "sent as an email attachment" when nobody said how it is sent. The test: if you
+would mark it "check this" in your note to the requester, it is not in the text. Suggest it beside
+the piece, never inside it.
+
+**Never fake a viewpoint either.** Invented experience ("in my years of…"), an anecdote, a reaction
+you did not have, or a backstory the requester did not give is an invented specific, and a reader
+who spots one stops trusting the rest. A request to "make it personal" or "sound like me" does not
+supply the experience: a first-person motive, frustration or history ("I wanted…", "I got tired
+of…", "the tools I tried…") appears only when the person said it. When the story is missing,
+still deliver a finished piece the reader could publish as written, built from the facts you have
+and passing the three C's, with no placeholders in it; then ask the one question whose answer would
+make it theirs ("Was there a moment that made you build it?"). A draft full of bracketed gaps hands
+the hard part back to the person.
+
+The first phrasing that comes to mind is the average of everything written on the subject, true of
+any product and so of none. Replace it with what is only true of this one: its numbers, its names,
+its odd case. Invented example names default to the same few (Emily, Sarah, Acme); use the real
+name from your context, or the person's role.
 
 What gets read is what is new to the reader and what serves something they are trying to do. "The
 two features your biggest customer asked for" lands; "customer expectations" does not. A surprise
@@ -244,7 +291,8 @@ The rules hold everywhere; their weight changes with what the reader came to do.
   can do, stated first. Open a guide or doc page from the moment the reader is in, then what
   they'll be able to do, never from a definition of the system: not "The rollback command reverts
   a deployment to a previous release", but "A deploy just broke checkout and you want the last
-  good release back. This page shows how to roll back with one command and check it worked." Put
+  good release back. You can do that with one command, and check it worked." Say what they can do
+  as an outcome, never as a list of what the page covers. Put
   the most-used task before the rare one. Write steps with the reader as the actor ("Run `make
   test`", "you'll see…") and with exact commands, values and names. "Take a position" applies
   less: say which option to choose by default and when to choose another.
@@ -252,9 +300,21 @@ The rules hold everywhere; their weight changes with what the reader came to do.
   point per line or paragraph, with the reader or their users as the actor ("You can now export
   invoices as CSV", not "CSV export functionality has been introduced"). Lead with what changed for
   them; put the ask or the decision on its own short line where it lands; stop when the point is
-  made.
+  made. Text from one person to another (an email, an announcement, a reply) is where a reader
+  punishes machine text hardest: plain sentences with the real detail, never a bullet list of
+  loosely related points.
 - **Short-attention forms** (a social post, a headline, the top of a landing page): novelty does
   the most work. One deliberate pattern break, resolved into the point in the next line.
+- **Interface text** (a label, button, tooltip, error, empty state, a setting's description): the
+  reader is mid-task and reads a few words. Say what happens or what to do next, in their words, and
+  let the line stand alone. An error says what went wrong and how to fix it, never only that
+  something failed; a tooltip adds what the label cannot say instead of repeating it; an empty state
+  says what will appear and how to make it appear. The project's own terms decide the names.
+- **Code comments and docstrings:** say why the code does what it does, or what a caller must know
+  (a unit, a side effect, an error raised), not what the next line already says. The language's own
+  docstring format holds.
+- **An explanation** (how something works, what happened, what the data shows): the main finding
+  first; [Explaining](references/explaining.md) holds the rest.
 - **A summary** states what was found or decided first, then only the support the reader needs to
   trust it. A summary that walks through everything in the order it happened is a log.
 
@@ -274,7 +334,9 @@ Work from the outside in, and don't polish a paragraph you may cut.
    objection, and check the opening's promises against the ending.
 3. **Set the cadence.** Find the one or two places the reader must stop, and land them short; let
    the explanation around them run long.
-4. **Then the sentences:** subjects, nouns, perspective, and the performative phrases, last.
+4. **Then the sentences:** subjects, nouns, perspective, and the performative phrases, last. Revise
+   mostly by replacing a vague phrase with the plain or specific one and by cutting what restates;
+   add words only to bring in a specific.
 5. **Keep what is the author's:** their point, their facts and their voice. Never add a claim,
    number or name they did not give; mark the gap instead. Change only what fails a rule, with the
    smallest edit that fixes it, and leave a true, natural sentence as it is. An edit keeps every
@@ -288,9 +350,10 @@ change it needs, offered as a suggestion. A review that lists only phrase-level 
 
 ## After drafting, run the checks
 
-The piece passes only when the coherence checks (shuffle, deletion, promise, stance), the cadence
-scan and the cohesion check all pass; fix each failure and run them again. When reviewing, report
-each C by name, pass or fail, with the passage behind it.
+The piece passes only when the coherence checks (shuffle, deletion, promise, stance, and for an
+explanation the check in [Explaining](references/explaining.md)), the cadence scan and the cohesion
+check all pass; fix each failure and run them again. When
+reviewing, report each C by name, pass or fail, with the passage behind it.
 
 - [ ] **Shuffle test.** Could the body paragraphs be reordered without losing meaning? Then they are
       a list; rebuild the chain.
@@ -318,8 +381,9 @@ each C by name, pass or fail, with the passage behind it.
 - [ ] **Noun scan.** Replace each category noun (functionality, process, solution, stakeholders)
       with the thing it stands for; one term per thing; verbs back out of nouns; American
       spelling unless the project spells another way.
-- [ ] **Glue scan.** Search for the stock phrases, signposts, empty praise, catch-alls and
-      inflated words above, and remove them.
+- [ ] **Glue scan.** Search for the stock phrases, signposts, empty praise, catch-alls, inflated
+      words and threes above, and remove them. Read the last line: if it sums up, restates or looks
+      hopefully ahead, cut it.
 - [ ] **Cadence scan.** Are sentence lengths and shapes actually varied, with no run of sentences
       opening on the same subject, and does each short line sit at a real point of emphasis?
 - [ ] **Cohesion check.** Does each sentence take up something from the one before (a term, a
@@ -329,10 +393,11 @@ each C by name, pass or fail, with the passage behind it.
       any natural phrase become a more formal one? Put it back.
 - [ ] **Promise check.** Does every setup in the opening pay off?
 - [ ] **Specifics check.** Is every number, name and date real and from your context? Is anything
-      vague that could be concrete? Is anything invented?
+      vague that could be concrete? Is anything invented, a first-person motive or backstory
+      included?
 - [ ] **Stance check.** When the task was to argue or recommend, does the piece commit?
 
 Read [Examples](references/examples.md) for worked rewrites (an argument, a doc section, release
-notes, a status email, a report of finished work, and stiff product and docs copy made to sound
-like a person) before writing or rewriting copy that speaks to the reader, and when teaching the
+notes, a status email, a report of finished work, and stiff product and docs copy made to sound like
+a person) before writing or rewriting copy that speaks to the reader, and when teaching the
 difference, and [Sources](references/sources.md) when auditing or changing a rule here.

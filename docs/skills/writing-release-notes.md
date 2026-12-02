@@ -24,9 +24,9 @@ everything customers will notice.[^rank][^write]
 
 ## Neighboring work
 
-writing-release-notes shares release notes with writing-prose, whose description still lists them
-among the prose it loads for.[^prose] A request for release notes therefore matches
-both skills' triggers, an open overlap: Codex loaded both skills on r01-direct and r02-indirect in the
+writing-release-notes loads with writing-prose, which is the English layer for any text a person reads
+and lists release notes among it: writing-release-notes decides what goes in and its shape, and
+writing-prose how the words read.[^prose] Codex loaded both skills on r01-direct and r02-indirect in the
 run comparing writing-release-notes with no release-notes skill, 2026-11-29.json.[^result-a] The rest of the nearby work
 has one owner each:
 
@@ -112,9 +112,9 @@ record its account as out of credits.[^result-a][^result-b]
     has the writer read the notes three ways and confirm a list of checks before handing them over.
 [^github]: [managing-github's SKILL.md](../../skills/development/managing-github/SKILL.md) loads for a
     release, a tag and their stored-result checks.
-[^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads for prose a
-    person reads, and its description lists release notes and a pull-request description among that
-    prose.
+[^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads whenever an
+    agent writes text a person will read, alongside the skill that owns the form, and its description
+    lists release notes and a pull-request description among that text.
 [^alone]: [`scripts/check.sh`](../../scripts/check.sh), the block opening "A skill is read wherever it
     lands", refuses a skill that names another skill.
 [^analyst]: [change-analyst](../../subagents/change-analyst.md) reads the code at both ends of a range

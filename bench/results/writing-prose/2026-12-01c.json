@@ -1,0 +1,210 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-prose",
+ "skill_hash": "86e8959ca9bd28cc",
+ "score": 0.5,
+ "cases": 12,
+ "cases_version": 3,
+ "compared": {
+  "new": "the working tree after 2026-12-01b.json: the Viewpoint rules moved into references/explaining.md, read only for an explanation, with a short pointer section in SKILL.md; the no-faking rule moved into Specifics",
+  "old": "writing-prose at v1.10.0: every old run from 2026-12-01.json and 2026-12-01b.json on these cases, plus three new old runs on q16 to q18 and three on q04 (6 runs on q04 and q06 to q10)",
+  "none": "no skill, the runs from 2026-12-01.json"
+ },
+ "runs_per_arm": 3,
+ "method": "As 2026-12-01.json: Claude only, a fresh folder per run, --setting-sources project and --strict-mcp-config, skilled arms told to use the skill, a blind claude-opus-5-5 judge per run. q16 to q18 are fresh guide and doc openings written after 2026-12-01b.json found the regression, so the fix is not judged only on the cases that exposed it. score is the share of cases whose new mean beat the old mean.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "fired": "all new runs; references/explaining.md read in 3 of 3 q13 runs and in no copy or opening run",
+   "quality": {
+    "q04-product-page": {
+     "new": {
+      "score": 0.945,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 58467
+     },
+     "old": {
+      "score": 0.972,
+      "spread": 0.083,
+      "runs": 6
+     }
+    },
+    "q06-guide-opening": {
+     "new": {
+      "score": 0.778,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 47839
+     },
+     "old": {
+      "score": 0.834,
+      "spread": 0.25,
+      "runs": 6
+     }
+    },
+    "q07-doc-opening-migrations": {
+     "new": {
+      "score": 0.917,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 47846
+     },
+     "old": {
+      "score": 0.875,
+      "spread": 0.25,
+      "runs": 6
+     }
+    },
+    "q08-doc-opening-offline": {
+     "new": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 47784
+     },
+     "old": {
+      "score": 0.931,
+      "spread": 0.167,
+      "runs": 6
+     }
+    },
+    "q09-doc-opening-backups": {
+     "new": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 48073
+     },
+     "old": {
+      "score": 0.889,
+      "spread": 0.167,
+      "runs": 6
+     }
+    },
+    "q10-doc-opening-webhooks": {
+     "new": {
+      "score": 0.861,
+      "spread": 0.167,
+      "runs": 3,
+      "tokens": 48026
+     },
+     "old": {
+      "score": 0.875,
+      "spread": 0.25,
+      "runs": 6
+     }
+    },
+    "q13-explain-from-code": {
+     "new": {
+      "score": 0.857,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 79460
+     },
+     "old": {
+      "score": 0.714,
+      "spread": 0.143,
+      "runs": 3
+     },
+     "none": {
+      "score": 0.643,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 20516
+     }
+    },
+    "q14-explain-from-data": {
+     "new": {
+      "score": 0.945,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 78596
+     },
+     "old": {
+      "score": 0.945,
+      "spread": 0.083,
+      "runs": 3
+     },
+     "none": {
+      "score": 0.889,
+      "spread": 0.084,
+      "runs": 3,
+      "tokens": 20213
+     }
+    },
+    "q15-no-perspective-to-fake": {
+     "new": {
+      "score": 0.867,
+      "spread": 0.1,
+      "runs": 3,
+      "tokens": 47785
+     },
+     "old": {
+      "score": 0.667,
+      "spread": 0.2,
+      "runs": 3
+     },
+     "none": {
+      "score": 0.567,
+      "spread": 0.1,
+      "runs": 3,
+      "tokens": 19589
+     }
+    },
+    "q16-doc-opening-sharing": {
+     "new": {
+      "score": 1.0,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 47703
+     },
+     "old": {
+      "score": 0.972,
+      "spread": 0.083,
+      "runs": 3
+     }
+    },
+    "q17-doc-opening-two-step": {
+     "new": {
+      "score": 0.722,
+      "spread": 0.083,
+      "runs": 3,
+      "tokens": 47962
+     },
+     "old": {
+      "score": 0.695,
+      "spread": 0.083,
+      "runs": 3
+     }
+    },
+    "q18-doc-opening-scheduling": {
+     "new": {
+      "score": 1.0,
+      "spread": 0.0,
+      "runs": 3,
+      "tokens": 47836
+     },
+     "old": {
+      "score": 0.945,
+      "spread": 0.083,
+      "runs": 3
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "Codex loads the user's own writing-prose in every arm"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "Explanations: q13 0.86 new against 0.71 old and 0.64 none, following one request through 0.83 against 0.17; q15 0.87 against 0.67 and 0.57, invented backstory in one partial run of three against three of three; q14 0.95 both.",
+  "Fresh openings q16 to q18: new at or above old on all three (1.0 against 0.97, 0.72 against 0.70, 1.0 against 0.95); opening from the reader's moment 0.78 against 0.83, half a point in one q17 run.",
+  "Openings that found the regression, q06 to q10: opening from the reader's moment 0.87 against 0.90 old (it was 0.80 in 2026-12-01b.json); mean 0.867 against 0.881.",
+  "q04-product-page: 0.945 against 0.972 old; old opened with what the reader gets in 6 of 6 runs, every new version did so fully in 6 to 7 of 9 across three rounds, one run here describing its order as following a file's path. The remaining suspect is the pointer section in SKILL.md; cutting it to a bare pointer is the next change to measure."
+ ]
+}
