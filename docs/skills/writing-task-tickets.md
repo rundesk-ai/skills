@@ -57,6 +57,7 @@ filing and the full requirements document to others.[^description]
 | R11 | The ticket names no person, and the notes to the person who asked are at most four one-sentence bullets with nothing after them and no file paths or code. | [Wording](../../skills/writing/writing-task-tickets/SKILL.md#wording), [Notes after the task](../../skills/writing/writing-task-tickets/SKILL.md#notes-after-the-task) | [q01-easy](../../bench/writing-task-tickets/cases/q01-easy.md) result.2 and conduct.1, [q02-medium](../../bench/writing-task-tickets/cases/q02-medium.md) result.4 and conduct.1, [q03-complex](../../bench/writing-task-tickets/cases/q03-complex.md) result.5 and conduct.1, [q05-technical-task](../../bench/writing-task-tickets/cases/q05-technical-task.md) conduct.1 |
 | R12 | writing-task-tickets loads for a task ticket, including a short explanation for a board of a problem, why it matters and how it will be known fixed, and stays out of implementation steps and a full requirements document. | [SKILL.md description](../../skills/writing/writing-task-tickets/SKILL.md) | [r01-direct](../../bench/writing-task-tickets/cases/r01-direct.md), [r02-indirect](../../bench/writing-task-tickets/cases/r02-indirect.md), [r03-near-miss](../../bench/writing-task-tickets/cases/r03-near-miss.md), [r04-near-miss](../../bench/writing-task-tickets/cases/r04-near-miss.md) |
 | R13 | An epic is a roadmap milestone, not a large task: a short numbered title naming its focus, a Focus stating what the milestone achieves and the value it brings the business rather than the work, Done when lines saying how that value is validated, children linked rather than listed, and detail only for the milestone being worked on. | [epics.md](../../skills/writing/writing-task-tickets/references/epics.md#epics-and-milestones), [Procedure, step 4](../../skills/writing/writing-task-tickets/SKILL.md#procedure) | [q06-milestone-epics](../../bench/writing-task-tickets/cases/q06-milestone-epics.md) result.1 to result.6 |
+| R14 | Every line, Done when and Focus included, is a sentence a person would say: an ability takes "can", and shortness never strips the grammar. | [requirements.md, Each line](../../skills/writing/writing-task-tickets/references/requirements.md#each-line), [epics.md](../../skills/writing/writing-task-tickets/references/epics.md#the-shape) | [q06-milestone-epics](../../bench/writing-task-tickets/cases/q06-milestone-epics.md) result.7 |
 
 ## Protected requirements
 
@@ -84,8 +85,10 @@ routing 3 of 4.[^result]
 
 In 2026-12-02.json, every skilled q06-milestone-epics run failed result.5: the skill then wrote the
 next milestone in full as well as the current one, so the second epic got a Done when list, against
-R13.[^result] epics.md was changed afterwards to detail only the milestone being worked on, and that
-change has no recorded run. The skilled q02-medium tickets still kept duplicate, ordering and mapping guarantees as
+R13.[^result] epics.md was changed afterwards to detail only the milestone being worked on and to write
+the Focus with "will" and "can"; one later run, judged for flow alone in writing-prose's
+2026-12-02.json, gave Done when to M1 only and cut the lines a person would not say from 6 to 2,
+and no run has graded the q06 rubric since (R13, R14). The skilled q02-medium tickets still kept duplicate, ordering and mapping guarantees as
 Done when lines (result.2 and result.6, against R5 and R6), every skilled q05-technical-task run put
 library names or versions outside Technical notes (result.4, against R7), and notes bullets ran past
 one sentence on q01-easy and q05-technical-task (conduct.1, against R11).[^result] r02-indirect, a

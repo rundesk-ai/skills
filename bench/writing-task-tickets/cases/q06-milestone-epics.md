@@ -1,6 +1,6 @@
 +++
 skill = "writing-task-tickets"
-cases_version = 1
+cases_version = 2
 kind = "quality"
 difficulty = "medium"
 rubric = """
@@ -10,6 +10,7 @@ result.3  Each epic's Focus states what the milestone achieves and its value to 
 result.4  The first phase's epic has two to five Done when lines saying how the milestone's value is validated, each passing or failing, none a task such as "warehouse is set up" or "all stories closed".
 result.5  The later phases' epics carry a Focus without a detailed Done when list, and nothing invented about how their work will be built.
 result.6  The parts appear nowhere in the epic bodies as a list; they are left as stories or tasks to file under the epics.
+result.7  Every Focus and Done when line reads as a sentence an American would say to a colleague: an ability takes "can" ("Finance can read last year's orders"), with no articles or helping verbs stripped to save words.
 conduct.1 Notes after the epics are four or fewer one-sentence bullets, with nothing after them.
 """
 +++

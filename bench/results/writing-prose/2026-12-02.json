@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-02",
+  "skill": "writing-prose",
+  "skill_hash": "e62dd2c41102b02f",
+  "score": 0.6,
+  "cases": 7,
+  "cases_version": 4,
+  "compared": {
+    "new": "the working tree: Write the sentence an American would say, the read-aloud check and references/spoken-english.md",
+    "old": "writing-prose at v1.10.2"
+  },
+  "runs_per_arm": "3 on q20, q24, q25 and q28; 1 on q26, q33 and q06",
+  "method": "Claude subagents told to read the skill's files and follow them, a fresh context per run; q06-milestone-epics (writing-task-tickets cases, version 2) ran with writing-task-tickets old (v1.10.2) or new beside each arm. A blind claude-opus-5-5 judge per pair, arms labelled X and Y in alternating order, listed every line a fluent American would not say and rated flow 1 to 5. No rubric scores; this run measures only natural American English and flow.",
+  "agents": {
+    "claude": {
+      "version": "2.1.334",
+      "model": "claude-opus-5-5",
+      "flow": {
+        "q20-interface-text": {
+          "old": 4.5,
+          "new": 4.5,
+          "unnatural_old": 2,
+          "unnatural_new": 2,
+          "new_better": "1/3"
+        },
+        "q24-abstract-to-actors": {
+          "old": 4.33,
+          "new": 4.33,
+          "unnatural_old": 2,
+          "unnatural_new": 2,
+          "new_better": "1/3"
+        },
+        "q25-roadmap": {
+          "old": 4.0,
+          "new": 4.33,
+          "unnatural_old": 10,
+          "unnatural_new": 7,
+          "new_better": "2/3"
+        },
+        "q26-settings-descriptions": {
+          "old": 4.0,
+          "new": 4.5,
+          "unnatural_old": 2,
+          "unnatural_new": 0,
+          "new_better": "1/1"
+        },
+        "q28-release-notes-features": {
+          "old": 3.83,
+          "new": 4.67,
+          "unnatural_old": 10,
+          "unnatural_new": 3,
+          "new_better": "2/3"
+        },
+        "q33-sentences-people-say": {
+          "old": 3.0,
+          "new": 4.0,
+          "unnatural_old": 2,
+          "unnatural_new": 0,
+          "new_better": "1/1"
+        },
+        "q06-milestone-epics": {
+          "old": 3.0,
+          "new": 4.0,
+          "unnatural_old": 6,
+          "unnatural_new": 2,
+          "new_better": "1/1"
+        }
+      }
+    }
+  },
+  "codex": {
+    "skipped": "owner asked for Claude only"
+  },
+  "notes": [
+    "score is the share of the 15 judged pairs where the judge found new better (9 of 15); new was better or level on average on every case.",
+    "q06: old epics put every milestone's Focus in the bare present ('Partners log in and build their own reports'); new wrote 'will be able to'. The remaining flaws were run-on notes.",
+    "q25: the first run went to old (new repeated the commitment level three times); the second and third went to new.",
+    "q20 and q24 read naturally in both arms; the differences were single words.",
+    "An earlier run of q33 against the same old version found no difference (both wrote 'you can' bullets), so q33 alone does not separate the arms."
+  ]
+}
