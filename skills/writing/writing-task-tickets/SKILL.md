@@ -120,7 +120,9 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
   title says so. Then read the title cold, as one row on a board with nothing else visible, and ask
   what someone who knows nothing else would think is about to happen to a live system: "Restore the
   order system's database from a backup" reads as an order to overwrite production, whatever the
-  body says. A title that can only name a category ("The decisions and access M2 waits on are in
+  body says. Never put a live system's name beside a destructive verb unless the job changes that
+  system: "Check that the order system's database backup can be restored", not "Check that the
+  production database can be restored". A title that can only name a category ("The decisions and access M2 waits on are in
   hand", "Setup", "Sign-off") marks a bucket, not a task: split it into the actual jobs, each with
   its own title. So does a title that lists several jobs or decisions ("Choose the Postgres
   version, the storage provider and the new dependencies"). The other way round, a piece too small
