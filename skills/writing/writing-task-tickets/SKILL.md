@@ -85,8 +85,9 @@ the note says why. With no real reason, there is no section.
    problem is clear but a fact the ticket needs is not in what you were given or can read: what it
    costs, a number a Done when line needs, what a word that sets a bar means when nobody defined
    it ("worst case", "fast", "reliable"), whether an approval exists. Give only the questions,
-   with at most a one-line lead-in, each answerable in a line, and never an example or guessed
-   answer inside one: the point is to learn what is true. Never fill the gap with a bracketed
+   with at most a one-line lead-in, each answerable in a line, and never an example, a "such as"
+   or a list of possible answers inside one: the point is to learn what is true. When a split is
+   also in play, ask about it with the rest ("Two tickets, or one?") rather than announcing it. Never fill the gap with a bracketed
    placeholder such as "[cost?]"; it goes into the tracker as it is. Draft once they answer; when
    they say go ahead without, write from what you have and name what is missing in the notes.
 3. **Find the user.** A request phrased as a technical change — "fix the DNS records", "add a

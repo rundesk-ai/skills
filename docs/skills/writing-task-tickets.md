@@ -90,7 +90,9 @@ small inherited phases were for and wrote no epics, because asking before writin
 before testing the set.[^result] epics.md now folds the set before asking, and 2026-12-02f.json
 measured the skilled arm on the four cases that touches: q08-epic-wording rose to 0.67 and
 q03-complex to 0.72, with every q03 run asking what "worst case" means, but every q08 run still wrote
-"follow up with every lead", echoing the owner's own line (R15).[^result-f] No skilled q03-complex run asked what "worst case"
+"follow up with every lead", echoing the owner's own line (R15).[^result-f] A hand-read check after the
+next fix, 2026-12-02g.json, found no "every lead" promise, no company name as the actor and no
+example answers in any question across the same four cases; it was not judged.[^result-g] No skilled q03-complex run asked what "worst case"
 means, and two split without leaving the choice (R9, R10); no q06-milestone-epics run asked what the
 gain would be worth (R9, R13); q02-medium's Done when ran past six lines with duplicate and mapping
 guarantees in two runs (R5); every q05-technical-task run put library names outside Technical notes
@@ -136,6 +138,8 @@ the version before the rename from writing-tickets.[^result-old]
 [^result-f]: [2026-12-02f.json](../../bench/results/writing-task-tickets/2026-12-02f.json) records,
     under `agents.claude.quality`, the skilled scores on q03, q06, q07 and q08 against
     2026-12-02e.json's control scores, and under `notes`, what each run still failed.
+[^result-g]: [2026-12-02g.json](../../bench/results/writing-task-tickets/2026-12-02g.json) records,
+    under `scope`, that the check was read by hand, and under `notes`, what each case's runs did.
 [^result-old]: [2026-10-22.json](../../bench/results/writing-task-tickets/2026-10-22.json) records
     Codex's scores under `agents.codex.quality`, and under `notes` the measurement before the rename
     from writing-tickets.

@@ -20,8 +20,10 @@ sit under.
    question that holds up the rest.
 2. **Get each focus in the person's own words.** For a roadmap, ask the person who owns it to say
    each milestone's focus in one line, the way they would say it out loud ("Foundation is to prove
-   the system can work and scale"). Build the Objective from that line. A plan's pages are more
-   precise and less true to how the people running the work think about it.
+   the system can work and scale"). Build the Objective from that line's meaning, not its exact
+   words: the rules below still hold, so "follow up with every lead without ever messaging someone
+   who opted out" becomes what the team will do and what the system will check. A plan's pages are
+   more precise and less true to how the people running the work think about it.
 3. **Ask only about what remains.** When a milestone left after folding has nothing in what you
    were given to build its Value from, ask (see
    [Ask before writing the value](#ask-before-writing-the-value)). When every remaining milestone
@@ -73,7 +75,8 @@ against what it has today, and what it is worth.>
 
 - **The team is the actor,** as the user is in a user story: "The team will see…", or the group the
   milestone is for, such as operations or finance. Not "the owner", and not the company's name,
-  unless the company itself is the point (what it owns, its leads, its systems). Never an
+  unless the company itself is the point (what it owns, its leads, its systems): "this helps the
+  team reach this year's goal", not "this helps Lumen Home reach its goal". Never an
   abstraction or a system with a benefit ("so the platform handles large data at scale"), in a
   main clause or after "so": "the team won't have to rebuild it as the business grows".
 - **Every Value sentence is something the team gets or can do.** A reason for the timing ("a change
@@ -81,11 +84,12 @@ against what it has today, and what it is worth.>
   step toward something else ("gets us closer to one platform") or a consequence two steps removed
   is not value; cut it. When the person says a sentence makes no sense, the idea does not belong in
   that epic: cut it rather than rewording it.
-- **No "nobody" and no promise for every person.** "Nobody who has opted out will get a text",
-  "nobody has to upload it by hand" and "nobody can see in one place" promise an outcome nobody can
-  guarantee. Say what the system will check or do ("The system will check each lead's consent and the
-  opt-out list before a text message is sent, and won't send one that fails"), or what is missing
-  ("There isn't one place where all of this can be seen").
+- **No "nobody", "never" or "every" promise.** "Follow up with every lead", "nobody who has opted
+  out will get a text", "nobody has to upload it by hand" and "nobody can see in one place" promise
+  an outcome nobody can guarantee, even when the person said them. Say what the system will check or
+  do ("The system will check each lead's consent and the opt-out list before a text message is sent,
+  and won't send one that fails"), or what is missing ("There isn't one place where all of this can
+  be seen").
 - **Plain words for people who don't know the terms.** Name the thing the way the business knows
   it: "follow-up text messages", not "texts" or "the channel". Name the result instead of a broad
   verb: "the offer clicks and sales it brought in", not "what it earned". "Against today" names the
@@ -101,10 +105,11 @@ is. When what you were given and what you can read (the plan, the company's goal
 systems) do not say, for a milestone that remains after folding, what the team has or does today, what the gain would be
 worth, or which company goal it serves, ask before drafting, and stop. Give only the questions,
 grouped by milestone, with at most a one-line lead-in: the fewest that would let you write every
-Value, each answerable in a line, and none about anything else. Always ask what the gain would be
-worth when nothing says. "Today, how long do the account managers spend answering partners who ask
-for their numbers?" "What would it be worth to the team to stop?" Never put an example or guessed
-answer inside a question, and never assume one: the point is to learn what is true. Draft once they
+Value, each answerable in a line, and none about anything else: a Done when detail, such as how
+close two totals must be, waits until that milestone is being worked on. When nothing says, always
+ask both what the gain would be worth and which company goal it serves. "Today, how long do the account managers spend answering partners who ask
+for their numbers?" "What would it be worth to the team to stop?" Never put an example, a "such as" or a list of possible answers
+inside a question, and never assume one: the point is to learn what is true. Draft once they
 answer. When they tell you to go ahead without, write each Value from what is known, and say in a
 note, not in the epic, what is still missing.
 
