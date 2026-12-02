@@ -7,7 +7,8 @@ the goal and lets nobody argue about whether it was met.
 ## Each line
 
 - **An outcome the user would notice** if it were missing, in their words: "Shoppers' answers are
-  still filled in after they go back." The guarantees that make it trustworthy — formats, versions,
+  still filled in after they go back." A task has no user to notice it, so its lines are results
+  someone can check: "The count of last year's orders in the warehouse matches the order system." The guarantees that make it trustworthy — formats, versions,
   retries, duplicates, mappings, response codes — are the build, and the implementation planning
   derives them. A line naming a component, a technology or a test case is describing the build;
   when a technical fact really matters, it is a technical note with its reason.
