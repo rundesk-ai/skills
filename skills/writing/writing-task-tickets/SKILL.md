@@ -19,6 +19,15 @@ nobody on the team talks like that. Name a group by role when it is them, not us
 three days at each close". In a story, the user story sentence keeps the user's role, and the
 Problem says what the user runs into and what it costs us.
 
+**A ticket is one argument, not a form to fill.** The fields are links in one chain: the Problem
+says what is wrong today, the story or Goal says what will be true instead, and every Done when line
+proves that thing is now true. Write the chain before the fields: in one sentence, what is wrong and
+what fixes it. Then each field carries its part of that sentence and nothing else. A Done when line
+that answers nothing in the Problem, or a Problem the Goal doesn't fix, is a broken link; so is a
+sentence that names something ("the totals", "the limit", "the bridge") the ticket never
+established. Filling each field with a plausible sentence on its own is how a ticket ends up
+smooth, connected-sounding and empty.
+
 A ticket is one of two kinds, and each has its own shape. A **story** changes what a person can do
 or see, and is written from their side. A **task** is work that makes something true without
 changing anyone's experience once it goes right, and is written as that result. Decide which before
@@ -198,6 +207,9 @@ the notes that matter.
 
 - One user and one outcome? If not, propose the split.
 - Could someone outside engineering read everything above the technical notes?
+- One chain: does every Done when line prove what the Problem says is wrong is now fixed, and does
+  every thing a sentence names ("the totals", "the limit") appear earlier in the ticket or in
+  what the reader already knows?
 - Story or task, decided by whether a named person's experience changes, and written in that
   kind's shape? Problem in two sentences, the second its cost?
 - Every **Done when** line new work — for a story an outcome the user would miss, for a task a

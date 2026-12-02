@@ -16,6 +16,9 @@ the goal and lets nobody argue about whether it was met.
   partner's reason on each returned lead", "Operations can change a routing rule without a
   release". An ability takes "can"; "Operations changes a routing rule" is a spec line, not
   English. Past fifteen words it is usually two lines or carrying detail.
+- **Names what it checks and against what.** "Reports show the same totals" can't be checked by
+  someone who wasn't there: which report, totals of what, the same as what? Write "The monthly
+  order totals in the finance report match the order system's totals for the same month".
 - **Passes or fails.** Two people checking it reach the same answer, or the task never closes.
   *Clear, easy, fast, reliable, better, properly, nicely, user-friendly* pass nobody's test; write
   what someone would see instead — "the error says the text was not sent and why". When the bar

@@ -77,6 +77,31 @@ Then ask whether the point earns this reader's attention. A reader keeps what se
 - Text that speaks to the reader sounds like a person talking to them: "you" leads often, contractions are fine unless the project says otherwise, and why something matters comes with what happens. A page that reads as a spec sheet, with the system as the subject of sentence after sentence, a formal phrase where a plain one would do ("in the absence of connectivity" for "when you're offline"), or no reason the reader should care, is a finding; name the C it fails.
 - Reference text puts the most-used task before the rare one and gives exact commands, values and names.
 
+### Connections
+
+Check every reference and claim for its anchor, every one, not a sample. Model text is cohesive on
+the surface: "the totals", "the limit", "these checks", "the same numbers" all point back, and the
+reader looks back for the thing named. A reference with nothing behind it is the most common slop
+readers feel and can't name, and it survives every other check.
+
+- **A definite reference with no anchor:** "the", "that", "these" or "same" before a thing this text
+  never introduced, the reader can't see, and this audience doesn't already know. "Reports show the
+  same totals" fails: which reports, totals of what, the same as what.
+- **A comparison with one side:** "match", "same", "faster", "fewer", "instead" with no "than what".
+- **A claim with no ground:** a number, a fact about today or a result with nothing saying where it
+  came from or who checked it.
+- **A term used before it is defined,** or never defined for this reader.
+
+In a ticket, plan or spec, check the chain too: every Done when line or acceptance check proves the
+stated problem is fixed, and the goal fixes that problem. A field filled with a sentence that is
+plausible on its own but connects to nothing in the others is cohesion without coherence: report it
+with the link it breaks.
+
+Quote each one, say what the reader can't tell, and give the rewrite from the author's own facts,
+or the question for the author when the facts aren't there. Several in one piece are one finding
+listing every place. Major in a plan, spec, ticket, doc or release note, where a reader acts on the
+sentence; Minor elsewhere.
+
 ### Facts and claims
 
 Trace every factual statement to its source. This is where review catches what the writer cannot: a doc that has drifted from the code, a number that changed in the retelling, a promise the product does not keep.
