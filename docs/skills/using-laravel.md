@@ -57,6 +57,7 @@ each:
 | R12 | using-laravel runs the narrowest relevant tests first, then the project's formatting and static-analysis checks when the change warrants them. | [How to Apply](../../skills/stacks/using-laravel/SKILL.md#how-to-apply) | [validation](../../bench/using-laravel/validation.md) LAR-W06 |
 | R13 | using-laravel restarts long-running workers on deploy, keeps request state out of statics and singletons under Octane, and proves the deployed transition rather than a green build. | [deployment.md, Treat Octane as Persistent State](../../skills/stacks/using-laravel/references/deployment.md#treat-octane-as-persistent-state), [deployment.md, Operate Long-Running Workers Deliberately](../../skills/stacks/using-laravel/references/deployment.md#operate-long-running-workers-deliberately), [deployment.md, Prove the Transition](../../skills/stacks/using-laravel/references/deployment.md#prove-the-transition) | Not yet measured |
 | R14 | using-laravel loads for Laravel backend behavior, including a request that never names Laravel, and stays out of non-Laravel PHP, visual-only work with no Laravel behavior and database-engine tuning that never touches Laravel code, which LAR-T04 and LAR-T05 test for visual-only work and plain PHP; no case tests the database-tuning exclusion. | [SKILL.md description](../../skills/stacks/using-laravel/SKILL.md) | [validation](../../bench/using-laravel/validation.md) LAR-T01, LAR-T02, LAR-T04, LAR-T05 and LAR-T06 |
+| R15 | Before putting a rule into a relation, using-laravel finds how the relation is read (its callers and eager-load sites) and, when it is read lazily in a few places, puts the rule in a named scope applied where it is read, keeping a correlated subquery in the relation for eager loading across many parents or a measured need; it opens the mapped rule file before editing. | [Decision Rules](../../skills/stacks/using-laravel/SKILL.md#decision-rules), [How to Apply](../../skills/stacks/using-laravel/SKILL.md#how-to-apply), [eloquent.md, Find How a Relation Is Read Before Changing It](../../skills/stacks/using-laravel/references/eloquent.md#find-how-a-relation-is-read-before-changing-it), [advanced-queries.md, opening](../../skills/stacks/using-laravel/references/advanced-queries.md#advanced-query-patterns) | [q02-cart-relation](../../bench/using-laravel/cases/q02-cart-relation.md) items R1, R2, R3, R4 and R6 |
 
 ## Protected requirements
 
@@ -87,12 +88,14 @@ using-laravel protects five requirements: three security rules and two data-loss
 ## Benchmark history
 
 using-laravel's results are listed in [Benchmark history](../reports/benchmarks.md#using-laravel);
-the newest, 2026-10-27.json from 2026-10-27, scored q01-revisions 10, 10 and 9 of 10 with
-using-laravel against 10, 10 and 10 without, a verdict of the same.[^result]
+the newest, 2026-12-01.json, measured the rule to find how a relation is read before changing it on
+q02-cart-relation: 0.89 with it, against 0.44 for using-laravel at v1.10.0 and 0.28 with no skill,
+on Claude.[^result-b]
 
 ## Known gaps
 
-using-laravel's q01-revisions does not discriminate: in the run measuring the write-once rules across
+In 2026-12-01.json, two of three runs with the new rule wrote the placed statuses inline in one model
+method rather than a named scope, so R15's named home held in one run of three.[^result-b] using-laravel's q01-revisions does not discriminate: in the run measuring the write-once rules across
 three sequential agents on the shop fixture, 2026-10-27.json, no run in either arm re-derived VAT, an
 admin or ownership check, a status string or the overdue query, because the base is small and clean
 enough that the model finds every home unaided.[^result] The one lost point in 2026-10-27.json was a skill run
@@ -130,6 +133,9 @@ are not yet measured.
     and critiquing web UI and UX.
 [^testing]: [testing-code's SKILL.md](../../skills/development/testing-code/SKILL.md) loads for
     designing tests and assessing coverage.
+[^result-b]: [2026-12-01.json](../../bench/results/using-laravel/2026-12-01.json) records, under
+    `agents.claude.quality`, each arm's runs and mean on q02-cart-relation, and under `notes`, the
+    reproduced subquery, the new runs' callers search and the inline statuses.
 [^result]: [2026-10-27.json](../../bench/results/using-laravel/2026-10-27.json) records, under
     `agents.claude.quality`, q01-revisions at 10, 10 and 9 with the skill against 10, 10 and 10
     without, verdict same; under `notes`, no re-derived rule in either arm, the kept

@@ -51,6 +51,13 @@ advice is marked in the owning reference instead of maintaining a patch/support 
   [one-of-many relationships](https://laravel.com/docs/13.x/eloquent-relationships#has-one-of-many),
   and [relationship aggregates](https://laravel.com/docs/13.x/eloquent-relationships#aggregating-related-models)
   — supported ways to ask SQL for one related scalar or aggregate without hydrating a collection.
+- [The owner's report in issue #46](https://github.com/rundesk-ai/skills/issues/46) — recorded
+  experience: an agent with this skill loaded put a "skip it when a newer related row exists" rule
+  inside a lazily read `HasOne` as a hand-built correlated subquery, without reading the mapped rule
+  files, where a scope and one `exists()` call at the two call sites did the same job. Source for
+  finding how a relation is read before changing it, the scope-first default in
+  `advanced-queries.md`, and *How to Apply* step 2's warning that loading the index is not reading
+  the rules.
 - [Dynamic relationships](https://reinink.ca/articles/dynamic-relationships-in-laravel-using-subqueries)
   — Jonathan Reinink's worked `addSelect()` / relationship pattern and query-count motivation. The
   owning reference still requires a measured query plan instead of declaring every subquery faster.

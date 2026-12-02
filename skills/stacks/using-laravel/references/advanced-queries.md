@@ -1,5 +1,10 @@
 # Advanced Query Patterns
 
+These patterns earn their complexity when one query must serve many parents: a list page, a report,
+eager loading. For a value read for one record in a few places, a named scope and a simple query
+read better and cost one small query, so they are the default until eager loading or a measured
+query count or plan calls for a subquery.
+
 ## Use `addSelect()` Subqueries for Single Values from Has-Many
 
 Instead of eager-loading an entire has-many relationship for a single value (like the latest timestamp), use a correlated subquery via `addSelect()`. This pulls the value directly in the main SQL query — zero extra queries.

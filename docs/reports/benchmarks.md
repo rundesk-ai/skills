@@ -80,7 +80,7 @@ record.
 | [using-godot](#using-godot) | No result recorded | None | None | No benchmark result recorded |
 | [using-inertia](#using-inertia) | No result recorded | None | None | No benchmark result recorded |
 | [using-javascript](#using-javascript) | [2026-11-29](../../bench/results/using-javascript/2026-11-29.json) | Claude, Codex | with vs without | Score 0.5; better on 0 of 3 cases on Claude and 3 of 3 by small margins on Codex |
-| [using-laravel](#using-laravel) | [2026-10-27](../../bench/results/using-laravel/2026-10-27.json) | Claude | with vs without | Score 0.0; 10, 10 and 9 of 10 with against 10, 10 and 10 without |
+| [using-laravel](#using-laravel) | [2026-12-01](../../bench/results/using-laravel/2026-12-01.json) | Claude | new vs v1.10.0 vs none | q02-cart-relation 0.889 new against 0.444 old and 0.278 none |
 | [using-mysql](#using-mysql) | No result recorded | None | None | No benchmark result recorded |
 | [using-php](#using-php) | [2026-10-24](../../bench/results/using-php/2026-10-24.json) | Claude | with vs without | Score 0.33; better on q03-complex only |
 | [using-postgres](#using-postgres) | No result recorded | None | None | No benchmark result recorded |
@@ -412,6 +412,7 @@ using-laravel's requirements are on [using-laravel](../skills/using-laravel.md).
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-01 | new (skill hash `0c7e551718f152cc`: find how a relation is read before changing it) vs old (v1.10.0) vs none, on the new q02-cart-relation | Claude Code 2.1.334, claude-sonnet-5-5, 3 runs per arm, PHP 8.4 available to the agent, blind claude-opus-5-5 judge | None, old, new: 0.278, 0.444, 0.889. Subquery written into the relation: none 3/3, old 3/3, new 0/3. Final-tree tests pass: none 2/3, old 3/3, new 3/3 | [2026-12-01.json](../../bench/results/using-laravel/2026-12-01.json) |
 | 2026-10-27 | with vs without the skill (skill hash `6546e167c27cdd18`) on q01-revisions, a sequential case on a Laravel 13 shop; both arms share a house-template AGENTS.md, and the skill arm adds the skill table and the skill | Claude Code 2.1.311, claude-sonnet-5-5, judge claude-opus-5-5; Codex and Grok not run | Score 0.0; better 0, same 1, worse 0. Of 10: with 10, 10 and 9; without 10, 10 and 10 | [2026-10-27.json](../../bench/results/using-laravel/2026-10-27.json) |
 
 ### using-mysql
