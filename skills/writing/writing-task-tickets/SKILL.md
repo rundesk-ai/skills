@@ -1,6 +1,6 @@
 ---
 name: writing-task-tickets
-description: Use when writing, rewriting, trimming or scoping a task ticket, user story or epic in a tracker such as Jira or Linear that product people and engineering read to understand what needs doing and why — including turning a stated problem or a technical spec into a ticket, cutting a long or process-heavy one down, or deciding whether one should be split. It supplies a user-story shape written from the user's side, outcome-level pass-or-fail requirements, where technical context for engineering goes, and what to leave out. Do not use for a bug report, a GitHub issue, an implementation plan or build steps, or a full product requirements document.
+description: Use when writing, rewriting, trimming or scoping a task ticket, user story, or an epic or milestone on a roadmap, in a tracker such as Jira or Linear that product people and engineering read to understand what needs doing and why — including turning a stated problem or a technical spec into a ticket, cutting a long or process-heavy one down, deciding whether one should be split, or laying out or reviewing a roadmap's epics. It supplies a user-story shape written from the user's side, outcome-level pass-or-fail requirements, where technical context for engineering goes, epics as milestones that state the value they bring and how it is validated, and what to leave out. Do not use for a bug report, a GitHub issue, an implementation plan or build steps, or a full product requirements document.
 ---
 
 # Writing task tickets
@@ -86,8 +86,8 @@ the note says why. With no real reason, there is no section.
    webhook" — still serves someone. Ask what that person sees go wrong, and write from there; keep
    the technical part only as a note with its reason.
 4. **Scope it.** One task holds one outcome that can finish on its own; a task carrying two gets
-   half-done. A parent over tickets that already exist (an epic) uses the same shape for the
-   shared outcome; its children are tracker links, not a list in the body. Propose a split when the material holds unrelated problems, the requirements fall
+   half-done. An epic is a milestone, not a big task: read [Epics and milestones](references/epics.md)
+   before writing, scoping or reviewing one. Propose a split when the material holds unrelated problems, the requirements fall
    into groups serving different users or goals, one part can finish while another waits on a
    decision, or the user story needs "and" to join two wants. Many requirements serving one goal
    is still one task. Propose it even when the person asked for one task — "put it all in one

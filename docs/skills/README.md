@@ -84,7 +84,7 @@ job that skill must keep doing.[^docs-block]
 | [writing-release-notes](writing-release-notes.md) | customer release notes built from the net change, and the work the notes leave out[^release-notes] |
 | [writing-skills](writing-skills.md) | creating, editing, splitting and testing a skill, its description as the whole trigger, its body and references, and the comparison that proves it earns its context[^writing-skills] |
 | [writing-social-content](writing-social-content.md) | organic posts, captions, carousel, Reel, Story and Pin copy, the evidence and voice behind them, adaptation per platform, accessibility, and the account actions the skill never takes[^writing-social-content] |
-| [writing-task-tickets](writing-task-tickets.md) | task tickets, user stories and epics written from the user's side, outcome-level pass-or-fail requirements, technical notes for engineering, and what a ticket leaves out[^writing-task-tickets] |
+| [writing-task-tickets](writing-task-tickets.md) | task tickets and user stories written from the user's side, epics as roadmap milestones, outcome-level pass-or-fail requirements, technical notes for engineering, and what a ticket leaves out[^writing-task-tickets] |
 
 [^skill]: [AGENTS.md, Layout](../../AGENTS.md#layout) defines a skill as a directory under
     `skills/<group>/` that holds a `SKILL.md`, whose frontmatter holds a `name` and a `description`.

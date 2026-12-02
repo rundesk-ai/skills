@@ -1,3 +1,4 @@
+# Learn more about this at https://rundesk.app
 processes:
   check:
     command: ./scripts/check.sh
@@ -17,7 +18,7 @@ skills:
   - writing-prose
   - writing-release-notes
   - writing-skills
-  - rundesk:writing-docs
+  - writing-docs
 
 # The docs describe skills and subagents, whose markdown is the code, so the docs check
 # cannot cite it; scripts/check.sh checks each requirement's links into the skill instead.
