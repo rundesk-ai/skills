@@ -76,10 +76,8 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
 **Done when**
 - <One result per line that someone can check>
 
-**Approach** (only when the person asked how, or the task proves a milestone)
+**Approach** (only when the person asked how the work will be done)
 - <Up to four plain lines on how the work will be done, at a level a non-engineer can follow.>
-
-**What this proves for <milestone>:** <One sentence, when the task sits under a milestone epic.>
 
 **Not included** and **Technical notes** as in a story, when needed.
 ```
@@ -94,9 +92,8 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
 - **Done when** lines are results someone can check, which a user may never see: "The count of last
   year's orders in the warehouse matches the order system", "The budget approval is linked here".
   Plain words still hold: "long-term storage", not the system's internal name.
-- **Approach** appears only when the person asked how the work will be done or the task exists to
-  prove a milestone's value; the detailed steps stay in the plan the task links to. **What this
-  proves** ties the task to its epic's Value in one sentence.
+- **Approach** appears only when the person asked how the work will be done: up to four plain lines a
+  non-engineer can follow. The detailed steps stay in the plan the task links to.
 - A ticket under an epic does not repeat the epic's "[M1]" prefix in its title: the parent link
   already places it.
 

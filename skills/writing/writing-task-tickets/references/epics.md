@@ -13,7 +13,7 @@ sit under.
 1. **Test the set.** List every milestone first, inherited ones included: a phase in a plan is not
    automatically an epic. For each, ask whether it is a big, separate outcome the business would
    name on its own. A milestone whose work fits in one story is a story under its neighbor. When two
-   Objectives could swap their Values, they are one milestone. Fold the small ones yourself, with one
+   Objectives could swap their Business Values, they are one milestone. Fold the small ones yourself, with one
    line in the notes saying why, before asking anything or polishing any wording: a question about
    a milestone that should not exist wastes the person's time, and so does good wording on one. A
    folded piece whose purpose you cannot tell goes in the notes as a story to place, not as a
@@ -25,7 +25,7 @@ sit under.
    who opted out" becomes what the team will do and what the system will check. A plan's pages are
    more precise and less true to how the people running the work think about it.
 3. **Ask only about what remains.** When a milestone left after folding has nothing in what you
-   were given to build its Value from, ask (see
+   were given to build its Business Value from, ask (see
    [Ask before writing the value](#ask-before-writing-the-value)). When every remaining milestone
    has a focus line or facts to work from, write the set now; partial facts are enough.
 
@@ -36,8 +36,8 @@ sit under.
 
 **Objective:** <One sentence: what will be true once this milestone is reached.>
 
-**Value:** <Two or three sentences that sell it: what the team will get, why that matters
-against what it has today, and what it is worth.>
+**Business Value:** <What the business gains, in money, time, risk or customers, compared with
+today. Two or three sentences.>
 
 **Done when**
 - <How the team will check that the objective was met and the value arrived>
@@ -52,13 +52,13 @@ against what it has today, and what it is worth.>
   milestone has not happened yet, so write "will" and "can", never as if it already had. The
   Objective replaces the user story and the Problem: a milestone serves many people, and a story
   picks one.
-- **Value** is the sell: the case for why the team is doing this. Lead with what the team will
+- **Business Value** is what the business gains, and the case for doing the work. Lead with what the team will
   get; then show why that matters against what the team has or does today; then what it is worth
   in money, time, risk or customers. Two or three sentences: "Finance will send every partner's
   invoice on the first in under an hour. Today it takes two days of spreadsheet work a month, and
-  errors still reach partners." Start with the gain itself: Value already describes the finished
+  errors still reach partners." Start with the gain itself: Business Value already describes the finished
   milestone, so "Once this is done" or "When this ships" only delays it. Keep it to three
-  sentences at most; a fourth usually repeats the third. Value comes only from what you were told
+  sentences at most; a fourth usually repeats the third. Business Value comes only from what you were told
   or can read: never invent a figure or a goal, never work out a new one from a given figure
   ("three days at each close" is not "36 days a year" unless the person says so), and never leave
   a bracketed gap in its place.
@@ -79,7 +79,7 @@ against what it has today, and what it is worth.>
   team reach this year's goal", not "this helps Lumen Home reach its goal". Never an
   abstraction or a system with a benefit ("so the platform handles large data at scale"), in a
   main clause or after "so": "the team won't have to rebuild it as the business grows".
-- **Every Value sentence is something the team gets or can do.** A reason for the timing ("a change
+- **Every Business Value sentence is something the team gets or can do.** A reason for the timing ("a change
   now costs a migration, later a backfill"), a dependency ("the reports in M2 wait on this"), a
   step toward something else ("gets us closer to one platform") or a consequence two steps removed
   is not value; cut it. When the person says a sentence makes no sense, the idea does not belong in
@@ -108,18 +108,18 @@ is. When what you were given and what you can read (the plan, the company's goal
 systems) do not say, for a milestone that remains after folding, what the team has or does today, what the gain would be
 worth, or which company goal it serves, ask before drafting, and stop. Give only the questions,
 grouped by milestone, with at most a one-line lead-in: the fewest that would let you write every
-Value, each answerable in a line, and none about anything else: a Done when detail, such as how
+Business Value, each answerable in a line, and none about anything else: a Done when detail, such as how
 close two totals must be, waits until that milestone is being worked on. When nothing says, always
 ask both what the gain would be worth and which company goal it serves. "Today, how long do the account managers spend answering partners who ask
 for their numbers?" "What would it be worth to the team to stop?" Never put an example, a "such as" or a list of possible answers
 inside a question, and never assume one: the point is to learn what is true. Draft once they
-answer. When they tell you to go ahead without, write each Value from what is known, and say in a
+answer. When they tell you to go ahead without, write each Business Value from what is known, and say in a
 note, not in the epic, what is still missing.
 
 ## Detail follows what the team knows
 
 Write the milestone being worked on in full. Every later milestone gets its title, Objective and
-Value, because the roadmap's order and the investment in it rest on them; a short Value built on
+Business Value, because the roadmap's order and the investment in it rest on them; a short Business Value built on
 what the person told you beats none. Add Done when once a milestone becomes the one being worked
 on: a guessed list for work not yet started is read as a commitment, and nobody remembers to
 correct it. When work on a milestone turns up an unknown, change the epic then.
@@ -127,7 +127,7 @@ correct it. When work on a milestone turns up an unknown, change the epic then.
 ## Scoping a roadmap
 
 - **Big and separate.** An epic is a large milestone the business would name, not a phase copied
-  from a plan. Two milestones whose Objectives could swap Values are one.
+  from a plan. Two milestones whose Objectives could swap Business Values are one.
 - **One focus per milestone.** An Objective that needs "and" to join two goals is two milestones,
   or one of them is a story.
 - **Each one reached on its own.** Once its Done when passes, something works that did not before.
@@ -151,13 +151,13 @@ usual faults:
 | The epic is task-sized: one part, one component or one step of a plan | Make it a story or task under the milestone it serves |
 | Two epics say the same thing at different sizes | Fold them into one milestone |
 | The title is a sentence or a technical name | The focus in two or three words, numbered |
-| The body lists steps, stories or a design | Keep the Objective, Value and Done when; the work belongs in the children |
-| The Objective says what gets built but not why | Restate it as what will be true, and put the why in Value |
-| The value is missing, a bracketed gap, or only a "so" clause | Write Value as the sell, asking for what you do not know |
-| A Value sentence is a timing reason, a dependency or a step toward something else | Cut it |
+| The body lists steps, stories or a design | Keep the Objective, Business Value and Done when; the work belongs in the children |
+| The Objective says what gets built but not why | Restate it as what will be true, and put the why in Business Value |
+| The value is missing, a bracketed gap, or only a "so" clause | Write Business Value as the sell, asking for what you do not know |
+| A Business Value sentence is a timing reason, a dependency or a step toward something else | Cut it |
 | "The owner", the company's name or a system is the actor | Make the team, or the group it is for, the actor |
 | A "nobody…" line or a promise for every person | Say what the system will do, or what is missing today |
-| A distant milestone carries a detailed plan | Cut it to the title, Objective and Value until it is the one being worked on |
+| A distant milestone carries a detailed plan | Cut it to the title, Objective and Business Value until it is the one being worked on |
 
 ## Working with the person
 
