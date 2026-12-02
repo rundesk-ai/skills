@@ -15,8 +15,8 @@ tasks end up with no milestone to sit under.
 
 **Objective:** <One sentence: what will be true once this milestone is reached.>
 
-**Value:** <Two or three sentences that sell it: what the company will get once this is done,
-why that matters against what it has today, and what it is worth.>
+**Value:** <Two or three sentences that sell it: what the company will get, why that matters
+against what it has today, and what it is worth.>
 
 **Done when**
 - <How the team will check that the objective was met and the value arrived>
@@ -33,14 +33,15 @@ why that matters against what it has today, and what it is worth.>
   picks one.
 - **Value** is the sell: the convincing case for why the company is doing this, written for the
   owner and the teams who decide whether it is worth the investment. Lead with what the company
-  will get once the milestone is done, and who gets it; then show why that matters against what the
+  will get, and who gets it; then show why that matters against what the
   business has or does today (from its current systems, the plan or what the person said); then
   what it is worth in money, time, risk or customers, and the company goal it moves forward when
-  one is written down or was said. Two or three sentences: "Once this is done, finance will send
-  every partner's invoice on the first in under an hour. Today it takes two days of spreadsheet
-  work a month and errors still reach partners, so this saves about 24 days a year and gets us
-  closer to running every partner from one platform." A reader who stops after the first sentence
-  should already know why this is worth doing. Never invent a figure or a goal; write "[value?]"
+  one is written down or was said. Two or three sentences: "Finance will send every partner's
+  invoice on the first in under an hour. Today it takes two days of spreadsheet work a month and
+  errors still reach partners, so this saves about 24 days a year and gets us closer to running
+  every partner from one platform." Start with the gain itself: Value already describes the
+  finished milestone, so "Once this is done" or "When this ships" only delays it. A reader who stops
+  after the first sentence should already know why this is worth doing. Never invent a figure or a goal; write "[value?]"
   and say in a note what would settle it.
 - **Done when** is how the team will check that the objective was met and the value arrived: two to
   five results someone can check, each one that passes or fails. "Every partner's invoice for the

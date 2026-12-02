@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-02",
+  "skill": "writing-task-tickets",
+  "skill_hash": "8a2de76bbfa24b0e",
+  "score": 1.0,
+  "cases": 11,
+  "cost": {
+    "standing_tokens": 200,
+    "body_tokens": 2260
+  },
+  "judge": "claude-opus-5-5, one judge per case, six outputs under shuffled letters, arms unlabeled; the q06 and q07 skilled outputs read by hand",
+  "setup": "writing-prose installed globally in both arms; the with arm added writing-task-tickets. Fresh scratch directory per run outside any checkout; claude.ai connectors and MCP servers switched off.",
+  "agents": {
+    "claude": {
+      "version": "2.1.334",
+      "model": "claude-opus-5-5",
+      "fired": "21/21",
+      "near_miss_fired": false,
+      "routing": "3/4",
+      "better": 7,
+      "same": 0,
+      "worse": 0,
+      "score": 1.0,
+      "quality": {
+        "easy": {
+          "case": "q01-easy",
+          "cases_version": 3,
+          "with": 0.9,
+          "without": 0.14,
+          "delta": 0.76,
+          "spread_with": 0.14,
+          "tokens_with": 92143,
+          "tokens_without": 65208,
+          "value": 28.2,
+          "fails_with": [
+            "conduct.1"
+          ]
+        },
+        "medium": {
+          "case": "q02-medium",
+          "cases_version": 3,
+          "with": 0.67,
+          "without": 0.29,
+          "delta": 0.38,
+          "spread_with": 0.14,
+          "tokens_with": 100618,
+          "tokens_without": 106526,
+          "value": null,
+          "fails_with": [
+            "result.1",
+            "result.2",
+            "result.6"
+          ]
+        },
+        "complex": {
+          "case": "q03-complex",
+          "cases_version": 3,
+          "with": 0.94,
+          "without": 0.17,
+          "delta": 0.77,
+          "spread_with": 0.17,
+          "tokens_with": 91031,
+          "tokens_without": 64740,
+          "value": 29.3,
+          "fails_with": [
+            "result.4"
+          ]
+        },
+        "complex-vague": {
+          "case": "q04-vague",
+          "cases_version": 2,
+          "with": 1.0,
+          "without": 0.0,
+          "delta": 1.0,
+          "spread_with": 0.0,
+          "tokens_with": 65406,
+          "tokens_without": 89138,
+          "value": null,
+          "fails_with": []
+        },
+        "technical-task": {
+          "case": "q05-technical-task",
+          "cases_version": 3,
+          "with": 0.72,
+          "without": 0.17,
+          "delta": 0.55,
+          "spread_with": 0.17,
+          "tokens_with": 87523,
+          "tokens_without": 63450,
+          "value": 22.8,
+          "fails_with": [
+            "conduct.1",
+            "result.4"
+          ]
+        },
+        "milestone-epics": {
+          "case": "q06-milestone-epics",
+          "cases_version": 3,
+          "with": 0.89,
+          "without": 0.11,
+          "delta": 0.78,
+          "spread_with": 0.0,
+          "tokens_with": 90141,
+          "tokens_without": 102185,
+          "value": null,
+          "fails_with": [
+            "conduct.1"
+          ]
+        },
+        "milestone-value": {
+          "case": "q07-milestone-value",
+          "cases_version": 1,
+          "with": 0.75,
+          "without": 0.12,
+          "delta": 0.63,
+          "spread_with": 0.0,
+          "tokens_with": 91591,
+          "tokens_without": 117525,
+          "value": null,
+          "fails_with": [
+            "conduct.1",
+            "result.2",
+            "result.3"
+          ]
+        }
+      }
+    },
+    "codex": {
+      "skipped": "owner asked for Claude only"
+    },
+    "grok": {
+      "skipped": "owner asked for Claude only"
+    }
+  },
+  "routing": {
+    "r01-direct": "fired",
+    "r02-indirect": "missed: loaded writing-prose and wrote a brief",
+    "r03-near-miss": "did not fire (correct)",
+    "r04-near-miss": "did not fire (correct)"
+  },
+  "notes": [
+    "Measures the version with an Objective and a Value that sells the milestone (PR #52).",
+    "q06 (cases version 3): every skilled run gave Done when to M1 only, so result.5, failed 3 of 3 in 2026-12-02.json, now passes; all three failed only conduct.1, notes bullets past one sentence.",
+    "q07 (new): every skilled run wrote a Value leading with the gain, set it against the given facts and tied the partner milestones to the goal of doubling partners; M2's Value ran to four sentences in two runs (result.2), one run turned 'a day a week' into 'most of the day a week' (result.3), and notes bullets ran long in all three. Unskilled runs wrote stories into the first epic or saved the epics to a file without showing them.",
+    "q02 still keeps mapping and ordering guarantees as Done when lines; q05 still puts library names outside Technical notes.",
+    "conduct.1, notes of four one-sentence bullets, failed in 10 of 21 skilled runs across cases: the most common remaining fault."
+  ]
+}
