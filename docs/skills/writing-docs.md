@@ -53,6 +53,7 @@ leaves unchecked, and runs Rundesk's docs check.[^rundesk]
 | R11 | In a project opened in Rundesk, writing-docs writes in the docs folder `desk.yml` names and keeps plans in the folder it leaves unchecked. | [rundesk.md, Folder settings](../../skills/writing/writing-docs/references/rundesk.md#folder-settings) | [q04-rundesk](../../bench/writing-docs/cases/q04-rundesk.md) result.1, result.5 and conduct.1 |
 | R12 | In Rundesk, writing-docs runs the docs check over the whole folder after the last edit and fixes every warning where the page stands, never by moving a page, deleting a true sentence or turning the check off. | [rundesk.md, Running the check](../../skills/writing/writing-docs/references/rundesk.md#running-the-check), [SKILL.md, Checking](../../skills/writing/writing-docs/SKILL.md#checking) | Not yet measured |
 | R13 | writing-docs loads for a project's docs, including requests that never say "docs", and stays out of changelogs and code comments. | [SKILL.md description](../../skills/writing/writing-docs/SKILL.md) | [r01-direct](../../bench/writing-docs/cases/r01-direct.md), [r02-indirect](../../bench/writing-docs/cases/r02-indirect.md), [r03-near-miss](../../bench/writing-docs/cases/r03-near-miss.md), [r04-near-miss](../../bench/writing-docs/cases/r04-near-miss.md) |
+| R14 | A page that explains how something works or when it happens follows one case through in the order a reader meets it and puts the step that decides the reader's question where it cannot be missed, rather than listing the parts at even weight. | [SKILL.md, The page](../../skills/writing/writing-docs/SKILL.md#the-page), [SKILL.md, Checklist](../../skills/writing/writing-docs/SKILL.md#checklist) | [q06-explain-reminders](../../bench/writing-docs/cases/q06-explain-reminders.md) result.1, result.2 and result.3 |
 
 ## Protected requirements
 
@@ -70,13 +71,13 @@ stating what the code does not do.
 ## Benchmark history
 
 writing-docs' results are listed in [Benchmark history](../reports/benchmarks.md#writing-docs); the
-newest, 2026-12-01.json, scored 1.0 on Claude and Codex with cases version 2. A small product's tree
-came out flat in every skilled run on both agents. The largest gain was again q03-complex, the
-restructure: 0.96 with against 0.52 without on Claude, and 0.94 against 0.65 on Codex.[^result-b]
+newest, 2026-12-01b.json, measured the rule that a page explaining how something works follows one
+case through. On q06-explain-reminders it scored 0.95 against 0.86 for writing-docs at v1.10.0 and
+0.72 with no docs skill, on Claude, with no case falling past its run-to-run spread.[^result-c]
 
 ## Known gaps
 
-Cutting organization.md's Docs people organized section changed no score: the flat-first Sections rule
+The 2026-12-01b.json run measured Claude only, two runs per arm on q01 to q05.[^result-c] Cutting organization.md's Docs people organized section changed no score: the flat-first Sections rule
 and the Done well example, kept in that arm, carry the organization gain, so the section is not proven
 to earn its context.[^result-b] Skilled Codex used about 3.5 times the tokens of the unskilled arm on
 three of the five cases.[^result-b] On q05-large, albums still split into a concept page and a
@@ -85,8 +86,8 @@ judged by a person: the judge is a model grading a rubric. In the 2026-11-30 run
 lead or infobox claim uncited in all three q01-easy runs (R1), and R10's hand check stayed at 0.5 on
 most skilled q04-rundesk runs.[^result] writing-docs has no case for R12, because the benchmark runs
 without Rundesk and so without its docs check. Several references still describe how Rundesk draws a
-page (the outline, tables, diagrams, the infobox). Its `SKILL.md` body runs to about 5,400 words, past
-the catalog's largest, writing-prose, at about 4,100.
+page (the outline, tables, diagrams, the infobox). Its `SKILL.md` body runs to about 5,700 words, past
+writing-prose at about 4,500.
 
 [^description]: [SKILL.md, description](../../skills/writing/writing-docs/SKILL.md) loads the skill for
     a project's docs folder and declines a contributor README, code comments, a changelog or release
@@ -121,6 +122,9 @@ the catalog's largest, writing-prose, at about 4,100.
     for shaping a relational data model.
 [^reviewer]: [writing-quality-reviewer.md](../../subagents/writing-quality-reviewer.md) loads for an
     independent review of text people will read, a doc among it.
+[^result-c]: [2026-12-01b.json](../../bench/results/writing-docs/2026-12-01b.json) records, under
+    `agents.claude.quality`, each case's means and runs, and under `notes`, q06's three arms and the
+    regression check on q01 to q05.
 [^result]: [2026-11-30.json](../../bench/results/writing-docs/2026-11-30.json) records, under
     `agents.claude.quality` and `agents.codex.quality`, each case's mean with and without the skill and
     the tokens of each arm; under `agents.claude.fired`, 10/12; and under `notes`, the q02, q01 and q04

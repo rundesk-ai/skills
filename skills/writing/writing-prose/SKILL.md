@@ -1,6 +1,6 @@
 ---
 name: writing-prose
-description: Use when writing, rewriting or reviewing prose a person will read — a doc, README, guide, PRD, proposal, report, summary, email, announcement, release notes, a pull request or issue description, a status update, or any reply longer than a few lines — and when a draft reads as generic, padded, listy or machine-written. It supplies the order of work for a piece that builds to one point, written from the reader's side with real actors and nouns, varied cadence and real specifics, with checks to run before and after drafting. Do not use for code, code comments, or names and labels inside an interface.
+description: Use when writing, rewriting or reviewing prose a person will read — a doc, README, guide, PRD, proposal, report, summary, email, announcement, release notes, a pull request or issue description, a status update, an explanation of how something works or what happened, or any reply longer than a few lines — and when a draft reads as generic, padded, listy or machine-written. It supplies the order of work for a piece that builds to one point, written from the reader's side and from what the writer actually saw, with real actors and nouns, varied cadence and real specifics, with checks to run before and after drafting. Do not use for code, code comments, or names and labels inside an interface.
 ---
 
 # Writing prose
@@ -10,8 +10,9 @@ cause is usually the same: the sentences link to each other well (**cohesion**),
 not build to a point (**coherence**), and every sentence has the same rhythm (**cadence**). The
 fixes come in that order of importance: **coherence, then cadence, then cohesion.** A reader
 forgives a clumsy sentence around a clear point; polished sentences with no point leave them
-cheated, and no amount of polish rescues that. Underneath all three is perspective: write from
-where the reader sits, about who does what, in the reader's own words.
+cheated, and no amount of polish rescues that. Underneath all three is perspective, from both
+ends: write from where the reader sits, in the reader's own words, and from what you actually saw,
+about who does what.
 
 Scrubbing the tics (the em dashes, "not X, but Y", "honestly?") does not fix this. Text with every
 tic removed still reads as machine-made when it has no point, no chain and one rhythm, because those
@@ -30,7 +31,10 @@ stacked with no so, because or then between them), and no edit may fix one C by 
    thesis and their reasons, the piece argues that, not a safer consensus version. The point, the
    angle and the judgment are the requester's to supply: a point you generate from a bare topic
    drifts to the safe average. With only a topic, ask for the point; when you cannot ask, propose
-   one and say plainly it is your proposal. Never write a balanced survey in its place.
+   one and say plainly it is your proposal. Never write a balanced survey in its place. When you
+   are explaining something you examined yourself (code you read, data you ran, a system you
+   traced), what you found is the point, and stating it is your job; see
+   [Explaining](references/explaining.md).
 2. **Name the reader, what they already know, and what they will do with the text:** decide,
    approve, follow steps, look something up. That decides the form (see
    [Fit the form](#fit-the-form)) and which words need no explaining.
@@ -107,6 +111,14 @@ you what they are missing, because to you it all reads as obvious.
   It encrypts…" swaps one repetition for another, so let "you" or another actor open some of them.
 - **Write for the least-informed reader you are writing for.** Define a term the first time it
   appears, or replace it with the plain words it stands for.
+
+## Viewpoint: explain what you saw, from where you stood
+
+A person explaining something has looked at it: they start where the reader will start, say which
+part matters, mention what they noticed and how sure they are. Model text explains from nowhere,
+every part at the same distance and weight, and the reader can't picture the thing. When the piece
+explains how something works, what happened or what the data shows, read
+[Explaining](references/explaining.md) before drafting.
 
 ## Sentences: actors, not abstractions
 
@@ -227,6 +239,13 @@ concrete fact from your context: the number, the name, the file, the date, the p
 reader who will act on it. When the real figure isn't in your context, write the claim without it
 and ask, or mark the gap ("[conversion rate?]").
 
+**Never fake a viewpoint either.** Invented experience ("in my years of…"), an anecdote, a reaction
+you did not have, or a backstory the requester did not give is an invented specific, and a reader
+who spots one stops trusting the rest. A request to "make it personal" or "sound like me" does not
+supply the experience: every first-person motive, frustration or history in the draft ("I
+wanted…", "I got tired of…", "the tools I tried…") comes from what the person said, or stays a
+bracketed gap. Writing such a sentence next to a gap still invents it.
+
 What gets read is what is new to the reader and what serves something they are trying to do. "The
 two features your biggest customer asked for" lands; "customer expectations" does not. A surprise
 works when it breaks a pattern on purpose and then resolves into the point; one without that payoff
@@ -255,6 +274,8 @@ The rules hold everywhere; their weight changes with what the reader came to do.
   made.
 - **Short-attention forms** (a social post, a headline, the top of a landing page): novelty does
   the most work. One deliberate pattern break, resolved into the point in the next line.
+- **An explanation** (how something works, what happened, what the data shows): the main finding
+  first; [Explaining](references/explaining.md) holds the rest.
 - **A summary** states what was found or decided first, then only the support the reader needs to
   trust it. A summary that walks through everything in the order it happened is a log.
 
@@ -288,9 +309,10 @@ change it needs, offered as a suggestion. A review that lists only phrase-level 
 
 ## After drafting, run the checks
 
-The piece passes only when the coherence checks (shuffle, deletion, promise, stance), the cadence
-scan and the cohesion check all pass; fix each failure and run them again. When reviewing, report
-each C by name, pass or fail, with the passage behind it.
+The piece passes only when the coherence checks (shuffle, deletion, promise, stance, and for an
+explanation the check in [Explaining](references/explaining.md)), the cadence scan and the cohesion
+check all pass; fix each failure and run them again. When
+reviewing, report each C by name, pass or fail, with the passage behind it.
 
 - [ ] **Shuffle test.** Could the body paragraphs be reordered without losing meaning? Then they are
       a list; rebuild the chain.
@@ -329,10 +351,11 @@ each C by name, pass or fail, with the passage behind it.
       any natural phrase become a more formal one? Put it back.
 - [ ] **Promise check.** Does every setup in the opening pay off?
 - [ ] **Specifics check.** Is every number, name and date real and from your context? Is anything
-      vague that could be concrete? Is anything invented?
+      vague that could be concrete? Is anything invented, a first-person motive or backstory
+      included?
 - [ ] **Stance check.** When the task was to argue or recommend, does the piece commit?
 
 Read [Examples](references/examples.md) for worked rewrites (an argument, a doc section, release
-notes, a status email, a report of finished work, and stiff product and docs copy made to sound
-like a person) before writing or rewriting copy that speaks to the reader, and when teaching the
+notes, a status email, a report of finished work, and stiff product and docs copy made to sound like
+a person) before writing or rewriting copy that speaks to the reader, and when teaching the
 difference, and [Sources](references/sources.md) when auditing or changing a rule here.
