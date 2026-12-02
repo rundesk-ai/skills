@@ -112,9 +112,17 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
 **Not included** and **Technical notes** as in a story, when needed.
 ```
 
-- **Title** names the job the way someone on the team would say it, with its specific object:
-  "Restore the order system's database from a backup", "Load last year's orders into the
-  warehouse". A title that can only name a category ("The decisions and access M2 waits on are in
+- **Title** names what we're after, the way someone on the team would say it, with its specific
+  object: "Check that the order system's database backup works", "Load last year's orders into the
+  warehouse". Name the bare action only when the action is the point. The step we take is not the
+  job: restoring a backup is the step, finding out whether the backup works is the job, and a title
+  built from the step drops the purpose. When the job is a test, trial, check or rehearsal, the
+  title says so. Then read the title cold, as one row on a board with nothing else visible, and ask
+  what someone who knows nothing else would think is about to happen to a live system: "Restore the
+  order system's database from a backup" reads as an order to overwrite production, whatever the
+  body says. Never put a live system's name beside a destructive verb unless the job changes that
+  system: "Check that the order system's database backup can be restored", not "Check that the
+  production database can be restored". A title that can only name a category ("The decisions and access M2 waits on are in
   hand", "Setup", "Sign-off") marks a bucket, not a task: split it into the actual jobs, each with
   its own title. So does a title that lists several jobs or decisions ("Choose the Postgres
   version, the storage provider and the new dependencies"). The other way round, a piece too small
@@ -149,7 +157,7 @@ wrong, or spend time rediscovering:
 - a technical fact the person supplied that locates the work: "The domain's DNS is managed in
   Cloudflare".
 
-One sentence each, the reason included, at most four. A note states a fact or a limit, never a
+One sentence each, the reason included and where the fact was confirmed, at most four. A note states a fact or a limit, never a
 solution, steps, estimates or guarantees the build derives — formats, retries, schemas, test
 suites. A technical constraint the user would also notice belongs in **Done when** in their words;
 the note says why. With no real reason, there is no section.
@@ -158,6 +166,21 @@ the note says why. With no real reason, there is no section.
 
 1. **Read what you were given:** the request, the conversation, an old task, the project's docs or
    code. Do not ask for what you can already see.
+   **Confirm how things work today before you write about it.** Every sentence about today ("we
+   don't have X", "today it takes three days", "the service runs on Y") is a claim someone will act
+   on. Check it where it lives: the code, the config, the data, the docs, a command you can run.
+   Then give the reader the context that makes it true, in a few words: where it runs, how it works
+   now, what you looked at. A claim you can't confirm is a question for the person, not a sentence
+   in the ticket. Leave out what everyone on the team already knows; confirm and explain only what
+   a teammate might get wrong.
+   **Everything you write about the system can be backed up.** Trace each claim to a source you
+   can point to: a file and line, a command and its output, the plan page, another ticket, or what
+   the person said. Trace the path too: what has to change to get from today to the state the
+   ticket asks for, so the ticket knows the way rather than guessing at it. This is the slow part,
+   and it is the work: don't stop at the first plausible answer when a check is one command away.
+   In the ticket, each Technical note names where its fact was confirmed ("the deploy job in
+   .github/workflows/deploy.yml runs only on main"); in the notes to the person, one line says what
+   you checked and where, so they can audit it.
 2. **Ask before drafting when a fact is missing.** A request naming only an area and a vague word —
    "better reporting" — states no problem, and research cannot supply one: code shows what exists,
    never what the person finds wrong with it. Ask one to three questions (who it is for, what goes
@@ -216,6 +239,8 @@ the notes that matter.
 ## Check before handing over
 
 - One user and one outcome? If not, propose the split.
+- Each title read alone as a board row: does it name what we're after, and could anyone read it
+  as an order to change a live system when the job only tests or checks it?
 - Could someone outside engineering read everything above the technical notes?
 - One chain: does every Done when line prove what the Problem says is wrong is now fixed, and does
   every thing a sentence names ("the totals", "the limit", "the bridge") appear earlier in this
