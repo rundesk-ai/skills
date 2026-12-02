@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-02",
+  "skill": "writing-prose",
+  "skill_hash": "955f2b49b4ab3f07",
+  "score": 1.0,
+  "cases": 1,
+  "cases_version": 1,
+  "compared": {
+    "new": "the working tree: Say what happens, not who is spared; the subject scan reads every clause; the Spoken English example rewritten",
+    "old": "writing-prose at v1.10.4"
+  },
+  "runs_per_arm": 3,
+  "method": "q34-say-what-happens only. Claude subagents told to read the skill's files and follow them, a fresh context per run; one blind claude-opus-5-5 judge grading all six outputs under shuffled letters against the rubric.",
+  "agents": {
+    "claude": {
+      "version": "2.1.334",
+      "model": "claude-opus-5-5",
+      "quality": {
+        "q34-say-what-happens": {
+          "old": {
+            "score": 0.73,
+            "runs": 3,
+            "fails": [
+              "result.1 x3",
+              "result.4 x1"
+            ]
+          },
+          "new": {
+            "score": 1.0,
+            "runs": 3,
+            "fails": []
+          }
+        }
+      }
+    },
+    "codex": {
+      "skipped": "owner asked for Claude only"
+    }
+  },
+  "notes": [
+    "Every old run wrote a 'nobody' line ('so nobody on the list will get a message from us'); one also invented 'even if a send was already lined up'. Every new run said what the system does ('the system drops the message and doesn't send it') and met every item."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "skill": "writing-task-tickets",
+  "skill_hash": "d72cef21b63a38e5",
+  "score": 1.0,
+  "cases": 4,
+  "scope": "A check read by hand, not a judged comparison: the skilled arm on q03, q06, q07 and q08, three runs each, after the Objective keeps the owner's meaning rather than an 'every' promise, the company is not the actor, questions carry no examples or options, a split is asked about rather than announced, and Value questions ask the goal as well as the worth. Judged scores are in 2026-12-02f.json.",
+  "setup": "Claude Code 2.1.334, claude-opus-5-5; writing-prose v1.10.4 installed globally; connectors and MCP servers off.",
+  "agents": {
+    "claude": {
+      "version": "2.1.334",
+      "model": "claude-opus-5-5",
+      "fired": "12/12",
+      "read_by_hand": true
+    }
+  },
+  "notes": [
+    "q08: no run promised to follow up with every lead or named Lumen Home as an actor; 'every lead' appeared only in load-test Done when lines ('every lead in the test is stored'). The consent epic says what the system checks and won't send.",
+    "q03: every run asked 'Two tickets, or one?' and what 'worst case' means, with no example answers.",
+    "q06: every run asked which company goal the work serves and what each gain is worth, with no tolerance question; one also asked for each phase's focus in the owner's words.",
+    "q07: wrote three epics, unchanged in shape."
+  ]
+}

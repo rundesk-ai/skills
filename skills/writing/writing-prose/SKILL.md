@@ -159,6 +159,12 @@ sentence a person would say. Use contractions and everyday words. Read
 [Spoken English](references/spoken-english.md) before writing short forms such as tickets,
 bullets, roadmaps and release notes, and whenever a draft reads stiff but passes every check.
 
+**Say what happens, not who is spared.** "Nobody has to upload it by hand" and "nobody who opted
+out will get a text" promise an outcome for every person that nobody can guarantee, and hide what
+actually happens. Write the event: "the data arrives on its own", "the system checks the opt-out
+list before each message is sent and won't send one that fails". For a gap, say what is missing:
+"there isn't one place where all of this can be seen".
+
 **Every sentence survives a cold read from the reader's seat.** A person reads each sentence as
 news about their own situation: what they learn, what they can now do or decide, what to expect,
 how it affects them. Read it as that person, who was not there, and ask two things: can they say
@@ -368,7 +374,8 @@ reviewing, report each C by name, pass or fail, with the passage behind it.
 - [ ] **Shuffle test.** Could the body paragraphs be reordered without losing meaning? Then they are
       a list; rebuild the chain.
 - [ ] **Deletion test.** Does the point survive removing a paragraph? Then cut that paragraph.
-- [ ] **Subject scan.** Read the subject of every sentence. Most should be people or concrete
+- [ ] **Subject scan.** Read the subject of every sentence and every clause, including the one
+      after "so", "which" or "and". Most should be people or concrete
       things; rewrite each one where an abstraction acts. Then search for learn, know, decide,
       judge, want, understand, think, own and care, and confirm each subject is a person or the
       business, not software.
