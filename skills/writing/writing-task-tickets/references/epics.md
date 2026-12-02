@@ -22,7 +22,7 @@ sit under.
    each milestone's focus in one line, the way they would say it out loud ("Foundation is to prove
    the system can work and scale"). Build the Objective from that line's meaning, not its exact
    words: the rules below still hold, so "follow up with every lead without ever messaging someone
-   who opted out" becomes what the team will do and what the system will check. A plan's pages are
+   who opted out" becomes what we will do and what the system will check. A plan's pages are
    more precise and less true to how the people running the work think about it.
 3. **Ask only about what remains.** When a milestone left after folding has nothing in what you
    were given to build its Business Value from, ask (see
@@ -36,8 +36,8 @@ sit under.
 
 **Objective:** <One sentence: what will be true once this milestone is reached.>
 
-**Business Value:** <What the business gains, in money, time, risk or customers, compared with
-today. Two or three sentences.>
+**Business Value:** <What we gain, in money, time, risk or customers, compared with today. Two or
+three sentences.>
 
 **Done when**
 - <How the team will check that the objective was met and the value arrived>
@@ -52,11 +52,11 @@ today. Two or three sentences.>
   milestone has not happened yet, so write "will" and "can", never as if it already had. The
   Objective replaces the user story and the Problem: a milestone serves many people, and a story
   picks one.
-- **Business Value** is what the business gains, and the case for doing the work. Lead with what the team will
-  get; then show why that matters against what the team has or does today; then what it is worth
+- **Business Value** is what the business gains, and the case for doing the work. Lead with what we will
+  get; then show why that matters against what we have or do today; then what it is worth
   in money, time, risk or customers. Two or three sentences: "Finance will send every partner's
-  invoice on the first in under an hour. Today it takes two days of spreadsheet work a month, and
-  errors still reach partners." Start with the gain itself: Business Value already describes the finished
+  invoice on the first in under an hour. Today it takes them two days of spreadsheet work a month,
+  and errors still reach partners." Start with the gain itself: Business Value already describes the finished
   milestone, so "Once this is done" or "When this ships" only delays it. Keep it to three
   sentences at most; a fourth usually repeats the third. Business Value comes only from what you were told
   or can read: never invent a figure or a goal, never work out a new one from a given figure
@@ -73,13 +73,14 @@ today. Two or three sentences.>
 
 ## Words in an epic
 
-- **The team is the actor,** as the user is in a user story: "The team will see…", or the group the
-  milestone is for, such as operations or finance. Not "the owner", and not the company's name,
-  unless the company itself is the point (what it owns, its leads, its systems): "this helps the
-  team reach this year's goal", not "this helps Lumen Home reach its goal". Never an
-  abstraction or a system with a benefit ("so the platform handles large data at scale"), in a
-  main clause or after "so": "the team won't have to rebuild it as the business grows".
-- **Every Business Value sentence is something the team gets or can do.** A reason for the timing ("a change
+- **We are the actor.** The writer is on the team, so the team is "we": "We'll see which sources
+  bring in revenue", not "the team will see…", which narrates from outside. Name a group by role when
+  the milestone is for them: "Finance will close the month without the spreadsheet". Not "the
+  owner", and not the company's name unless the company itself is the point (what it owns, its
+  leads, its systems): "this gets us to this year's goal", not "this helps Lumen Home reach its
+  goal". Never an abstraction or a system with a benefit ("so the platform handles large data at
+  scale"), in a main clause or after "so": "we won't have to rebuild it as the business grows".
+- **Every Business Value sentence is something we get or can do.** A reason for the timing ("a change
   now costs a migration, later a backfill"), a dependency ("the reports in M2 wait on this"), a
   step toward something else ("gets us closer to one platform") or a consequence two steps removed
   is not value; cut it. When the person says a sentence makes no sense, the idea does not belong in
@@ -87,8 +88,8 @@ today. Two or three sentences.>
 - **No "nobody", "never" or "every" promise.** "Follow up with every lead", "nobody who has opted
   out will get a text", "nobody has to upload it by hand" and "nobody can see in one place" promise
   an outcome nobody can guarantee, even when the person said them. Full scope that is the
-  milestone's point is different: "the team will move all twelve partners to send their data
-  directly" names what the team will do to a set it controls, and stays. The line to cut is a
+  milestone's point is different: "we'll move all twelve partners to send their data
+  directly" names what we will do to a set we control, and stays. The line to cut is a
   promise about what will or won't happen to people. Say what the system will check or
   do ("The system will check each lead's consent and the opt-out list before a text message is sent,
   and won't send one that fails"), or what is missing ("There isn't one place where all of this can
@@ -111,7 +112,7 @@ grouped by milestone, with at most a one-line lead-in: the fewest that would let
 Business Value, each answerable in a line, and none about anything else: a Done when detail, such as how
 close two totals must be, waits until that milestone is being worked on. When nothing says, always
 ask both what the gain would be worth and which company goal it serves. "Today, how long do the account managers spend answering partners who ask
-for their numbers?" "What would it be worth to the team to stop?" Never put an example, a "such as" or a list of possible answers
+for their numbers?" "What would it be worth to us to stop?" Never put an example, a "such as" or a list of possible answers
 inside a question, and never assume one: the point is to learn what is true. Draft once they
 answer. When they tell you to go ahead without, write each Business Value from what is known, and say in a
 note, not in the epic, what is still missing.
@@ -155,7 +156,7 @@ usual faults:
 | The Objective says what gets built but not why | Restate it as what will be true, and put the why in Business Value |
 | The value is missing, a bracketed gap, or only a "so" clause | Write Business Value as the sell, asking for what you do not know |
 | A Business Value sentence is a timing reason, a dependency or a step toward something else | Cut it |
-| "The owner", the company's name or a system is the actor | Make the team, or the group it is for, the actor |
+| "The owner", the company's name or a system is the actor | Make "we", or the group it is for, the actor; "the team will…" narrates from outside |
 | A "nobody…" line or a promise for every person | Say what the system will do, or what is missing today |
 | A distant milestone carries a detailed plan | Cut it to the title, Objective and Business Value until it is the one being worked on |
 

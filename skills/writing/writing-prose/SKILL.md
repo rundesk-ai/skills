@@ -118,6 +118,13 @@ you what they are missing, because to you it all reads as obvious.
 
 ## Viewpoint: explain what you saw, from where you stood
 
+**Write as a participant when you are one.** In a ticket, a plan, a status update or anything else
+written from inside the team, you are one of the people doing the work: say "we", say what we
+checked and what we don't know yet. "We haven't restored this database from a backup" is a
+teammate; "the team doesn't know of a tested backup" is a narrator watching from the side, and
+readers hear it at once. Keep the third person for people you are not: "Finance spends three days
+at each close".
+
 A person explaining something has looked at it: they start where the reader will start, say which
 part matters, mention what they noticed and how sure they are. Model text explains from nowhere,
 every part at the same distance and weight, and the reader can't picture the thing. When the piece

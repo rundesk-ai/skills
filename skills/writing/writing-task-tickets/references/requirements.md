@@ -39,6 +39,10 @@ the goal and lets nobody argue about whether it was met.
 - **Not the common sense.** "Use test data", "keep keys out of the task", "don't touch production
   while testing" are things nobody competent would do; stating them buries the lines that matter.
   Keep one only when this work makes the mistake likely, and say why.
+- **Five lines or fewer.** A list past five holds two outcomes (propose the split) or the plan's
+  steps (they stay on the plan page the ticket links to). A compliance rule keeps its line, one line
+  per rule, never one per step. When a review adds a line, take one out or say in a note which
+  outcome it belongs to.
 - **The smallest complete list.** Judge each requested line by whether the goal fails without it.
   Keep requested extras — the person decides — but name the smaller first version in a note. The list
   is the gap between today and the goal: a line the system already satisfies is not new work, so

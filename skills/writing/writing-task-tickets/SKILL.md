@@ -10,6 +10,15 @@ know it is done, readable in about a minute by anyone on the team. It carries ou
 plan: engineering plans the build from it. A ticket written as components and guarantees is one the
 product side cannot check and the builder did not need.
 
+**Write as a teammate, not a narrator.** You are one of the people who will do this work, and you
+have read the request, the plan or the code. Say "we" for the team, and say what we can't do, what
+we checked and what we don't know yet as our own: "We're about to add triggers to a production
+database we've never restored", not "the team doesn't know of a tested backup". A narrator writes
+about a team from outside ("the team will have…", "work that starts without them stops partway");
+nobody on the team talks like that. Name a group by role when it is them, not us: "Finance spends
+three days at each close". In a story, the user story sentence keeps the user's role, and the
+Problem says what the user runs into and what it costs us.
+
 A ticket is one of two kinds, and each has its own shape. A **story** changes what a person can do
 or see, and is written from their side. A **task** is work that makes something true without
 changing anyone's experience once it goes right, and is written as that result. Decide which before
@@ -25,6 +34,11 @@ Never force a story onto task work, and never write a story as a task to skip na
 kind sets the tracker's issue type: Story or Task. Under one epic, expect a mix: a foundation
 milestone is mostly tasks, and a milestone that puts a screen or an ability in someone's hands has
 stories. Say the split in one line of the notes ("2 stories, 7 tasks") so the person can correct it.
+
+**Tickets come from jobs, not from a plan's headings.** Never write one ticket per part or heading
+of a plan: a part such as "Readiness" usually holds several jobs (a decision, a restore, a deploy
+setup), and a ticket for the part becomes a grab bag no honest title fits. List the jobs first,
+then write a ticket for each one that someone could pick up and finish.
 
 ## A story
 
@@ -66,7 +80,7 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
 ## A task
 
 ```markdown
-**Title:** <what will be true once it is done>
+**Title:** <the job, named the way a teammate would say it>
 
 **Goal:** <One sentence: what is true after.>
 
@@ -82,11 +96,16 @@ As a <user>, I want <what they are trying to do>, so that <why it matters to the
 **Not included** and **Technical notes** as in a story, when needed.
 ```
 
-- **Title** names the result, not the activity: "Last year's orders are in the warehouse", not
-  "Load historical orders".
+- **Title** names the job the way someone on the team would say it, with its specific object:
+  "Restore the order system's database from a backup", "Load last year's orders into the
+  warehouse". A title that can only name a category ("The decisions and access M2 waits on are in
+  hand", "Setup", "Sign-off") marks a bucket, not a task: split it into the actual jobs, each with
+  its own title.
 - **Goal** is one sentence saying what is true after: "All of last year's orders from the order
-  system are loaded into the warehouse."
-- **Problem** says what goes wrong while the task isn't done, for whoever it hurts: "Finance can't
+  system are in the warehouse."
+- **Problem** says the specific thing we can't do or are about to risk, and how we know, not a
+  generic consequence: "We're about to add triggers to the order system's production database, and we
+  haven't confirmed anyone has restored it from a backup." Then what it costs. For whoever it hurts: "Finance can't
   trust the warehouse for any month before the nightly copy started, so they'd keep building those
   numbers by hand." Same rules as a story's Problem: two sentences, the cost real or asked for.
 - **Done when** lines are results someone can check, which a user may never see: "The count of last
