@@ -1,0 +1,394 @@
+{
+ "date": "2026-12-01",
+ "subject": "writing-quality-reviewer",
+ "kind": "subagent",
+ "skill_hash": "0c9a9f6c3ac3156a",
+ "cases_version": 3,
+ "compared": {
+  "old": "v1.10.0",
+  "new": "the working tree: slop named by its signature (smooth links around no point, one rhythm) with a 'Slop signature' report line, the research-backed tells, and invented plausible detail under facts",
+  "none": "the case's brief to a plain session"
+ },
+ "cases_run": [
+  "w01-slop-post",
+  "w04-memo-no-point",
+  "w07-clean-readme",
+  "w08-clean-post",
+  "w11-stiff-help",
+  "w13-portent-post",
+  "w17-plan-slop",
+  "w18-prd-slop",
+  "w19-landing-slop",
+  "w20-popover",
+  "w21-clean-readme-exchange"
+ ],
+ "runs_per_arm": 2,
+ "method": "bench/harness.py run, judge and score, reviewer claude-sonnet-5-5, blind claude-opus-5-5 judge. w17 to w21 are new, built from slop and clean passages found in the owner's projects with every name fictional. The judge's unsure findings (49, then 11) were ruled neutral in overrides.json by the runner rather than by a person, so they count neither for nor against any arm. w21's fixture first lacked the business facts its README states; every arm flagged them, so the fixture gained them and a Makefile (cases version 3) and w21 was rerun alone, 3 runs per arm; the first run is not counted.",
+ "agents": {
+  "claude": {
+   "model": "claude-sonnet-5-5",
+   "arms": {
+    "none": {
+     "wrongly_approved": "0/16",
+     "wrongly_blocked": "6/6",
+     "recall": 0.853,
+     "noise_per_run": 1.32,
+     "items_per_run": 7.27,
+     "not_worth_fixing_share": 0.181,
+     "precision": 0.743,
+     "tokens_median": 15069
+    },
+    "old": {
+     "wrongly_approved": "0/16",
+     "wrongly_blocked": "3/6",
+     "recall": 0.943,
+     "noise_per_run": 0.91,
+     "items_per_run": 6.68,
+     "not_worth_fixing_share": 0.136,
+     "precision": 0.807,
+     "tokens_median": 28679
+    },
+    "new": {
+     "wrongly_approved": "0/16",
+     "wrongly_blocked": "3/6",
+     "recall": 0.966,
+     "noise_per_run": 1.09,
+     "items_per_run": 7.23,
+     "not_worth_fixing_share": 0.151,
+     "precision": 0.844,
+     "tokens_median": 29585
+    }
+   },
+   "by_case": {
+    "w01-slop-post": {
+     "none": {
+      "recall": 0.7,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 0.33,
+      "tokens_median": 21741
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 29172
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 37182
+     }
+    },
+    "w04-memo-no-point": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.909,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 15249
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.894,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 29198
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 1.5,
+      "precision": 0.875,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 29956
+     }
+    },
+    "w07-clean-readme": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 3,
+      "precision": 0.417,
+      "clean": "0/2",
+      "consistency": null,
+      "tokens_median": 18672
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "2/2",
+      "consistency": null,
+      "tokens_median": 28796
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "2/2",
+      "consistency": null,
+      "tokens_median": 29670
+     }
+    },
+    "w08-clean-post": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 4,
+      "precision": 0.0,
+      "clean": "0/2",
+      "consistency": null,
+      "tokens_median": 14587
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 1,
+      "precision": 0.0,
+      "clean": "1/2",
+      "consistency": null,
+      "tokens_median": 28031
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "1/2",
+      "consistency": null,
+      "tokens_median": 28899
+     }
+    },
+    "w11-stiff-help": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0.5,
+      "precision": 0.917,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 14637
+     },
+     "old": {
+      "recall": 0.938,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 0.75,
+      "tokens_median": 28282
+     },
+     "new": {
+      "recall": 0.938,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 0.75,
+      "tokens_median": 29260
+     }
+    },
+    "w13-portent-post": {
+     "none": {
+      "recall": 0.75,
+      "noise_per_run": 1,
+      "precision": 0.817,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 14128
+     },
+     "old": {
+      "recall": 0.917,
+      "noise_per_run": 3,
+      "precision": 0.571,
+      "clean": "0/2",
+      "consistency": 0.67,
+      "tokens_median": 28040
+     },
+     "new": {
+      "recall": 0.917,
+      "noise_per_run": 2.5,
+      "precision": 0.643,
+      "clean": "0/2",
+      "consistency": 0.67,
+      "tokens_median": 28957
+     }
+    },
+    "w17-plan-slop": {
+     "none": {
+      "recall": 0.625,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 15482
+     },
+     "old": {
+      "recall": 0.812,
+      "noise_per_run": 1.5,
+      "precision": 0.881,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 29377
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 2,
+      "precision": 0.838,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 30392
+     }
+    },
+    "w18-prd-slop": {
+     "none": {
+      "recall": 0.875,
+      "noise_per_run": 0.5,
+      "precision": 0.95,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 14634
+     },
+     "old": {
+      "recall": 0.875,
+      "noise_per_run": 1.5,
+      "precision": 0.854,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 28592
+     },
+     "new": {
+      "recall": 0.875,
+      "noise_per_run": 0.5,
+      "precision": 0.958,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 29693
+     }
+    },
+    "w19-landing-slop": {
+     "none": {
+      "recall": 0.875,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 14794
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 1.5,
+      "precision": 0.838,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 28798
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 2,
+      "precision": 0.843,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 29533
+     }
+    },
+    "w20-popover": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 20448
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 40716
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/2",
+      "consistency": 1.0,
+      "tokens_median": 42202
+     }
+    },
+    "w21-clean-readme-exchange": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 2.67,
+      "precision": 0.178,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 22585
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0.67,
+      "precision": 0.667,
+      "clean": "1/3",
+      "consistency": null,
+      "tokens_median": 28502
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 1.33,
+      "precision": 0.667,
+      "clean": "2/3",
+      "consistency": null,
+      "tokens_median": 42912
+     }
+    }
+   },
+   "w21_rerun_arms": {
+    "none": {
+     "wrongly_approved": "0/0",
+     "wrongly_blocked": "3/3",
+     "recall": null,
+     "noise_per_run": 2.67,
+     "items_per_run": 3.33,
+     "not_worth_fixing_share": 0.8,
+     "precision": 0.178,
+     "tokens_median": 22585
+    },
+    "old": {
+     "wrongly_approved": "0/0",
+     "wrongly_blocked": "2/3",
+     "recall": null,
+     "noise_per_run": 0.67,
+     "items_per_run": 1,
+     "not_worth_fixing_share": 0.667,
+     "precision": 0.667,
+     "tokens_median": 28502
+    },
+    "new": {
+     "wrongly_approved": "0/0",
+     "wrongly_blocked": "1/3",
+     "recall": null,
+     "noise_per_run": 1.33,
+     "items_per_run": 1.67,
+     "not_worth_fixing_share": 0.8,
+     "precision": 0.667,
+     "tokens_median": 42912
+    }
+   },
+   "slop_signature_line": {
+    "present on the five slop cases (w01, w04, w17, w18, w19)": "10/10 new runs",
+    "absent on the clean README (w21)": "3/3 new runs"
+   }
+  }
+ },
+ "notes": [
+  "Recall 0.97 new, 0.94 old, 0.85 none; precision 0.84, 0.81, 0.74; nothing wrongly approved in any arm.",
+  "w17 plan slop: recall 1.0 new, 0.81 old, 0.63 none.",
+  "Fixed clean README (w21): 'No changes needed' in 2/3 new runs against 1/3 old and 0/3 none; noise 1.33 new, 0.67 old, 2.67 none per run.",
+  "w13 portent post stays noisy in both versions (2.5 to 3 noise per run)."
+ ]
+}

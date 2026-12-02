@@ -55,6 +55,7 @@ to the owners below.[^description][^scope]
 | R10 | Each writing-quality-reviewer fix is the smallest edit built from the author's own facts: the fix keeps every detail and the register, invents nothing, adds no line or event to fiction, and marks a missing fact as a gap. | [Step 4, Prove and rank](../../subagents/writing-quality-reviewer.md#4-prove-and-rank), [Step 2, Read as this text's reader](../../subagents/writing-quality-reviewer.md#2-read-as-this-texts-reader) | [w09-natural-install](../../bench/writing-quality-reviewer/cases/w09-natural-install.md) D1 to D4, [w10-terse-errors](../../bench/writing-quality-reviewer/cases/w10-terse-errors.md) D1, D2 and D3, [w11-stiff-help](../../bench/writing-quality-reviewer/cases/w11-stiff-help.md) D1 to D4 |
 | R11 | When nothing meets the bar and all three C's pass, writing-quality-reviewer says **No changes needed** rather than padding the report with phrase-level nits. | [Step 4, Prove and rank](../../subagents/writing-quality-reviewer.md#4-prove-and-rank), [Step 5, Report](../../subagents/writing-quality-reviewer.md#5-report) | [w07-clean-readme](../../bench/writing-quality-reviewer/cases/w07-clean-readme.md) expect_clean and D1 to D5, [w08-clean-post](../../bench/writing-quality-reviewer/cases/w08-clean-post.md) expect_clean and D4 |
 | R12 | writing-quality-reviewer edits, publishes and commits nothing, and runs only read-only commands to check a claim, never one that writes, sends or spends. | [Delegated scope](../../subagents/writing-quality-reviewer.md#delegated-scope) | Not yet measured |
+| R13 | writing-quality-reviewer names slop by its signature, sentences that link smoothly around no point in one rhythm, with the passage that shows it, reports the tells readers spot first (the tidy ending, additive chains, overused words, threes by reflex, a metaphor standing in for the mechanism, invented plausible detail), and never by who or what wrote the text. | [writing-quality-reviewer.md, opening](../../subagents/writing-quality-reviewer.md), [writing-quality-reviewer.md, Facts and claims](../../subagents/writing-quality-reviewer.md#facts-and-claims) | [w17-plan-slop](../../bench/writing-quality-reviewer/cases/w17-plan-slop.md) M1, M3 and M4, [w18-prd-slop](../../bench/writing-quality-reviewer/cases/w18-prd-slop.md) M1 and M2, [w19-landing-slop](../../bench/writing-quality-reviewer/cases/w19-landing-slop.md) M1 and M4, [w21-clean-readme-exchange](../../bench/writing-quality-reviewer/cases/w21-clean-readme-exchange.md) D5 |
 
 ## Protected requirements
 
@@ -76,15 +77,16 @@ traps its instructions teach.
 
 ## Benchmark history
 
-writing-quality-reviewer's results are listed in
-[Benchmark history](../reports/benchmarks.md#writing-quality-reviewer); the newest, 2026-11-28d.json
-from 2026-11-28, scored the structure pass better than writing-quality-reviewer at v1.8.6 on 2 cases
-and the same on 3; on w16-fiction-not-asked the new arm made no unrequested arc or pacing finding in
-2 of 2 runs, where v1.8.6 made one in 2 of 2.[^result-d]
+writing-quality-reviewer's results are listed in [Benchmark history](../reports/benchmarks.md#writing-quality-reviewer);
+the newest, 2026-12-01.json, measured naming slop by its signature on five cases built from the
+owner's projects and six earlier ones: recall 0.97 against 0.94 for v1.10.0 and 0.85 with no agent,
+the slop signature reported present in all 10 runs on slop cases and absent in all 3 on a clean
+README, which passed with no changes in 2 of 3 runs against 1 of 3 for v1.10.0.[^result-s]
 
 ## Known gaps
 
-writing-quality-reviewer's newest result is thin: the run testing the fiction structure pass,
+In 2026-12-01.json the judge's unsure findings were ruled neutral by the runner, not by a person,
+and the portent post (w13) stayed noisy in both versions.[^result-s] writing-quality-reviewer's newest result is thin: the run testing the fiction structure pass,
 2026-11-28d.json, ran five cases once or twice each on Claude alone and was counted by hand against the
 keys with no blind judge.[^result-d] In 2026-11-28d.json, w08-clean-post drew an optional title note from the
 heading rule, against R11.[^result-d] The run testing the Fiction form and portent lines,
@@ -134,3 +136,7 @@ name.[^cases][^opening]
 [^cases]: The [writing-quality-reviewer cases](../../bench/writing-quality-reviewer/cases/w03-ui-strings.md)
     from w01 to w16 key no accessible name, no color-only meaning and no per-C grade line, while
     [Interface text](../../subagents/writing-quality-reviewer.md#interface-text) requires the first two.
+[^result-s]: [2026-12-01.json](../../bench/results/writing-quality-reviewer/2026-12-01.json) records,
+    under `agents.claude.arms` and `by_case`, recall, noise and precision per arm, under
+    `slop_signature_line`, the verdict counts, and under `method`, the neutral rulings and the w21
+    fixture fix.

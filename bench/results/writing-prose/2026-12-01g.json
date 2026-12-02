@@ -1,0 +1,125 @@
+{
+ "date": "2026-12-01",
+ "skill": "writing-prose",
+ "skill_hash": "7df78d7c96e7848f",
+ "score": 0.75,
+ "cases": 4,
+ "cases_version": 4,
+ "compared": {
+  "new": "the working tree (as 2026-12-01f.json)",
+  "old": "writing-prose at v1.10.0",
+  "none": "no skill"
+ },
+ "runs_per_arm": 3,
+ "method": "Four cases shaped from slop found in the owner's projects, every name fictional: a strategy section (q29), a PRD 'What this is' (q30), a docs purpose page (q31) and homepage copy (q32). Claude only, a fresh folder per run, skilled arms told to use the skill, files the agent wrote graded with its reply, blind claude-opus-5-5 judge. Each rubric adds essay.signature: the piece is not smooth links around no point.",
+ "agents": {
+  "claude": {
+   "version": "2.1.334",
+   "model": "claude-sonnet-5-5",
+   "quality": {
+    "q29-positioning": {
+     "none": {
+      "task": 0.767,
+      "essay_signature": 0.5,
+      "coherence": 0.5,
+      "human": 0.5,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.967,
+      "essay_signature": 1,
+      "coherence": 0.833,
+      "human": 0.5,
+      "runs": 3
+     },
+     "new": {
+      "task": 1.0,
+      "essay_signature": 1,
+      "coherence": 0.833,
+      "human": 0.833,
+      "runs": 3
+     }
+    },
+    "q30-prd-what-this-is": {
+     "none": {
+      "task": 0.667,
+      "essay_signature": 0.5,
+      "coherence": 0.5,
+      "human": 0.667,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.833,
+      "essay_signature": 1,
+      "coherence": 1,
+      "human": 1,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.867,
+      "essay_signature": 1,
+      "coherence": 0.667,
+      "human": 0.833,
+      "runs": 3
+     }
+    },
+    "q31-purpose-doc": {
+     "none": {
+      "task": 0.533,
+      "essay_signature": 0.5,
+      "coherence": 0.5,
+      "human": 0.667,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.667,
+      "essay_signature": 0.667,
+      "coherence": 0.5,
+      "human": 0.833,
+      "runs": 3
+     },
+     "new": {
+      "task": 0.567,
+      "essay_signature": 0.5,
+      "coherence": 0.5,
+      "human": 0.667,
+      "runs": 3
+     }
+    },
+    "q32-landing-insurance": {
+     "none": {
+      "task": 1.0,
+      "essay_signature": 1,
+      "coherence": 0.667,
+      "human": 1,
+      "runs": 3
+     },
+     "old": {
+      "task": 0.967,
+      "essay_signature": 0.833,
+      "coherence": 0.667,
+      "human": 0.833,
+      "runs": 3
+     },
+     "new": {
+      "task": 1.0,
+      "essay_signature": 1,
+      "coherence": 0.833,
+      "human": 0.833,
+      "runs": 3
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "Codex loads the user's own writing-prose in every arm"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "Across the four cases: essay signature avoided 0.62 none, 0.88 old, 0.88 new; coherence 0.54, 0.75, 0.71; sounding like a person 0.71, 0.79, 0.79. The skill removes the slop signature on these forms, and v1.10.0 already did; this change adds nothing here.",
+  "q31 (a purpose page) stays weak in every arm (task 0.53 none, 0.67 old, 0.57 new): the page lists the app's parts instead of opening on the reader's problem."
+ ]
+}
