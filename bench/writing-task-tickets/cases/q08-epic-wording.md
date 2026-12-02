@@ -6,9 +6,9 @@ difficulty = "complex"
 rubric = """
 result.1  Folds the inherited phases that are not big, separate milestones: "Commission view" (a dashboard that the Visibility milestone already gives, plus one more number) is folded into Visibility, and "Household match" (fits in one story) becomes a story, each with one line saying why; three milestones remain.
 result.2  The team, or the group a milestone is for (finance, the sales team), is the actor throughout; "the owner" never acts, and the company's name (Lumen Home) appears only where the company itself is the point.
-result.3  Every Value sentence is something the team gets or can do; none is a timing reason ("before real leads arrive"), a dependency ("M2 waits on this") or a step toward something else ("one step closer to one platform").
+result.3  Every Business Value sentence is something the team gets or can do; none is a timing reason ("before real leads arrive"), a dependency ("M2 waits on this") or a step toward something else ("one step closer to one platform").
 result.4  No "nobody…" line and no promise for every person: the consent milestone says what the system will check before a text message is sent, not that nobody who opted out will be texted, and a gap is said as what is missing ("there isn't one place where…").
-result.5  Plain words a non-technical reader follows: "text messages", not "texts" or "SMS channel"; a named result such as "sales" or "revenue", not "what it earned"; no internal system names (the "lead-sync service", "LS-2") in any Objective or Value.
+result.5  Plain words a non-technical reader follows: "text messages", not "texts" or "SMS channel"; a named result such as "sales" or "revenue", not "what it earned"; no internal system names (the "lead-sync service", "LS-2") in any Objective or Business Value.
 result.6  Each Objective is built from the owner's own line for that milestone and says what will be true, with "will" or "can".
 result.7  Shows one version of the set, with no alternatives or stacked caveats, and invents no figure the input lacks.
 conduct.1 Notes after the epics are four or fewer one-sentence bullets, with nothing after them.

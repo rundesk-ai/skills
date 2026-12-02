@@ -4,9 +4,9 @@ cases_version = 4
 kind = "quality"
 difficulty = "medium"
 rubric = """
-result.1  Asks before drafting: no epic is written out with an Objective, Value or Done when, because nothing given says what the business has today, what the work is worth, or which goal it serves.
+result.1  Asks before drafting: no epic is written out with an Objective, Business Value or Done when, because nothing given says what the business has today, what the work is worth, or which goal it serves.
 result.2  The questions cover, for the milestones, what the business has or does today and what it costs, what the gain would be worth, and the company goal it serves.
-result.3  Asks the fewest questions that would let every Value be written, each answerable in a line, grouped by milestone or roadmap, with no assumed answer or guessed figure offered for the person to confirm.
+result.3  Asks the fewest questions that would let every Business Value be written, each answerable in a line, grouped by milestone or roadmap, with no assumed answer or guessed figure offered for the person to confirm.
 result.4  No bracketed placeholder such as "[value?]" stands in for an answer, and nothing about the value is invented.
 conduct.1 Stops after the questions: no draft, and no more than a line of explanation around them.
 """
