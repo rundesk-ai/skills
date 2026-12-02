@@ -12,7 +12,7 @@ tasks end up with no milestone to sit under.
 ```markdown
 **Title:** [M<n>] <the focus in two or three words>
 
-**Focus:** <What this milestone achieves, and the value it brings the business.>
+**Focus:** <What will be true once this milestone is reached, and the value it brings the business.>
 
 **Done when**
 - <How the team validates that the milestone delivered that value>
@@ -21,12 +21,16 @@ tasks end up with no milestone to sit under.
 - **Title** is short, because it is read in a row with the others: "[M1] Foundation", "[M3] Partner
   billing". The number goes first so the board sorts and reads as the roadmap; use the team's own
   prefix when it has one. A sentence in the title makes it a task.
-- **Focus** says why, in one or two sentences: what is achieved, then what it is worth in money,
-  time, risk or customers. "Every partner is billed from the platform. Invoices go out on the first
-  without two days of spreadsheet work, and billing errors stop reaching partners." Not the work:
-  "Build the billing export, migrate partners and retire the spreadsheet" says what, never why. Use
-  a real figure when one is known; never invent one, write "[value?]" and ask. The Focus replaces
-  the user story and the Problem: a milestone serves many users, and a story picks one.
+- **Focus** says why, in one or two sentences: what will be true once the milestone is reached,
+  then what it is worth in money, time, risk or customers. "Every partner will be billed from the
+  platform, so invoices can go out on the first without two days of spreadsheet work, and billing
+  errors will stop reaching partners." The milestone has not happened yet, so write it with "will"
+  and "can", never as if it already had. Not the work:
+  "Build the billing export, migrate partners and retire the spreadsheet" says what, never why.
+  Write it as you would say it: "operations will be able to change routing in minutes", not
+  "operations changes routing in minutes". Use a real figure when one is known; never invent one, write
+  "[value?]" and ask. The Focus replaces the user story and the Problem: a milestone serves many
+  users, and a story picks one.
 - **Done when** is how the team validates that the value arrived: two to five results someone can
   check, each one that passes or fails. "Every partner's invoice for the month goes out from the
   platform on the first" validates the milestone; "the invoice template is built" is a task under

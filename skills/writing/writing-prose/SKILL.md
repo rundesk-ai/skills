@@ -149,6 +149,16 @@ set". A system with a mind in the prose is a decision nobody owns. A goal the re
 theirs ("we want to learn which leads bind") stays theirs; don't let it drift into a feature. A
 company that learns, as when a seller learns which leads convert, is a real actor and fine.
 
+**Write the sentence an American would say to a colleague.** A rule to be short or factual
+tempts you to strip the small words that make English read as speech, and to put everything in the
+bare present. "Operations changes routing in minutes" is a spec line; a person says "operations
+can change routing in minutes". An ability takes "can", something that has not happened yet (a
+roadmap, a plan, a goal) takes "will", and the bare present is for what is already true or always
+happens. Shortness comes from cutting ideas, never grammar: a ticket line or a bullet is still a
+sentence a person would say. Use contractions and everyday words. Read
+[Spoken English](references/spoken-english.md) before writing short forms such as tickets,
+bullets, roadmaps and release notes, and whenever a draft reads stiff but passes every check.
+
 **Every sentence survives a cold read from the reader's seat.** A person reads each sentence as
 news about their own situation: what they learn, what they can now do or decide, what to expect,
 how it affects them. Read it as that person, who was not there, and ask two things: can they say
@@ -362,6 +372,9 @@ reviewing, report each C by name, pass or fail, with the passage behind it.
       things; rewrite each one where an abstraction acts. Then search for learn, know, decide,
       judge, want, understand, think, own and care, and confirm each subject is a person or the
       business, not software.
+- [ ] **Read-aloud check.** Say each sentence, bullet and line out loud as an American talking to
+      a colleague. Wherever you would add a word to say it ("can", "will", "the", "so"), add it;
+      wherever you would stop for breath twice, split it.
 - [ ] **Cold read.** Read every sentence as the reader, who was not there. Can they say who
       does what, to what, and what it means for them? Rewrite each one where they would stop and
       ask what it means.

@@ -11,8 +11,10 @@ the goal and lets nobody argue about whether it was met.
   retries, duplicates, mappings, response codes — are the build, and the implementation planning
   derives them. A line naming a component, a technology or a test case is describing the build;
   when a technical fact really matters, it is a technical note with its reason.
-- **Direct and short.** A present-tense fact of about ten words: "Brokers see the partner's reason
-  on each returned lead." Past fifteen words it is usually two lines or carrying detail.
+- **Direct and short.** About ten words, written as a sentence a person would say: "Brokers see the
+  partner's reason on each returned lead", "Operations can change a routing rule without a
+  release". An ability takes "can"; "Operations changes a routing rule" is a spec line, not
+  English. Past fifteen words it is usually two lines or carrying detail.
 - **Passes or fails.** Two people checking it reach the same answer, or the task never closes.
   *Clear, easy, fast, reliable, better, properly, nicely, user-friendly* pass nobody's test; write
   what someone would see instead — "the error says the text was not sent and why". When the bar
