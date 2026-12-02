@@ -65,7 +65,7 @@ the code's language.[^description] The skills it works with:
 | R13 | Core: any text writing-prose touches, in any form, passes the three C's (it builds to one point, its cadence varies, its sentences hand off to each other) and reads as if a person who knows the subject wrote it, with none of the tells of machine-written prose. | [Writing prose, opening](../../skills/writing/writing-prose/SKILL.md#writing-prose), [Cut what performs instead of saying](../../skills/writing/writing-prose/SKILL.md#cut-what-performs-instead-of-saying), [After drafting, run the checks](../../skills/writing/writing-prose/SKILL.md#after-drafting-run-the-checks) | [q13-explain-from-code](../../bench/writing-prose/cases/q13-explain-from-code.md) c3.coherence, c3.cadence, c3.cohesion and human.1, [q22-keep-the-promise](../../bench/writing-prose/cases/q22-keep-the-promise.md) c3.coherence, c3.cadence, c3.cohesion and human.1, [q24-abstract-to-actors](../../bench/writing-prose/cases/q24-abstract-to-actors.md) c3.coherence, c3.cadence, c3.cohesion and human.1, [q27-docs-feature](../../bench/writing-prose/cases/q27-docs-feature.md) c3.coherence, c3.cadence, c3.cohesion and human.1, and the same items graded on every quality case |
 | R14 | Interface text says what happens or what to do next in the reader's words and stands alone, and a code comment says why or what a caller must know, each in its own form. | [Fit the form](../../skills/writing/writing-prose/SKILL.md#fit-the-form) | [q20-interface-text](../../bench/writing-prose/cases/q20-interface-text.md) result.1 to result.5, [q21-code-comments](../../bench/writing-prose/cases/q21-code-comments.md) result.1 to result.3, [q26-settings-descriptions](../../bench/writing-prose/cases/q26-settings-descriptions.md) result.1 and result.2 |
 | R15 | Every sentence, bullet and line reads as what an American would say to a colleague: an ability takes "can", what will happen takes "will", and no rule to be short strips the small words that make it speech. | [Sentences: actors, not abstractions](../../skills/writing/writing-prose/SKILL.md#sentences-actors-not-abstractions), [spoken-english.md](../../skills/writing/writing-prose/references/spoken-english.md#spoken-english), [After drafting, run the checks](../../skills/writing/writing-prose/SKILL.md#after-drafting-run-the-checks) | [q33-sentences-people-say](../../bench/writing-prose/cases/q33-sentences-people-say.md) result.1 and result.3, with the flow runs in 2026-12-02.json[^result-spoken] |
-| R16 | A sentence says what happens rather than who is spared (no "nobody has to…" or promise for every person), and no abstraction acts in any clause, including after "so". | [Sentences: actors, not abstractions](../../skills/writing/writing-prose/SKILL.md#sentences-actors-not-abstractions), [After drafting, run the checks](../../skills/writing/writing-prose/SKILL.md#after-drafting-run-the-checks) | Not yet measured |
+| R16 | A sentence says what happens rather than who is spared (no "nobody has to…" or promise for every person), and no abstraction acts in any clause, including after "so". | [Sentences: actors, not abstractions](../../skills/writing/writing-prose/SKILL.md#sentences-actors-not-abstractions), [After drafting, run the checks](../../skills/writing/writing-prose/SKILL.md#after-drafting-run-the-checks) | [q34-say-what-happens](../../bench/writing-prose/cases/q34-say-what-happens.md) result.1 to result.3 |
 
 ## Protected requirements
 
@@ -88,6 +88,9 @@ against 4 for v1.10.0, and in no near-miss run.[^result-f]
 The spoken-English rules were measured on 2026-12-02, in 2026-12-02.json, against v1.10.2 for
 natural American English and flow alone: new read better in 9 of 15 pairs and better or level on
 every case, and on release notes cut the lines a person would not say from 10 to 3.[^result-spoken]
+The "say what happens" rule was measured in 2026-12-02b.json on q34-say-what-happens: every v1.10.4
+run promised that nobody would get a message, and every new run said what the system does instead,
+1.0 against 0.73.[^result-q34]
 
 ## Known gaps
 
@@ -155,6 +158,8 @@ Claude only, because Codex always loads the user's own writing-prose.
 [^result-spoken]: [2026-12-02.json](../../bench/results/writing-prose/2026-12-02.json) records,
     under `agents.claude.flow`, each case's flow rating and count of unnatural lines per arm and how
     often new read better; under `method`, the judge and the arms.
+[^result-q34]: [2026-12-02b.json](../../bench/results/writing-prose/2026-12-02b.json) records, under
+    `agents.claude.quality`, q34's score for v1.10.4 and the working tree and the failing items.
 [^result-f]: [2026-12-01f.json](../../bench/results/writing-prose/2026-12-01f.json) records, under
     `agents.claude.three_cs_and_description_items`, each shared item's mean and run count per arm,
     under `agents.claude.routing`, each routing case on the v1.10.0, first and final descriptions,

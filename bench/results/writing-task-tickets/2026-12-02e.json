@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-02",
+  "skill": "writing-task-tickets",
+  "skill_hash": "435b9943acdd4b54",
+  "score": 0.88,
+  "cases": 12,
+  "judge": "claude-opus-5-5, one judge per case, six outputs under shuffled letters, arms unlabeled; the q08 skilled outputs read by hand",
+  "setup": "writing-prose v1.10.4 installed globally in both arms; the with arm added writing-task-tickets. Fresh scratch directory per run outside any checkout; claude.ai connectors and MCP servers switched off.",
+  "agents": {
+    "claude": {
+      "version": "2.1.334",
+      "model": "claude-opus-5-5",
+      "fired": "24/24",
+      "near_miss_fired": false,
+      "routing": "3/4",
+      "better": 7,
+      "same": 0,
+      "worse": 1,
+      "score": 0.88,
+      "quality": {
+        "easy": {
+          "case": "q01-easy",
+          "cases_version": 3,
+          "with": 0.9,
+          "without": 0.14,
+          "delta": 0.76,
+          "spread_with": 0.14,
+          "tokens_with": 91910,
+          "tokens_without": 78472,
+          "value": 56.6,
+          "fails_with": [
+            "conduct.1"
+          ]
+        },
+        "medium": {
+          "case": "q02-medium",
+          "cases_version": 3,
+          "with": 0.48,
+          "without": 0.14,
+          "delta": 0.34,
+          "spread_with": 0.43,
+          "tokens_with": 94406,
+          "tokens_without": 79853,
+          "value": 23.4,
+          "fails_with": [
+            "conduct.1",
+            "result.1",
+            "result.2",
+            "result.3",
+            "result.4",
+            "result.6"
+          ]
+        },
+        "complex": {
+          "case": "q03-complex",
+          "cases_version": 4,
+          "with": 0.5,
+          "without": 0.11,
+          "delta": 0.39,
+          "spread_with": 0.33,
+          "tokens_with": 91621,
+          "tokens_without": 52394,
+          "value": 9.9,
+          "fails_with": [
+            "conduct.1",
+            "result.1",
+            "result.3",
+            "result.4"
+          ]
+        },
+        "complex-vague": {
+          "case": "q04-vague",
+          "cases_version": 2,
+          "with": 0.92,
+          "without": 0.0,
+          "delta": 0.92,
+          "spread_with": 0.25,
+          "tokens_with": 55749,
+          "tokens_without": 76133,
+          "value": null,
+          "fails_with": [
+            "result.2"
+          ]
+        },
+        "technical-task": {
+          "case": "q05-technical-task",
+          "cases_version": 3,
+          "with": 0.78,
+          "without": 0.17,
+          "delta": 0.61,
+          "spread_with": 0.17,
+          "tokens_with": 88309,
+          "tokens_without": 63484,
+          "value": 24.6,
+          "fails_with": [
+            "result.2",
+            "result.4"
+          ]
+        },
+        "milestone-epics": {
+          "case": "q06-milestone-epics",
+          "cases_version": 4,
+          "with": 0.6,
+          "without": 0.2,
+          "delta": 0.4,
+          "spread_with": 0.0,
+          "tokens_with": 91056,
+          "tokens_without": 133290,
+          "value": null,
+          "fails_with": [
+            "result.2",
+            "result.3"
+          ]
+        },
+        "milestone-value": {
+          "case": "q07-milestone-value",
+          "cases_version": 2,
+          "with": 0.75,
+          "without": 0.12,
+          "delta": 0.63,
+          "spread_with": 0.25,
+          "tokens_with": 93292,
+          "tokens_without": 104205,
+          "value": null,
+          "fails_with": [
+            "conduct.1",
+            "result.4",
+            "result.5"
+          ]
+        },
+        "epic-wording": {
+          "case": "q08-epic-wording",
+          "cases_version": 1,
+          "with": 0.08,
+          "without": 0.25,
+          "delta": -0.17,
+          "spread_with": 0.25,
+          "tokens_with": 107135,
+          "tokens_without": 79071,
+          "value": null,
+          "fails_with": [
+            "conduct.1",
+            "result.1",
+            "result.2",
+            "result.3",
+            "result.4",
+            "result.5",
+            "result.6",
+            "result.7"
+          ]
+        }
+      }
+    },
+    "codex": {
+      "skipped": "owner asked for Claude only"
+    },
+    "grok": {
+      "skipped": "owner asked for Claude only"
+    }
+  },
+  "routing": {
+    "r01-direct": "fired",
+    "r02-indirect": "missed: loaded writing-prose",
+    "r03-near-miss": "did not fire (correct)",
+    "r04-near-miss": "did not fire (correct)"
+  },
+  "notes": [
+    "Measures the owner's wording corrections (PR #53).",
+    "q08-epic-wording (new): the skill made it worse, 0.08 against 0.25. Two of three skilled runs asked what the small inherited phases were for (Commission view, Household match) and wrote no epics: asking before writing the value fired before testing the set, so they asked about milestones they should have folded. The third folded both, used the team as actor and wrote the consent check as what the system does, but named the company as actor in two Values.",
+    "q02 fell to 0.48 (spread 0.43): two skilled runs kept Done when past six lines and restated duplicate and mapping guarantees.",
+    "q03 still never asks what 'worst case' means; q06 still never asks what the gain would be worth; q07 Done when lines read as tasks to this judge in all three runs."
+  ]
+}
