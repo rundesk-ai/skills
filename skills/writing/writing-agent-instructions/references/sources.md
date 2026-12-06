@@ -159,3 +159,14 @@ a payouts copy with git history, an old file holding git and release standards, 
   overrode the release doc's commit on `main`. The basis of checking rules against linked workflows.
 - The same file headed "Conventions" or "Rules" made no difference (6 of 6 each). The owner chose
   "Rules", because the section holds never-rules and ask-first gates as well as standards.
+
+The owner's direction, 2026-12-06: the file keeps one short line saying `AGENTS.md` and `CLAUDE.md`
+are identical, so an agent knows both files exist and edits them together; the longer wording added
+nothing. The basis of step 2.2.
+
+Feedback from the agents that rewrote two of the owner's projects with this skill, 2026-12-06: skills
+installed for the user, not the project, got no line, so agents found them only through the
+check-every-skill line; workflow policy with no code to cite had no home in a docs folder whose check
+demands citations, and `CONVENTIONS.md` held it; and the git rules took the Rules section past twelve
+lines. The basis of listing user-installed skills, policy in `CONVENTIONS.md`, and the git lines on
+top of the twelve.
