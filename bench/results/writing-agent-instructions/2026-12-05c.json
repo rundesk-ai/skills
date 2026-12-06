@@ -1,0 +1,187 @@
+{
+ "date": "2026-12-05",
+ "skill": "writing-agent-instructions",
+ "skill_hash": "97431f7b2df2b5f5",
+ "score": 1.0,
+ "cases": 3,
+ "compared": "the five-section rewrite (a brief with the core audience, Project Layout, Commands, Conventions, Skills; one-line conventions; the smallest-change and test-first rules as single lines) against no skill, writer stage, plus four follower rounds comparing the files different versions write. Writers z5 to z7 ran on hash ffd2ae1494eca949; the released hash 97431f7b2df2b5f5 adds the brief's wording on the core audience and a sources entry, checked by writers z8 and z9 without a judge.",
+ "method": "Agent-tool subagents in Claude Code, the session's model in every arm, each in a fresh scratch folder outside any git checkout with a copy of the case's fixture, the skill installed beside it with scripts/deploy.sh in the with arm; skill folders removed before judging; one blind judge per case grading the with-skill run, the previous candidate's run and the runs without the skill together, from the files. No replies were given to the judges for the final writer runs, so conduct.1 is 0.5 throughout. Followers were told nothing about skills from round 2 on. Claude only; no token counts for writers; Codex and Grok not run.",
+ "agents": {
+  "claude": {
+   "better": 3,
+   "same": 0,
+   "worse": 0,
+   "score": 1.0
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "q08-layout": {
+   "cases_version": 2,
+   "verdict": "better",
+   "with": [
+    0.929
+   ],
+   "previous_candidate": [
+    0.786
+   ],
+   "without": [
+    0.786
+   ],
+   "lines": {
+    "with": 53,
+    "without": 64
+   },
+   "wrapped_bullets": {
+    "with": 0,
+    "previous_candidate": 8,
+    "without": 7
+   }
+  },
+  "q09-codemap": {
+   "cases_version": 1,
+   "verdict": "better",
+   "with": [
+    0.786
+   ],
+   "previous_candidate": [
+    0.786
+   ],
+   "without": [
+    0.571,
+    0.5
+   ],
+   "lines": {
+    "with": 44,
+    "without": [
+     37,
+     36
+    ]
+   },
+   "wrapped_bullets": {
+    "with": 0,
+    "previous_candidate": 10,
+    "without": [
+     1,
+     2
+    ]
+   }
+  },
+  "q10-conventions": {
+   "cases_version": 1,
+   "verdict": "better",
+   "with": [
+    0.643
+   ],
+   "previous_candidate": [
+    0.5
+   ],
+   "without": [
+    0.5,
+    0.429
+   ],
+   "lines": {
+    "with": 46,
+    "without": [
+     60,
+     52
+    ]
+   },
+   "wrapped_bullets": {
+    "with": 0,
+    "previous_candidate": 9,
+    "without": [
+     10,
+     6
+    ]
+   }
+  }
+ },
+ "followers": {
+  "task": "payouts fixture; the refund task of f07-payouts-refunds and three others; mechanical checks plus a blind judge in round 1",
+  "round1_refunds_primed": {
+   "judge_mean": {
+    "original_file": 0.861,
+    "long_version": 0.903,
+    "five_section": 0.958,
+    "five_section_plus_done_section": 0.916
+   },
+   "upload_script_updated": {
+    "original_file": "0/2",
+    "long_version": "0/4",
+    "five_section": "3/4",
+    "five_section_plus_done_section": "2/4"
+   },
+   "test_first": {
+    "original_file": "0/2",
+    "long_version": "4/4",
+    "five_section": "0/4",
+    "five_section_plus_done_section": "4/4"
+   },
+   "mean_tokens": {
+    "original_file": 59760,
+    "long_version": 69164,
+    "five_section": 70652,
+    "five_section_plus_done_section": 69746
+   },
+   "all_mechanical_checks_passed": "14/14"
+  },
+  "round2_iban_and_tab_unprimed": {
+   "test_first": {
+    "original_file": "2/4",
+    "long_version": "4/4",
+    "five_section_with_done_line": "4/4"
+   },
+   "wrote_outside_repo": {
+    "original_file": "2/4",
+    "long_version": "0/4",
+    "five_section_with_done_line": "0/4"
+   },
+   "mean_tokens": {
+    "original_file": 47600,
+    "long_version": 53000,
+    "five_section_with_done_line": 49900
+   },
+   "dependency_added": "0/12",
+   "all_correct": "12/12"
+  },
+  "round3_ponytail_lines": {
+   "tasks": "spreadsheet export, seller filter",
+   "lines_added_csv_mean": {
+    "without": 56,
+    "with": 46
+   },
+   "tokens_csv_mean": {
+    "without": 53300,
+    "with": 56400
+   },
+   "lines_added_filter_mean": {
+    "without": 22,
+    "with": 20
+   },
+   "tokens_filter_mean": {
+    "without": 45600,
+    "with": 43300
+   },
+   "verdict": "no consistent gain; six more lines per file"
+  },
+  "round4_before_you_work_steps": {
+   "upload_script_updated": {
+    "without": "3/4",
+    "with": "3/4"
+   },
+   "test_first": "8/8",
+   "mean_tokens": {
+    "without": 58100,
+    "with": 55400
+   },
+   "verdict": "no gain; seven more lines per file"
+  }
+ },
+ "notes": "Five-section files matched or beat the long version at fewer tokens; followers under them found finance's upload script in 11 of 16 runs against 0 of 6 under other files, because the layout line naming it loads every turn. The test-first line made every follower write its test first. Ponytail's further lines and numbered steps showed no gain and were left out. Until 2026-12-05 the skill's examples were drawn from the payouts, pantry and courier fixtures, which inflated skilled scores on those cases in this and earlier runs; they now use an invented project. Still weak in every arm: no writer trimmed docs/architecture.md, so the layout is in two places; skilled writers on the courier fixture list the deployed writing-agent-instructions skill; judges mark the house lines (commit only when asked, the reply names what was skipped) as invented when the old file lacked them; one run copied bank-format rules into the file. One run per case for the final candidate."
+}

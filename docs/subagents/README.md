@@ -27,7 +27,7 @@ and the role says what kind of answer the subagent returns.[^manifest]
 | `-auditor` | a report of gaps against a standard, ranked by risk, with nothing written | `test-coverage-auditor`[^auditor] |
 | `-analyst` | an explanation of what is there, with no judgment | `change-analyst`[^analyst] |
 
-[^subagent]: [Catalog format, Files](../development/catalog-format.md#files) defines a subagent as one file with a `name`,
+[^subagent]: [CONVENTIONS.md, Naming, groups and frontmatter](../../CONVENTIONS.md#naming-groups-and-frontmatter) defines a subagent as one file with a `name`,
     a `description` starting "Use when", and a body of instructions.
 [^docs-block]: [`scripts/check.sh`](../../scripts/check.sh), the docs block opening "docs/ says why",
     fails a page in `docs/subagents/` other than `README.md` named after no subagent in the catalog.

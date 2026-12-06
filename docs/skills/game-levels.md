@@ -96,8 +96,8 @@ game-levels has no benchmark cases, so every requirement, R1 to R10, is Not yet 
     and their reusable parts.
 [^px]: [game-player-experience's SKILL.md](../../skills/games/game-player-experience/SKILL.md) loads
     for onboarding, tutorials, HUD and feedback, and declines level geometry.
-[^cut]: [AGENTS.md, Before you work](../../AGENTS.md#before-you-work) says never to cut a safety
-    rule, a data-loss guard, a security or accessibility rule, or a trap a skill teaches.
+[^cut]: [AGENTS.md, Conventions](../../AGENTS.md#conventions) says never to cut a safety
+    rule, a data-loss guard, a trap a skill teaches, or anything the owner asked for.
 [^no-cases]: [`bench/`](../../bench/) holds no `game-levels` folder, so game-levels has no benchmark cases.
 [^no-result]: [`scripts/bench-status.sh`](../../scripts/bench-status.sh) reports game-levels as `never`
     measured, because [`bench/results/`](../../bench/results/) holds no `game-levels` folder.

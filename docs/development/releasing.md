@@ -22,9 +22,8 @@ every project stops updating at once (v1.3.0 did this with one unquoted `: `):
 
 1. On the merge commit, `./scripts/check.sh` and `./tests/run.sh` pass; `tests/run.sh` parses every
    frontmatter with a real YAML parser.
-2. Before tagging, the package installs through Rundesk from that commit: add
-   `https://github.com/rundesk-ai/skills/tree/main` as a skill package (Rundesk's
-   `skill_package_add`, or Settings), confirm every skill in `manifest.json` is listed, then remove
-   that package.
+2. Never test the package by adding it from a branch and removing it again: removing a package
+   strips its skills from every project that uses them. The frontmatter parse in step 1 is the
+   check before the tag.
 3. After tagging, sync the package (Rundesk's `skill_package_sync` for `rundesk-ai/skills`) and
    confirm it reports the new tag and version with nothing dropped. This is how v1.3.1 was verified.

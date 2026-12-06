@@ -1,11 +1,12 @@
 ---
 title: Development
-subtitle: how the catalog is laid out and how a release is made
+subtitle: how a release of the catalog is made
 ---
 
-**Development** pages hold the detail `AGENTS.md` points at, read when the work reaches them.
+**Development** pages hold one page per job `AGENTS.md` points at, read when the work reaches it.
+Where files live is in the Project Layout of `AGENTS.md`, and how skills are named and written in
+`CONVENTIONS.md` at the repository's root.
 
 | Page | Covers |
 |---|---|
-| [Catalog format](catalog-format.md) | where each file lives, naming and groups, the manifest and frontmatter |
 | [Releasing](releasing.md) | versions, the checks before a tag, and confirming a release in Rundesk |
