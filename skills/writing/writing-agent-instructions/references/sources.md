@@ -170,3 +170,14 @@ check-every-skill line; workflow policy with no code to cite had no home in a do
 demands citations, and `CONVENTIONS.md` held it; and the git rules took the Rules section past twelve
 lines. The basis of listing user-installed skills, policy in `CONVENTIONS.md`, and the git lines on
 top of the twelve.
+
+Skills and subagents test, 2026-12-06, recorded in `bench/results/writing-agent-instructions/2026-12-06c.json`:
+fourteen agents on a payouts copy with five skills and four subagents installed, under a file with a
+short Skills list, every skill and subagent listed, or a short list plus a Subagents section.
+
+- Listing every skill loaded none more: the release-notes skill loaded in every arm from its own
+  description, and the error-message task loaded the prose skill under the short list whose line
+  named "an error message", not under the full list. The basis of phrasing each skill by the work.
+- No agent used or named a subagent without a Subagents section (0 of 4). A line saying what one is
+  for was named in 2 of 6 replies and used in none; "before you commit a change, have it review the
+  diff" was read in 2 of 4 runs and run once, finding two further problems. The basis of step 3.6.

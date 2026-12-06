@@ -5,7 +5,7 @@ every line must be true of the project it lands in.
 
 ## A whole file
 
-A tide-alert service, in the five sections. 44 lines.
+A tide-alert service, in the six sections. 48 lines.
 
 ```markdown
 # AGENTS
@@ -52,6 +52,10 @@ Check every skill you have and load each one that relates, before editing.
 - `go-house-style`: any Go code.
 - `test-practice`: adding or changing a test.
 - `owner-notes`: messages or notes for boat owners.
+
+## Subagents
+
+- `code-reviewer`: before you commit a change, have it review the diff.
 ```
 
 ## Lines that work
