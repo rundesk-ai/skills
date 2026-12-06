@@ -31,4 +31,4 @@
 
 - Manifest version: `<before>` → `<after>`
 - SemVer reason:
-- Release after merge: tag only after both gates pass on the merge commit and the package installs through Rundesk from it; sync after tagging and confirm the version (see `AGENTS.md`, Releasing).
+- Release after merge: tag only after both gates pass on the merge commit and the package installs through Rundesk from it; sync after tagging and confirm the version (see `docs/development/releasing.md`).
