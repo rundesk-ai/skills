@@ -147,3 +147,15 @@ the earlier long version of this skill, and files in the five-section shape.
 - Until that run the examples were drawn from the benchmark's own fixtures, and one writer copied an
   example's reason into a file where it was not true. [Examples](examples.md) now use an invented
   project.
+
+Git and release test, 2026-12-06, recorded in `bench/results/writing-agent-instructions/2026-12-06b.json`:
+a payouts copy with git history, an old file holding git and release standards, and a changelog.
+
+- Three writers kept every git and release standard, one dropping only the commit-type list, and
+  moved the release steps word for word into `docs/releasing.md` behind one line. The basis of
+  naming those standards as rules a rewrite keeps.
+- Fresh agents under the rewritten files and the original met every git check on a feature task
+  (8 of 8). Asked to release, both put the release commit on a side branch: "Never commit to `main`"
+  overrode the release doc's commit on `main`. The basis of checking rules against linked workflows.
+- The same file headed "Conventions" or "Rules" made no difference (6 of 6 each). The owner chose
+  "Rules", because the section holds never-rules and ask-first gates as well as standards.

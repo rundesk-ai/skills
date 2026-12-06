@@ -20,7 +20,7 @@ bullets. Adapt every line to the project and keep it true of its code.
 - Run the app: `<command>`
 - Done when `<the checks>` pass.
 
-## Conventions
+## Rules
 
 - Never <the costliest mistake>: <why, in a clause>; <what to do instead>.
 - <A core standard>: <why>. <The symbol that does it right>.
@@ -40,12 +40,12 @@ Check every skill you have and load each one that relates, before editing.
 ```
 
 - **Brief:** one sentence: what the project is and its stack at a high level, with its audience in a
-  few words when it fits. Stakes go in Conventions beside their rule. Not a feature tour or history.
+  few words when it fits. Stakes go in Rules beside their rule. Not a feature tour or history.
 - **Project Layout:** see [Layout](layout.md). About ten lines.
 - **Commands:** every command leaves the tree unchanged; give a rewriting script's check form. A
   slow one gets "run it in the background". A check that already fails gets "no new failures in
   the lines you change". The last line names the checks that must pass before work is done.
-- **Conventions:** five to twelve lines, each one line of 100 characters at most, reason included.
+- **Rules:** five to twelve lines, each one line of 100 characters at most, reason included.
   A fact the layout already states is not repeated here. See
   [Conventions](conventions.md). Link `CONVENTIONS.md` in one line only when it exists.
 - **Skills:** only skills installed in the repository's skills folder, about eight at most: those

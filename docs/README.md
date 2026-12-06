@@ -108,14 +108,14 @@ a `SKILL.md` as a document while the skill's markdown is the code.[^desk] Footno
 convention of these pages that the docs check does not enforce, and `scripts/check.sh` checks their
 links and anchors like any other link.[^desk][^anchors]
 
-[^rules]: [AGENTS.md, Conventions](../AGENTS.md#conventions) asks for approval before a requirement in
+[^rules]: [AGENTS.md, Rules](../AGENTS.md#rules) asks for approval before a requirement in
     `docs/` is added, weakened or dropped, keeps every requirement through a change to the skill, and
     puts a change that serves none out of scope.
-[^before]: [AGENTS.md, Conventions](../AGENTS.md#conventions) has an agent read the skill's
+[^before]: [AGENTS.md, Rules](../AGENTS.md#rules) has an agent read the skill's
     page in `docs/`, when it has one, before changing the skill.
 [^bench]: [benchmark-skill.md, Before starting](../prompts/benchmark-skill.md#before-starting) has the
     runner write a case for each requirement marked "Not yet measured" and say which requirements held.
-[^cut]: [AGENTS.md, Conventions](../AGENTS.md#conventions) says never to cut a safety rule, a
+[^cut]: [AGENTS.md, Rules](../AGENTS.md#rules) says never to cut a safety rule, a
     data-loss guard, a trap a skill teaches, or anything the owner asked for.
 [^docs-block]: [`scripts/check.sh`](../scripts/check.sh), the docs block opening "docs/ says why",
     skips `README.md` when matching page names, fails a page in `docs/skills/` or `docs/subagents/`
