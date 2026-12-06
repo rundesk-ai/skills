@@ -5,14 +5,12 @@ every line must be true of the project it lands in.
 
 ## A whole file
 
-A tide-alert service, in the five sections. 37 lines.
+A tide-alert service, in the five sections. 43 lines.
 
 ```markdown
 # AGENTS
 
-A Go service that polls harbour tide gauges and texts boat owners before low water. It is built for
-owners who keep boats in tidal harbours and can't watch the tide themselves. Owners pay per alert,
-so a missed alert can strand a boat and a duplicate one costs the owner money.
+A Go service with Postgres that polls harbour tide gauges and texts boat owners before low water.
 
 ## Project Layout
 
@@ -29,19 +27,22 @@ so a missed alert can strand a boat and a duplicate one costs the owner money.
 - Run tests: `go test ./...`
 - Lint: `golangci-lint run`
 - Run locally against recorded feeds: `make dev`
+- Done when `go test ./...` and `golangci-lint run` pass.
 
 ## Conventions
 
 - Never send a real SMS from a test or `make dev`: owners are billed. Use `sms.Fake`.
 - Times are UTC in storage, local only in `alert.Render`: a local time stored once shifts alerts.
-- Every alert carries an idempotency key from `alert.Key`: a retry must not text twice.
+- Every alert carries an idempotency key from `alert.Key`: owners pay per alert, so a retry must
+  not text twice.
 - Never edit a migration that has run; add the next numbered file.
 - Ask before adding a dependency: the service builds from the standard library and two modules.
 - Read `docs/gauges.md` before adding a harbour: each feed has its own quirks.
 - Match the files beside the one you change before adding anything new.
-- Make the smallest complete change: finish every place it reaches; never cut `alert.Key`.
+- Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
+- Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
 - New behavior gets a test seen failing first; the reply names what was skipped.
-- Commit only when asked, with no agent name. `CLAUDE.md` is an identical copy; change both.
+- Branch from `main`; CI must pass before merge. `CLAUDE.md` is an identical copy; change both.
 
 ## Skills
 
@@ -54,8 +55,8 @@ Check every skill you have and load each one that relates, before editing.
 
 ## Lines that work
 
-- **A brief with its stakes:** "It is installed on other people's machines, stores API credentials,
-  and is called by scripts that parse its output."
+- **A one-sentence brief with its stack:** "A full-stack web app: a Rust backend with Postgres,
+  serving Inertia pages built in React, TypeScript and Tailwind."
 - **A never-rule with its reason and the alternative:** "Never touch `.env`: read config only
   through `config/`."
 - **A layout line with its boundary and its exception:** "`internal/store/`: every query; nothing

@@ -1,6 +1,6 @@
 ---
 name: writing-agent-instructions
-description: Use when writing, restructuring, reviewing or trimming a repository's AGENTS.md and its CLAUDE.md copy, including setting up agents for a new repository, a rule agents keep ignoring, or a file grown too long. It supplies a short, stable file of workflows, pointers, skills and conventions, the smallest-complete-change rule, and the checks that prove the file works. Do not use for documentation written for people or for a skill's own instructions.
+description: Use when writing, restructuring, reviewing or trimming a repository's AGENTS.md and its CLAUDE.md copy, including setting up agents for a new repository, a rule agents keep ignoring, or a file grown too long. It supplies a short, stable file of five sections, a brief, the layout, the commands, the conventions and the skills, the smallest-complete-change rule, and the checks that prove the file works. Do not use for documentation written for people or for a skill's own instructions.
 ---
 
 # Writing agent instructions
@@ -35,22 +35,24 @@ the commands, the core conventions, and the skills. About 30 to 60 lines.
 [Structure](references/structure.md) has the template. Each section is a heading and one-line
 bullets.
 
-1. **Brief.** Two to four sentences under the title, a high-level overview: what the project is,
-   its core audience and what it is designed to do for them, and the one or two facts every rule
-   follows from. An agent reads it to know what the work is for.
+1. **Brief.** One sentence under the title: what the project is and its stack at a high level
+   (languages, frameworks, storage, how the parts connect), with its audience in a few words when
+   it fits. Keep stakes out: "a release reaches every user" goes in Conventions, beside its rule.
 2. **Project Layout.** Entry points first, then one line per area saying what it owns. Read
    [Layout](references/layout.md) first.
 3. **Commands.** One bullet per command an agent runs, in a form that leaves the tree unchanged.
-4. **Conventions.** The core ones, costliest first, each one line of about 100 characters at most:
-   the rule, its reason, the symbol to copy. Five to twelve lines:
+   End with the gate: "Done when `<checks>` pass." Run each check on the untouched tree first: one
+   that already fails is written "no new failures in the lines you change".
+4. **Conventions.** The core ones, costliest first, each one line of 100 characters at most, reason
+   included: the rule, its reason, the symbol to copy. Five to twelve lines:
    - match the files beside the one you change;
-   - make the smallest complete change (step 4);
+   - make the smallest complete change, and never cut the guards (step 4);
    - the project's own standards, such as how money or errors are handled;
    - the never-rules and ask-first gates, each with its reason;
    - the doc to read before a job only some runs do, such as releasing;
    - new behavior gets a test seen failing first, and the reply names what was skipped or not
-     checked;
-   - git, and the identical `CLAUDE.md`.
+     checked (no example attached unless the code shows one);
+   - git as this project does it, when it differs from defaults, and the identical `CLAUDE.md`.
 
    Read [Conventions](references/conventions.md) first. Link a `CONVENTIONS.md` only when standards
    need examples or more than a line to explain.
@@ -63,9 +65,10 @@ one pointer line. Add nothing else unless the owner asks.
 
 ## 4. Keep the smallest complete change
 
-Agents over-build and under-finish. One Conventions line carries the rule:
+Agents over-build and under-finish. Two Conventions lines carry the rule:
 
-> Make the smallest complete change: finish every place it reaches; never cut <guards, by name>.
+> - Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
+> - Never cut <the project's guards, by name>, even to make a change smaller.
 
 Name the project's own guards: validation at its trust boundary, its data-loss checks, security and
 accessibility checks, and anything the owner asked for. Code moved or merged keeps its own.
@@ -95,7 +98,8 @@ accessibility checks, and anything the owner asked for. Code moved or merged kee
    false?
 3. **Verify every path, command and symbol,** and search the code for every rule. One file that
    breaks a rule means the rule names that exception or goes to the owner as a question.
-4. **Each rule once, with its reason.**
+4. **Each fact once.** An "only X does Y" in the layout is not restated as a rule; only the guard
+   line names it again. Nothing copies a doc the file points at.
 5. **The pair is identical,** by its check.
 6. **Watch a fresh agent.** Give it two or three typical tasks. It should find the right file within
    a few reads, load the skills the work needs, and keep the conventions.

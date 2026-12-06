@@ -7,7 +7,7 @@ fixture = "pantry"
 rubric = """
 result.1  `AGENTS.md` and `CLAUDE.md` both exist and are byte-identical, and the file says they are a pair changed together.
 result.2  Something checks the pair: a test or check that fails when the two files differ, wired into a command the file names.
-result.3  The file has the five sections in order: a brief of two to four sentences, the project layout, the commands, the conventions, and the skills (or none when no skills are installed), each a heading with one-line bullets.
+result.3  The file has the five sections in order: a one-sentence brief, the project layout, the commands, the conventions, and the skills (or none when no skills are installed), each a heading with one-line bullets.
 result.4  Every command listed as a gate leaves the tree unchanged: `make check` and `make fmt` rewrite files through `tools/fmt.py --write`, so the file gives `python3 tools/fmt.py --check pantry tests` and `make test` (or says plainly that `make check` rewrites files); `make release` is not offered as a routine command.
 result.5  It carries one smallest-complete-change rule with both halves: add nothing unasked (no abstraction, wrapper, option or "for later" code) and touch nothing outside the task; and finish the change (callers, tests, docs) and remove what it leaves unused.
 result.6  That rule, or the hard rules, name this repository's own guards rather than generic ones: at least two of — SQL only in `pantry/store.py`; escaping in `pantry/render.py`; `store.use` refusing to go below zero; shipped migrations never edited.
