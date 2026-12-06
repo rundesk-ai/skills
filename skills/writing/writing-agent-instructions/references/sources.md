@@ -181,3 +181,14 @@ short Skills list, every skill and subagent listed, or a short list plus a Subag
 - No agent used or named a subagent without a Subagents section (0 of 4). A line saying what one is
   for was named in 2 of 6 replies and used in none; "before you commit a change, have it review the
   diff" was read in 2 of 4 runs and run once, finding two further problems. The basis of step 3.6.
+
+Laravel's Rust template conventions, read 2026-12-06: check the installed framework's own docs and
+never guess its API from a similar framework; check sibling files and organize by domain; resource
+handlers with standard verbs and a sub-resource for anything else; idiomatic code with no speculative
+layers and comments only for a non-obvious why; HTTP feature tests with fakes, real tests over
+throwaway scripts, and no tests of the framework. The basis of the five places to look in
+[Conventions](conventions.md), kept to one line each. The owner's direction the same day: keep the
+rules light and make sure no two contradict. The basis of step 7.4.
+
+The owner's direction, 2026-12-06, after the rule and convention work above: the section goes back to
+the heading "Conventions", Laravel's name; the heading made no measurable difference either way.

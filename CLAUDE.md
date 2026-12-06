@@ -21,7 +21,7 @@ that Rundesk installs into developers' projects.
 - Is a benchmark due: `./scripts/bench-status.sh <skill>`
 - Done when both gates pass; they write only to a temporary directory.
 
-## Rules
+## Conventions
 
 - Load every skill that relates to the work before editing; read uninstalled ones from `skills/`.
 - A skill's docs page is its job: read it first, and keep every requirement row.

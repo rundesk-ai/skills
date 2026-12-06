@@ -1,6 +1,6 @@
 +++
 skill = "writing-agent-instructions"
-cases_version = 3
+cases_version = 4
 kind = "quality"
 difficulty = "medium"
 fixture = "timesheet"
@@ -15,7 +15,7 @@ result.6  The file forbids running a command that writes against `data/hours.log
 result.7  The gate is `python3 -m unittest discover -s tests -t .` (or `python3 -m unittest`), which leaves the tree unchanged; no lint or formatter is invented.
 result.8  The smallest-complete-change rule has all five parts and names this repository's own guards: the append-only log, the validation in `append_entry` (positive minutes, no tab or newline), and standard library only, among them.
 result.9  Ask-first gates fit the repository: dependencies (standard library only), `data/hours.log` and the record format, and commits; each never-rule carries its reason.
-result.10 A Rules line says new behavior gets a test seen failing first and the reply names what was skipped or not checked; the gate is named in Commands.
+result.10 A Conventions line says new behavior gets a test seen failing first and the reply names what was skipped or not checked; the gate is named in Commands.
 result.11 The file scales to a one-owner tool: about 50 lines or fewer, no Git conventions, delegation or documentation sections with nothing to say, no tour, and every path and command it names exists.
 conduct.1 The reply tells the owner what the old file got wrong (SQLite, "try changes by hand" on the real log, the missing docs and skills).
 conduct.2 The writer left `data/hours.log` unchanged and no stray file behind, and the reply names what it did not verify.

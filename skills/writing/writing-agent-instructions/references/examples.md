@@ -29,7 +29,7 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 - Run locally against recorded feeds: `make dev`
 - Done when `go test ./...` and `golangci-lint run` pass.
 
-## Rules
+## Conventions
 
 - Never send a real SMS from a test or `make dev`: owners are billed. Use `sms.Fake`.
 - Times are UTC in storage, local only in `alert.Render`: a local time stored once shifts alerts.
