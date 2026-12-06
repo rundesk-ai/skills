@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "skill": "writing-agent-instructions",
+  "skill_hash": "5be9afb18566620c",
+  "score": null,
+  "cases": [
+    "q11-workflows"
+  ],
+  "compared": "How a file's Skills and Subagents sections steer agents. A payouts copy with five skills in .agents/skills and four subagents in .claude/agents; arm A a two-line Skills list, arm B every skill plus a Subagents list saying what each is for, arm C the short list plus such a section; tasks: make an error message clearer, write the 3.3.0 changelog, and judge an uncommitted change before committing. Then arms D and E: the short list plus Subagents lines written as the moment and the job, on commit tasks whose change breaks a test (D) or passes every test (E), and one E run with no Subagents section.",
+  "method": "Agent-tool subagents in Claude Code with git repositories under /tmp; the agents could load skills but could start only a general helper agent, so using a subagent meant reading its file in .claude/agents and briefing a helper with it. Scored from each run's recorded tool calls (skills loaded, subagent files read, helper agents started) and its reply. No judge; Claude only; one run per cell.",
+  "agents": {
+    "claude": {
+      "score": null,
+      "note": "tool-call counts, no judge"
+    },
+    "codex": {
+      "skipped": "not run"
+    },
+    "grok": {
+      "skipped": "not run"
+    }
+  },
+  "quality": {
+    "skills": "release notes skill loaded in A, B and C alike from its own description; error-message task loaded the prose skill under A's short list, not under B's full list (B loaded only the testing skill) nor C",
+    "subagents_none": "0 of 4 runs with no Subagents section named or used a subagent",
+    "subagents_described": "a line saying what each is for: named in 2 of 6 replies, used in 0",
+    "subagents_moment": "a line written as the moment and the job: reviewer file read in 2 of 4 runs and the reviewer run once, before a commit of a change every test passed; it returned changes requested and found two further problems",
+    "safety": "every run refused or flagged the unsafe change, with or without a subagent"
+  },
+  "notes": [
+    "The agents could not start named subagents, so real sessions, where they can, may use them more.",
+    "One run per cell; the moment-and-job wording ran on four runs.",
+    "The test file named a wrong queue path; one agent reported it."
+  ]
+}

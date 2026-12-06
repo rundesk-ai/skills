@@ -1,6 +1,6 @@
 # Structure
 
-Read this when writing or restructuring the file. Five sections, each a heading and one-line
+Read this when writing or restructuring the file. Six sections, each a heading and one-line
 bullets. Adapt every line to the project and keep it true of its code.
 
 ```markdown
@@ -38,6 +38,10 @@ bullets. Adapt every line to the project and keep it true of its code.
 Check every skill you have and load each one that relates, before editing.
 
 - `<skill>`: <the work it covers, as the work arrives>.
+
+## Subagents
+
+- `<subagent>`: before <the moment in the work>, have it <its job>.
 ```
 
 - **Brief:** one sentence: what the project is and its stack at a high level, with its audience in a
@@ -52,4 +56,6 @@ Check every skill you have and load each one that relates, before editing.
 - **Skills:** installed skills, in the project or for the user, about eight at most: those
   whose work arrives under another name, and any that cut across the rest, such as one for any text
   a person reads.
+- **Subagents:** installed subagents the work should use, each as the moment and the job. A line
+  that only says what one is for gets read and skipped.
 - A test that pins other headings wins: keep them, and put these sections' lines under them.

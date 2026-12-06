@@ -48,3 +48,8 @@ Check every skill you have and load each one that relates, before editing.
 - `managing-github`: a pull request, tag or release.
 - `using-python`: Python in `scripts/`, `bench/harness.py` or a skill's script.
 - `testing-code`: a test in `tests/run.sh`.
+
+## Subagents
+
+- `senior-code-reviewer`: before you commit a change to a script or test, have it review the diff.
+- `writing-quality-reviewer`: before a skill's prose or a docs page ships, have it review the text.

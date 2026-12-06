@@ -7,7 +7,7 @@ description: Use when writing, restructuring, reviewing or trimming a repository
 
 `AGENTS.md` is read by every agent before it knows its task, so every line costs every turn and a
 long file is followed less. Write it like a short map of the project: a brief, where things are,
-the commands, the core conventions, and the skills. About 30 to 60 lines.
+the commands, the rules, the skills and the subagents. About 30 to 60 lines.
 
 - Change the file only when asked, and show the owner the diff.
 
@@ -32,7 +32,7 @@ the commands, the core conventions, and the skills. About 30 to 60 lines.
    `python3 <this skill's folder>/scripts/check_pair.py <repository root>`. Never write this skill's
    path into the file; the project may not have the skill.
 
-## 3. Write five sections
+## 3. Write the sections
 
 [Structure](references/structure.md) has the template. Each section is a heading and one-line
 bullets.
@@ -59,8 +59,11 @@ bullets.
    Read [Conventions](references/conventions.md) first. Link a `CONVENTIONS.md` only when standards
    need examples or more than a line, or for workflow policy with no code a docs page could cite.
 5. **Skills.** One line: check every skill you have and load each that relates before editing.
-   Then `name`: the work it covers, for installed skills an agent would otherwise miss, in the
-   project or installed for the user. With none installed, leave the section out.
+   Then `name`: the work as it arrives ("an error message"), for installed skills an agent would
+   otherwise miss, in the project or for the user. Listing every skill loads none more.
+6. **Subagents.** One line each for the installed subagents the work should use, written as the
+   moment and the job: "`code-reviewer`: before you commit a change, have it review the
+   diff." A line naming only what it is for is read and then skipped. With none, leave it out.
 
 A large repository may move the layout to `CODEMAP.md` and a job's steps to its own page, each with
 one pointer line. Add nothing else unless the owner asks.
