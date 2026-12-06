@@ -87,3 +87,71 @@ conventions and a list of skills with what each is for, most lines one thing eac
 records history. The owner named them as the direction, and as further than this skill should go.
 The basis of the light default and the 50 to 120 line range; this skill keeps the layout in a code
 map the file points at, because a layout changes with the code.
+
+The owner's direction, 2026-12-05, after the first files written this way came back: tighter still;
+the agent checks all its skills for the work and not only the ones the file lists; and code maps,
+conventions and other docs follow one structure every project shares, with `AGENTS.md` pointing at
+them and holding only the sections relevant to the project. One file written with the earlier wording
+ran to 157 lines, 27 of them its skills table. The basis of the house layout, the pointer files, and
+the short skills table, and the [Code map](codemap.md) and
+[Conventions](conventions.md) references. Further direction the same day: a code map is a simple
+layout of what lives where, not a file tour, and a conventions file captures the standards the
+project keeps so they are maintained, each with its rule, reason and example.
+
+Sources for [Code map](codemap.md), read 2026-12-05:
+
+- **ARCHITECTURE.md** — Aleksey Kladov, https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html
+  — a codemap of coarse modules answers "where is the thing that does X", like a map of a country
+  rather than an atlas of its states; keep it short and limited to what rarely changes, so it is
+  read and stays true; name files, modules and types but do not link them, because links go stale;
+  call out invariants, often an absence, and the boundaries between layers. The basis of one line
+  per area, names without links, boundaries as absences, and the keep-out list.
+- **rust-analyzer architecture** —
+  https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/architecture.md
+  — opens with the entry points, then one heading per crate with its purpose and a marked
+  architecture invariant, most of them absences ("knows nothing about Cargo"); entries run from one
+  line to a short paragraph. The basis of entry points first.
+- **Typst architecture** — https://github.com/typst/typst/blob/main/docs/dev/architecture.md — one
+  bullet per crate, one sentence each. The basis of the one-line area entry.
+
+Sources for [Conventions](conventions.md), read 2026-12-05:
+
+- **Google style guides** — https://google.github.io/styleguide/pyguide.html and
+  https://google.github.io/styleguide/cppguide.html — each rule states its pros, cons and decision,
+  style rules show yes and no code; formatting is left to tools; "be consistent" with the code
+  around you; a rule must pull its weight against the cost of everyone remembering it. The basis of
+  consistency with the code here as the first standard, the keep-out list, and rule with reason.
+- **Go Code Review Comments** — https://go.dev/wiki/CodeReviewComments — a list of the issues
+  review keeps raising, each a titled rule, its reason and a short example, with mechanical style
+  left to `gofmt`. The basis of rule, reason, example, and naming the tool instead of its rules.
+- **Airbnb JavaScript style guide** — https://github.com/airbnb/javascript — each rule names the
+  lint rule that enforces it when one does, gives a "Why?" line, and pairs `// bad` and `// good`
+  code. The basis of the bad-and-good pair.
+- **rust-analyzer style** —
+  https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/style.md — each
+  rule with `// GOOD` and `// BAD` code and a short rationale, sometimes consistency alone. The basis
+  of an example only where the rule is misread without it.
+- **Linux kernel coding style** —
+  https://www.kernel.org/doc/html/latest/process/coding-style.html — the maintainer's standard,
+  each rule with its reason inline and bad and good forms side by side; formatting left to
+  `clang-format`. The basis of the reason in one clause.
+- **Aider, Specifying coding conventions** — https://aider.chat/docs/usage/conventions.html — a
+  small `CONVENTIONS.md` of one-line directives, loaded read-only into every session, changed the
+  model's library and typing choices in its before-and-after demo. Its bullets carry no reasons,
+  which this skill adds.
+- Finding standards from history and the owner rests on the owner's direction above and Google's
+  consistency principle; no source read describes it. Not yet benchmarked.
+
+The owner's question, 2026-12-05, of what else the writer should do so agents have what they need:
+of the gaps proposed, the owner chose a fresh-agent test of the finished setup, two or three typical
+tasks with the reads before the right file counted. The basis of step 8, Watch a fresh agent. Not
+yet benchmarked.
+
+The owner's direction, 2026-12-05, after reading Laravel's Rust template again
+(https://github.com/laravel/rust/blob/0.x/AGENTS.md, 48 lines): make the files simpler. Its shape is
+a one-sentence opening, a layout of one line per area, commands as one-line bullets ("Run tests:
+`cargo test`"), five convention bullets opening with "check sibling files before adding new code and
+match the application's existing patterns", and skills as a list of name and area. The basis of the
+one-line bullets in [Structure](structure.md), the Skills list and Commands bullets, the first
+convention line, house rules added only when the code shows the risk, and the 40 to 100 line range.
+This skill keeps the layout in `CODEMAP.md` rather than inline, as the owner directed earlier.

@@ -7,16 +7,14 @@ everything committed is public for good.
 
 ## Before you work
 
-1. **Load every skill the work needs**, in one pass, before editing, and again after a compaction.
-   The table is the floor, not the list; one not installed in this session is read from `skills/`.
+1. **Load every skill that relates to the work**, in one pass, before editing and again after a
+   compaction. Check each one you have by name and description; read one not installed here from
+   `skills/`. These are the ones agents here miss:
 
    | The work | Load |
    |---|---|
-   | Creating, editing, splitting, reviewing or benchmarking a skill | `writing-skills` |
-   | `AGENTS.md` and its `CLAUDE.md` copy | `writing-agent-instructions` |
+   | Anything in a skill: creating, editing, splitting, reviewing or benchmarking it | `writing-skills` |
    | Any text a person reads: `README.md`, a pull-request body, a docs page, a skill's prose, a comment | `writing-prose`, with the skill for the form |
-   | Release notes | `writing-release-notes` + `writing-prose` |
-   | A page in `docs/` | `writing-docs` |
    | A pull request, tag or release | `managing-github` |
    | Python in `scripts/`, `bench/harness.py` or a skill's script | `using-python` |
    | A test in `tests/run.sh` | `testing-code` |
@@ -24,11 +22,10 @@ everything committed is public for good.
 2. **Read the doc for the work**, from [Where things are](#where-things-are).
 3. **Make the smallest complete change.** List every place it must reach, then take the first
    option that fully works: does the guidance need to exist; does a skill here already say it; does
-   the agent already do it unaided; otherwise the fewest words that change what the agent does. Add
-   no section, reference, example or script nobody asked for, and touch nothing the task did not
-   send you to. Finish every place on the list and delete what the change leaves unused. Never cut
-   a safety rule, a data-loss guard, a security or accessibility rule, a trap a skill teaches, or
-   anything the owner asked for; a rule moved or merged keeps them.
+   the agent do it unaided; otherwise the fewest words that change what it does. Add nothing nobody
+   asked for, touch nothing the task did not send you to, and delete what the change leaves unused.
+   Never cut a safety rule, a data-loss guard, a security or accessibility rule, a trap a skill
+   teaches, or anything the owner asked for; a rule moved or merged keeps them.
 4. **Do not contradict the owner without evidence.** Investigate, then answer with what you found;
    when the owner says a skill misbehaves, reproduce it in a run before changing it.
 
@@ -46,7 +43,8 @@ everything committed is public for good.
 
 | The work | Read |
 |---|---|
-| Where a file lives, naming and groups, the manifest, frontmatter, what a skill may name | [Catalog format](docs/development/catalog-format.md) |
+| Finding where a kind of file lives | [CODEMAP.md](CODEMAP.md) |
+| Naming and grouping a skill, the manifest, frontmatter, what a skill may name, requirements | [CONVENTIONS.md](CONVENTIONS.md) |
 | A skill's or subagent's page and its requirement rows | [docs/README.md](docs/README.md) |
 | Adding a skill | `prompts/new-skill.md` |
 | Benchmarking a skill or a subagent | `prompts/benchmark-skill.md`, the docstring of `bench/harness.py` |

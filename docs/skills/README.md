@@ -86,7 +86,7 @@ job that skill must keep doing.[^docs-block]
 | [writing-stories](writing-stories.md) | editing a writer's own stories at the level asked, judged against the whole story, with nothing authored, story files and Rundesk's Pages changed the writing app's own way, and structural feedback only on request[^writing-stories] |
 | [writing-task-tickets](writing-task-tickets.md) | task tickets and user stories written from the user's side, epics as roadmap milestones, outcome-level pass-or-fail requirements, technical notes for engineering, and what a ticket leaves out[^writing-task-tickets] |
 
-[^skill]: [Catalog format, Files](../development/catalog-format.md#files) defines a skill as a directory under
+[^skill]: [CODEMAP.md, Files](../../CODEMAP.md#areas) defines a skill as a directory under
     `skills/<group>/` that holds a `SKILL.md`, whose frontmatter holds a `name` and a `description`.
 [^trigger]: [benchmark-skill.md, Before starting](../../prompts/benchmark-skill.md#before-starting)
     calls a skill's description its whole trigger: a skill whose description does not match never loads.

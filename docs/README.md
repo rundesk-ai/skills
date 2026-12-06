@@ -12,7 +12,8 @@ section of the skill's or subagent's own files that enforces it and the benchmar
 it. A change to a skill or subagent keeps every requirement on its page, and a change that serves no
 requirement is out of scope.[^rules] Skill pages are listed in [Skills](skills/README.md), and
 subagent pages, with the roles subagent names end in, in [Subagents](subagents/README.md). The
-catalog's layout and its release steps are in [Development](development/README.md).
+release steps are in [Development](development/README.md), and the catalog's layout in
+[CODEMAP.md](../CODEMAP.md).
 
 ## Pages before a change or a benchmark
 

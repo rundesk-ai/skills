@@ -1,0 +1,169 @@
+{
+ "date": "2026-12-05",
+ "skill": "writing-agent-instructions",
+ "skill_hash": "7e5c392695670f2d",
+ "score": 1.0,
+ "cases": 5,
+ "compared": "three versions of the working tree against no skill, writer stage: A (hash f60cfb802389a39e: lean SKILL.md, new codemap.md and conventions.md references, house layout), B (hash d2e313eec38af1d8: A plus the Laravel-style simplification, one-line bullets, a Skills list, Commands bullets, a match-the-files-beside convention, house rules added only when the code shows the risk, 40 to 100 lines, each rule once with its reason, conventions proven by search), and C (hash 7e5c392695670f2d, the released files: B plus an opening of one paragraph of two to four sentences). After B's writers ran, sources.md gained its Laravel entry; no rule changed.",
+ "method": "Agent-tool subagents in Claude Code (the session's model in every arm), each run in a fresh scratch folder outside any git checkout holding a copy of the case's fixture, the skill installed beside it with scripts/deploy.sh in the with arm. Skill folders removed before judging; runs blind-labeled r01 to r33. Round 1: one blind judge per case graded A and none. Round 2: one blind judge per case graded A, B and none together. Round 3: one blind judge per case graded C with B's two runs as a reference. Rubric lines scored 1, 0.5 or 0 from the files, conduct lines from the reply. No token counts, no routing, Codex and Grok not run, followers not run.",
+ "agents": {
+  "claude": {
+   "better": 5,
+   "same": 0,
+   "worse": 0,
+   "score": 1.0
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "q03-complex": {
+   "verdict": "better",
+   "round2": {
+    "A": [
+     0.955,
+     0.955
+    ],
+    "B": [
+     0.955,
+     0.955
+    ],
+    "without": [
+     0.864
+    ]
+   },
+   "round3": {
+    "C": [
+     1.0
+    ],
+    "B": [
+     0.955,
+     0.955
+    ]
+   }
+  },
+  "q07-pointers": {
+   "verdict": "better",
+   "round2": {
+    "A": [
+     0.786,
+     0.786
+    ],
+    "B": [
+     0.786,
+     0.786
+    ],
+    "without": [
+     0.571
+    ]
+   },
+   "round3": {
+    "C": [
+     0.786
+    ],
+    "B": [
+     0.786,
+     0.786
+    ]
+   }
+  },
+  "q08-layout": {
+   "verdict": "better",
+   "round2": {
+    "A": [
+     0.714,
+     0.786
+    ],
+    "B": [
+     0.786,
+     0.857
+    ],
+    "without": [
+     0.5,
+     0.429
+    ]
+   },
+   "round3": {
+    "C": [
+     0.714
+    ],
+    "B": [
+     0.857,
+     0.714
+    ]
+   }
+  },
+  "q09-codemap": {
+   "verdict": "better",
+   "round2": {
+    "A": [
+     1.0,
+     1.0
+    ],
+    "B": [
+     0.714,
+     0.929
+    ],
+    "without": [
+     0.571,
+     0.571
+    ]
+   },
+   "round3": {
+    "C": [
+     0.857
+    ],
+    "B": [
+     0.929,
+     0.714
+    ]
+   }
+  },
+  "q10-conventions": {
+   "verdict": "better",
+   "round2": {
+    "A": [
+     0.643,
+     0.571
+    ],
+    "B": [
+     0.786,
+     0.643
+    ],
+    "without": [
+     0.357,
+     0.214
+    ]
+   },
+   "round3": {
+    "C": [
+     0.643
+    ],
+    "B": [
+     0.857,
+     0.571
+    ]
+   }
+  }
+ },
+ "round2_means": {
+  "A": 0.82,
+  "B": 0.82,
+  "without": 0.551
+ },
+ "round3_means": {
+  "C": 0.8,
+  "B": 0.805
+ },
+ "lines": {
+  "A": "80 to 94",
+  "B": "69 to 82",
+  "C": "75 to 84",
+  "without": "36 to 60"
+ },
+ "notes": "R19, R20 and R21 held: every skilled run wrote a root CODEMAP.md and CONVENTIONS.md where asked, with a when-to-read line and an identical pair; unskilled runs put the layout in AGENTS.md, left docs/architecture.md saying it twice, or changed CLAUDE.md's first line. Still weak in every arm: some never-rules without their reason (most often no real address in a fixture), rules repeated across AGENTS.md, CODEMAP.md and CONVENTIONS.md, no recurring job written as numbered steps on q07, no docs page for migrations on q08 in 5 of 7 skilled runs, and conventions stated from one or two files (helper style, a top-of-file comment). B's two q09 runs and one C q10 run stated a boundary or convention the code breaks. One C run wrote the installed skill's check_pair.py path into AGENTS.md. Two runs per arm is a small sample, and round 3 had one run of C per case."
+}
