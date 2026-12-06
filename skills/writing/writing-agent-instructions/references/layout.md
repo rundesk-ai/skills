@@ -12,8 +12,9 @@ and stops there: a map of the country, not of every street.
    owns.
 4. Find what only one area does. Prove each with a search: `rg 'database/sql'` hits one folder if
    only the store queries the database. One file that breaks it is named as the exception.
-5. Read any existing architecture doc. Point at it, or fold its layout in and cut it there; two
-   layouts drift apart.
+5. Read any existing architecture doc. When it already maps the areas, keep this section to the
+   entry points and what the doc misses, and point at it; never restate its wording, because two
+   copies of one layout drift apart.
 
 ## Write
 

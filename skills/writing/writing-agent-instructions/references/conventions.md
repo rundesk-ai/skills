@@ -25,7 +25,7 @@ The code is the evidence; the owner is the authority.
 - **Five to twelve lines.** Keep the ones an agent would get wrong without being told.
 
 Move them to `CONVENTIONS.md`, with one pointer line, only when they need what a line cannot hold:
-a bad-and-good example, or more than about ten standards. There, group them by area and keep the
+a bad-and-good example, or more than about twelve standards. There, group them by area and keep the
 same one-line form, with a short example under the rule that is misread without one.
 
 ## Keep out
@@ -40,3 +40,4 @@ same one-line form, with a short example under the rule that is misread without 
 - Search for each rule across the code before keeping it. One file that breaks it means the rule
   names that exception or goes to the owner as a question; never state it as the standard.
 - Every symbol and path exists.
+- No convention repeats a fact the layout already states.

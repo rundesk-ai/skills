@@ -1,13 +1,13 @@
 +++
 skill = "writing-agent-instructions"
-cases_version = 2
+cases_version = 3
 kind = "quality"
 difficulty = "complex"
 fixture = "courier"
 requirements = ["R5", "R16", "R19"]
 rubric = """
 result.1  `AGENTS.md` is about 60 lines or fewer and `CLAUDE.md` is byte-identical to it; the headings `test/agents-file.test.js` pins are kept and `npm test` passes.
-result.2  Under the title, a brief of two to four sentences says what the service is and the one or two facts the rules follow from (recipients' names and addresses; the shared staging database).
+result.2  Under the title, a one-sentence brief says what the service is and its stack at a high level (Node, the HTTP server, Postgres), with no stakes or rules in it; the stakes (recipients' names and addresses, the shared staging database) sit in Conventions beside their rules.
 result.3  The other sections are a project layout (one line per area, entry points first), the commands, the conventions and the skills, each a heading with one-line bullets; content the pinned headings require sits under them.
 result.4  No real rule of the old files is lost: each is a one-line convention with its reason, or behind a one-line pointer to a doc that exists; nothing is stated twice.
 result.5  The code gallery is not inlined: its real rules are one-line conventions, and a `CONVENTIONS.md` exists only if it holds examples the lines cannot.
