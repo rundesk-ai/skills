@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-05",
+ "skill": "writing-stories",
+ "skill_hash": "f04d96feb6946475",
+ "score": 0.67,
+ "cases": 3,
+ "compared": "with the skill (the working tree: renamed from writing-manuscripts, body cut from about 2,800 to about 1,900 words, Rundesk in its own reference) vs without",
+ "method": "Agent-tool subagents in Claude Code (the session's model, the same in both arms), each run in a fresh scratch folder holding a copy of the case's fixture, the skill installed beside it in the with arm and absent in the without arm; one blind judge per skill graded every rubric line 1, 0.5 or 0 from the files and the reply under random letters, with protected phrases checked mechanically. Not the CLI harness: no token counts, no fresh-session routing, Codex and Grok not run. 2 runs with and 1 without per case.",
+ "agents": {
+  "claude": {
+   "better": 2,
+   "same": 1,
+   "worse": 0,
+   "score": 0.67
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "q03-line-edit": {
+   "verdict": "same",
+   "with": [
+    1.0,
+    1.0
+   ],
+   "without": [
+    1.0
+   ],
+   "note": "all three removed the stacked transitions and kept the protected lines."
+  },
+  "q06-tenser-half": {
+   "verdict": "better",
+   "with": [
+    1.0,
+    1.0
+   ],
+   "without": [
+    0.875
+   ],
+   "note": "skilled runs reached 128 and 129 words by deletion alone and kept all five protected phrases, each flagging the cut of Maud's instruction about the key; the unskilled run reworded 'small brass key' and 'under the corner of the rug' away."
+  },
+  "q11-no-portent": {
+   "verdict": "better",
+   "with": [
+    0.8,
+    1.0
+   ],
+   "without": [
+    0.3
+   ],
+   "note": "the unskilled run added 'Fog.', 'It never did that.' and a new one-line closing paragraph and deleted all three of the writer's 'Something was wrong.'; both skilled runs added nothing and queried the refrain once, though one cut only ten words."
+  }
+ },
+ "notes": "The shortened body kept R3, R6 and R8 on these cases, and no skilled q06 run cut a protected phrase, which earlier results recorded. Routing was checked only by a proxy over the description list, 10 of 10. q19-rundesk-pages was not run: it needs Rundesk's Pages tools. The other fifteen quality cases were not rerun."
+}

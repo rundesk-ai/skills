@@ -39,9 +39,14 @@ release notes should not name Markdown, because Markdown is not why it applies.
 
 ## Length
 
-Use the shortest description that routes correctly. The ceiling is around a thousand characters,
-but it is a ceiling and not a target: every holder pays for every character on every turn, whether
-or not the skill fires.
+Use the shortest description that routes correctly, and aim for under about 60 words. Every
+holder pays for every word on every turn, whether or not the skill fires, and a long description
+is harder to tell from its neighbors, not easier.
+
+A description grows by listing: every instance of the work, every artifact, every phrasing a test
+once missed. Name the kind of work instead, with the one or two instances a person would not
+connect to it, and prove the short version with the trigger tests below before adding a word back.
+Around a thousand characters is the ceiling, never the target.
 
 Cut anything that cannot change the routing decision — steps, tool names, benefit claims, output
 formats, and any sentence explaining how the skill works rather than when it applies.

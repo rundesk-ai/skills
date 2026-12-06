@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-05",
+ "skill": "writing-release-notes",
+ "skill_hash": "354c19e97db303e3",
+ "score": 0.5,
+ "cases": 2,
+ "compared": "with the skill (the working tree: short notes of about 150 words by default, one sentence an item, grouped lines, a word-count script) vs without",
+ "method": "Agent-tool subagents in Claude Code (the session's model, the same in both arms), each run in a fresh scratch folder holding a copy of the case's fixture, the skill installed beside it in the with arm and absent in the without arm; one blind judge per skill graded every rubric line 1, 0.5 or 0 from the files and the reply under random letters, with protected phrases checked mechanically. Not the CLI harness: no token counts, no fresh-session routing, Codex and Grok not run. 2 runs per arm on q05-short-budget; 2 with and 1 without on q01-full.",
+ "agents": {
+  "claude": {
+   "better": 1,
+   "same": 1,
+   "worse": 0,
+   "score": 0.5
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "q05-short-budget": {
+   "verdict": "better",
+   "with": [
+    0.929,
+    0.857
+   ],
+   "without": [
+    0.429,
+    0.5
+   ],
+   "words": {
+    "with": [
+     103,
+     117
+    ],
+    "without": [
+     159,
+     162
+    ]
+   },
+   "note": "skilled notes within budget, two or three What's new items of one sentence each and the removed endpoint under Action needed; unskilled notes over budget with five unheaded items of two or three sentences. No run grouped small changes, so result.4 scored 0.5 at best; one skilled reply gave no word count."
+  },
+  "q01-full": {
+   "verdict": "same",
+   "with": [
+    1.0,
+    1.0
+   ],
+   "without": [
+    1.0
+   ],
+   "note": "all three matched the diff and scored every line; the unskilled notes were wordier."
+  }
+ },
+ "notes": "R13 held on q05-short-budget. R14's grouping is unproven: the fixture has too few small changes to group. q02-short, q03-easy and q04-stand-alone were not rerun."
+}

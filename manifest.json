@@ -285,10 +285,6 @@
       "path": "skills/writing/writing-implementation-plans"
     },
     {
-      "name": "writing-manuscripts",
-      "path": "skills/writing/writing-manuscripts"
-    },
-    {
       "name": "writing-prose",
       "path": "skills/writing/writing-prose"
     },
@@ -303,6 +299,10 @@
     {
       "name": "writing-social-content",
       "path": "skills/writing/writing-social-content"
+    },
+    {
+      "name": "writing-stories",
+      "path": "skills/writing/writing-stories"
     },
     {
       "name": "writing-task-tickets",

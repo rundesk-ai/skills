@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: Use when creating, editing, reviewing, splitting, or testing a skill, including writing or repairing a SKILL.md description that fires at the wrong time or never fires, deciding whether new guidance belongs in an existing skill or a new one, and moving detail into references or scripts. It supplies the authoring contract, the routing rules that decide whether a skill loads at all, and the comparison that proves it earns its context. Do not use it to carry out an existing skill's workflow, or to write one-off automation that belongs in the project it serves.
+description: Use when creating, editing, tightening, reviewing, splitting or testing a skill, including a description that fires at the wrong time or never fires. It supplies the authoring contract, the routing rules that decide whether a skill loads at all, and the comparison that proves it earns its context. Do not use it to carry out an existing skill's workflow, or for one-off automation that belongs in the project it serves.
 ---
 
 # Writing skills
@@ -33,6 +33,13 @@ carrying only the files that differ, so the shared rules stay shared.
 - A **reference** is detail the skill points at, read only when the work reaches it.
 - A **script** is deterministic mechanism — work better done identically every time than described
  in prose for an agent to reinterpret.
+
+**Look for the script while you write.** Wherever a rule turns on a fact, a count or a limit that
+an agent would otherwise work out by hand or with a throwaway helper of its own, such as the word
+count of release notes against a budget, whether frontmatter parses, or which links are dead, offer
+a very small, tested, deterministic script that does that one thing. Everyone who has the skill then gets the same answer from the same code,
+and no agent writes its own. Propose it to the person before adding it, because a script runs on
+every machine the skill reaches.
 
 One-off automation stays in the project it serves. Package a script in a skill only when future
 work needs routing or judgment to reach it. Read
@@ -67,27 +74,14 @@ none here fits the work, and add it to this table in the same change.
 | `using-` | working in one technology: a language, framework, engine, data store or tool |
 | `directing-` | steering a generative model's output take by take toward a brief |
 | `designing-` | deciding what something should be, before or while it is built |
-| `building-` | making a particular kind of product |
 | `engineering-` | a technical concern that cuts across the code |
-| `creating-` | producing assets: images, models, documents |
 | `writing-` | producing text for people or for agents |
-| `editing-` | improving text someone already wrote |
 | `naming-` | choosing the terms a system uses |
 | `researching-` | gathering outside evidence on a subject |
-| `analyzing-` | interpreting data already gathered |
-| `verifying-` | checking that supplied material can be trusted |
 | `reviewing-` | judging finished work |
 | `testing-` | proving behaviour with automated checks |
-| `playtesting-` | learning from people playing a build |
 | `debugging-` | finding the cause of a failure |
-| `optimizing-` | improving a live result against a measure |
-| `enforcing-` | applying rules that must hold every time |
-| `generating-` | producing content from rules and seeds |
-| `planning-` | sequencing work before it starts |
 | `managing-` | coordinating work or a hosted workflow |
-| `maintaining-` | keeping a record current while work goes on |
-| `operating-` | acting on a live system through its integration |
-| `reading-` | reading a live system without changing it |
 
 ## Write the description first
 
@@ -106,6 +100,10 @@ first — it decides what the skill is, and a body written ahead of it gets writ
 - Name a tool, format or file type only where it decides whether the skill should fire.
 - Leave out steps, tests, benefits and implementation detail. None of it can help routing, and all
  of it is paid for every turn.
+- Keep it under about 60 words. Name the kind of work once and let it cover its instances: "an
+ edit of a writer's own story" already routes a proofread, a cut and a tightened scene. Add an
+ instance only when a trigger test shows a real request missing without it; a description that
+ lists every case it can think of is a text dump every session pays for.
 
 **Lean toward firing.** The common failure is a skill that never loads, not one that loads too
 often: the agent works from habit, produces something plausible, and nothing reports that a skill
@@ -141,6 +139,21 @@ open each step with what it will see or decide, make the agent or the thing that
 ("the installer reads frontmatter as YAML", not "frontmatter parsing is performed"), and keep one
 term per thing through every file, because an agent reads a new word as a new concept. Cut lead-ins
 such as "It's important to" and "Make sure to"; they cost every load and change nothing.
+
+**Write a path, not a pile.** The usual failure is a text dump: every rule that came up while
+writing, each at full length and several of them twice, in an order nobody could follow while
+working. The agent pays for all of it and can't tell the rule that matters from its third
+restatement.
+
+- Order the body as the work runs, so the agent follows it from top to bottom and each step hands
+ over to the next.
+- State a rule once, where the agent meets it. A rule that appears in three sections is three
+ wordings that drift, and the agent weighs them as three rules.
+- Give a rule one sentence and its reason another. An example earns its lines only where the rule
+ is misread without it.
+- Draft, then cut. Delete each sentence in turn, and leave it out when the agent would do the same
+ without it. Most skills fit in 1,500 words of prose, tables and code aside; past that, look for
+ the reference to move out or the repetition to delete before adding another line.
 
 - Keep the core procedure, one strong default and the non-obvious traps in `SKILL.md`.
 - Give exact commands for fragile operations; give judgment where several approaches work.
@@ -181,7 +194,7 @@ result.
  without, and read both results rather than a summary of them. Guidance that earns no visible
  improvement is spending context for nothing — cut it.
 4. **Review the writing separately from correctness:** routing precision, execution order,
- duplication, reference discipline. A passing script proves nothing about the prose.
+ duplication, length, reference discipline. A passing script proves nothing about the prose.
 
 Read [Evaluating](references/evaluating.md) for how to run that comparison and record a result
 worth rereading later.

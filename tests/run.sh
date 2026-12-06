@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for scripts/deploy.sh, scripts/check.sh and scripts/bench-status.sh.
+# Tests for scripts/deploy.sh, scripts/check.sh, scripts/bench-status.sh and the scripts skills ship.
 #
 #   tests/run.sh            run everything
 #   tests/run.sh <pattern>  run cases whose name matches
@@ -573,6 +573,39 @@ case_real_catalog_pushes_and_resyncs() {
 }
 
 # --- run --------------------------------------------------------------------
+# --- skill scripts ---------------------------------------------------------------------------
+
+COUNT_WORDS="$ROOT/skills/writing/writing-release-notes/scripts/count_words.py"
+
+# Eight words a reader reads (six in the list item, two in the quote); the heading, the list and quote marks and the bold marks are not words.
+write_notes() { printf '## What is new\n\n- **Export invoices.** Click Export on Invoices.\n> 1. Faster lists.\n' > "$1"; }
+
+case_count_words_leaves_out_headings_and_marks() {
+  local f="$TMP/$CASE.md"; write_notes "$f"
+  assert_eq "counts only the words a reader reads" "8 words" "$(python3 "$COUNT_WORDS" "$f")"
+  python3 "$COUNT_WORDS" "$f" >/dev/null; assert_eq "exit status under the limit" 0 $?
+}
+
+case_count_words_passes_at_the_limit_and_fails_over_it() {
+  local f="$TMP/$CASE.md"; write_notes "$f"
+  python3 "$COUNT_WORDS" "$f" 8 >/dev/null; assert_eq "exit status at the limit" 0 $?
+  assert_eq "says how far over" "8 words, 1 over the limit of 7" "$(python3 "$COUNT_WORDS" "$f" 7)"
+  python3 "$COUNT_WORDS" "$f" 7 >/dev/null; assert_eq "exit status over the limit" 1 $?
+}
+
+case_count_words_counts_an_empty_file_as_none() {
+  local f="$TMP/$CASE.md"; : > "$f"
+  assert_eq "an empty file has no words" "0 words" "$(python3 "$COUNT_WORDS" "$f")"
+}
+
+case_count_words_refuses_what_it_cannot_count() {
+  local f="$TMP/$CASE.md"; write_notes "$f"
+  python3 "$COUNT_WORDS" "$TMP/$CASE-missing.md" >/dev/null 2>&1; assert_eq "a missing file" 2 $?
+  python3 "$COUNT_WORDS" "$f" many >/dev/null 2>&1; assert_eq "a limit that is not a number" 2 $?
+  python3 "$COUNT_WORDS" "$f" 0 >/dev/null 2>&1; assert_eq "a limit of zero" 2 $?
+  python3 "$COUNT_WORDS" >/dev/null 2>&1; assert_eq "no file named" 2 $?
+}
+
 echo "deploy.sh"
 for c in links_claude_to_the_one_copy pushes_an_exact_copy is_idempotent \
          clears_a_skill_before_replacing_it leaves_unnamed_skills_alone \
@@ -614,6 +647,12 @@ for c in bench_status_reports_a_skill_never_run bench_status_skips_a_recent_unch
          bench_status_reruns_a_changed_skill bench_status_reruns_changed_cases \
          bench_status_reruns_an_old_result bench_status_ignores_a_group_move bench_status_ignores_bytecode \
          bench_status_compares_an_unhashed_result_with_its_commit; do
+  run_case "$c"
+done
+
+echo "skill scripts"
+for c in count_words_leaves_out_headings_and_marks count_words_passes_at_the_limit_and_fails_over_it \
+         count_words_counts_an_empty_file_as_none count_words_refuses_what_it_cannot_count; do
   run_case "$c"
 done
 

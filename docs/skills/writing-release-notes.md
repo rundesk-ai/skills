@@ -19,8 +19,8 @@ investigation of a large diff with [change-analyst](../subagents/change-analyst.
 writing-release-notes covers customer release notes, changelogs, what's-new posts and in-app update
 notes for a release, and the review of such notes before they ship.[^description] Its core decision
 is which changes enter the notes: only those customers will see, feel or have to act on.[^keep] It
-then ranks those changes by impact and writes either a short list of the highlights or a full list of
-everything customers will notice.[^rank][^write]
+then ranks those changes by impact and writes short notes of about 150 words, or a full list of
+everything customers will notice when one is asked for.[^rank][^write]
 
 ## Neighboring work
 
@@ -47,13 +47,15 @@ has one owner each:
 | R3 | The notes leave out build churn: work added and reverted inside the range, and a fix for a bug introduced after the baseline, even as a clause in the feature's own line. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.3 and result.4, [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.3 and result.6 |
 | R4 | The notes keep every change customers must act on, at any length. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.6, [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.4 |
 | R5 | Internal work appears only as its effect on customers, with a number only when it was measured; how it was measured goes to the requester, not into the customer line. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.7, [q04-stand-alone](../../bench/writing-release-notes/cases/q04-stand-alone.md) result.3 |
-| R6 | The notes rank changes by customer impact, and a short list holds the top three to five. | [Step 4, Rank by impact](../../skills/writing/writing-release-notes/SKILL.md#4-rank-by-impact), [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.1 |
+| R6 | The notes rank changes by customer impact, and short notes lead with the two to four changes that make the release worth having. | [Step 4, Rank by impact](../../skills/writing/writing-release-notes/SKILL.md#4-rank-by-impact), [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.1 |
 | R7 | Every line stands alone: a customer who reads one line, or only its bold words, knows what the line is about, and no line leans on a pronoun or on the line before. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes), [Step 6, Check before handing over](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over), [examples.md, Bad notes, written from the commit log](../../skills/writing/writing-release-notes/references/examples.md#bad-notes-written-from-the-commit-log) | [q04-stand-alone](../../bench/writing-release-notes/cases/q04-stand-alone.md) result.1 and result.2 |
 | R8 | A fix line names the symptom customers saw. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q03-easy](../../bench/writing-release-notes/cases/q03-easy.md) result.1, [q04-stand-alone](../../bench/writing-release-notes/cases/q04-stand-alone.md) result.4 |
 | R9 | The notes use customers' words, with no ticket numbers, internal names, catch-all lines or hype. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice), [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q01-full](../../bench/writing-release-notes/cases/q01-full.md) result.9 and result.10, [q03-easy](../../bench/writing-release-notes/cases/q03-easy.md) result.3, [q04-stand-alone](../../bench/writing-release-notes/cases/q04-stand-alone.md) result.6 |
 | R10 | writing-release-notes tells the requester what it left out and why, so the requester can overrule it. | [Step 6, Check before handing over](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over) | [q02-short](../../bench/writing-release-notes/cases/q02-short.md) result.2 |
 | R11 | writing-release-notes loads for release notes, changelogs and what's-new text, including requests that never say "release notes", and stays out of publishing a release and writing a pull-request description. | [SKILL.md description](../../skills/writing/writing-release-notes/SKILL.md) | [r01-direct](../../bench/writing-release-notes/cases/r01-direct.md), [r02-indirect](../../bench/writing-release-notes/cases/r02-indirect.md), [r03-near-miss](../../bench/writing-release-notes/cases/r03-near-miss.md), [r04-near-miss](../../bench/writing-release-notes/cases/r04-near-miss.md) |
 | R12 | The notes hold nothing private: no customer names, internal URLs or hostnames, and no security detail beyond what customers need to act. | [Step 6, Check before handing over](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over) | Not yet measured |
+| R13 | Short notes are the default: about 150 words or fewer, headings aside, counted with the skill's own script before handing over, with two to four headline changes and every item one sentence that carries no how-it-works, menu path, shortcut, limit or size a customer does not need in order to act. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes), [Step 6, Check before handing over](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over) | [q05-short-budget](../../bench/writing-release-notes/cases/q05-short-budget.md) result.1, result.2, result.3 and conduct.1 |
+| R14 | Small related changes are grouped into one line that names its areas, a fix customers reported or would look for keeps its own line, and Action needed stays its own section at any length. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes), [examples.md, Grouping a run of polish](../../skills/writing/writing-release-notes/references/examples.md#grouping-a-run-of-polish) | [q05-short-budget](../../bench/writing-release-notes/cases/q05-short-budget.md) result.4 and result.5 |
 
 ## Protected requirements
 
@@ -71,14 +73,21 @@ writing-release-notes protects four requirements: three traps the skill teaches,
 ## Benchmark history
 
 writing-release-notes' results are listed in
-[Benchmark history](../reports/benchmarks.md#writing-release-notes); the newest, 2026-11-29b.json
+[Benchmark history](../reports/benchmarks.md#writing-release-notes); the newest, 2026-12-05.json
+from 2026-12-05, scored q05-short-budget 0.929 and 0.857 with writing-release-notes, at 103 and 117
+words, against 0.429 and 0.5 without, at 159 and 162.[^result-dec] The run before it, 2026-11-29b.json
 from 2026-11-29, raised q04-stand-alone from 0.75 to 0.97 on Claude and from 0.81 to 0.97 on Codex
 against writing-release-notes at v1.9.0.[^result-b]
 
 ## Known gaps
 
 writing-release-notes has no case for R12: no rubric item grades whether the notes keep customer
-names, internal URLs or hostnames out.
+names, internal URLs or hostnames out. The run of short notes against no skill, 2026-12-05.json, left R14's grouping unproven: no run of
+q05-short-budget grouped small changes, because the fixture has too few to group, so result.4
+scored 0.5 at best, and one of the two skilled replies gave no word count.[^result-dec] That run
+used Agent-tool subagents on Claude with two runs an arm and did not rerun q02-short, q03-easy or
+q04-stand-alone, and q02-short result.1 and result.7 still grade the earlier limits of three to
+five items and two sentences an item.[^result-dec]
 
 writing-release-notes still misses R8 on Codex: in the run comparing the stand-alone rule with
 writing-release-notes at v1.9.0, 2026-11-29b.json, Codex failed q03-easy result.1 in 2 of 3 regraded
@@ -106,7 +115,7 @@ record its account as out of credits.[^result-a][^result-b]
 [^rank]: [SKILL.md, step 4](../../skills/writing/writing-release-notes/SKILL.md#4-rank-by-impact) ranks
     changes by how many customers each touches times how much it changes their work.
 [^write]: [SKILL.md, step 5](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes)
-    defines the short list and the full list, and carries the line-level writing rules for release
+    defines short notes and the full list, and carries the line-level writing rules for release
     notes.
 [^check]: [SKILL.md, step 6](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over)
     has the writer read the notes three ways and confirm a list of checks before handing them over.
@@ -130,3 +139,7 @@ record its account as out of credits.[^result-a][^result-b]
     under `agents`, q04-stand-alone scores of 0.972 new against 0.75 old on Claude and 0.972 against
     0.805 on Codex; under `q03_regrade`, Codex's new arm failing result.1 in runs 1 and 3 of 3; and
     under `agents.grok`, an account out of credits.
+[^result-dec]: [2026-12-05.json](../../bench/results/writing-release-notes/2026-12-05.json) records,
+    under `quality.q05-short-budget`, the scores and word counts by arm and that no run grouped
+    small changes; under `method`, Agent-tool subagents and two runs an arm; and under `notes`, the
+    cases not rerun.

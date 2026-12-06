@@ -79,11 +79,11 @@ job that skill must keep doing.[^docs-block]
 | [writing-bug-tickets](writing-bug-tickets.md) | bug tickets and defect reports, their reproduction, tested scope and pass-or-fail fix condition, and what stays a suspicion or a gap[^writing-bug-tickets] |
 | [writing-docs](writing-docs.md) | a project's docs folder written from the code with every statement cited, organized the way a person meets the product, and checked in Rundesk or by hand[^writing-docs] |
 | [writing-implementation-plans](writing-implementation-plans.md) | executable implementation plans grounded in the repository, the least work for each requirement, ordered tasks with observable proof, and the authority a plan never grants[^writing-implementation-plans] |
-| [writing-manuscripts](writing-manuscripts.md) | editing a writer's own fiction at the level asked, judged against the whole book, with nothing authored, manuscript files reordered the app's way, and structural feedback only on request[^writing-manuscripts] |
 | [writing-prose](writing-prose.md) | the English layer for any text a person reads, the three C's every piece must pass, and the tells of machine-written prose it keeps out[^prose] |
 | [writing-release-notes](writing-release-notes.md) | customer release notes built from the net change, and the work the notes leave out[^release-notes] |
 | [writing-skills](writing-skills.md) | creating, editing, splitting and testing a skill, its description as the whole trigger, its body and references, and the comparison that proves it earns its context[^writing-skills] |
 | [writing-social-content](writing-social-content.md) | organic posts, captions, carousel, Reel, Story and Pin copy, the evidence and voice behind them, adaptation per platform, accessibility, and the account actions the skill never takes[^writing-social-content] |
+| [writing-stories](writing-stories.md) | editing a writer's own stories at the level asked, judged against the whole story, with nothing authored, story files and Rundesk's Pages changed the writing app's own way, and structural feedback only on request[^writing-stories] |
 | [writing-task-tickets](writing-task-tickets.md) | task tickets and user stories written from the user's side, epics as roadmap milestones, outcome-level pass-or-fail requirements, technical notes for engineering, and what a ticket leaves out[^writing-task-tickets] |
 
 [^skill]: [AGENTS.md, Layout](../../AGENTS.md#layout) defines a skill as a directory under
@@ -235,8 +235,8 @@ job that skill must keep doing.[^docs-block]
     the work to writing-bug-tickets and the rules the page records.
 [^writing-implementation-plans]: [writing-implementation-plans' SKILL.md](../../skills/writing/writing-implementation-plans/SKILL.md) holds the description that routes
     the work to writing-implementation-plans and the rules the page records.
-[^writing-manuscripts]: [writing-manuscripts' SKILL.md](../../skills/writing/writing-manuscripts/SKILL.md) holds the description that routes
-    the work to writing-manuscripts and the rules the page records.
+[^writing-stories]: [writing-stories' SKILL.md](../../skills/writing/writing-stories/SKILL.md) holds the description that routes
+    the work to writing-stories and the rules the page records.
 [^writing-skills]: [writing-skills' SKILL.md](../../skills/writing/writing-skills/SKILL.md) holds the description that routes
     the work to writing-skills and the rules the page records.
 [^writing-social-content]: [writing-social-content's SKILL.md](../../skills/writing/writing-social-content/SKILL.md) holds the description that routes

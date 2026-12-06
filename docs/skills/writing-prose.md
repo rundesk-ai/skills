@@ -37,7 +37,7 @@ the code's language.[^description] The skills it works with:
 | Form | Works with |
 |---|---|
 | A blog post or devlog written from the owner's own notes | [writing-blog-posts](writing-blog-posts.md)[^blog] |
-| Fiction: a novel, a story or a chapter | [writing-manuscripts](writing-manuscripts.md)[^fiction] |
+| Fiction: a novel, a story or a chapter | [writing-stories](writing-stories.md)[^fiction] |
 | Names and terms a system uses, and the naming in interface text | [naming-software-terms](naming-software-terms.md)[^naming] |
 | Customer release notes built from a release's changes | [writing-release-notes](writing-release-notes.md)[^release-notes] |
 | A project's docs folder | [writing-docs](writing-docs.md)[^docs] |
@@ -135,7 +135,7 @@ Claude only, because Codex always loads the user's own writing-prose.
     loads for customer release notes, changelogs and what's-new posts built from a release's changes.
 [^blog]: [writing-blog-posts' SKILL.md](../../skills/writing/writing-blog-posts/SKILL.md) loads when
     the owner hands over their own notes or draft for a blog post or devlog.
-[^fiction]: [writing-manuscripts' SKILL.md](../../skills/writing/writing-manuscripts/SKILL.md) loads
+[^fiction]: [writing-stories' SKILL.md](../../skills/writing/writing-stories/SKILL.md) loads
     for a writer's own fiction: a novel, story or chapter.
 [^naming]: [naming-software-terms' SKILL.md](../../skills/development/naming-software-terms/SKILL.md)
     loads for names and terminology in software and for interface text such as labels, buttons and

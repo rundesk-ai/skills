@@ -73,15 +73,21 @@ What is wrong with it, line by line:
 - **Ticket numbers and "functionality"** belong to the team's tracker and vocabulary, not the
   customer's.
 
-## Short list
+## Short notes
 
-> **Share an album with a link.** Pick **Share link** from an album's menu, and anyone you send it
-> to can see the photos and leave comments, no account needed.
+> ## What's new
 >
-> **Big libraries open fast.** A library of 50,000 photos opens in about two seconds, down from
-> nine.
+> - **Share an album with a link.** Pick **Share link** from an album's menu, and anyone you send
+>   it to can see the photos and leave comments, no account needed.
+> - **Big libraries open fast.** A library of 50,000 photos opens in about two seconds, down from
+>   nine.
 >
-> **HEIC photos from newer phones import properly,** instead of showing as blank tiles.
+> ## Fixes
+>
+> - HEIC photos from newer phones import properly, instead of showing as blank tiles.
+
+Sixty-one words, one sentence an item. The sync rebuild is left for the full list, because no
+customer would miss it here.
 
 ## Full list
 
@@ -99,6 +105,27 @@ What is wrong with it, line by line:
 > ## Fixes
 >
 > - HEIC photos from newer phones import properly, instead of showing as blank tiles.
+
+## Grouping a run of polish
+
+**Draft**, from a later release with many small changes:
+
+> - The sidebar scrolls smoothly in long album lists.
+> - Settings opens without a flash of empty panels.
+> - The album menu's items are in a clearer order.
+> - Thumbnails no longer flicker when the window is resized.
+> - The scrollbar in the photo grid is a little wider.
+> - Fixed a wrong date in the footer of printed contact sheets.
+> - Fixed the Share dialog opening behind the window on a second display.
+
+**Rewrite:**
+
+> - Smoother scrolling and resizing in the sidebar, the photo grid and Settings.
+> - Fixes for printed contact sheets and for dialogs on a second display.
+
+Seven lines of equal weight became two that name their areas, so the headline above them is still
+the first thing read. Had customers reported the Share dialog bug, it would keep its own line and
+say what they saw.
 
 ## Cutting a headline that became a manual
 

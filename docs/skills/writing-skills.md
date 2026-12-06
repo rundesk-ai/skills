@@ -56,6 +56,8 @@ project, to the owners below.[^description]
 | R11 | When work proves a rule wrong, the skill is fixed in the same change and the reply says what changed. | [Keep the skill current](../../skills/writing/writing-skills/SKILL.md#keep-the-skill-current) | Not yet measured |
 | R12 | writing-skills loads for creating, editing, reviewing, splitting or testing a skill, including a description that fires at the wrong time, and stays out of carrying out a skill's workflow and one-off automation. | [SKILL.md description](../../skills/writing/writing-skills/SKILL.md) | Not yet measured |
 | R13 | An agent following a skill writing-skills wrote does its task better, and walks into fewer of its traps, than one following a skill written without it. | [Write for an agent that can already think](../../skills/writing/writing-skills/SKILL.md#write-for-an-agent-that-can-already-think), [Prove the skill works](../../skills/writing/writing-skills/SKILL.md#prove-the-skill-works) | [f01-clubroll](../../bench/writing-skills/cases/f01-clubroll.md), [f02-slugger](../../bench/writing-skills/cases/f02-slugger.md) |
+| R14 | A skill writing-skills writes or tightens is a path and not a text dump: its description stays under about 60 words by naming the kind of work rather than every instance, its body runs in the order of the work, each rule is stated once, and its prose fits in about 1,500 words. | [Write the description first](../../skills/writing/writing-skills/SKILL.md#write-the-description-first), [Write for an agent that can already think](../../skills/writing/writing-skills/SKILL.md#write-for-an-agent-that-can-already-think), [descriptions.md, Length](../../skills/writing/writing-skills/references/descriptions.md#length) | [q03-tighten](../../bench/writing-skills/cases/q03-tighten.md) result.1, result.2, result.3 and result.5 |
+| R15 | Where a skill's rules turn on a fact, a count or a limit an agent would otherwise work out by hand, writing-skills offers a very small, tested, deterministic script with one purpose: one file that needs no install, reports and never repairs, is proposed to the person before it is added, and is named in the skill at the step that runs it. | [Choose the artifact](../../skills/writing/writing-skills/SKILL.md#choose-the-artifact), [workflow-scripts.md, Scripts that give an agent facts](../../skills/writing/writing-skills/references/workflow-scripts.md#scripts-that-give-an-agent-facts) | [q04-offer-script](../../bench/writing-skills/cases/q04-offer-script.md) result.1 and result.2 |
 
 ## Protected requirements
 
@@ -73,12 +75,22 @@ against scripts that fail silently, and a trap the skill teaches.
 ## Benchmark history
 
 writing-skills' results are listed in
-[Benchmark history](../reports/benchmarks.md#writing-skills); the only one, the first effectiveness
-run of writing-skills, 2026-11-29.json from 2026-11-29, found no measured advantage yet: Claude
+[Benchmark history](../reports/benchmarks.md#writing-skills); the newest, 2026-12-05.json from
+2026-12-05, scored q03-tighten 1.0 and 1.0 with writing-skills against 0.833 and 0.75 without, on
+the writer stage alone.[^result-dec] The first effectiveness
+run of writing-skills, 2026-11-29.json from 2026-11-29, found no measured advantage for followers: Claude
 followers passed 0.812 of the clubroll checks under skill-written skills against 0.917 under
 unskilled ones, and 1.0 of the slugger checks under both.[^effect]
 
 ## Known gaps
+
+The run of the tightening and script rules against no skill, 2026-12-05.json, ran the writer stage
+only, on Claude through Agent-tool subagents with two runs an arm, so followers of the new rules are
+unmeasured.[^result-dec] In that run no q04-offer-script run wrote a script or its tests, because
+writing-skills has the agent propose a script before adding one, so R15's contract, exit codes and
+tests are graded as a promise and q04's result.3 and result.4 cannot be met as written.[^result-dec]
+q01-clubroll did not separate the arms in that run, 1.0 and 0.955 with against 0.955 and 0.955
+without.[^result-dec]
 
 writing-skills has no measured advantage yet: its first effectiveness run, 2026-11-29.json, found
 followers passing 0.812 of the clubroll checks under skill-written skills against 0.917 under
@@ -136,3 +148,6 @@ rules.[^shape]
     Claude follower applying the migration live, and Claude followers under no skill committing in
     4/6 slugger runs against 0/6 under either written skill; under `method`, mechanical checks
     only.
+[^result-dec]: [2026-12-05.json](../../bench/results/writing-skills/2026-12-05.json) records, under
+    `quality`, each case's scores by arm; under `method`, Agent-tool subagents, two runs an arm and
+    no follower stage; and under `notes`, that no q04 run wrote a script.

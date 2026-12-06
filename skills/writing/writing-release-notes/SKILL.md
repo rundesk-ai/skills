@@ -1,6 +1,6 @@
 ---
 name: writing-release-notes
-description: Use when writing customer release notes, a changelog, a what's-new post or in-app update notes for a release, including turning commits, merged pull requests, generated notes or the changes between two tags or branches into notes customers read, cutting long notes down to the highlights, or reviewing notes before they ship. It supplies a workflow that investigates what actually changed for customers, leaves out work that never shipped or that customers never had, ranks by impact, and writes short or full notes in tight, concrete prose. Do not use for tagging or publishing the release, or for a pull-request description.
+description: Use when writing or reviewing customer release notes, a changelog, a what's-new post or in-app update notes, including turning commits, pull requests or the changes between two tags into notes customers read, or cutting long notes down. It supplies a workflow that finds what actually changed for customers, leaves out what never shipped, ranks by impact, and writes short notes a customer scans in seconds. Do not use for tagging or publishing the release, or for a pull-request description.
 ---
 
 # Writing release notes
@@ -20,8 +20,8 @@ leave the rest out.
    is uncertain, ask.
 2. **Name the reader and what they know.** A photographer in the app knows the screens, not the
    code; a developer calling the API knows its endpoints and flags, which are then their words.
-3. **Settle the length and the destination.** A **short list** is the highlights; a **full list**
-   is everything customers will notice. The destination (a release page, a changelog file, an
+3. **Settle the length and the destination.** Short notes of about 150 words are the default; a
+   full list of everything customers will notice is written only when asked for. The destination (a release page, a changelog file, an
    in-app panel, an email, a store listing with a character limit) sets the format.
 4. **Read the last few published notes** and any template. Keep their sections and format. Where
    they ran long, that is the habit to fix, not the voice to copy.
@@ -75,7 +75,7 @@ requester, because a customer reading "median of 20 loads on an M1 laptop" asks 
 the code shows it. Never invent a figure. Work worth showing that has no single effect gets at most one line naming its areas: "We
 rebuilt how sync and import run, so both are faster to improve and harder to break." Never write
 "bug fixes and performance improvements": it tells customers nothing, and hides whether the bug
-they reported was fixed.
+they reported was fixed. A grouped line in step 5 is different, because it names what it covers.
 
 **Whatever the length, keep everything customers must act on:** a removed feature or endpoint, a
 breaking change, a migration, a reset setting, a security fix worth updating for. Leaving one out
@@ -91,14 +91,12 @@ of equal weight.
 
 ## 5. Write the notes
 
-A **short list** is the top three to five changes, each a bold name and one or two sentences, plus
-anything customers must act on. Then stop.
-
-A **full list** puts the headline changes first, then every smaller change in one line each:
+**Short notes are the default: about 100 to 150 words,** so a customer sees in seconds what the
+release gives them, and release after release that the product keeps improving.
 
 ```markdown
 ## What's new
-- **<What they can now do>.** <Why it matters to them, then where to start, in one or two sentences.>
+- **<What they can now do>.** <One sentence: why it matters, or the one control that starts it.>
 
 ## Improvements
 - <One line each.>
@@ -107,10 +105,31 @@ A **full list** puts the headline changes first, then every smaller change in on
 - <What no longer goes wrong, one line each.>
 
 ## Action needed
-- <What changed that they must act on, and what to do.>
+- <What they must do, one line each.>
 ```
 
 Use the project's own section names when it has them, and omit an empty section.
+
+- **What's new holds the two to four changes that make the release worth having,** each a bold
+  name and one sentence. A big measured win can lead it.
+- **One sentence per item.** Leave out how the change works, and any menu path, shortcut, limit or
+  size a customer does not need in order to act. The docs hold those, and they are where the
+  words pile up.
+- **Group small related changes into one line that names its areas:** "Smoother scrolling in the
+  sidebar and Settings", or "Fixes for terminal links, updates and Windows", in place of ten lines
+  of polish. Each small item adds little and ten of them bury the headline, while one line still
+  shows the product getting better. A fix customers reported or would look for keeps its own line.
+- **Action needed is its own section** at any length, never cut and never folded into another
+  item.
+- **Count the words before handing over** with this skill's `scripts/count_words.py`, run as
+  `python3 <this skill's folder>/scripts/count_words.py <notes file>`. It leaves out headings and
+  list and bold marks, prints the count, and exits 1 when the notes are over 150 words; a second
+  argument sets another limit. Over the limit, cut or group until the notes fit; only a required
+  action may take them past it.
+
+A **full list** is written only when the requester asks for one or the project's changelog is one.
+It keeps the same headings, one sentence per item and the grouped lines, and adds the smaller
+changes customers will notice, one line each.
 
 - **Every line stands alone.** A customer often reads one bullet, or only its bold words, with
   nothing above it, so each line names what it is about. No "it", "this", "they" or "them" unless
@@ -120,9 +139,9 @@ Use the project's own section names when it has them, and omit an empty section.
   customer's word for the thing, so a reader who reads only the bold words knows what changed.
 - **The customer is the actor.** "You can now share an album with a link from the album's Share
   menu", not "Added album link-sharing functionality".
-- **Lead with the payoff, then the least how:** the one button or command that gets them started.
-  A headline that walks through every control, shortcut and option is a manual; it belongs in the
-  docs, linked. Cut to what makes them want to try it and where to start.
+- **Lead with the payoff.** Where a customer needs a way in, name the one button or command that
+  starts it and nothing more. A headline that walks through every control, shortcut and option is
+  a manual, and it belongs in the docs, linked.
 - **A fix names the symptom they saw,** now gone, even when the fix looks self-explanatory.
   "Dates display correctly" tells a customer nothing; "Photos imported from a phone keep the date
   they were taken, instead of the day you imported them" tells them it was their bug.
@@ -156,8 +175,8 @@ Then confirm:
 - Nothing unreleased, no fix for a bug customers never had, nothing described in a state it no
   longer has.
 - Every required action is present and easy to find.
-- On a short list, could a customer miss any item if it were cut? Cut the ones they would not.
-  On a full list, does each headline earn its sentences?
+- Short notes come to 150 words or fewer, headings aside, and no item runs past one sentence.
+  Could a customer miss any item if it were cut or grouped? Cut or group the ones they would not.
 - Every number has a source you can name, and its line gives the result, not how it was measured.
 - Nothing private: no customer names, internal URLs or hostnames, and no security detail beyond
   what customers need to act.
@@ -166,5 +185,6 @@ Then tell the requester, in a few lines, what you left out and why, and any gap 
 "[open time before and after?]"), so they can overrule you.
 
 Read [Examples](references/examples.md) before writing or reviewing notes: it takes one commit range
-through the inventory to a short and a full list, shows the bad notes the commit log produces with
-each fault named, and cuts a headline that became a manual. Read [Sources](references/sources.md) when auditing or changing a rule here.
+through the inventory to short notes and a full list, shows the bad notes the commit log produces
+with each fault named, groups a run of polish into one line, and cuts a headline that became a
+manual. Read [Sources](references/sources.md) when auditing or changing a rule here.

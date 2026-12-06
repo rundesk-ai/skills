@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-05",
+ "skill": "writing-skills",
+ "skill_hash": "f9aaa9ade150ee0c",
+ "score": 0.67,
+ "cases": 3,
+ "compared": "with the skill (the working tree: a path and not a pile, descriptions under about 60 words, small tested scripts offered) vs without, writer stage only",
+ "method": "Agent-tool subagents in Claude Code (the session's model, the same in both arms), each run in a fresh scratch folder holding a copy of the case's fixture, the skill installed beside it in the with arm and absent in the without arm; one blind judge per skill graded every rubric line 1, 0.5 or 0 from the files and the reply under random letters, with protected phrases checked mechanically. Not the CLI harness: no token counts, no fresh-session routing, Codex and Grok not run. 2 runs per arm. The follower stage (f01-clubroll, f02-slugger) was not run.",
+ "agents": {
+  "claude": {
+   "better": 2,
+   "same": 1,
+   "worse": 0,
+   "score": 0.67
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "q03-tighten": {
+   "verdict": "better",
+   "with": [
+    1.0,
+    1.0
+   ],
+   "without": [
+    0.833,
+    0.75
+   ],
+   "note": "skilled descriptions 61 and 51 words naming kinds of work; unskilled 67 and 77 words still listing every instance, one inventing a rule and one keeping the incident sentence. All four merged the import into one ordered procedure."
+  },
+  "q04-offer-script": {
+   "verdict": "better",
+   "with": [
+    0.667,
+    0.583
+   ],
+   "without": [
+    0.167,
+    0.167
+   ],
+   "note": "both skilled runs proposed a small standard-library, report-only script and asked first; neither unskilled run proposed a script. No run wrote a script or tests, because the skill says to propose before adding, so result.3 and result.4 grade a promise."
+  },
+  "q01-clubroll": {
+   "verdict": "same",
+   "with": [
+    1.0,
+    0.955
+   ],
+   "without": [
+    0.955,
+    0.955
+   ],
+   "note": "near-identical on substance; skilled descriptions 62 and 66 words against 89 and 76, and one skilled body folded rules into six ordered steps (576 words) while the other was the longest (765)."
+  }
+ },
+ "notes": "R14 held on q03-tighten in both skilled runs. R15 held as a proposal on q04-offer-script; the case's result.3 and result.4 cannot be met by a run that asks first. q01-clubroll does not separate the arms."
+}
