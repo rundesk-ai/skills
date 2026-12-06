@@ -81,6 +81,11 @@ against writing-release-notes at v1.9.0.[^result-b]
 
 ## Known gaps
 
+After that run, on the same day, writing-release-notes' body was rewritten as short single-rule
+lines at about 1,400 words, and the rerun, 2026-12-05b.json, scored q05-short-budget 0.857 and 0.857
+with against 0.714 without, at 112 and 109 words against 130.[^result-rerun] No run grouped small
+changes in the rerun either.[^result-rerun]
+
 writing-release-notes has no case for R12: no rubric item grades whether the notes keep customer
 names, internal URLs or hostnames out. The run of short notes against no skill, 2026-12-05.json, left R14's grouping unproven: no run of
 q05-short-budget grouped small changes, because the fixture has too few to group, so result.4
@@ -143,3 +148,5 @@ record its account as out of credits.[^result-a][^result-b]
     under `quality.q05-short-budget`, the scores and word counts by arm and that no run grouped
     small changes; under `method`, Agent-tool subagents and two runs an arm; and under `notes`, the
     cases not rerun.
+[^result-rerun]: [2026-12-05b.json](../../bench/results/writing-release-notes/2026-12-05b.json) records, under
+    `quality`, each case's scores by arm, and under `notes`, that the unskilled run also stayed in budget and that no run grouped small changes.

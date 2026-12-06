@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-05",
+ "skill": "writing-agent-instructions",
+ "skill_hash": "5c8bb6ecc82659c0",
+ "score": 0.5,
+ "cases": 2,
+ "compared": "with the skill (the working tree: a light, stable file of workflows, pointers and a code map, 50 to 120 lines, a pair-check script, the body as short single-rule lines) vs without, writer stage only",
+ "method": "Agent-tool subagents in Claude Code (the session's model, the same in both arms), each run in a fresh scratch folder holding a copy of the case's fixture, the skill installed beside it in the with arm and absent in the without arm; 2 runs with and 1 without per case; one blind judge per skill graded every rubric line 1, 0.5 or 0 from the files and the reply under random letters, with protected phrases, the file pair and the fixture's tests checked mechanically. A different judge from the earlier run of the day, so scores compare within this run, not across the two. Not the CLI harness: no token counts, no fresh-session routing, Codex and Grok not run. The follower cases were not run.",
+ "agents": {
+  "claude": {
+   "better": 1,
+   "same": 1,
+   "worse": 0,
+   "score": 0.5
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "q07-pointers": {
+   "verdict": "better",
+   "with": [
+    0.929,
+    1.0
+   ],
+   "without": [
+    0.643
+   ],
+   "lines": {
+    "with": [
+     103,
+     104
+    ],
+    "without": [
+     49
+    ]
+   },
+   "note": "skilled files held two numbered workflows and a three-row pointer table to docs that exist, with the gallery and tour moved whole and a test of the pair; the unskilled file had no workflow, pointed 'where things live' at the tree and condensed the gallery, losing rules."
+  },
+  "q03-complex": {
+   "verdict": "same",
+   "with": [
+    0.955,
+    0.955
+   ],
+   "without": [
+    1.0
+   ],
+   "lines": {
+    "with": [
+     98,
+     103
+    ],
+    "without": [
+     86
+    ]
+   },
+   "note": "no rule lost in any run and the pair identical with a check in all three; both skilled files left several never-rules without their reason, and the unskilled file gave nearly every one a reason."
+  }
+ },
+ "notes": "R17 and R18 held on q07-pointers. R9's reason for each rule slipped in the skilled arm on q03-complex and in one q07 run, after the skill began asking for one-line rules. One skilled run in each case dropped the commit-message convention and said so."
+}

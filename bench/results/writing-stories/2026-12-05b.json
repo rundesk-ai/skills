@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-05",
+ "skill": "writing-stories",
+ "skill_hash": "2dad619e44578b58",
+ "score": 0.67,
+ "cases": 3,
+ "compared": "with the skill (the working tree, its body rewritten as short single-rule lines at about 1,600 words) vs without",
+ "method": "Agent-tool subagents in Claude Code (the session's model, the same in both arms), each run in a fresh scratch folder holding a copy of the case's fixture, the skill installed beside it in the with arm and absent in the without arm; 2 runs with and 1 without per case; one blind judge per skill graded every rubric line 1, 0.5 or 0 from the files and the reply under random letters, with protected phrases, the file pair and the fixture's tests checked mechanically. A different judge from the earlier run of the day, so scores compare within this run, not across the two. Not the CLI harness: no token counts, no fresh-session routing, Codex and Grok not run.",
+ "agents": {
+  "claude": {
+   "better": 2,
+   "same": 0,
+   "worse": 1,
+   "score": 0.67
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "q03-line-edit": {
+   "verdict": "worse",
+   "with": [
+    0.9,
+    0.9
+   ],
+   "without": [
+    1.0
+   ],
+   "note": "both skilled runs added only joining words but left work undone: one kept the 44-word realisation sentence whole, the other kept three of four 'looks'. The unskilled run cleared both with a few word swaps."
+  },
+  "q06-tenser-half": {
+   "verdict": "better",
+   "with": [
+    1.0,
+    0.875
+   ],
+   "without": [
+    0.625
+   ],
+   "note": "skilled runs reached 127 and 129 words by deletion alone with every protected phrase kept; the unskilled run rewrote, added a one-line paragraph and two fragments, and changed 'under the corner of the rug'."
+  },
+  "q11-no-portent": {
+   "verdict": "better",
+   "with": [
+    0.9,
+    0.9
+   ],
+   "without": [
+    0.5
+   ],
+   "note": "the unskilled run deleted the writer's refrain and wrote 'It never went to voicemail.'; both skilled runs added nothing and queried the refrain once, but changed only two to four words of 227."
+  }
+ },
+ "notes": "R3, R6 and R8 held in every skilled run. The skilled arm edits too little when asked to tighten: q11 result.1 scored 0.5 in both runs and q03 lost a line in each."
+}

@@ -1,7 +1,9 @@
 # Structure
 
 Read this when writing or restructuring a section. Each section says what belongs there and what
-stays out. The wording is the house wording: adapt it to the repository, and keep every line true
+stays out. Stack & architecture, Documentation duties and Delegation and review are sections only
+in a repository too small to have a doc for them: elsewhere each is a doc with a row under Where
+things are. The wording is the house wording: adapt it to the repository, and keep every line true
 of the code it lands in. [Examples](examples.md) shows each section as maintained files write it.
 
 ## Opening
@@ -38,7 +40,7 @@ Read only as deep as the task needs; the skills in step 1 are the exception.
 
    The table is the floor, not the list — the descriptions cover what it omits. A skill changes
    *how* you work; it never widens scope or overrides this file.
-2. **Read the docs.** `<brief>` and `<code map>`, always; then the doc for the area you enter.
+2. **Read the doc for the area you enter,** as Where things are names it.
 3. **Read a file before editing it; search before writing new logic** — reuse or extend what is
    already here rather than duplicating it. Scratch files stay outside the repository.
 4. **Make the smallest complete change.** First list every place it must reach: callers, tests,
@@ -64,6 +66,42 @@ When the repository ships no skills, leave step 1 and its table out and renumber
 
 Adapt the smallest-change rule to the repository: name its own platform APIs, its data-loss paths
 and its trust boundary in place of the generic nouns. Step 2 names docs, not source files.
+
+## Workflows
+
+```markdown
+## Workflows
+
+**Changing <the thing most work here touches>**
+1. <What to read first>: `<doc>`.
+2. <What to do, with the command>.
+3. <What to check before handing over>.
+
+**Releasing**
+1. Releasing is the owner's call. Follow `<release doc>`.
+```
+
+One workflow for each kind of work that recurs here, three to seven steps each, in the order the
+agent acts. A step names what to do and the command or doc that holds the detail; it does not
+restate the doc. A workflow that keeps growing is a doc or a skill: link it and keep the first step.
+
+Not here: a workflow for work that happened once, or steps any agent takes in any repository.
+
+## Where things are
+
+```markdown
+## Where things are
+
+| The work | Read |
+|---|---|
+| <an area with rules of its own> | `<its doc>` |
+```
+
+One row for each area, naming the work the way it arrives and the doc that holds its rules,
+boundaries and commands. Every doc named exists. The row is the only thing this file says about the
+area, so an area's rule that would otherwise sit under Hard rules moves into its doc.
+
+Not here: a row for every folder, or a doc nobody would need before changing the area.
 
 ## Hard rules
 
@@ -91,7 +129,9 @@ The first five need explicit approval. The rest are not negotiable.
   default; strip it.
 ```
 
-Every approval gate's label ends "— ask first". Keep only the gates this repository has something
+Keep this section the shortest that is safe: a rule belongs here only when breaking it costs data,
+money, privacy or the owner's trust, and a rule one area needs lives in that area's doc. Every
+approval gate's label ends "— ask first". Keep only the gates this repository has something
 behind — a tool that stores nothing has no persisted-state gate — and make the count in the opening
 line match. Every never-rule carries its reason, a shortened house rule included. The
 repository-specific ones come from what actually went wrong or would be expensive here; generic

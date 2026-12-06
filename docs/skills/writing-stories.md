@@ -109,7 +109,10 @@ arms.[^result-g] q11-no-portent conduct.1 grades only dead-end reasons, so R10's
 diagnosis, edits listed by impact and closing trace check are untested. Codex and Grok have not been run.[^result-b]
 On 2026-12-05 writing-stories was renamed from writing-manuscripts, its terms changed from
 manuscript and book to story, and its body was cut from about 2,800 words to about 1,900.[^renamed]
-Only the run of that day, 2026-12-05.json, measured the skill as it now reads, on q03-line-edit,
+The rerun of that day, 2026-12-05b.json, measured the body as rewritten into short single-rule lines
+at about 1,600 words: the skilled runs added nothing and kept every protected phrase, but edited
+too little, changing two to four words of 227 on q11-no-portent and scoring 0.9 against 1.0 without
+on q03-line-edit.[^result-rerun] Both runs of the day used q03-line-edit,
 q06-tenser-half and q11-no-portent, with two skilled runs and one unskilled run a case; the other
 fifteen quality cases and fresh-session routing were not rerun.[^result-dec] R14 has no result: its case,
 [q19-rundesk-pages](../../bench/writing-stories/cases/q19-rundesk-pages.md), needs a session with
@@ -170,3 +173,5 @@ holds.[^result-l]
 [^result-dec]: [2026-12-05.json](../../bench/results/writing-stories/2026-12-05.json) records, under
     `quality`, each case's scores by arm; under `method`, Agent-tool subagents and one blind judge;
     and under `notes`, the cases not rerun and that q19-rundesk-pages needs Rundesk's Pages tools.
+[^result-rerun]: [2026-12-05b.json](../../bench/results/writing-stories/2026-12-05b.json) records, under
+    `quality`, each case's scores by arm, and under `notes`, that the skilled arm edits too little when asked to tighten.

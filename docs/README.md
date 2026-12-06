@@ -11,7 +11,8 @@ it leaves to its neighbors, and the requirements it must keep meeting. Each requ
 section of the skill's or subagent's own files that enforces it and the benchmark items that prove
 it. A change to a skill or subagent keeps every requirement on its page, and a change that serves no
 requirement is out of scope.[^rules] Skill pages are listed in [Skills](skills/README.md), and
-subagent pages, with the roles subagent names end in, in [Subagents](subagents/README.md).
+subagent pages, with the roles subagent names end in, in [Subagents](subagents/README.md). The
+catalog's layout and its release steps are in [Development](development/README.md).
 
 ## Pages before a change or a benchmark
 

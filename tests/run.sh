@@ -606,6 +606,36 @@ case_count_words_refuses_what_it_cannot_count() {
   python3 "$COUNT_WORDS" >/dev/null 2>&1; assert_eq "no file named" 2 $?
 }
 
+CHECK_PAIR="$ROOT/skills/writing/writing-agent-instructions/scripts/check_pair.py"
+
+make_pair() {        # make_pair <dir> — a directory holding an identical three-line pair
+  mkdir -p "$1"; printf '# AGENTS\n\nRun the gate.\n' > "$1/AGENTS.md"; cp "$1/AGENTS.md" "$1/CLAUDE.md"
+}
+
+case_check_pair_passes_an_identical_pair() {
+  local d="$TMP/$CASE"; make_pair "$d"
+  assert_eq "says the pair is identical" "identical" "$(python3 "$CHECK_PAIR" "$d")"
+  python3 "$CHECK_PAIR" "$d" >/dev/null; assert_eq "exit status" 0 $?
+  (cd "$d" && python3 "$CHECK_PAIR" >/dev/null); assert_eq "the current directory when none is named" 0 $?
+}
+
+case_check_pair_names_the_first_line_that_differs() {
+  local d="$TMP/$CASE"; make_pair "$d"; printf '# AGENTS\n\nSkip the gate.\n' > "$d/CLAUDE.md"
+  assert_eq "names the line" "AGENTS.md and CLAUDE.md differ at line 3" "$(python3 "$CHECK_PAIR" "$d")"
+  python3 "$CHECK_PAIR" "$d" >/dev/null; assert_eq "exit status" 1 $?
+}
+
+case_check_pair_catches_a_missing_final_newline() {
+  local d="$TMP/$CASE"; make_pair "$d"; printf '# AGENTS\n\nRun the gate.' > "$d/CLAUDE.md"
+  python3 "$CHECK_PAIR" "$d" >/dev/null; assert_eq "one byte short is not identical" 1 $?
+}
+
+case_check_pair_refuses_a_missing_file() {
+  local d="$TMP/$CASE"; make_pair "$d"; rm "$d/CLAUDE.md"
+  python3 "$CHECK_PAIR" "$d" >/dev/null 2>&1; assert_eq "a missing copy" 2 $?
+  python3 "$CHECK_PAIR" "$d" extra >/dev/null 2>&1; assert_eq "two arguments" 2 $?
+}
+
 echo "deploy.sh"
 for c in links_claude_to_the_one_copy pushes_an_exact_copy is_idempotent \
          clears_a_skill_before_replacing_it leaves_unnamed_skills_alone \
@@ -652,7 +682,9 @@ done
 
 echo "skill scripts"
 for c in count_words_leaves_out_headings_and_marks count_words_passes_at_the_limit_and_fails_over_it \
-         count_words_counts_an_empty_file_as_none count_words_refuses_what_it_cannot_count; do
+         count_words_counts_an_empty_file_as_none count_words_refuses_what_it_cannot_count \
+         check_pair_passes_an_identical_pair check_pair_names_the_first_line_that_differs \
+         check_pair_catches_a_missing_final_newline check_pair_refuses_a_missing_file; do
   run_case "$c"
 done
 

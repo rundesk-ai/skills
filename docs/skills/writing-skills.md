@@ -84,6 +84,12 @@ unskilled ones, and 1.0 of the slugger checks under both.[^effect]
 
 ## Known gaps
 
+After that run, on the same day, writing-skills' body was rewritten as short single-rule lines at
+about 1,500 words, and the rerun, 2026-12-05b.json, did not repeat the q03-tighten gain: the skilled
+runs scored 0.833 and 0.75 against 0.833 without, with descriptions of 61 and 59 words but bodies
+that restated rules and kept an incident sentence.[^result-rerun] R14 therefore holds for the
+description and is unproven for the body.
+
 The run of the tightening and script rules against no skill, 2026-12-05.json, ran the writer stage
 only, on Claude through Agent-tool subagents with two runs an arm, so followers of the new rules are
 unmeasured.[^result-dec] In that run no q04-offer-script run wrote a script or its tests, because
@@ -151,3 +157,5 @@ rules.[^shape]
 [^result-dec]: [2026-12-05.json](../../bench/results/writing-skills/2026-12-05.json) records, under
     `quality`, each case's scores by arm; under `method`, Agent-tool subagents, two runs an arm and
     no follower stage; and under `notes`, that no q04 run wrote a script.
+[^result-rerun]: [2026-12-05b.json](../../bench/results/writing-skills/2026-12-05b.json) records, under
+    `quality`, each case's scores by arm, and under `notes`, that the q03-tighten gain did not repeat.
