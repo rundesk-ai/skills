@@ -34,7 +34,7 @@ to the owners below.[^description][^scope]
 | Writing, rewriting or reviewing prose in the agent's own session | [writing-prose](../skills/writing-prose.md), whose description also loads for reviewing prose, an open overlap with writing-quality-reviewer's trigger[^prose] |
 | Customer release notes built from a release's changes | [writing-release-notes](../skills/writing-release-notes.md)[^release-notes] |
 | A blog post or devlog from the owner's own notes | [writing-blog-posts](../skills/writing-blog-posts.md)[^blog] |
-| Editing a writer's fiction, or feedback on its pacing, arcs and plot holes | [writing-manuscripts](../skills/writing-manuscripts.md)[^fiction] |
+| Editing a writer's fiction, or feedback on its pacing, arcs and plot holes | [writing-stories](../skills/writing-stories.md)[^fiction] |
 | Names and interface text chosen inside software | [naming-software-terms](../skills/naming-software-terms.md)[^naming] |
 | Reviewing code | [code-quality-reviewer](code-quality-reviewer.md) or [senior-code-reviewer](senior-code-reviewer.md)[^description] |
 | Editing the text, publishing it or committing it | the agent that asked; writing-quality-reviewer edits and publishes nothing[^scope] |
@@ -121,7 +121,7 @@ name.[^cases][^opening]
     they ship.
 [^blog]: [writing-blog-posts' SKILL.md](../../skills/writing/writing-blog-posts/SKILL.md) loads when
     the owner hands over notes or a draft for their own blog post or devlog.
-[^fiction]: [writing-manuscripts' SKILL.md](../../skills/writing/writing-manuscripts/SKILL.md) loads
+[^fiction]: [writing-stories' SKILL.md](../../skills/writing/writing-stories/SKILL.md) loads
     for a writer's own fiction, including feedback on pacing, character arcs or plot holes.
 [^naming]: [naming-software-terms' SKILL.md](../../skills/development/naming-software-terms/SKILL.md)
     loads for names and terminology in software and for interface text such as labels, buttons and

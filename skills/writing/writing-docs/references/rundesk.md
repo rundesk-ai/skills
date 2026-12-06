@@ -19,6 +19,7 @@ docs:
     length: 800         # the length hint's words; 500 when left out
     hints: [stale]      # false for no hints, or the kinds to turn off; all on when left out
     citations: false    # turns off uncited and citation; on when left out
+    code: ["skills/**/*.md"]   # markdown outside the docs folder a footnote may cite as code
 ```
 
 - **`unchecked`** is the one place in the docs folder for plans, proposals and notes. Its pages get no
@@ -29,11 +30,18 @@ docs:
   asks, or the project's conventions call for it (docs that describe no code, reference pages that run
   long), and say so to the person. **Never set it to silence warnings on real docs pages**, which hides
   from everyone what the pages cannot back. `hints` takes the kinds in [Hints](#hints).
+- **`check.code`** is for a project whose product is markdown, such as a catalog of skills or
+  prompts: there the markdown is the code, and a footnote may cite a file the globs match, down to
+  the heading that makes the sentence true. Every other citation rule still holds, and a page of the
+  docs folder never counts as code. In a glob, `**` stands for any number of folders, `*` for any run
+  of characters in a name and `?` for one character.
 - A value of another shape (a `length` that is not a whole number, an `unchecked` path that is
   absolute or climbs out with `..`) is ignored and its default used, with no message.
 
-**The pages folder is not the docs.** `pages:` in `desk.yml` (else `pages/`) holds the person's own
-writing; none of this skill's rules apply there, and the docs check never reads it.
+**Pages are not the docs.** A project's Pages hold the person's own writing, a story, an essay or
+notes, which Rundesk keeps in its own data and never in the project's folder. None of this skill's
+rules apply there, the docs check never reads it, and an agent reaches it only through Rundesk's
+Pages tools.
 
 **To give everyone working in the project these rules**, list `writing-docs` under `skills:` in
 `desk.yml`. For each person, Rundesk reads a bare name as their own skill of that name first, then the
@@ -128,7 +136,7 @@ A warning is a page that states what it cannot back, or will not draw or link: f
 | Kind | Finds | Fix |
 |---|---|---|
 | `uncited` | a statement with no footnote; marked "citation needed" in the Docs view | cite the code that does it, or cut a sentence that states nothing |
-| `citation` | a footnote that links no file; cites a document (`.md`, or a PDF the project holds), a folder or a line number (`#L86`); links a file that is not there, or one git ignores (its number drawn red); names a file instead of the code (link text that is the end of the file's path, or a name with its extension) and names no code in its words; link text that is code alone (`` `save()` ``, `` `Tools::save()` ``, `` `MARK` ``) whose name, the last part after `::` or `.` with its call left off, is not a whole word of the cited file (its number drawn red, the reason on hover); or says nothing after its link | link the code file relative to the page, name the function, constant or key in the link text as the code spells it (for a file with none, such as a workflow or a migration, its job or table as code in the words), and say in a few words what it does |
+| `citation` | a footnote that links no file; cites a document (`.md`, unless `check.code` counts it as code, or a PDF the project holds), a folder or a line number (`#L86`); links a file that is not there, or one git ignores (its number drawn red); names a file instead of the code (link text that is the end of the file's path, or a name with its extension) and names no code in its words; link text that is code alone (`` `save()` ``, `` `Tools::save()` ``, `` `MARK` ``) whose name, the last part after `::` or `.` with its call left off, is not a whole word of the cited file (its number drawn red, the reason on hover); or says nothing after its link | link the code file relative to the page, name the function, constant or key in the link text as the code spells it (for a file with none, such as a workflow or a migration, its job or table as code in the words), and say in a few words what it does |
 | `infobox` | an infobox value no sentence states (every figure and half its other words, in any of their forms: `drops` and `dropped` match), or states without a citation; a value the page's title or subtitle gives is its subject and passes | state the value in a cited sentence, written from what the code does, never pasted to match |
 | `footnote` | a footnote defined and never cited, or cited and never defined | cite it or delete it; define it, linking the code |
 | `dead-link` | a link, in the prose or a heading, to a page or file that is not in the project (one reached through a link out of the project is not), or that git ignores, so no one else has it, that climbs out of the project, or to a heading the page does not have, on another page (`page.md#setup`) or its own (`#setup`) | link a page and heading that exist |

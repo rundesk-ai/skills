@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: Use when creating, editing, reviewing, splitting, or testing a skill, including writing or repairing a SKILL.md description that fires at the wrong time or never fires, deciding whether new guidance belongs in an existing skill or a new one, and moving detail into references or scripts. It supplies the authoring contract, the routing rules that decide whether a skill loads at all, and the comparison that proves it earns its context. Do not use it to carry out an existing skill's workflow, or to write one-off automation that belongs in the project it serves.
+description: Use when creating, editing, tightening, reviewing, splitting or testing a skill, including a description that fires at the wrong time or never fires. It supplies the authoring contract, the routing rules that decide whether a skill loads at all, and the comparison that proves it earns its context. Do not use it to carry out an existing skill's workflow, or for one-off automation that belongs in the project it serves.
 ---
 
 # Writing skills
@@ -11,32 +11,31 @@ does **better work than it would have unaided**. Every rule below serves one of 
 
 ## Extend before you create
 
-Read the skills that already exist before adding to them. Match the new capability against each
-one's description, then read the bodies of the plausible matches.
+1. Read the skills that already exist. Match the new capability against each description, then
+   read the bodies of the close ones.
+2. **Extend the owner** when the capability shares its trigger, workflow and judgment: add a
+   section, a reference or a script there. A neighbor skill splits the routing in two, and an
+   agent loads one half.
+3. **Create a skill** only for a different trigger. Write down what the difference is.
 
-Extend the existing owner when the new capability shares its trigger, its workflow and its
-judgment — add a reference, a script or a section there. A second skill covering neighboring work
-splits the routing decision in two, and an agent then loads one of them and misses the other half.
-
-Create a new skill only when the work has a genuinely different trigger. Write down what that
-difference is; a name that sounds adjacent is not a reason on its own.
-
-**Never copy a skill under a new name to change part of it.** The copy and the original drift, and
-because their names differ, nothing compares them again — the divergence becomes invisible rather
-than reviewable. Work that needs different wording for one stack gets a **variant**: an overlay
-carrying only the files that differ, so the shared rules stay shared.
+**Never copy a skill under a new name to change part of it.** The copies drift and nothing compares
+them again. Work that needs different wording for one stack gets a **variant**: an overlay with
+only the files that differ.
 
 ## Choose the artifact
 
-- A **skill** is the instruction boundary: when to act, what judgment to apply, which procedure to
- follow, and how to prove the result.
-- A **reference** is detail the skill points at, read only when the work reaches it.
-- A **script** is deterministic mechanism — work better done identically every time than described
- in prose for an agent to reinterpret.
+- A **skill** holds when to act, the judgment to apply, the procedure and how to prove the result.
+- A **reference** holds detail, read only when the work reaches it.
+- A **script** holds deterministic work, done identically every time.
 
-One-off automation stays in the project it serves. Package a script in a skill only when future
-work needs routing or judgment to reach it. Read
-[Workflow scripts](references/workflow-scripts.md) before shipping one.
+**Look for the script while you write.** Wherever a rule turns on a fact, a count or a limit an
+agent would otherwise work out by hand, offer a very small, tested, deterministic script that does
+that one thing: the word count of release notes against a budget, whether frontmatter parses.
+
+- Everyone who has the skill gets the same answer from the same code.
+- Propose it to the person before adding it: a script runs on every machine the skill reaches.
+- Read [Workflow scripts](references/workflow-scripts.md) before shipping one.
+- One-off automation stays in the project it serves.
 
 ## Shape
 
@@ -50,67 +49,45 @@ work needs routing or judgment to reach it. Read
 ```
 
 Create a directory only when it has content. No README, no changelog, no record of how the skill
-came to be: an agent pays context for every line that is not guidance, and the history lives in
-version control.
+came to be: the history lives in version control.
 
 ## Name the work
 
-When the catalog has its own naming convention, such as one prefix per group of skills, follow it.
-Otherwise name a skill `<verb>-<object>`: one verb from this table, then what it acts on — `using-haskell`,
-`designing-onboarding`. The verb says what kind of work loads the skill, so an agent scanning names and a
-person choosing a project's skills read the catalog the same way, and two skills for the same kind
-of work cannot hide behind different verbs. Pick the verb whose meaning fits. Add a verb only when
-none here fits the work, and add it to this table in the same change.
+- Follow the catalog's naming convention when it has one, such as one prefix per group.
+- Otherwise name a skill `<verb>-<object>`: `using-haskell`, `designing-onboarding`.
+- Pick the verb whose meaning fits. Add one to this table only when none fits, in the same change.
 
 | Verb | Work named |
 |---|---|
 | `using-` | working in one technology: a language, framework, engine, data store or tool |
 | `directing-` | steering a generative model's output take by take toward a brief |
 | `designing-` | deciding what something should be, before or while it is built |
-| `building-` | making a particular kind of product |
 | `engineering-` | a technical concern that cuts across the code |
-| `creating-` | producing assets: images, models, documents |
 | `writing-` | producing text for people or for agents |
-| `editing-` | improving text someone already wrote |
 | `naming-` | choosing the terms a system uses |
 | `researching-` | gathering outside evidence on a subject |
-| `analyzing-` | interpreting data already gathered |
-| `verifying-` | checking that supplied material can be trusted |
 | `reviewing-` | judging finished work |
 | `testing-` | proving behaviour with automated checks |
-| `playtesting-` | learning from people playing a build |
 | `debugging-` | finding the cause of a failure |
-| `optimizing-` | improving a live result against a measure |
-| `enforcing-` | applying rules that must hold every time |
-| `generating-` | producing content from rules and seeds |
-| `planning-` | sequencing work before it starts |
 | `managing-` | coordinating work or a hosted workflow |
-| `maintaining-` | keeping a record current while work goes on |
-| `operating-` | acting on a live system through its integration |
-| `reading-` | reading a live system without changing it |
 
 ## Write the description first
 
-Frontmatter carries `name` and `description`, nothing else.
+Frontmatter carries `name` and `description`, nothing else. The description is the whole trigger:
+the only part in context before the skill fires, and paid for on every turn.
 
-The description is the whole trigger. It is the only part in context before the skill fires, the
-agent pays for it on every turn, and the body is unreachable until routing succeeds. Write it
-first — it decides what the skill is, and a body written ahead of it gets written twice.
-
-- Match `name` to the directory: lowercase letters, digits and single hyphens, starting with a verb
-  from the table above.
-- Route on **user intent**, including indirect requests that never name the skill. Start with
- `Use when`.
-- State applicability, then what the skill supplies. Add `Do not use` only for a near-miss that
- would otherwise steal the trigger.
-- Name a tool, format or file type only where it decides whether the skill should fire.
-- Leave out steps, tests, benefits and implementation detail. None of it can help routing, and all
- of it is paid for every turn.
-
-**Lean toward firing.** The common failure is a skill that never loads, not one that loads too
-often: the agent works from habit, produces something plausible, and nothing reports that a skill
-existed. When a trigger is genuinely borderline, name it. A skill that loads and proves unneeded
-costs one read; a skill that stays silent costs the whole task.
+- Match `name` to the directory: lowercase letters, digits and single hyphens.
+- Start with `Use when`, and route on **what the person wants**, including requests that never name
+  the skill.
+- Say what the skill supplies.
+- Add `Do not use` only for a near-miss that would otherwise steal the trigger.
+- Name a tool or file type only where it decides whether the skill should fire.
+- Leave out steps, tests, benefits and implementation detail.
+- **Keep it under about 60 words.** Name the kind of work once: "an edit of a writer's own story"
+  already routes a proofread, a cut and a tightened scene. Add an instance only when a trigger test
+  shows a real request missing without it.
+- **Lean toward firing.** A skill that never loads costs the whole task and nothing reports it. One
+  that loads and proves unneeded costs one read.
 
 ```yaml
 # Bad: implementation and verification, none of which can route.
@@ -122,37 +99,45 @@ description: Use when preparing release notes from shipped repository changes. I
  audience-focused workflow grounded in verified history. Do not use for unreleased plans.
 ```
 
-Read [Descriptions](references/descriptions.md) before writing or repairing one. It holds the
-failure modes and how to test a trigger against realistic requests.
+Read [Descriptions](references/descriptions.md) before writing or repairing one.
 
 ## Write for an agent that can already think
 
-Use imperative steps in execution order. Assume the reader reasons well, edits code and uses
-ordinary tools. Keep a sentence only when it changes what the agent does, prevents a failure it
-would otherwise walk into, or points at detail worth loading.
+The agent reads the skill mid-task, looking for what to do next.
 
-**Explain why a rule exists.** An agent given the reason applies the rule to the case you did not
-foresee; an agent given a bare imperative applies it literally and stops there. Writing ALWAYS or
-NEVER in capitals is usually a sentence missing its reason — add the failure it prevents, and the
-emphasis becomes unnecessary.
+**Write a path, not a pile.** The usual failure is a text dump: every rule that came up, at full
+length, several of them twice.
 
-**Write from where the agent stands.** It reads the skill mid-task, looking for what to do next:
-open each step with what it will see or decide, make the agent or the thing that acts the subject
-("the installer reads frontmatter as YAML", not "frontmatter parsing is performed"), and keep one
-term per thing through every file, because an agent reads a new word as a new concept. Cut lead-ins
-such as "It's important to" and "Make sure to"; they cost every load and change nothing.
+- Order the body as the work runs, so each step hands over to the next.
+- Open with a short paragraph that says what the skill is for and why it exists. After that,
+  write short sentences in lists: a paragraph in the middle hides the step the agent is looking
+  for. Keep a paragraph only where an idea needs its sentences together.
+- State a rule once, where the agent meets it. A rule in three sections reads as three rules.
+- Give a rule one sentence and its reason another. An example earns its lines only where the rule
+  is misread without it.
+- Draft, then cut: delete each sentence in turn, and leave it out when the agent would do the same
+  without it. Most skills fit in 1,500 words of prose, tables and code aside.
 
-- Keep the core procedure, one strong default and the non-obvious traps in `SKILL.md`.
-- Give exact commands for fragile operations; give judgment where several approaches work.
-- Introduce every reference with when to read it. Keep one source of truth and link rather than
- restate — a fact written in two files drifts in one of them.
+**Write each rule so it is followed.**
+
+- Use imperative steps. Assume the reader reasons well and uses ordinary tools.
+- **Explain why a rule exists.** An agent given the reason applies the rule to the case you did not
+  foresee. Capitals are usually a sentence missing its reason.
+- Open each step with what the agent will see or decide.
+- Make the agent or the acting thing the subject: "the installer reads frontmatter as YAML".
+- Keep one term per thing. An agent reads a new word as a new concept.
+- Cut lead-ins such as "It's important to" and "Make sure to".
 - Teach a trap as symptom, cause, replacement, and the proof it is fixed.
-- Cut background, history, dated claims, and anything the agent's other rules already say.
-- Name no machine path, repository or other skill. A skill is copied wherever the work happens,
- and those names point nowhere there; describe the work instead ("the stack's own guidance").
+- Give exact commands for fragile operations, and judgment where several approaches work.
+- Name no machine path, repository or other skill. A skill is copied wherever the work happens.
 
-Keep `SKILL.md` under 500 lines. Past that, move conditional detail one level down into
-`references/`, leaving a pointer that says when to read it.
+**Keep `SKILL.md` to the core.**
+
+- The core procedure, one strong default and the non-obvious traps stay in `SKILL.md`, under 500
+  lines.
+- Conditional detail moves to `references/`, each introduced by when to read it.
+- Keep one source of truth and link to it. A fact written in two files drifts in one.
+- Cut background, history, dated claims, and what the agent's other rules already say.
 
 ## Budget the context
 
@@ -164,30 +149,23 @@ Keep `SKILL.md` under 500 lines. Past that, move conditional detail one level do
 | `scripts/` | output only | deterministic work, bounded output |
 | `assets/` | when used | templates and output material |
 
-A skill covering several stacks organizes by stack — one reference per stack, named so the agent
-reads only the one it needs — rather than one long page covering all of them.
+A skill covering several stacks gets one reference per stack, so the agent reads only its own.
 
 ## Prove the skill works
 
-A skill is not done when it reads well. It is done when it fires on the right work and improves the
-result.
+A skill is done when it fires on the right work and improves the result, not when it reads well.
 
-1. **Validate the shape.** The directory name, the frontmatter `name` that must match it, and a
- description long enough to route on.
-2. **Test the trigger.** In separate fresh sessions, try a direct request, an indirect request that
- never names the skill, and a near-miss that should *not* load it. Fix routing by category, not
- by pasting the failing phrase into the description.
-3. **Compare against no skill.** Run the same realistic task twice, once with the skill and once
- without, and read both results rather than a summary of them. Guidance that earns no visible
- improvement is spending context for nothing — cut it.
-4. **Review the writing separately from correctness:** routing precision, execution order,
- duplication, reference discipline. A passing script proves nothing about the prose.
+1. **Validate the shape:** the directory name, the matching `name`, a description that can route.
+2. **Test the trigger** in fresh sessions: a direct request, an indirect one that never names the
+   skill, and a near-miss that should not load it. Fix routing by category, never by pasting the
+   failing phrase into the description.
+3. **Compare against no skill.** Run the same realistic task with and without it, and read both
+   results. Guidance that earns no visible improvement gets cut.
+4. **Review the writing separately:** routing, order, duplication, length, references.
 
-Read [Evaluating](references/evaluating.md) for how to run that comparison and record a result
-worth rereading later.
+Read [Evaluating](references/evaluating.md) for how to run and record the comparison.
 
 ## Keep the skill current
 
-A skill that has sat untouched while its subject moved is worse than no skill, because an agent
-trusts it. When work proves a rule wrong, fix the skill in the same change rather than working
-around it, and say in your reply what you changed.
+An agent trusts a stale skill. When work proves a rule wrong, fix the skill in the same change, and
+say in your reply what you changed.

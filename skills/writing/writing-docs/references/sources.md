@@ -1,11 +1,12 @@
 # Sources
 
-What each source established, and where it shows in the skill. Links verified 2026-11-30, and the
-Wikipedia rows 2026-12-01.
+What each source established, and where it shows in the skill. Links verified 2026-11-30, the
+Wikipedia rows 2026-12-01 and the Rundesk docs row 2026-12-05.
 
 | Source | Kind | Established | Where |
 |---|---|---|---|
 | Rundesk's built-in docs skill, carried into this catalog on 2026-11-30 | the owner's rules | Every rule of the page shape, citations, naming and voice, organization, page families, reference pages, tables, infobox, diagrams, charts and database schemas, and the docs check's finding kinds. | Everywhere; the catalog copy moved the Rundesk-only parts to [Rundesk](rundesk.md). |
+| Rundesk's docs, [desk.yml](https://rundesk.app/docs/desk-yml.md), [Writing docs](https://rundesk.app/docs/writing-docs.md) and [Writing pages](https://rundesk.app/docs/pages.md), and its guide for agents, topics `docs` and `pages`, read 2026-12-05 | official documentation | The `docs:` map's keys, `check.code` among them, for "a project whose product is markdown"; the check's warnings and hints; Pages stored "in its own data", with "nothing added to the project's folder", and reached by agents "through Rundesk's Pages tools, never through files". | [Rundesk](rundesk.md): Folder settings and Warnings; Citations, markdown that is the project's product. |
 | Wikipedia, [Manual of Style/Lead section](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Lead_section), read 2026-12-01 | community style guide | The lead is "an introduction to an article and a summary of its most important contents" and "should stand on its own"; "the first sentence should introduce the topic, and tell the nonspecialist reader what or who the subject is"; the title, when it appears verbatim in the first sentence, "should be in bold". | The page: a lead that names the subject in bold and says what it is; every page an encyclopedic article about one subject. |
 | Wikipedia, [Verifiability](https://en.wikipedia.org/wiki/Wikipedia:Verifiability), read 2026-12-01 | community policy | "People must be able to check that the facts and claims in Wikipedia articles are not just made up"; "each fact or claim must be attributable to reliable, published sources." | Citations: every sentence that states something cites what makes it true, here the code. |
 | Wikipedia, [Help:Infobox](https://en.wikipedia.org/wiki/Help:Infobox), read 2026-12-01 | community help page | An infobox presents a summary of "important facts and statistics of a type which are common to related articles"; it should "only summarize material from an article—the information should still be present in the main text". | Infobox: every value is stated, and cited, in the text. |

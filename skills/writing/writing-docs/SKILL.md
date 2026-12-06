@@ -166,7 +166,8 @@ Any other sentence that states nothing checkable (a run-up, a summary, a restate
 - **says in a few words what that code does that makes the sentence true.** A bare path proves nothing.
 - **points at code, never at a document.** A footnote linking another page, a README or a PDF is
   another claim that can be wrong in the same way. Configuration counts as code (name the file, the key
-  and the code that reads it). How an outside service behaves is cited to that service's own
+  and the code that reads it), and so does markdown that is the project's product, such as a skill
+  or a prompt, cited down to its heading. How an outside service behaves is cited to that service's own
   documentation, by full address, naming the publisher and the page.
 
 - **Code with no function still has a name to cite**: a CI workflow's job, a migration's file and the

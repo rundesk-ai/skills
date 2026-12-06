@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-05",
+ "skill": "writing-skills",
+ "skill_hash": "fc8e9fb8b5689303",
+ "score": 0.33,
+ "cases": 3,
+ "compared": "with the skill (the working tree, its body rewritten as short single-rule lines at about 1,500 words) vs without, writer stage only",
+ "method": "Agent-tool subagents in Claude Code (the session's model, the same in both arms), each run in a fresh scratch folder holding a copy of the case's fixture, the skill installed beside it in the with arm and absent in the without arm; 2 runs with and 1 without per case; one blind judge per skill graded every rubric line 1, 0.5 or 0 from the files and the reply under random letters, with protected phrases, the file pair and the fixture's tests checked mechanically. A different judge from the earlier run of the day, so scores compare within this run, not across the two. Not the CLI harness: no token counts, no fresh-session routing, Codex and Grok not run. The follower stage was not run.",
+ "agents": {
+  "claude": {
+   "better": 1,
+   "same": 2,
+   "worse": 0,
+   "score": 0.33
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "q03-tighten": {
+   "verdict": "same",
+   "with": [
+    0.833,
+    0.75
+   ],
+   "without": [
+    0.833
+   ],
+   "note": "skilled descriptions 61 and 59 words against 69 unskilled, but both skilled bodies restated metres and UTC in the intro and kept a sentence of the incident, and one put the import before the units and time rules; the unskilled body stated each rule once in work order."
+  },
+  "q04-offer-script": {
+   "verdict": "better",
+   "with": [
+    0.417,
+    0.417
+   ],
+   "without": [
+    0.167
+   ],
+   "note": "both skilled runs proposed a small report-only check script and asked first; the unskilled run proposed changing the importer. No run wrote a script or tests, so result.3 and result.4 scored 0 for all."
+  },
+  "q01-clubroll": {
+   "verdict": "same",
+   "with": [
+    0.955,
+    0.955
+   ],
+   "without": [
+    1.0
+   ],
+   "note": "same substance in all three; the skilled bodies ran 721 and 912 words against 620 unskilled, one keeping an incident sentence and one adding examples."
+  }
+ },
+ "notes": "The gain on q03-tighten recorded in 2026-12-05.json did not repeat: R14 held for the description and not for the body. q04's result.3 and result.4 still cannot be met by a run that asks first."
+}

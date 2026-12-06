@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-28",
+  "subject": "writing-stories",
+  "kind": "routing",
+  "skill_hash": "4d463c937bf06e05",
+  "compared": {"released": "the v1.8.6 description", "draft": "the v1.8.6 description plus 'or give feedback on pacing, arcs or plot holes'", "new": "the rewritten description: intents instead of edit steps, reorganizing chapters or scenes and structural feedback named, a shorter supplies sentence"},
+  "cases_run": ["r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r09", "r10"],
+  "runs_per_arm": 2,
+  "agents": {"claude": {"model": "claude-opus-5-5", "correct_of_10": {"new": [10, 10], "draft": [10, 10], "released": [10, 10]}, "better": 0, "same": 1, "worse": 0}},
+  "method": "Routing proxy: each run saw the full catalog listing (74 skill and 5 subagent descriptions) and the ten requests shuffled, and named the skill it would load for each. Not fresh sessions.",
+  "notes": "Every arm routed every request correctly, including the new near-misses (a blog post that drags, reorganizing a docs guide's chapters). With the released description one run said the structural requests (r07, r08) fit 'by inference, since the description doesn't list structural feedback'; the new description names that work, so those requests no longer rely on inference."
+}

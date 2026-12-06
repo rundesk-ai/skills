@@ -125,7 +125,7 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 </details>
 
 <details>
-<summary><strong>Writing · 12 skills</strong> — Turn ideas into clear prose, project docs, posts, copy, tickets, plans, release notes, and agent instructions, and edit fiction.</summary>
+<summary><strong>Writing · 12 skills</strong> — Turn ideas into clear prose, project docs, posts, copy, tickets, plans, release notes, and agent instructions, and edit stories.</summary>
 
 - [Advertising copy](skills/writing/writing-advertising-copy/)
 - [Agent instructions](skills/writing/writing-agent-instructions/)
@@ -133,11 +133,11 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 - [Bug tickets](skills/writing/writing-bug-tickets/)
 - [Docs](skills/writing/writing-docs/)
 - [Implementation plans](skills/writing/writing-implementation-plans/)
-- [Manuscripts](skills/writing/writing-manuscripts/)
 - [Prose for people](skills/writing/writing-prose/)
 - [Release notes](skills/writing/writing-release-notes/)
 - [Skills](skills/writing/writing-skills/)
 - [Social content](skills/writing/writing-social-content/)
+- [Stories](skills/writing/writing-stories/)
 - [Task tickets](skills/writing/writing-task-tickets/)
 
 </details>

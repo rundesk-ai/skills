@@ -73,3 +73,17 @@
   fixed a line they were never sent to in 8 of 12 runs. With the rule, 2026-11-29c.json: followers
   left that line alone in 4/6 runs on Claude against 2/6, and passed 0.958 of checks against 0.896
   (Codex 0.896 against 0.792).
+
+The owner's direction, 2026-12-05: the file is tightened into a stable set of pointers, workflows,
+skills and conventions. It leans on step workflows more than hard rules, points at larger docs for
+each area's detail, holds no log or record of code edits, and is not a file that needs changing
+whenever the code changes. The basis of the Workflows and Where things are sections, the stay, move
+or nowhere test in step 6, the stability test in step 8, and the shorter working range.
+
+Laravel's application templates for Rust and Go, `AGENTS.md` in each public repository
+(https://github.com/laravel/rust, https://github.com/laravel/go), read 2026-12-05: about forty
+lines holding one sentence on what the application is, a project layout, the commands, five
+conventions and a list of skills with what each is for, most lines one thing each, and nothing that
+records history. The owner named them as the direction, and as further than this skill should go.
+The basis of the light default and the 50 to 120 line range; this skill keeps the layout in a code
+map the file points at, because a layout changes with the code.

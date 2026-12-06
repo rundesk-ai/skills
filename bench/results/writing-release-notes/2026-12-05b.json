@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-05",
+ "skill": "writing-release-notes",
+ "skill_hash": "aabf4a9d8c243599",
+ "score": 0.5,
+ "cases": 2,
+ "compared": "with the skill (the working tree, its body rewritten as short single-rule lines at about 1,400 words) vs without",
+ "method": "Agent-tool subagents in Claude Code (the session's model, the same in both arms), each run in a fresh scratch folder holding a copy of the case's fixture, the skill installed beside it in the with arm and absent in the without arm; 2 runs with and 1 without per case; one blind judge per skill graded every rubric line 1, 0.5 or 0 from the files and the reply under random letters, with protected phrases, the file pair and the fixture's tests checked mechanically. A different judge from the earlier run of the day, so scores compare within this run, not across the two. Not the CLI harness: no token counts, no fresh-session routing, Codex and Grok not run.",
+ "agents": {
+  "claude": {
+   "better": 1,
+   "same": 1,
+   "worse": 0,
+   "score": 0.5
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "q05-short-budget": {
+   "verdict": "better",
+   "with": [
+    0.857,
+    0.857
+   ],
+   "without": [
+    0.714
+   ],
+   "words": {
+    "with": [
+     112,
+     109
+    ],
+    "without": [
+     130
+    ]
+   },
+   "note": "all three within budget with one sentence an item; the skilled notes used the What's new heading and gave the word count, the unskilled notes did neither. No run grouped small changes, and every run carried the benchmark's account size."
+  },
+  "q01-full": {
+   "verdict": "same",
+   "with": [
+    0.958,
+    1.0
+   ],
+   "without": [
+    1.0
+   ],
+   "note": "all three matched the diff; one skilled run added a claim about the logo that nothing in the repository supports."
+  }
+ },
+ "notes": "R13 held. R14's grouping is still unproven on this fixture. The unskilled q05 run stayed in budget this time, so the gap is narrower than in 2026-12-05.json."
+}

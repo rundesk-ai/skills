@@ -13,7 +13,7 @@ and gamers, many of them hostile to AI-written content, so a single invented det
 "AI voice" costs credibility the owner cannot buy back.[^purpose] writing-blog-posts makes the agent
 the owner's editor: the agent builds a ledger of everything the owner said, edits at the lightest
 level that works, queries every gap, and traces each sentence back to the ledger before handing the
-post back.[^workflow][^one-rule] Fiction belongs to [writing-manuscripts](writing-manuscripts.md),
+post back.[^workflow][^one-rule] Fiction belongs to [writing-stories](writing-stories.md),
 and prose that is not the owner's own blog to [writing-prose](writing-prose.md).[^fiction][^prose]
 
 ## Scope
@@ -31,7 +31,7 @@ writing-blog-posts edits the owner's own posts and leaves other writing to the s
 
 | Work | Owner |
 |---|---|
-| A writer's own fiction: a novel, a story or a chapter | [writing-manuscripts](writing-manuscripts.md)[^fiction] |
+| A writer's own fiction: a novel, a story or a chapter | [writing-stories](writing-stories.md)[^fiction] |
 | Organization, brand or reported editorial pieces, and general prose a person reads | [writing-prose](writing-prose.md)[^description][^prose] |
 | Posts for social platforms | [writing-social-content](writing-social-content.md)[^social] |
 | UI copy, labels and interface text | [naming-software-terms](naming-software-terms.md)[^naming] |
@@ -104,7 +104,7 @@ em-dash rule and AI tells and R2's trace check shown in the report are untested.
     requires every claim, opinion, number, name and story to trace to the owner's material or answer.
 [^devlogs]: [devlogs.md](../../skills/writing/writing-blog-posts/references/devlogs.md#editing-a-devlog)
     keeps every failure, cut feature and open bug in a devlog, and keeps numbers exact.
-[^fiction]: [writing-manuscripts' SKILL.md](../../skills/writing/writing-manuscripts/SKILL.md) loads
+[^fiction]: [writing-stories' SKILL.md](../../skills/writing/writing-stories/SKILL.md) loads
     for a writer's own fiction and declines blog posts.
 [^prose]: [writing-prose's SKILL.md](../../skills/writing/writing-prose/SKILL.md) loads for prose a
     person reads, from docs and reports to emails and announcements.
