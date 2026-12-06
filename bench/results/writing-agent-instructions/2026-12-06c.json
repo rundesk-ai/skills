@@ -1,7 +1,7 @@
 {
   "date": "2026-12-06",
   "skill": "writing-agent-instructions",
-  "skill_hash": "77726768f806594d",
+  "skill_hash": "8b70c5aae9cad191",
   "score": null,
   "cases": [
     "q11-workflows"
@@ -31,6 +31,6 @@
     "The agents could not start named subagents, so real sessions, where they can, may use them more.",
     "One run per cell; the moment-and-job wording ran on four runs.",
     "The test file named a wrong queue path; one agent reported it.",
-    "The released hash 77726768f806594d adds the one-line instruction under the Subagents heading that the D and E runs' files carried; v2.0.5 had left it out of the template."
+    "The released hash 77726768f806594d opens the Subagents section with a line, as the D and E runs' files did, and has both opening lines say \"not only these\" so a list does not read as every skill or subagent there is."
   ]
 }

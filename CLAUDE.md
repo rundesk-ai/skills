@@ -41,7 +41,7 @@ that Rundesk installs into developers' projects.
 
 ## Skills
 
-Check every skill you have and load each one that relates, before editing.
+Check every skill you have, not only these, and load each one that relates before editing.
 
 - `writing-skills`: anything in a skill, creating, editing, splitting, reviewing or benchmarking it.
 - `writing-prose`: any text a person reads: docs, `README.md`, pull requests, a skill's prose.
@@ -51,7 +51,7 @@ Check every skill you have and load each one that relates, before editing.
 
 ## Subagents
 
-Use each subagent at the moment its line names, and brief it with the task and the files.
+Check every subagent you have, not only these, and use each at the moment its line names.
 
 - `senior-code-reviewer`: before you commit a change to a script or test, have it review the diff.
 - `writing-quality-reviewer`: before a skill's prose or a docs page ships, have it review the text.

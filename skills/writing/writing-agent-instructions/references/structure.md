@@ -35,13 +35,13 @@ bullets. Adapt every line to the project and keep it true of its code.
 
 ## Skills
 
-Check every skill you have and load each one that relates, before editing.
+Check every skill you have, not only these, and load each one that relates before editing.
 
 - `<skill>`: <the work it covers, as the work arrives>.
 
 ## Subagents
 
-Use each subagent at the moment its line names, and brief it with the task and the files.
+Check every subagent you have, not only these, and use each at the moment its line names.
 
 - `<subagent>`: before <the moment in the work>, have it <its job>.
 ```

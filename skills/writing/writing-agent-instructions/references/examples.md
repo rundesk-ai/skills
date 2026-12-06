@@ -47,7 +47,7 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 
 ## Skills
 
-Check every skill you have and load each one that relates, before editing.
+Check every skill you have, not only these, and load each one that relates before editing.
 
 - `go-house-style`: any Go code.
 - `test-practice`: adding or changing a test.
@@ -55,7 +55,7 @@ Check every skill you have and load each one that relates, before editing.
 
 ## Subagents
 
-Use each subagent at the moment its line names, and brief it with the task and the files.
+Check every subagent you have, not only these, and use each at the moment its line names.
 
 - `code-reviewer`: before you commit a change, have it review the diff.
 ```
