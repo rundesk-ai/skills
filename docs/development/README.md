@@ -4,8 +4,8 @@ subtitle: how a release of the catalog is made
 ---
 
 **Development** pages hold one page per job `AGENTS.md` points at, read when the work reaches it.
-Where files live is in `CODEMAP.md` at the repository's root, and how skills are named and written
-in `CONVENTIONS.md` beside it.
+Where files live is in the Project Layout of `AGENTS.md`, and how skills are named and written in
+`CONVENTIONS.md` at the repository's root.
 
 | Page | Covers |
 |---|---|

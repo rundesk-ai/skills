@@ -93,12 +93,12 @@ the agent checks all its skills for the work and not only the ones the file list
 conventions and other docs follow one structure every project shares, with `AGENTS.md` pointing at
 them and holding only the sections relevant to the project. One file written with the earlier wording
 ran to 157 lines, 27 of them its skills table. The basis of the house layout, the pointer files, and
-the short skills table, and the [Code map](codemap.md) and
+the short skills table, and the [Layout](layout.md) and
 [Conventions](conventions.md) references. Further direction the same day: a code map is a simple
 layout of what lives where, not a file tour, and a conventions file captures the standards the
 project keeps so they are maintained, each with its rule, reason and example.
 
-Sources for [Code map](codemap.md), read 2026-12-05:
+Sources for [Layout](layout.md), read 2026-12-05:
 
 - **ARCHITECTURE.md** — Aleksey Kladov, https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html
   — a codemap of coarse modules answers "where is the thing that does X", like a map of a country
@@ -155,3 +155,36 @@ match the application's existing patterns", and skills as a list of name and are
 one-line bullets in [Structure](structure.md), the Skills list and Commands bullets, the first
 convention line, house rules added only when the code shows the risk, and the 40 to 100 line range.
 This skill keeps the layout in `CODEMAP.md` rather than inline, as the owner directed earlier.
+
+The owner's direction, 2026-12-05, after the follower test below: the file takes the shape of
+Laravel's Rust template, five sections (a brief of two to four sentences, Project Layout, Commands,
+Conventions, Skills), with the layout and the core conventions inline and a `CONVENTIONS.md` only
+when standards need examples. The basis of [Structure](structure.md), [Layout](layout.md),
+[Conventions](conventions.md) and the 30 to 60 line range.
+
+Follower tests, 2026-12-05, recorded in `bench/results/writing-agent-instructions/2026-12-05c.json`:
+fresh agents did ordinary tasks in the payouts fixture under the original file, a file written by
+the earlier long version of this skill, and files written in the five-section shape.
+
+- Every file, the original included, got correct code, passing gates and no live bank upload; the
+  model does those unaided.
+- Under five-section files the agents found finance's upload script that the refund task also had
+  to change in 11 of 16 runs, against 0 of 6 under the others; the layout line naming the script is
+  loaded every turn. The basis of keeping the layout inline and naming key scripts in it.
+- A Definition of done section made every agent write its test first (8 of 8 against 0 of 4); the
+  same behavior came from one Conventions line (8 of 8). The basis of the done line in place of the
+  section.
+- The four further lines of Ponytail's file (the full order of options, grepping callers on a bug
+  fix, tests scaled to risk, `shortcut:` comments), and the same rules as a numbered "Before you
+  work" section, showed no consistent gain in lines, tokens or the upload script (3 of 4 against 3
+  of 4) and cost six or seven lines each. Left out.
+
+The owner's direction, 2026-12-05, on seeing a Conventions section of multi-line bullets: no wall
+of text. The basis of one line per convention of about 100 characters, and the one-line
+smallest-change rule. The same day, [Examples](examples.md) and the other references were rewritten
+around an invented project: they had been drawn from the benchmark's own fixtures, and one writer
+copied an example's reason into a file where it was not true.
+
+The owner's direction, 2026-12-05: the brief is a high-level overview of what the project is,
+including its core audience, so an agent understands what the project is designed for. The basis of
+the brief's wording in step 3 and [Structure](structure.md).
