@@ -41,6 +41,8 @@ Check every skill you have and load each one that relates, before editing.
 
 ## Subagents
 
+Use each subagent at the moment its line names, and brief it with the task and the files.
+
 - `<subagent>`: before <the moment in the work>, have it <its job>.
 ```
 

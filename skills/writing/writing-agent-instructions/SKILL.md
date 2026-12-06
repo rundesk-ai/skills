@@ -61,7 +61,8 @@ bullets.
 5. **Skills.** One line: check every skill you have and load each that relates before editing.
    Then `name`: the work as it arrives ("an error message"), for installed skills an agent would
    otherwise miss, in the project or for the user. Listing every skill loads none more.
-6. **Subagents.** One line each for the installed subagents the work should use, written as the
+6. **Subagents.** One line: "Use each subagent at the moment its line names, and brief it with the
+   task and the files." Then one line each for the installed subagents the work should use, as the
    moment and the job: "`code-reviewer`: before you commit a change, have it review the
    diff." A line naming only what it is for is read and then skipped. With none, leave it out.
 

@@ -5,7 +5,7 @@ every line must be true of the project it lands in.
 
 ## A whole file
 
-A tide-alert service, in the six sections. 48 lines.
+A tide-alert service, in the six sections. 50 lines.
 
 ```markdown
 # AGENTS
@@ -54,6 +54,8 @@ Check every skill you have and load each one that relates, before editing.
 - `owner-notes`: messages or notes for boat owners.
 
 ## Subagents
+
+Use each subagent at the moment its line names, and brief it with the task and the files.
 
 - `code-reviewer`: before you commit a change, have it review the diff.
 ```

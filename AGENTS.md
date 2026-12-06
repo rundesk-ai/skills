@@ -51,5 +51,7 @@ Check every skill you have and load each one that relates, before editing.
 
 ## Subagents
 
+Use each subagent at the moment its line names, and brief it with the task and the files.
+
 - `senior-code-reviewer`: before you commit a change to a script or test, have it review the diff.
 - `writing-quality-reviewer`: before a skill's prose or a docs page ships, have it review the text.
