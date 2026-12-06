@@ -58,11 +58,13 @@ bullets.
 
    Read [Conventions](references/conventions.md) first. Link a `CONVENTIONS.md` only when standards
    need examples or more than a line, or for workflow policy with no code a docs page could cite.
-5. **Skills.** One line: check every skill you have and load each that relates before editing.
+5. **Skills.** One line: "Check every skill you have, not only these, and load each one that relates
+   before editing." The list names only some, so it must not read as all of them.
    Then `name`: the work as it arrives ("an error message"), for installed skills an agent would
    otherwise miss, in the project or for the user. Listing every skill loads none more.
-6. **Subagents.** One line each for the installed subagents the work should use, written as the
-   moment and the job: "`code-reviewer`: before you commit a change, have it review the
+6. **Subagents.** One line: "Check every subagent you have, not only these, and use each at the
+   moment its line names." Then one line each for the installed subagents the work should use,
+   as the moment and the job: "`code-reviewer`: before you commit a change, have it review the
    diff." A line naming only what it is for is read and then skipped. With none, leave it out.
 
 A large repository may move the layout to `CODEMAP.md` and a job's steps to its own page, each with
