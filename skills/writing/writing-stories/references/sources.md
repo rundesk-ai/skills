@@ -88,4 +88,3 @@ The evidence behind this skill. Read it when a rule here is questioned or needs 
 - The owner's direction, 2026-12-05: the skill is renamed from writing-manuscripts, stays an
   editor of the writer's stories and never their author, and keeps everything about Rundesk in one
   reference read only when the story is in Rundesk.
-

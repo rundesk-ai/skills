@@ -71,4 +71,3 @@ manifest.json                         schema, name, version, description, every 
 - **A skill is never edited in the same run as its benchmark.** A skill tuned against the cases it
   was measured on handles those cases and nothing else. Benchmarking a skill you have just written
   is the right order, not a breach.
-
