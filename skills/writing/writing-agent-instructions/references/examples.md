@@ -5,7 +5,7 @@ every line must be true of the project it lands in.
 
 ## A whole file
 
-A tide-alert service, in the five sections. 43 lines.
+A tide-alert service, in the five sections. 44 lines.
 
 ```markdown
 # AGENTS
@@ -42,7 +42,8 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 - Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 - Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
 - New behavior gets a test seen failing first; the reply names what was skipped.
-- Branch from `main`; CI must pass before merge. `CLAUDE.md` is an identical copy; change both.
+- Branch from `main`; CI must pass before merge.
+- `AGENTS.md` and `CLAUDE.md` are identical.
 
 ## Skills
 

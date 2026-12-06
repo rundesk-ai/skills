@@ -30,7 +30,8 @@ bullets. Adapt every line to the project and keep it true of its code.
 - Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 - Never cut <the project's guards, by name>, even to make a change smaller.
 - New behavior gets a test seen failing first; the reply names what was skipped.
-- <Git, where it differs from defaults.> `CLAUDE.md` is an identical copy; change both.
+- <Git, where it differs from defaults.>
+- `AGENTS.md` and `CLAUDE.md` are identical.
 
 ## Skills
 
@@ -45,10 +46,10 @@ Check every skill you have and load each one that relates, before editing.
 - **Commands:** every command leaves the tree unchanged; give a rewriting script's check form. A
   slow one gets "run it in the background". A check that already fails gets "no new failures in
   the lines you change". The last line names the checks that must pass before work is done.
-- **Rules:** five to twelve lines, each one line of 100 characters at most, reason included.
+- **Rules:** five to twelve lines plus the git rules, each one line of 100 characters at most.
   A fact the layout already states is not repeated here. See
   [Conventions](conventions.md). Link `CONVENTIONS.md` in one line only when it exists.
-- **Skills:** only skills installed in the repository's skills folder, about eight at most: those
+- **Skills:** installed skills, in the project or for the user, about eight at most: those
   whose work arrives under another name, and any that cut across the rest, such as one for any text
   a person reads.
 - A test that pins other headings wins: keep them, and put these sections' lines under them.

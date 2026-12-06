@@ -23,11 +23,11 @@ cd "$ROOT"
 fail=0
 
 echo "== AGENTS.md / CLAUDE.md"
-# CLAUDE.md is AGENTS.md with only the first heading's AGENTS changed to CLAUDE.
-if cmp -s <(sed '1s/AGENTS/CLAUDE/' AGENTS.md) CLAUDE.md; then
-  echo "  ok  CLAUDE.md mirrors AGENTS.md"
+# CLAUDE.md is a byte-identical copy of AGENTS.md: an agent may read either first.
+if cmp -s AGENTS.md CLAUDE.md; then
+  echo "  ok  CLAUDE.md is identical to AGENTS.md"
 else
-  echo "  !!  AGENTS.md and CLAUDE.md differ — regenerate: sed '1s/AGENTS/CLAUDE/' AGENTS.md > CLAUDE.md"
+  echo "  !!  AGENTS.md and CLAUDE.md differ — copy: cp AGENTS.md CLAUDE.md"
   fail=1
 fi
 

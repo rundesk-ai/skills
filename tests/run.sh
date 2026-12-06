@@ -69,7 +69,7 @@ make_catalog() {
     > "$c/subagents/gamma.md"
   printf 'core alpha beta\n' > "$c/skills/groups.txt"
   printf '# AGENTS\n\nfixture\n' > "$c/AGENTS.md"
-  sed '1s/AGENTS/CLAUDE/' "$c/AGENTS.md" > "$c/CLAUDE.md"
+  cp "$c/AGENTS.md" "$c/CLAUDE.md"
   mkdir -p "$c/docs/skills"
   printf -- '---\ntitle: alpha\n---\n\n## Requirements\n\n| ID | Requirement | Enforced in | Proven by |\n|---|---|---|---|\n| R1 | Alpha proves its case. | [SKILL.md](../../skills/core/alpha/SKILL.md#alpha) | Not yet measured |\n' \
     > "$c/docs/skills/alpha.md"

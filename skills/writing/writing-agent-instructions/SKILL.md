@@ -27,7 +27,7 @@ the commands, the core conventions, and the skills. About 30 to 60 lines.
 ## 2. Keep the pair identical
 
 1. Edit `AGENTS.md`, then copy it over `CLAUDE.md`. Claude Code reads only the second.
-2. Say so in one Rules line: "`CLAUDE.md` is a byte-identical copy; change both together."
+2. Say so in one short Rules line: "`AGENTS.md` and `CLAUDE.md` are identical."
 3. Back it with a check: the repository's own, or
    `python3 <this skill's folder>/scripts/check_pair.py <repository root>`. Never write this skill's
    path into the file; the project may not have the skill.
@@ -46,7 +46,7 @@ bullets.
    End with the gate: "Done when `<checks>` pass." Run each check on the untouched tree first: one
    that already fails is written "no new failures in the lines you change".
 4. **Rules.** The core ones, costliest first, each one line of 100 characters at most, reason
-   included: the rule, its reason, the symbol to copy. Five to twelve lines:
+   included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the git rules:
    - match the files beside the one you change;
    - make the smallest complete change, and never cut the guards (step 4);
    - the project's own standards, such as how money or errors are handled;
@@ -54,13 +54,13 @@ bullets.
    - the doc to read before a job only some runs do, such as releasing;
    - new behavior gets a test seen failing first, and the reply names what was skipped or not
      checked (no example attached unless the code shows one);
-   - git as this project does it, when it differs from defaults, and the identical `CLAUDE.md`.
+   - git as this project does it, where it differs from defaults; the two files are identical.
 
    Read [Conventions](references/conventions.md) first. Link a `CONVENTIONS.md` only when standards
-   need examples or more than a line to explain.
+   need examples or more than a line, or for workflow policy with no code a docs page could cite.
 5. **Skills.** One line: check every skill you have and load each that relates before editing.
-   Then `name`: the work it covers, for the installed skills an agent would otherwise miss. With
-   none installed, leave the section out.
+   Then `name`: the work it covers, for installed skills an agent would otherwise miss, in the
+   project or installed for the user. With none installed, leave the section out.
 
 A large repository may move the layout to `CODEMAP.md` and a job's steps to its own page, each with
 one pointer line. Add nothing else unless the owner asks.
