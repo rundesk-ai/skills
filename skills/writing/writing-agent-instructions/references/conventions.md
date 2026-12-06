@@ -1,6 +1,6 @@
 # Conventions
 
-Read this before writing the standards in the Rules section: how this project's code is written, so
+Read this before writing the standards in the Conventions section: how this project's code is written, so
 the next agent writes code that looks like the code around it. Consistency with the code
 here beats any outside style guide.
 
@@ -15,6 +15,17 @@ The code is the evidence; the owner is the authority.
 4. **History, when there is some:** `git log` on core files and review comments. A correction made
    twice is a standard.
 5. **The owner:** ask about anything inferred, and wherever the code disagrees with itself.
+
+Look for these five in every project; write a line only for each the project has:
+
+- **The docs for the installed version,** and the near-miss to not guess from: a similar framework
+  or an older version. Agents write code for the wrong API when the file is silent.
+- **Where new code goes:** which folder, and what lives together.
+- **The shape new code takes:** the pattern a handler, component or job follows, and where code
+  that does not fit goes instead.
+- **Comments:** only for a non-obvious why, when the code shows that habit.
+- **The shape of a test:** its kind, the fakes, where it goes; a real test, never a throwaway
+  script, and never a test of the framework.
 
 ## Write each one
 
@@ -42,3 +53,5 @@ same one-line form, with a short example under the rule that is misread without 
   names that exception or goes to the owner as a question; never state it as the standard.
 - Every symbol and path exists.
 - No convention repeats a fact the layout already states.
+- No two rules contradict, and none contradicts a doc the file points at. Merge two rules that
+  overlap into one line.

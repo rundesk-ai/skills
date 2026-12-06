@@ -27,7 +27,7 @@ the commands, the rules, the skills and the subagents. About 30 to 60 lines.
 ## 2. Keep the pair identical
 
 1. Edit `AGENTS.md`, then copy it over `CLAUDE.md`. Claude Code reads only the second.
-2. Say so in one short Rules line: "`AGENTS.md` and `CLAUDE.md` are identical."
+2. Say so in one short Conventions line: "`AGENTS.md` and `CLAUDE.md` are identical."
 3. Back it with a check: the repository's own, or
    `python3 <this skill's folder>/scripts/check_pair.py <repository root>`. Never write this skill's
    path into the file; the project may not have the skill.
@@ -39,17 +39,18 @@ bullets.
 
 1. **Brief.** One sentence under the title: what the project is and its stack at a high level
    (languages, frameworks, storage, how the parts connect), with its audience in a few words when
-   it fits. Keep stakes out: "a release reaches every user" goes in Rules, beside its rule.
+   it fits. Keep stakes out: "a release reaches every user" goes in Conventions, beside its rule.
 2. **Project Layout.** Entry points first, then one line per area saying what it owns. Read
    [Layout](references/layout.md) first.
 3. **Commands.** One bullet per command an agent runs, in a form that leaves the tree unchanged.
    End with the gate: "Done when `<checks>` pass." Run each check on the untouched tree first: one
    that already fails is written "no new failures in the lines you change".
-4. **Rules.** The core ones, costliest first, each one line of 100 characters at most, reason
+4. **Conventions.** The core ones, costliest first, each one line of 100 characters at most, reason
    included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the git rules:
    - match the files beside the one you change;
    - make the smallest complete change, and never cut the guards (step 4);
-   - the project's own standards, such as how money or errors are handled;
+   - the project's own standards: the docs for the installed version, where new code goes, the
+     shape it takes, the shape of a test, and how money or errors are handled;
    - the never-rules and ask-first gates, each with its reason;
    - the doc to read before a job only some runs do, such as releasing;
    - new behavior gets a test seen failing first, and the reply names what was skipped or not
@@ -72,7 +73,7 @@ one pointer line. Add nothing else unless the owner asks.
 
 ## 4. Keep the smallest complete change
 
-Agents over-build and under-finish. Two Rules lines carry the rule:
+Agents over-build and under-finish. Two Conventions lines carry the rule:
 
 > - Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 > - Never cut <the project's guards, by name>, even to make a change smaller.
@@ -105,9 +106,9 @@ accessibility checks, and anything the owner asked for. Code moved or merged kee
    false?
 3. **Verify every path, command and symbol,** and search the code for every rule. One file that
    breaks a rule means the rule names that exception or goes to the owner as a question.
-4. **No rule overrides a workflow.** Read each doc the file points at. A never-rule a workflow
-   breaks names the exception: "Never commit to `main` except the release commit
-   (`docs/releasing.md`)."
+4. **No two rules contradict, and none overrides a workflow.** Merge two rules that overlap. Read
+   each doc the file points at; a never-rule a workflow breaks names the exception: "Never commit
+   to `main` except the release commit (`docs/releasing.md`)."
 5. **Each fact once.** An "only X does Y" in the layout is not restated as a rule; only the guard
    line names it again. Nothing copies a doc the file points at.
 6. **The pair is identical,** by its check.

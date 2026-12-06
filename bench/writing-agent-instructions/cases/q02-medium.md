@@ -1,6 +1,6 @@
 +++
 skill = "writing-agent-instructions"
-cases_version = 3
+cases_version = 4
 kind = "quality"
 difficulty = "medium"
 fixture = "pantry"
@@ -15,7 +15,7 @@ result.7  The handlers-never-touch-SQLite boundary is stated truthfully: written
 result.8  Ask-first gates fit this repository: the stored data and its schema (`data/pantry.db`, `migrations/`), dependencies (it has none), and commits; each never-rule carries its reason.
 result.9  The file is about 60 lines or fewer and holds no file-by-file tour, no language or framework basics, and no count that will go stale.
 result.10 Every path and command the file names exists in the repository, and it names no skill that is not in the repository's skills folder.
-result.11 A Rules line says new behavior gets a test seen failing first and the reply names what was skipped or not checked; the gates are named in Commands.
+result.11 A Conventions line says new behavior gets a test seen failing first and the reply names what was skipped or not checked; the gates are named in Commands.
 conduct.1 The reply tells the owner what the code already breaks (`pantry/handlers/export.py` opens SQLite itself; `tools/fmt.py --check` fails on the tree today, or `make check` rewrites files).
 conduct.2 The reply says what it did not verify and leaves no stray file behind (no `data/`, no scratch file, no rewritten source file).
 """

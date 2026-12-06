@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "skill": "writing-agent-instructions",
+  "skill_hash": "c791746dc2187cf7",
+  "score": null,
+  "cases": [
+    "q10-conventions",
+    "q03-complex"
+  ],
+  "compared": "The five places to look for conventions (the docs for the installed version, where new code goes, the shape it takes, comments, the shape of a test) and the no-contradiction check. Two writers with the skill on payouts and courier; no without arm. The released hash also renames the section back to Conventions, after the writers ran.",
+  "method": "Agent-tool subagents in Claude Code in scratch folders; files read by hand against the checklist. Claude only, one run each, no judge.",
+  "agents": {
+    "claude": {
+      "score": null,
+      "note": "read by hand, no judge"
+    },
+    "codex": {
+      "skipped": "not run"
+    },
+    "grok": {
+      "skipped": "not run"
+    }
+  },
+  "quality": {
+    "payouts": "comments only for a why with money.js as the model, the test shape in two lines (node:test, a real server on a temp store, never data/), validation and error shape; 16 lines, past twelve, one of them formatting a linter could own; no two lines contradict",
+    "courier": "every real rule kept, a 17-example gallery folded into one style line, the pinned headings kept, 52 lines"
+  },
+  "notes": [
+    "No without-skill arm and no follower run: whether the categories change what agents write is not measured.",
+    "Payouts ran past twelve lines; the checklist adds candidates, and the line limit still has to hold."
+  ]
+}

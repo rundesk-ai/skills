@@ -20,7 +20,7 @@ bullets. Adapt every line to the project and keep it true of its code.
 - Run the app: `<command>`
 - Done when `<the checks>` pass.
 
-## Rules
+## Conventions
 
 - Never <the costliest mistake>: <why, in a clause>; <what to do instead>.
 - <A core standard>: <why>. <The symbol that does it right>.
@@ -47,12 +47,12 @@ Check every subagent you have, not only these, and use each at the moment its li
 ```
 
 - **Brief:** one sentence: what the project is and its stack at a high level, with its audience in a
-  few words when it fits. Stakes go in Rules beside their rule. Not a feature tour or history.
+  few words when it fits. Stakes go in Conventions beside their rule. Not a feature tour or history.
 - **Project Layout:** see [Layout](layout.md). About ten lines.
 - **Commands:** every command leaves the tree unchanged; give a rewriting script's check form. A
   slow one gets "run it in the background". A check that already fails gets "no new failures in
   the lines you change". The last line names the checks that must pass before work is done.
-- **Rules:** five to twelve lines plus the git rules, each one line of 100 characters at most.
+- **Conventions:** five to twelve lines plus the git rules, each one line of 100 characters at most.
   A fact the layout already states is not repeated here. See
   [Conventions](conventions.md). Link `CONVENTIONS.md` in one line only when it exists.
 - **Skills:** installed skills, in the project or for the user, about eight at most: those
