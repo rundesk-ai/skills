@@ -1,7 +1,7 @@
 # Conventions
 
-Read this before writing the Conventions section. It holds the core standards this project's code
-keeps, so the next agent writes code that looks like the code around it. Consistency with the code
+Read this before writing the standards in the Rules section: how this project's code is written, so
+the next agent writes code that looks like the code around it. Consistency with the code
 here beats any outside style guide.
 
 ## Find the standards

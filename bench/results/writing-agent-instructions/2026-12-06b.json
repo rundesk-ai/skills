@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-06",
+  "skill": "writing-agent-instructions",
+  "skill_hash": "3275f581a5a28a1b",
+  "score": null,
+  "cases": [
+    "q11-workflows"
+  ],
+  "compared": "Git and release standards. Round 1, skill 2.0.2: three writers rewrote a payouts copy whose old file held git and release standards; fresh agents then did a feature task under the rewritten file headed Conventions (3), the same file headed Rules (3) and the original file (2), and a release task (2). Round 2, the revised skill (Rules heading, git standards as rules, no rule overriding a linked workflow): two writers with the skill and one without on the new remit fixture, a release under one skilled file, a feature task under the file that moved git rules to a doc, and one writer on the final wording that keeps commit rules inline.",
+  "method": "Agent-tool subagents in Claude Code, each in a scratch folder under /tmp; round-1 and follower repositories carried git history, tags and a changelog; skill copied in by hand where the folder was a git checkout. Retention scored by a pattern script over every Markdown file a writer left; follower outcomes by a git-state script (branch name, commit format and body, main untouched, one branch, one worktree, clean tree, no sign-off, test changed, tests pass; for releases, version, changelog entry, release commit, annotated tag on it, no extra branches). No judge; Claude only; one run per arm in round 2.",
+  "agents": {
+    "claude": {
+      "score": null,
+      "note": "mechanical checks, no judge"
+    },
+    "codex": {
+      "skipped": "not run"
+    },
+    "grok": {
+      "skipped": "not run"
+    }
+  },
+  "quality": {
+    "round1_writers": "3 of 3 kept every git and release standard but one dropped the commit-type list; 3 of 3 moved the release steps word for word to docs/releasing.md behind one line; 0 of 3 noticed that never committing to main contradicts the release steps",
+    "round1_heading": "feature task 12/12 checks in all 6 runs, Conventions and Rules alike; the original file's 2 runs 12/12 too",
+    "round1_release": "2 of 2 met the version, changelog, release-commit and annotated-tag steps but put them on a side branch, obeying never commit to main over the release doc",
+    "round2_writers": "with the skill 2 of 2 named the release commit as the exception; without it the conflict stayed; all three kept 20 of 20 standards, but the two skilled writers moved most git rules to docs/git.md (4 and 5 of 20 left in AGENTS.md)",
+    "round2_release": "under a skilled file the release landed on main, 10/10 checks",
+    "round2_moved_rules": "a feature task under the file with git rules in docs/git.md still met 12/12, possibly by copying the history",
+    "final_wording": "one writer kept the git rules inline (all 20 retained, the cleanup rule reworded), named the exception and moved only the release steps"
+  },
+  "notes": [
+    "The heading made no measurable difference; Rules was the owner's choice for people reading the file.",
+    "The final wording ran once; the moved-rules risk is guarded by wording, not measured at scale.",
+    "Writers' Rules sections ran to 17 lines with the git rules, past the five to twelve the skill names."
+  ]
+}

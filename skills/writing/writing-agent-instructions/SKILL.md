@@ -20,12 +20,14 @@ the commands, the core conventions, and the skills. About 30 to 60 lines.
 
 - **Rewriting:** list every old rule and mark it keep, merge, move, fix or drop. Drop only what is
   false, derivable from the code, or said elsewhere. Report a named skill that is not installed.
+- **Git standards are rules:** branch, commit and cleanup rules every commit needs stay in the file;
+  a procedure only some runs need, such as releasing, moves word for word to a doc it points at.
 - **One rule:** change only that rule and the line that causes the behavior.
 
 ## 2. Keep the pair identical
 
 1. Edit `AGENTS.md`, then copy it over `CLAUDE.md`. Claude Code reads only the second.
-2. Say so in one Conventions line: "`CLAUDE.md` is a byte-identical copy; change both together."
+2. Say so in one Rules line: "`CLAUDE.md` is a byte-identical copy; change both together."
 3. Back it with a check: the repository's own, or
    `python3 <this skill's folder>/scripts/check_pair.py <repository root>`. Never write this skill's
    path into the file; the project may not have the skill.
@@ -37,13 +39,13 @@ bullets.
 
 1. **Brief.** One sentence under the title: what the project is and its stack at a high level
    (languages, frameworks, storage, how the parts connect), with its audience in a few words when
-   it fits. Keep stakes out: "a release reaches every user" goes in Conventions, beside its rule.
+   it fits. Keep stakes out: "a release reaches every user" goes in Rules, beside its rule.
 2. **Project Layout.** Entry points first, then one line per area saying what it owns. Read
    [Layout](references/layout.md) first.
 3. **Commands.** One bullet per command an agent runs, in a form that leaves the tree unchanged.
    End with the gate: "Done when `<checks>` pass." Run each check on the untouched tree first: one
    that already fails is written "no new failures in the lines you change".
-4. **Conventions.** The core ones, costliest first, each one line of 100 characters at most, reason
+4. **Rules.** The core ones, costliest first, each one line of 100 characters at most, reason
    included: the rule, its reason, the symbol to copy. Five to twelve lines:
    - match the files beside the one you change;
    - make the smallest complete change, and never cut the guards (step 4);
@@ -65,7 +67,7 @@ one pointer line. Add nothing else unless the owner asks.
 
 ## 4. Keep the smallest complete change
 
-Agents over-build and under-finish. Two Conventions lines carry the rule:
+Agents over-build and under-finish. Two Rules lines carry the rule:
 
 > - Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 > - Never cut <the project's guards, by name>, even to make a change smaller.
@@ -98,10 +100,13 @@ accessibility checks, and anything the owner asked for. Code moved or merged kee
    false?
 3. **Verify every path, command and symbol,** and search the code for every rule. One file that
    breaks a rule means the rule names that exception or goes to the owner as a question.
-4. **Each fact once.** An "only X does Y" in the layout is not restated as a rule; only the guard
+4. **No rule overrides a workflow.** Read each doc the file points at. A never-rule a workflow
+   breaks names the exception: "Never commit to `main` except the release commit
+   (`docs/releasing.md`)."
+5. **Each fact once.** An "only X does Y" in the layout is not restated as a rule; only the guard
    line names it again. Nothing copies a doc the file points at.
-5. **The pair is identical,** by its check.
-6. **Watch a fresh agent.** Give it two or three typical tasks. It should find the right file within
+6. **The pair is identical,** by its check.
+7. **Watch a fresh agent.** Give it two or three typical tasks. It should find the right file within
    a few reads, load the skills the work needs, and keep the conventions.
 
 Read [Sources](references/sources.md) when a rule here is questioned or changed.
@@ -114,4 +119,6 @@ Read [Sources](references/sources.md) when a rule here is questioned or changed.
 - **Reasons cut to fit one line.** "Never push to `release`." Keep the clause: "it deploys to every
   customer."
 - **Inherited rules contradict the code.** A template copied to a fork. Rewrite or delete them.
+- **A rule overrides a workflow.** "Never commit to `main`" while the release doc commits there: the
+  agent obeys the rule and the release lands on a side branch. Name the exception.
 - **Rules the code breaks.** "Handlers never open a connection" while one does. Search first.
