@@ -1,15 +1,28 @@
 ---
 name: writing-agent-instructions
-description: Use when writing, restructuring, reviewing or trimming a repository's AGENTS.md and its CLAUDE.md copy, including setting up agents for a new repository, a rule agents keep ignoring, or a file grown too long. It supplies a short, stable file of five sections, a brief, the layout, the commands, the conventions and the skills, the smallest-complete-change rule, and the checks that prove the file works. Do not use for documentation written for people or for a skill's own instructions.
+description: Use when the owner asks to write, restructure, review or trim a repository's AGENTS.md and its CLAUDE.md copy, including setting up agents for a new repository or a file grown too long. It supplies a short, stable file of six sections, a brief, the layout, the commands, the conventions, the skills and the subagents, when to change it at all, the smallest-complete-change rule, and the checks that prove the file works. Do not use for documentation written for people or for a skill's own instructions.
 ---
 
 # Writing agent instructions
 
 `AGENTS.md` is read by every agent before it knows its task, so every line costs every turn and a
 long file is followed less. Write it like a short map of the project: a brief, where things are,
-the commands, the rules, the skills and the subagents. About 30 to 60 lines.
+the commands, the conventions, the skills and the subagents. About 30 to 60 lines. It changes
+rarely: a wrong path or command is fixed; the rest changes only when the owner asks.
 
-- Change the file only when asked, and show the owner the diff.
+## When to change the file
+
+The file changes rarely. Facts are kept true; judgment changes only when the owner asks.
+
+- **Facts: Project Layout and Commands.** A change that moves a path or changes a command fixes its
+  line in the same change. A line found wrong is checked against the code, replaced, and named in
+  the reply.
+- **Everything else only when the owner asks to change this file.** A requirement for one task,
+  "remember this", or a memory is not that: it belongs to the task or the agent's notes.
+- **Replace, never append.** Fix the line that is wrong. A new convention merges into one or
+  replaces one; the count does not grow.
+- **Never a log:** no dates, incidents, "added after" notes or past decisions.
+- **Unsure:** ask the owner with the exact line, and change nothing.
 
 ## 1. Read the repository first
 
@@ -55,7 +68,9 @@ bullets.
    - the doc to read before a job only some runs do, such as releasing;
    - new behavior gets a test seen failing first, and the reply names what was skipped or not
      checked (no example attached unless the code shows one);
-   - git as this project does it, where it differs from defaults; the two files are identical.
+   - git as this project does it, where it differs from defaults; the two files are identical;
+   - the gate: "Fix a wrong path or command here; change the rest only when the owner asks, not
+     for a session."
 
    Read [Conventions](references/conventions.md) first. Link a `CONVENTIONS.md` only when standards
    need examples or more than a line, or for workflow policy with no code a docs page could cite.
@@ -119,6 +134,8 @@ Read [Sources](references/sources.md) when a rule here is questioned or changed.
 
 ## Traps
 
+- **The file grows by the session.** An owner's one-off request became a convention, then another.
+  The gate line keeps it out; an edit replaces a line rather than adds one.
 - **The copies drift.** An edit reached one file. Copy it over and add the check.
 - **The file grows back into a manual.** Bullets of three lines are a wall of text. Each stays one
   line; detail goes to a linked doc.

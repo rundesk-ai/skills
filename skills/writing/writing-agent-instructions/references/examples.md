@@ -33,8 +33,7 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 
 - Never send a real SMS from a test or `make dev`: owners are billed. Use `sms.Fake`.
 - Times are UTC in storage, local only in `alert.Render`: a local time stored once shifts alerts.
-- Every alert carries an idempotency key from `alert.Key`: owners pay per alert, so a retry must
-  not text twice.
+- Every alert gets an idempotency key from `alert.Key`: owners pay per alert; a retry texts once.
 - Never edit a migration that has run; add the next numbered file.
 - Ask before adding a dependency: the service builds from the standard library and two modules.
 - Read `docs/gauges.md` before adding a harbour: each feed has its own quirks.
@@ -43,6 +42,7 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 - Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
 - New behavior gets a test seen failing first; the reply names what was skipped.
 - Branch from `main`; CI must pass before merge.
+- Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
 
 ## Skills

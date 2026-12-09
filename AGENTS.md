@@ -37,6 +37,7 @@ that Rundesk installs into developers' projects.
 - Run a changed skill with and without it and read both; the reply names what was skipped.
 - Scratch files go outside the repository; delete what the task created.
 - Commit only when asked, on a branch, with no agent sign-off.
+- Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
 
 ## Skills

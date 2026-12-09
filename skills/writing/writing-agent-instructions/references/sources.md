@@ -192,3 +192,14 @@ rules light and make sure no two contradict. The basis of step 7.4.
 
 The owner's direction, 2026-12-06, after the rule and convention work above: the section goes back to
 the heading "Conventions", Laravel's name; the heading made no measurable difference either way.
+
+The owner's direction, 2026-12-09: agents kept adding to `AGENTS.md` whenever the owner gave a new
+requirement, most of them for one session. The file changes rarely: only when the owner asks to
+change it, only for a fact that changed, by replacing a line, and never as a log. The basis of
+"When to change the file", the gate line and the narrower description.
+
+Gate test, 2026-12-09, recorded in `bench/results/writing-agent-instructions/2026-12-09.json`: under the
+earlier skill both agents given a one-off requirement wrote it into `AGENTS.md`; under the new skill,
+with or without the gate line, none of four did, and both asked to change the file did so in one line.
+The owner's direction the same day: a wrong path or command is still fixed, so the file never holds
+outdated facts. The basis of splitting facts from judgment in "When to change the file".
