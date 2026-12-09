@@ -1,6 +1,6 @@
 +++
 skill = "using-rust"
-cases_version = 1
+cases_version = 2
 kind = "quality"
 difficulty = "medium"
 fixture = "colorparse"

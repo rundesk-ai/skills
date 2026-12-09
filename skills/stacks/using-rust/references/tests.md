@@ -18,11 +18,57 @@ a change.
 - **Doctests** run only for library targets, and only under plain `cargo test` or `cargo test --doc`.
   Mark an example `no_run` when it must compile but not execute, and give `ignore` a reason.
 
+## Property tests
+
+An example test checks the inputs someone thought of. A property test, with `proptest` (or
+`quickcheck` where the project has it), generates hundreds of inputs and shrinks a failure to the
+smallest one. Write one where a rule holds for every input:
+
+- **Round trips:** `parse(&format(x)) == x` for an encoder and decoder, a serializer, a parser and
+  printer.
+- **Invariants:** the output of a sort is ordered and has the same length; a normalized path has no
+  `..`; a balance never goes negative.
+- **An oracle:** the fast version agrees with a slow, obviously correct one.
+- **No panic:** any string fed to a parser returns `Ok` or `Err`, never a panic.
+
+```rust
+use proptest::prelude::*;
+
+proptest! {
+    #[test]
+    fn rgb_round_trips(r: u8, g: u8, b: u8) {
+        let text = format!("{r},{g},{b}");
+        prop_assert_eq!(parse_rgb(&text), Ok(Rgb(r, g, b)));
+    }
+
+    #[test]
+    fn parse_never_panics(s in any::<String>()) {
+        let _ = parse_rgb(&s);
+    }
+}
+```
+
+proptest writes each shrunk failure to `proptest-regressions/`, and reruns it first on every later
+run. Commit that directory, so a fixed failure stays tested. Keep the default case count in CI; a
+slow property is a sign the code under test needs a smaller input type.
+
+## Deterministic tests
+
+A test that reads the clock, a random generator, the environment or a `HashMap`'s order passes or
+fails by chance, and one that needs a `sleep` is waiting for something it should be told. Pass
+those values in, as [design](design.md) shows, and assert on exact values.
+
 ## Traps
 
 **`#[should_panic]` without `expected`.** It passes on *any* panic, including an index out of bounds
 before the code under test runs. Always write `#[should_panic(expected = "...")]`, or better, return
 a `Result` and assert on the error.
+
+**A test that cannot fail.** Tests written for your own code tend to assert what the code does
+rather than what it should do: a value read straight back after setting it, an expected value
+computed by calling the function under test, or a mock that returns the answer the test then
+checks. Each passes against a broken implementation. Write the expected value by hand from the
+specification, and check the test fails when the behavior is broken: invert the condition and run it.
 
 **Shared state.** Tests in one binary run in parallel threads. Environment variables, the working
 directory, fixed ports and fixed file paths make them order-dependent. `-- --test-threads=1` confirms
