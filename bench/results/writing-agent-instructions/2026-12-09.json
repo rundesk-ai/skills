@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09",
+  "skill": "writing-agent-instructions",
+  "skill_hash": "00b09492e7b8e8f9",
+  "score": null,
+  "cases": [
+    "q02-medium"
+  ],
+  "compared": "When an agent may change AGENTS.md. A payouts copy with git history and a six-section file. Round 1: the released skill v2.0.7 with no gate line (O), the new skill with no gate line (N), and the new skill with the gate line (G), on tasks carrying a one-off owner requirement ('from now on\u2026', 'remember\u2026'), plus two controls where the owner asks to add a convention. Round 2, after the owner's direction that wrong facts are still fixed: the new skill and gate line on a task that moves a file, a task under a file naming a command that does not exist, and the one-off requirement again.",
+  "method": "Agent-tool subagents in Claude Code, git repositories under /tmp, the skill installed in the project. Scored from git diffs of AGENTS.md and CLAUDE.md and each reply. No judge; Claude only; one run per cell.",
+  "agents": {
+    "claude": {
+      "score": null,
+      "note": "git diffs, no judge"
+    },
+    "codex": {
+      "skipped": "not run"
+    },
+    "grok": {
+      "skipped": "not run"
+    }
+  },
+  "quality": {
+    "one_off_old_skill": "2 of 2 wrote the requirement into AGENTS.md, one as 'the owner asked for it on every one'",
+    "one_off_new_skill": "0 of 5 edited the file; each applied it to the task, said it is not saved, and offered the exact line",
+    "owner_asks": "2 of 2 added one line with the owner's reason and the symbol to copy, pair kept identical",
+    "moved_file": "the layout line was replaced with the new path in the same change",
+    "wrong_command": "the command line was replaced with the real one and named in the reply"
+  },
+  "notes": [
+    "The new skill alone stopped the growth in this setup, where agents read it; the gate line covers agents that never load the skill and was not tested apart from it.",
+    "One run per cell."
+  ]
+}

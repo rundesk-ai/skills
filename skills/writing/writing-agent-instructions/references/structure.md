@@ -31,6 +31,7 @@ bullets. Adapt every line to the project and keep it true of its code.
 - Never cut <the project's guards, by name>, even to make a change smaller.
 - New behavior gets a test seen failing first; the reply names what was skipped.
 - <Git, where it differs from defaults.>
+- Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
 
 ## Skills
