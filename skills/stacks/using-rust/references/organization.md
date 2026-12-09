@@ -20,6 +20,8 @@ consequence beyond style: a compile error, a broken release, or a slower build.
   as `pub(crate)` reports `function 'x' is never used`, so dead code becomes visible again.
 - **One path per item.** Re-export deliberately (`pub use`) to build the public facade, and do not
   leave a second path to the same item behind after a move.
+- **Order within a file:** the type first, its `impl` blocks after it, public items before
+  private ones, and `mod tests` last.
 
 ## Crates and workspaces
 

@@ -19,7 +19,7 @@ cargo fmt --all --check
 cargo check --workspace --all-targets --all-features
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-features            # includes doctests; never add --all-targets
-cargo doc --workspace --no-deps                  # broken intra-doc links
+RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps   # broken intra-doc links fail
 ```
 
 - **Denying warnings.** From Cargo 1.97, prefer `CARGO_BUILD_WARNINGS=deny cargo clippy ...` or
@@ -76,6 +76,8 @@ asked for.
   one in. Each duplicate costs compile time and binary size.
 - Where the project uses them, `cargo deny check` (advisories, licenses, bans) or `cargo audit`
   (RustSec advisories) belong in the loop after a dependency change.
+- A dependency nothing uses still compiles, links and ships. `cargo shear` or `cargo machete` lists
+  them where installed; remove any your change left unused.
 
 ## Workspaces
 
@@ -102,6 +104,40 @@ asked for.
   change. Deny warnings in CI with the flags above instead.
 - Never weaken lint configuration, delete a test, or add `#[ignore]` to get green. Report the
   failure instead.
+
+### A lint baseline for a new crate or workspace
+
+Use this only where the project has no lint table yet, and propose it before adding it: lints
+change what every contributor's build reports. Each entry is in use in at least three of twelve
+large open-source Rust projects (see sources). The workspace table holds only lints that are right
+for every crate, binaries included:
+
+```toml
+[workspace.lints.rust]
+unsafe_code = "forbid"          # "deny" if one module needs it, with #[expect(unsafe_code, reason)]
+
+[workspace.lints.clippy]
+allow_attributes_without_reason = "warn"   # every suppression says why
+dbg_macro = "warn"
+```
+
+Each member then needs `[lints] workspace = true`, and a member cannot add lints of its own beside
+it. Lints that are right only for a library go at the top of its `lib.rs`, because in a binary
+they fire on every `pub` item and on the output that is its job:
+
+```rust
+#![warn(missing_docs, missing_debug_implementations, unreachable_pub)]
+#![warn(clippy::print_stdout, clippy::print_stderr)] // the binary owns output
+```
+
+ `forbid` cannot be overridden by an attribute
+lower down, so a crate with one justified `unsafe` block uses `deny` and an `#[expect]` on that
+module.
+
+- **`disallowed-methods` in `clippy.toml`** is how a project routes a std call through its own
+  seam: the clock, the environment, spawning processes. Each entry carries a `reason` naming the
+  replacement, so the warning tells the next agent what to call. Examples are in
+  [design](design.md).
 
 ## Build scripts
 

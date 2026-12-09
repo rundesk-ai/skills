@@ -150,6 +150,10 @@ output. Read this when a claim in the skill is challenged or a new Rust release 
   [repair study](https://arxiv.org/html/2504.15254v3): trait, type and invented-method errors dominate
   (E0277, E0308, E0599); borrow errors (E0499, E0502) are common; compiler feedback repairs most of
   them, and `unsafe` appeared despite instructions, mostly for global mutable state.
+- The fix-loop step in SKILL.md and the tests reference's "test that cannot fail" trap come from the
+  practitioner reports below (degradation under loops of fixes) and the translation and repair
+  studies above (E0599 invented methods), and Microsoft's
+  tautological-test rule below.
 - Practitioner reports: [users.rust-lang.org](https://users.rust-lang.org/t/using-ai-to-generate-rust-code/128758)
   (clone and unwrap, outdated dependencies, degradation under loops of fixes) and the
   [axum 0.8 release](https://tokio.rs/blog/2025-01-01-announcing-axum-0-8-0) as an example of a
@@ -316,3 +320,61 @@ nextest, cargo-llvm-cov and cargo-mutants.
 - cargo-llvm-cov: the per-file summary reported a line missed that lcov and `--show-missing-lines`
   did not, because the line ran only in another test binary's copy of the function.
 - nextest stops at the first failing test by default ([nextest: running](https://nexte.st/docs/running/)).
+
+## Design, naming, review and lint baselines (2026-12)
+
+- [Rust API Guidelines, naming](https://rust-lang.github.io/api-guidelines/naming.html): C-CASE
+  (casing, acronyms as words), C-GETTER, C-CONV, C-ITER, C-CTOR. Casing is also rustc's
+  `non_snake_case`, `non_camel_case_types` and `non_upper_case_globals`.
+- [The Rust Book, ch. 7](https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html)
+  and the [Reference, visibility and privacy](https://doc.rust-lang.org/reference/visibility-and-privacy.html):
+  privacy is per module, so a type's invariants are kept by the module that defines it.
+- Gary Bernhardt, [Boundaries](https://www.destroyallsoftware.com/talks/boundaries) (2012):
+  functional core, imperative shell; decisions as values, effects at the edges.
+- [Clippy `disallowed_methods`](https://rust-lang.github.io/rust-clippy/master/index.html#disallowed_methods)
+  and its `clippy.toml` `reason` field. Observed on 1.99.1: an entry for `SystemTime::now` warned
+  at the call site with its reason.
+- [Tokio `time::pause`](https://docs.rs/tokio/latest/tokio/time/fn.pause.html) and
+  `#[tokio::test(start_paused = true)]`, which need the `test-util` feature.
+- [proptest book](https://proptest-rs.github.io/proptest/): strategies, shrinking, and the
+  `proptest-regressions` files to commit. The `".*"` strategy generates no newlines, so the
+  never-panics example uses `any::<String>()`. Observed on 1.99.1: the round-trip and never-panics
+  examples in the tests reference pass.
+- Observed on 1.99.1: `unsafe_code = "forbid"` rejects a lower `#[expect(unsafe_code)]` with E0453;
+  under `deny` the `#[expect]` is accepted. The workspace lint table and the `lib.rs` attributes
+  linted clean on a workspace of one library and one binary; `missing_docs`, `unreachable_pub`,
+  `missing_debug_implementations` and the print lints failed the binary under `-D warnings`, which
+  is why they go in `lib.rs` only.
+- `cargo-shear` and `cargo-machete` find unused dependencies; uv, ruff and zed run cargo-shear in CI.
+- Practice in large open-source Rust projects, read from each repository's default branch on
+  2026-12-08 (tokio, serde, ripgrep, uv, ruff, cargo, deno, zed, bevy, axum, helix, rust-clippy):
+  - MSRV built in CI in 9 of 12, clippy with warnings denied in 11, `cargo fmt --check` in 11.
+  - `[workspace.lints]` in 6 (uv, ruff, cargo, zed, bevy, axum).
+  - `missing_docs` in 6 (tokio `tokio/src/lib.rs`, serde, ripgrep, bevy, axum); `unreachable_pub` in
+    4 (tokio, uv, ruff, axum); `missing_debug_implementations` in 3 (tokio, axum, ruff).
+  - `unsafe_code` restricted in 5: `forbid` in axum, `deny` in bevy, `warn` in uv and ruff.
+  - `allow_attributes_without_reason` in bevy `Cargo.toml` and deno `tools/lint.js`.
+  - `print_stdout` or `print_stderr` lints in 6, `dbg_macro` in 5.
+  - `disallowed-methods` in `clippy.toml` in 5: cargo routes `std::env::var` through
+    `Config::get_env`; zed routes `std::process::Command::spawn` through its own wrapper.
+  - Property tests in 7: proptest in tokio, cargo, deno and zed; quickcheck in ruff, axum and helix.
+  - Docs built with warnings denied in 6 (tokio, serde, ripgrep, ruff, helix; axum with
+    `-D rustdoc::all`).
+  - Coding rules for agents in `AGENTS.md` in uv, ruff, zed and rust-clippy; zed's forbids
+    `let _ =` on errors, and uv's prefers exhaustive `match` without `_` arms.
+  - Deliberate divergence: cargo sets Clippy's `all` group to allow; zed turns off the `style`
+    group; uv and ruff allow `module_name_repetitions`; ripgrep runs no Clippy in CI.
+- Yaron Minsky, [Effective ML Revisited](https://blog.janestreet.com/effective-ml-revisited/)
+  (2011): "make illegal states unrepresentable".
+- Alexis King, [Parse, don't validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/)
+  (2019): check once at the boundary into a type that carries the proof; the `NonEmpty` example.
+- Cliff L. Biffle, [The Typestate Pattern in Rust](https://cliffle.com/blog/rust-typestate/);
+  [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/type-safety.html) C-NEWTYPE,
+  C-CUSTOM-TYPE, C-BUILDER. Observed on 1.99.1: the design reference's enum, newtype, `NonEmpty`,
+  typestate (with its `Default`) and builder examples compile clean under clippy, and calling `body()` on a
+  `Letter<Draft>` fails with E0599.
+- [rand 0.9 release notes](https://github.com/rust-random/rand/blob/master/CHANGELOG.md):
+  `thread_rng()` renamed `rng()`; `StdRng`'s algorithm is not guaranteed stable across releases,
+  while `rand_chacha`'s `ChaCha8Rng` is reproducible.
+- Clippy's `await_holding_lock` is in the default `suspicious` group, so the review reference no
+  longer lists a std lock guard across `.await` among what Clippy misses.
