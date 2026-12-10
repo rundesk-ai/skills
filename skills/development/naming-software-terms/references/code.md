@@ -79,6 +79,16 @@ merely because both affect availability.
 
 **Do** name a function for its outcome, not its implementation. `fetchInvoicesFromRedisThenFallbackToPostgres()` is a comment wearing a function's clothes. `getInvoices()` is the name; the caching strategy is an implementation detail that will change.
 
+**Do** name a method for the call as it is read, receiver included. The receiver already says what
+the method acts on, so the method name adds only what is new, and the line reads as a sentence.
+
+| Don't | Do | Why |
+|---|---|---|
+| `disk.listDiskFiles()` | `disk.files()` | The receiver already says disk |
+| `response.isStatusCodeSuccessful()` | `response.successful()` | The reader asks whether the response succeeded, not how it is checked |
+| `new Limit(60, 60)` | `Limit.perMinute(60)` | The call states the rule; two bare numbers do not |
+| `limiter.wait()` returning seconds | `limiter.availableIn()` | A name that sounds like it blocks must block |
+
 **Don't** let a name outlive its behavior. See [Name drift](#name-drift).
 
 ---
@@ -100,10 +110,50 @@ Use the project's documented verb semantics. If none exist, start with the defau
 | `ensure` | Use only when the operation's contract is idempotent: it makes a condition true and is safe to call twice. It does not imply exactly-once delivery. |
 | `validate` | Returns errors. |
 | `assert` | Throws on failure. |
-| `to` / `as` | Converts. `toCents()`, `asJson()`. |
+| `to` / `as` | Converts. `toCents()`, `asString()`. |
 | `on` / `handle` | Reacts to a named event. Only valid when bound to a specific event: `onInvoiceArchived`, never `handleData`. |
 
 Follow the set the codebase already uses. The specific choices matter far less than the fact that there is one.
+
+**Keep opposites as named pairs.** `start` goes with `stop`, `open` with `close`, `insert` with
+`remove`, `with` with `without`. When callers often test the negative, give it its own name rather
+than making every call site write `!`: `exists` and `missing`, `allows` and `denies`, `filled` and
+`blank`. Name a pair only when one is exactly the negation of the other: an HTTP response that is not
+`successful` may be a redirect, not `failed`. A pair spelled `start` and `end`, or `create` beside `remove` for one kind of thing,
+reads as two unrelated operations.
+
+---
+
+## Constructors and builders
+
+Follow the language's constructor idiom first: Rust's standard library builds with `new`,
+`with_capacity` and `from_*`, and a codebase may set its own rule. Without one, use these defaults.
+
+**A constructor names where the value comes from**, so a reader knows what it needs before reading
+its parameters.
+
+| Form | Means | Example |
+|---|---|---|
+| `new` | The ordinary way, from its own parts | `Mailer.new(settings)` |
+| The source or driver | One way among several, named by what it builds | `Disk.s3(bucket)`, `Disk.memory()`, `Limit.perMinute(60)`, `Limit.none()` |
+| `from{Source}` | Converted from another value | `Settings.fromEnvironment(env)` |
+| `using{Dependency}` | Built around a callback or a dependency the caller supplies | `Limiter.usingClock(clock)` |
+
+**Give each builder prefix one meaning**, so a reader can guess an unfamiliar method from its
+prefix. Laravel's HTTP client mostly keeps these forms:
+
+| Prefix | Means | Example |
+|---|---|---|
+| `with` / `without` | Adds or drops one thing | `withHeaders(..)`, `withToken(..)`, `withoutRedirecting()` |
+| `as` | Sets how the body is encoded, content type included; outside a builder, `as` converts | `asJson()`, `asForm()` |
+| A plain noun or verb | Sets one setting | `timeout(5)`, `retry(3)`, `maxRedirects(2)` |
+| An action verb | Acts, and ends the chain | `send()`, `get(url)`, `post(url, data)` |
+
+| Don't | Do | Why |
+|---|---|---|
+| `Client.withRedirects(5)` setting one number | `client.maxRedirects(5)` | `with` promises something added |
+| `Mailer.withSdkConfig(config)` as the constructor, where `with` adds on a builder | `Mailer.ses(config)` | A constructor named like a setter hides that it builds the value; where the language constructs with `with`, as Rust's `Vec::with_capacity` does, keep its idiom |
+| `apply(router)` and `applyWith(router, a, b)` | One builder, `Middleware.new().withProblems(a).withGuard(b)` | Each `*With` variant adds a positional parameter, and the next option adds a third function |
 
 ---
 
@@ -144,6 +194,12 @@ Treat a growing `utils` file as a signal to find the concepts inside it. When th
 repository intentionally uses a shared utility module, preserve that convention and improve names
 within its boundary rather than creating churn for the label alone. If a helper serves several
 domains, prefer what it does (`retry.ts`, `pagination.ts`) over the fact that it is a helper.
+
+**Keep everything about one concern in its module:** its settings, errors, commands and test fakes.
+Laravel's queue component holds its own console commands (`Queue/Console/WorkCommand.php`) and the
+HTTP client its own exceptions; only what belongs to the whole application sits at the top. A
+`console` or `errors` module that collects every subsystem's pieces splits each concern across
+two places, so a change to the queue misses half of it.
 
 ---
 
@@ -194,11 +250,12 @@ domains, prefer what it does (`retry.ts`, `pagination.ts`) over the fact that it
 
 ## Errors and exceptions
 
-**Form:** `{Subject}{Condition}Error`. The type names the failure; the message follows error grammar.
+**Form:** `{Subject}{Condition}Error`, or `Invalid{Thing}Error` for a value refused as input, with the suffix the language uses (`Error`, `Exception`). The type names the failure; the message follows error grammar.
 
 | Don't | Do |
 |---|---|
 | `Error`, `AppError`, `CustomException` | `InvoiceNameTakenError`, `RateSheetExpiredError` |
+| `mail.Invalid`, `BadInputError` for a refused value | `InvalidEmailAddressError`, `InvalidPageError` |
 | `throw new Error('failed')` | A typed error carrying the entity and condition |
 | Messages with pronouns: `it already exists` | `An invoice with that name already exists.` |
 | Leaking internals: `SQLSTATE[23000] duplicate key` | Map to a domain error at the boundary |

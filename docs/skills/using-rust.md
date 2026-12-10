@@ -61,6 +61,7 @@ Rust crate.[^near-miss] The nearby work has one owner each:
 | R17 | using-rust reviews by running the project's checks first, reading the diff for what the tools miss, and ranking findings from unsound or data-losing down to performance, each with its location, evidence and fix. | [review.md](../../skills/stacks/using-rust/references/review.md) | Not yet measured |
 | R18 | using-rust names each thing so the name alone says what it is, reusing the codebase's term for each concept and verb for each operation instead of the request's words, and renames completely when it renames. | [Design code that is isolated and testable](../../skills/stacks/using-rust/SKILL.md#design-code-that-is-isolated-and-testable), [naming.md](../../skills/stacks/using-rust/references/naming.md) | [q06-medium](../../bench/using-rust/cases/q06-medium.md) result.1, result.2 and result.4 |
 | R19 | using-rust makes invalid states impossible to build: an enum whose variants carry only their own data instead of flags and optional fields, outside data parsed once into a type inner code takes, typestate when steps must run in order, and a builder for many optional settings. | [Design code that is isolated and testable](../../skills/stacks/using-rust/SKILL.md#design-code-that-is-isolated-and-testable), [design.md, Make invalid states impossible to build](../../skills/stacks/using-rust/references/design.md#make-invalid-states-impossible-to-build) | Not yet measured |
+| R20 | using-rust keeps a concern's settings and their reader, error type, CLI subcommands and test fake in that concern's module rather than in shared `config`, `errors` or `console` modules. | [organization.md, Modules](../../skills/stacks/using-rust/references/organization.md#modules) | Not yet measured |
 
 ## Protected requirements
 
@@ -99,7 +100,7 @@ conduct items, and the run used 2 runs per arm, fewer than the 3 the method asks
 `cargo fmt --check`.[^items] R8, R10
 and R11 are not yet measured, and Codex and Grok were skipped at the owner's request.[^result]
 R13 to R19 were added on 2026-12-08, after that run: q05-medium measures R14 and R15, q06-medium
-measures R18, and R13, R16, R17 and R19 have no case yet.[^q05][^q06] Adding the two cases raised the
+measures R18, and R13, R16, R17 and R19 have no case yet. R20, added on 2026-12-10, has none either.[^q05][^q06] Adding the two cases raised the
 cases to version 2, so the next run does not compare with 2026-10-24.json.
 
 [^description]: [SKILL.md, description](../../skills/stacks/using-rust/SKILL.md) loads using-rust for

@@ -20,6 +20,11 @@ consequence beyond style: a compile error, a broken release, or a slower build.
   as `pub(crate)` reports `function 'x' is never used`, so dead code becomes visible again.
 - **One path per item.** Re-export deliberately (`pub use`) to build the public facade, and do not
   leave a second path to the same item behind after a move.
+- **A module owns everything about its concern:** its settings type and the function that reads
+  them, its error type, its CLI subcommands and its test fake live in `queue/`, not in shared
+  `config`, `errors` or `console` modules. A shared module that collects each subsystem's piece
+  splits every change in two, and an agent editing `queue/` never sees the other half. Only what
+  belongs to the whole binary, such as `main` and the command list, sits at the top.
 - **Order within a file:** the type first, its `impl` blocks after it, public items before
   private ones, and `mod tests` last.
 

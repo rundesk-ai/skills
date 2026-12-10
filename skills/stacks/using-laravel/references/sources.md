@@ -288,6 +288,19 @@ advice is marked in the owning reference instead of maintaining a patch/support 
   and [URI manipulation](https://laravel.com/docs/13.x/helpers#uri) — installed-version support for
   expressive framework utilities. The owning reference makes these conditional on clarity and
   version rather than mandatory replacements for PHP.
+- [Local scopes](https://laravel.com/docs/13.x/eloquent#local-scopes),
+  [HTTP client](https://laravel.com/docs/13.x/http-client),
+  [rate limiting](https://laravel.com/docs/13.x/rate-limiting),
+  [filesystem](https://laravel.com/docs/13.x/filesystem) and
+  [authorization gates](https://laravel.com/docs/13.x/authorization#authorizing-actions-via-gates)
+  — the method names style.md models: scopes named for the condition, `PendingRequest`'s builder
+  prefixes (`withHeaders`, `withoutRedirecting`, `asJson`, `timeout`, `send`), `Limit::perMinute`
+  and `Limit::none` as named constructors, and the opposite pairs `exists`/`missing`,
+  `allows`/`denies` and `filled`/`blank`; `Http/Client/Response.php` shows why `successful`/`failed`
+  is not one, since a 3xx response is neither. Checked against the framework source at 13.23.0:
+  `Http/Client/PendingRequest.php`, `Cache/RateLimiting/Limit.php`,
+  `Filesystem/FilesystemAdapter.php`, `Auth/Access/Gate.php` and `Support/helpers.php`
+  (`filled`, `blank`).
 - [Laravel Pint](https://laravel.com/docs/13.x/pint) — the framework formatter, project presets, and
   dirty/diff scoping. The repository's configured formatter and style remain authoritative.
 - [Context](https://laravel.com/docs/13.x/context) — request/job propagation, hidden context, and log

@@ -71,6 +71,27 @@ The public guidance behind the rules, each narrowed to the audience and ecosyste
   are applied. It supports treating naming as a reviewable engineering concern; it does not establish
   one universal naming form across languages or ecosystems.
 
+- [Laravel, HTTP Client](https://laravel.com/docs/13.x/http-client) documents a builder whose
+  prefixes each carry one meaning: `withHeaders`, `withToken` and `withoutRedirecting` add or drop,
+  `asJson` and `asForm` set the body's format, `timeout`, `retry` and `maxRedirects` set one setting,
+  and `get`, `post` and `send` act. Its `Response` offers `successful()` and `failed()`, two named
+  checks that are not each other's negation: a 3xx response is neither, which is why the pair rule
+  asks for an exact negation. The builder-prefix table and the call-site examples follow that API as one ecosystem's
+  worked case, not a universal law.
+- [Laravel, Rate Limiting](https://laravel.com/docs/13.x/rate-limiting) and
+  [Routing, Defining Rate Limiters](https://laravel.com/docs/13.x/routing#defining-rate-limiters)
+  build limits with named static constructors, `Limit::perMinute(60)` and `Limit::none()`, and report
+  the wait as `availableIn`. They support constructors named for what they build.
+- [Laravel, Filesystem](https://laravel.com/docs/13.x/filesystem) names a disk's methods for the
+  call as read, `Storage::disk('s3')->files()`, and pairs `exists` with `missing`. Laravel's
+  framework source keeps each component's console commands and exceptions inside the component, such
+  as `Illuminate/Queue/Console/WorkCommand.php`; the module rule follows that layout.
+- [Rust API Guidelines, Predictability (C-CTOR)](https://rust-lang.github.io/api-guidelines/predictability.html#constructors-are-static-inherent-methods-c-ctor)
+  makes constructors static inherent methods, and the standard library's
+  [`Vec::with_capacity`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.with_capacity)
+  constructs with `with`. This is why the constructor defaults defer to the language's own idiom,
+  where a Laravel-style builder uses `with` only to add.
+
 ## Rules without a single source
 
 The sources do not establish one universal vocabulary workflow. A do/don't pair not mapped to a
@@ -99,6 +120,14 @@ further. These rules are of that kind:
 - Treat missing meaning as unresolved rather than completing the scenario with plausible domain
   behavior. This restraint applies to names and to example comments; otherwise illustrative text
   is easily mistaken for a verified contract.
+- Check a candidate name against what the word already means in the readers' language, framework
+  or domain (the collision test). The named failure is a reader who knows that meaning assuming the
+  wrong behavior, as a Laravel reader assumes job batches from `batching`.
+- Name `Invalid{Thing}Error` for a value refused as input. The named failure is a bare `Invalid` or
+  `BadInput` type that does not say which value to fix.
+- Name a constructor `from{Source}` or `using{Dependency}` when it is built from another value or
+  around a supplied dependency. The named failure is a constructor whose name hides what it needs;
+  Laravel has no `using*` constructor, so this form is a default, not Laravel's.
 - Write confirmation consequences with the specific entity, availability change, affected existing
   relationships, and truthful recovery path. Vague pronouns and generic permanence language hide
   the decision a user is authorizing. Write only what the product behavior establishes.

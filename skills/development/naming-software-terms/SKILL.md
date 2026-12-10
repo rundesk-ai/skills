@@ -68,11 +68,15 @@ Run these on any name or string before writing it.
    not support. If the outcome is unknown, say that the exact name is unresolved; do not fill the
    gap with illustrative domain names that look like recommendations.
 2. **Canonical-term test.** Does the concept already have a term in the code, schema or interface? Reuse it instead of coining a synonym.
-3. **Slot test.** Is this explaining something? Then it belongs in a description slot, not a name.
-4. **Constraint test.** Is a spelling fixed by a published or third-party contract, regulated text,
+3. **Collision test.** Does the word already mean something else to the people who will read it, in
+   the language, framework or domain they work in? To a Laravel reader `batch` already names job batches
+   and the HTTP client's batched requests, so a buffered row writer is `batch_writer`, not `batching`; to anyone who knows SQL, `query` means a database query.
+   Pick the word that means only this.
+4. **Slot test.** Is this explaining something? Then it belongs in a description slot, not a name.
+5. **Constraint test.** Is a spelling fixed by a published or third-party contract, regulated text,
    localization, privacy, or an established platform convention? Preserve it and document the
    mapping.
-5. **Fortieth-time test.** Read it as the person who encounters it for the fortieth time: the operator scanning the table, the engineer reading the stack trace at 2 AM. Does it help them scan, or make them read?
+6. **Fortieth-time test.** Read it as the person who encounters it for the fortieth time: the operator scanning the table, the engineer reading the stack trace at 2 AM. Does it help them scan, or make them read?
 
 ## Keep one canonical term
 
@@ -150,7 +154,7 @@ Do not load every reference for a single-layer task.
 
 | File | Covers |
 |---|---|
-| [Code](references/code.md) | Read for variables, booleans, collections, functions, classes, modules, parameters, constants, errors, events, jobs, feature flags, config and environment variables, tests, comments, and commits. |
+| [Code](references/code.md) | Read for variables, booleans, collections, functions, classes, constructors and builders, modules, parameters, constants, errors, events, jobs, feature flags, config and environment variables, tests, comments, and commits. |
 | [Data and contracts](references/data-and-contracts.md) | Read after the model is chosen for stored and published names: columns, enums, migrations, error codes, events, logs, and exports. Modelling, framework schema conventions, and HTTP resource and payload design belong to that work's own guidance. |
 | [Product interface text](references/product-ui.md) | Read for titles, navigation, columns, labels, placeholders, controls, buttons, tooltips, empty states, validation, errors, confirmations, metrics, and charts. |
 | [Sources](references/sources.md) | Read only when auditing, changing, or extending a rule; it maps each rule to its evidence and scope. |
