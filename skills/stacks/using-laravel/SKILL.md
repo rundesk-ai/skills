@@ -60,7 +60,7 @@ Cross-cutting changes often need more than one rule file.
 | Blade components, attributes, composers | [`references/blade-views.md`](references/blade-views.md) |
 | Environment values and application configuration | [`references/config.md`](references/config.md) |
 | Pest/PHPUnit patterns, factories, fakes | [`references/testing.md`](references/testing.md) |
-| Naming, helpers, file boundaries, PHP style | [`references/style.md`](references/style.md) |
+| Naming of classes, methods, scopes and builders; helpers, file boundaries, PHP style | [`references/style.md`](references/style.md) |
 | Actions, services, dependencies, application structure | [`references/architecture.md`](references/architecture.md) |
 | Production caches, Octane, deploy transitions, workers | [`references/deployment.md`](references/deployment.md) |
 | Code-review triage across Laravel concerns | [`references/review-triage.md`](references/review-triage.md) |

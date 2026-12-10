@@ -16,13 +16,47 @@ dialect for cosmetic preference. Run the repository's configured formatter, comm
 | Foreign key | singular model + `_id` | `article_id` | `articles_id` |
 | Route | plural | `articles/1` | `article/1` |
 | Route name | snake_case with dots | `users.show_active` | `users.show-active` |
-| Method | camelCase | `getAll` | `get_all` |
+| Method | camelCase | `activeUsers` | `active_users` |
 | Variable | camelCase | `$articlesWithAuthor` | `$articles_with_author` |
 | Collection | descriptive, plural | `$activeUsers` | `$data` |
 | Object | descriptive, singular | `$activeUser` | `$users` |
 | View | kebab-case | `show-filtered.blade.php` | `showFiltered.blade.php` |
 | Config | snake_case | `google_calendar.php` | `googleCalendar.php` |
 | Enum | singular | `UserType` | `UserTypes` |
+
+## Name Methods the Way Laravel Does
+
+Laravel's own APIs read as sentences at the call site, and code that names its methods the same way
+reads as part of the framework. Match the receiver: the method adds only what the receiver does not
+already say.
+
+| What | Laravel's form | Good | Bad |
+|------|----------------|------|-----|
+| Query scope | the condition, as an adjective or state | `Order::paid()->latest()->get()` | `Order::filterByPaidStatus()` |
+| Model action | a verb on the model, for the domain event | `$invoice->markAsPaid()`, `$order->ship()` | `InvoiceHelper::setPaidStatus($invoice)` |
+| Predicate | `is`/`has`/`can` plus the state | `$invoice->isPaid()`, `$user->hasVerifiedEmail()` | `$invoice->checkPaid()` |
+| Opposite check | its own name, as Laravel pairs them | `exists`/`missing`, `allows`/`denies`, `filled`/`blank`, each exactly the other's negation | `! $disk->exists($path)` repeated at every caller |
+| Relationship | the related model, singular or plural by cardinality | `$order->customer`, `$order->lineItems` | `$order->getCustomerRelation()` |
+| Accessor | the attribute as a noun | `$order->total_with_vat_cents` | `$order->getComputedTotal()` |
+
+Builders follow the prefix grammar of the HTTP client (`PendingRequest`): `with`/`without` add or
+drop one thing, `as` sets the format, a plain verb sets one setting, and an action verb ends the
+chain. A class of your own that builds something takes the same prefixes:
+
+```php
+// Incorrect: `with` sets a number, and `go` names nothing.
+$report->withLimit(50)->setFormatCsv()->go();
+
+// Correct: a plain verb sets one setting, `as` sets the format, the action ends the chain.
+$report->limit(50)->asCsv()->send($recipient);
+```
+
+A static constructor names what it builds, as `Limit::perMinute(60)` and `Limit::none()` do, and a
+driver is named for itself, as `Storage::disk('s3')` and `Mail::mailer('ses')` are. Never name a
+static method that returns a new instance of its own class `with*`, which reads as a setter; a facade
+call such as `Http::withToken()` is different, because it starts a builder and adds to it. Check a new class name against Laravel's own
+nouns before using it: `Batch`, `Pipeline`, `Manager`, `Guard` and `Channel` already mean something
+to every Laravel reader.
 
 ## Prefer Shorter Readable Syntax
 

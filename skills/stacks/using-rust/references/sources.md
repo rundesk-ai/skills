@@ -227,6 +227,11 @@ output. Read this when a claim in the skill is challenged or a new Rust release 
   [rust-analyzer architecture](https://rust-analyzer.github.io/book/contributing/architecture.html),
   [Microsoft Pragmatic Rust Guidelines checklist](https://microsoft.github.io/rust-guidelines/guidelines/checklist/index.html)
   (M-DONT-LEAK-TYPES, M-TEST-UTIL, M-FROM-ERROR, M-SMALLER-CRATES, M-NO-GLOB-REEXPORTS).
+- A module owning its concern's settings, errors, commands and fake follows Laravel's component
+  layout, where `Illuminate/Queue/Console/` holds the queue's commands and `Illuminate/Http/Client/`
+  its exceptions (checked in the framework source at 13.23.0); observed on a private axum service
+  whose shared `console` and `config` modules held the database's and the queue's commands and
+  settings.
 
 ## Performance
 

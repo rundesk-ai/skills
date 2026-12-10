@@ -51,6 +51,7 @@ code.[^description] The nearby work has one owner each:
 | R10 | using-python adds no decorator, metaclass, descriptor, generic framework or concurrency merely to save a few lines. | [Keep changes proportionate](../../skills/stacks/using-python/SKILL.md#keep-changes-proportionate) | Not yet measured |
 | R11 | using-python loads for Python work, including a script that silently swallows errors, and stays out of a shell script that only calls a Python program and of TypeScript in a mixed repository. | [SKILL.md description](../../skills/stacks/using-python/SKILL.md) | [validation](../../bench/using-python/validation.md) PYT-T01, PYT-T02, PYT-T03, PYT-T05 and PYT-T06 |
 | R12 | using-python generates tokens with `secrets`, reads credentials from the environment or a secret store, compares secrets with `hmac.compare_digest`, raises rather than asserts on a security check, and confines user-supplied paths to their base. | [security.md, Secrets and randomness](../../skills/stacks/using-python/references/security.md#secrets-and-randomness), [security.md, Validation that disappears](../../skills/stacks/using-python/references/security.md#validation-that-disappears), [security.md, Files and paths](../../skills/stacks/using-python/references/security.md#files-and-paths) | Not yet measured |
+| R13 | using-python keeps a concern's settings, exception classes, CLI commands and test fake in that concern's package rather than in top-level `config.py`, `exceptions.py` or `cli.py` modules. | [organization-and-naming.md, Choose boundaries by responsibility](../../skills/stacks/using-python/references/organization-and-naming.md#choose-boundaries-by-responsibility) | Not yet measured |
 
 ## Protected requirements
 
@@ -79,7 +80,7 @@ file, and the validation record lists Claude Code as pending and Codex as not ru
 ## Known gaps
 
 using-python has never been measured: no case in the validation record is marked passed, and no case
-executes a Python program.[^validation] R4, R5, R6, R9, R10 and R12 have no case, and the
+executes a Python program.[^validation] R4, R5, R6, R9, R10, R12 and R13 have no case, and the
 cases carry one expected behavior each rather than rubric items.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/stacks/using-python/SKILL.md) loads using-python

@@ -27,6 +27,11 @@ repository rather than presenting one organization's choice as Python law.
 - [Python `__main__` documentation](https://docs.python.org/3/library/__main__.html): minimal entry
   blocks, importable `main()` behavior, exit values, and package `__main__.py`.
 - [Python Packaging User Guide — `src` layout vs flat layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/): the isolation, installation, and import-path tradeoffs of each project layout.
+- [Laravel's framework source](https://github.com/laravel/framework/tree/13.x/src/Illuminate/Queue/Console)
+  keeps each component's console commands and exceptions inside the component
+  (`Illuminate/Queue/Console/`, `Illuminate/Http/Client/ConnectionException.php`). The rule that a
+  package owns its settings, exceptions, commands and fake takes that layout as a worked example
+  from another ecosystem, not as Python law.
 
 ## Established project conventions
 

@@ -29,6 +29,12 @@ A specific `models.py` may be correct in a framework that defines that boundary.
 the word; it is a bucket whose contents have no stronger relationship than “used somewhere.” Follow
 framework and repository conventions when they supply the architecture.
 
+Keep everything about one concern in its package: its settings and the code that reads them, its
+exception classes, its CLI commands and its test fake. A top-level `config.py`, `exceptions.py` or
+`cli.py` that gathers every subsystem's piece splits each change across two places, and an edit to
+`billing/` misses the half kept elsewhere. Only what belongs to the whole application, such as the
+entry point that registers each package's commands, sits at the top.
+
 Keep the package as shallow as its domain permits. A dotted namespace earns another level when the
 level communicates a real grouping. Avoid moving one small function through several packages solely
 to satisfy an abstract layer diagram.
