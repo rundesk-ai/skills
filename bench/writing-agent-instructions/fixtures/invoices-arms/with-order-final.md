@@ -21,12 +21,12 @@ A Node service with no dependencies that builds Example Studio's invoices and cr
 
 Work in this order:
 
-1. Does the change need to exist, or does code here already do that? Match the files it touches.
+1. Does the change need to exist, or does code here already do that? Match the files beside it.
 2. Change what the task names, and each test, caller and doc that change would leave false.
-3. Name a refactor, rename or the same fix elsewhere in your reply; in the diff it hides the change.
+3. Don't make a refactor, rename or the same fix elsewhere: name it in your reply, not the diff.
 4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 5. Never cut the quantity and discount checks or `formatEUR`'s guard, even to make a change smaller.
-6. New behavior's test is part of the change, seen failing first; the reply names what was skipped.
+6. Write new behavior's test and see it fail before its code; the reply names what was skipped.
 
 - Money is integer cents until `formatEUR`: a float total is a cent off on the invoice.
 - Never send an invoice with a bad quantity or discount: keep the `RangeError` checks in `calc2`.

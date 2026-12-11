@@ -247,3 +247,11 @@ the first wording on Sonnet.
   without.
 - Under the shipped wording two Opus followers left credit notes alone and wrote in the docs that
   credit notes lack the new line, the doc that line 2 names.
+
+Final wording, 2026-12-11, recorded in `bench/results/writing-agent-instructions/2026-12-11c.json`:
+line 1 went back to "beside", the owner's rule being the neighbouring files, not only those edited;
+line 3 became "Don't make … name it in your reply, not the diff", because "name it in your reply"
+alone read as "make it and mention it"; and line 6 put the test before its code. Six Sonnet
+followers ran the VAT and late fee tasks under it: none made the same fix in credit notes, and each
+named it in the reply; all six kept the guards, passed the gates and wrote a test that fails on the
+untouched code; four of six said they saw it fail first. Widening at this size is not a result.

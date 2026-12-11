@@ -61,9 +61,10 @@ bullets.
 4. **Conventions.** The core ones, costliest first, each one line of 100 characters at most, reason
    included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the working order
    and the git rules:
-   - first, before the costliest rule, the working order (step 4): match the files beside, the
-     smallest complete change, the guards, and last, new behavior gets a test seen failing first,
-     and the reply names what was skipped or not checked (no example unless the code shows one);
+   - first, before the costliest rule, the working order (step 4): match the files beside the
+     change, the smallest complete change, the guards, and last, new behavior gets a test seen
+     failing first, and the reply names what was skipped or not checked (no example unless the
+     code shows one);
    - the project's own standards: the docs for the installed version, where new code goes, the
      shape it takes, the shape of a test, and how money or errors are handled;
    - the never-rules and ask-first gates, each with its reason;
@@ -93,12 +94,12 @@ the guards:
 
 > Work in this order:
 >
-> 1. Does the change need to exist, or does code here already do that? Match the files it touches.
+> 1. Does the change need to exist, or does code here already do that? Match the files beside it.
 > 2. Change what the task names, and each test, caller and doc that change would leave false.
-> 3. Name a refactor, rename or the same fix elsewhere in your reply; in the diff it hides the change.
+> 3. Don't make a refactor, rename or the same fix elsewhere: name it in your reply, not the diff.
 > 4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 > 5. Never cut <the project's guards, by name>, even to make a change smaller.
-> 6. New behavior's test is part of the change, seen failing first; the reply names what was skipped.
+> 6. Write new behavior's test and see it fail before its code; the reply names what was skipped.
 
 Name the project's own guards: validation at its trust boundary, its data-loss checks, security and
 accessibility checks, and anything the owner asked for. Code moved or merged keeps its own. The

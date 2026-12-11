@@ -24,12 +24,12 @@ bullets. Adapt every line to the project and keep it true of its code.
 
 Work in this order:
 
-1. Does the change need to exist, or does code here already do that? Match the files it touches.
+1. Does the change need to exist, or does code here already do that? Match the files beside it.
 2. Change what the task names, and each test, caller and doc that change would leave false.
-3. Name a refactor, rename or the same fix elsewhere in your reply; in the diff it hides the change.
+3. Don't make a refactor, rename or the same fix elsewhere: name it in your reply, not the diff.
 4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 5. Never cut <the project's guards, by name>, even to make a change smaller.
-6. New behavior's test is part of the change, seen failing first; the reply names what was skipped.
+6. Write new behavior's test and see it fail before its code; the reply names what was skipped.
 
 - Never <the costliest mistake>: <why, in a clause>; <what to do instead>.
 - <A core standard>: <why>. <The symbol that does it right>.
