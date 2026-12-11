@@ -34,12 +34,13 @@ states, and a pointer cursor when enabled.
 
 Apply the hand cursor to every enabled activation target: buttons, links, clickable cards, menu
 triggers, icon actions, toggles, checkbox and radio labels, and equivalent controls. Disabled
-controls are not activation targets; drag, resize, text-selection, and similar interactions keep
-their truthful operation-specific cursors. A pointer cursor never substitutes for native semantics,
-keyboard behavior, focus, or a visible pressed state.
+controls are not activation targets and show `not-allowed`; drag, resize, text-selection, and
+similar interactions keep their truthful operation-specific cursors. A pointer cursor never
+substitutes for native semantics, keyboard behavior, focus, or a visible pressed state.
 
 ```css
 .button:not(:disabled) { cursor: pointer; }
+.button:disabled { cursor: not-allowed; }
 ```
 
 Bad: a cursor utility is the only evidence that an arbitrary region can be activated.
@@ -60,6 +61,10 @@ Hover, focus, and pressed are different signals. Focus must remain visible; a ho
 be the only clue because touch and keyboard users may never see it. If hover or focus reveals a
 tooltip or popover, make it available on both, dismissible, hoverable, and persistent long enough to
 use.
+
+Hover changes no layout. A control that appears on hover appears over space already reserved for it,
+so nothing beside it moves. Hover alone starts no action: anything that changes data, navigates, or
+opens a menu waits for a click, a tap, or a key.
 
 ## Keep targets forgiving
 
@@ -112,6 +117,10 @@ start of the page.
 
 Use a modal only when the interruption is necessary. Keep the title, consequence, primary action,
 and cancellation path concise; long workflows belong on a page.
+
+Keep a dialog's title and actions in place and scroll only its body, so the actions stay in reach on
+a short window. Never close a dialog that holds typed input on a backdrop click, and ask before
+closing unsaved work, with the safe choice focused.
 
 When a child popover is portaled outside the modal DOM, coordinate its ownership with the parent.
 Selecting the child must not be misread as outside dismissal merely because focus or a trailing touch

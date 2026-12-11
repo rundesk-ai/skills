@@ -72,6 +72,27 @@ conventions rather than requirements where they differ. Every link below was ope
   caller-supplied-URL rules; API9 Improper Inventory Management supports the inventory requirement;
   and API10 Unsafe Consumption of APIs supports treating third-party responses as untrusted.
 
+The entries below were opened and checked on 11 December 2026.
+
+- The [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+  says permission "should be validated correctly on every request", prefers attribute- and
+  relationship-based checks to role checks, and denies by default. It supports running the same
+  checks on every way into an operation.
+- The [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+  lists authorization failures and access to sensitive data among the events to log, and says access
+  tokens and passwords should usually not be recorded directly. It supports the access record and
+  what the record leaves out.
+- The [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+  asks for rotated keys and explicit validity bounds, which supports an expiry by default. GitHub's
+  [personal access token guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+  recommends an expiration on every token.
+- GitHub's [account of its token formats](https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats/)
+  explains that it added prefixes such as `ghp_` so that secret scanning can identify a leaked token.
+  It is the source of the prefix rule.
+- [Pillow's `Image` reference](https://pillow.readthedocs.io/en/stable/reference/Image.html)
+  documents the decompression-bomb warning and error raised above a pixel limit, one maintained
+  library's form of bounding an image before decoding it.
+
 ## Industry conventions
 
 These are widely used house styles, not standards. They are cited where the skill follows a
@@ -105,6 +126,18 @@ These are the skill's judgments, not claims made by the sources above:
   OWASP API9 but is stated more strongly here.
 - "Follow the repository's existing convention unless it causes a defect" is the skill's rule,
   applied to APIs because inconsistency is more expensive for clients than imperfection.
+- Checking one named permission in place of a role comparison is a local rule. The Authorization
+  Cheat Sheet prefers attribute and relationship checks to roles and does not name this form.
+- Running an HTTP operation's checks, budget, and errors in an agent tool that wraps it is the
+  skill's application of OWASP API5 and the per-request rule to a second entry point; no source
+  cited here names agent tools.
+- Failing a read whose access record cannot be written, and starting the record before
+  authentication decides, are local rules. The Logging Cheat Sheet says what to log, not what to do
+  when logging fails.
+- Showing a key once and storing only its hash is common practice treated here as a default. The
+  secrets sources above do not state it.
+- Returning an unclassified key of a stored third-party payload by name only is a local rule, an
+  allow-list applied to OWASP API3's excessive data exposure.
 
 Omitted on purpose: undated blog posts restating REST maturity models, guidance that presents one
 vendor's house style as a standard, and advice about GraphQL, gRPC, or event-stream schema design,

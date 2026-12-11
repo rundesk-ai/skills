@@ -105,7 +105,8 @@ run, one skilled q03-complex attempt still asserted in the copy facts the code d
 against R8.[^result-a] Codex was run for routing only,
 and Grok not at all.[^result-a] R12 has no case, and neither do R14 to R17, added from a review of Laravel naming on 2026-12-10. R9 and R10 have no case either; the forward tests record qualitative
 accessibility-label and regulated-wording trials from 16 August 2026, which are not a controlled
-benchmark.[^forward]
+benchmark.[^forward] The forward tests hold no trial of how a calendar date or an instant is
+shown.[^forward]
 
 [^description]: [SKILL.md, description](../../skills/development/naming-software-terms/SKILL.md)
     loads the skill for choosing, reviewing or standardizing names and terminology and for interface

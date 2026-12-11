@@ -29,6 +29,9 @@ Accept unambiguous variations before reporting an error. Validate on submit by d
 validation only when evidence shows it helps, and do not report an error while the user is still
 entering the value.
 
+Show a field's error in place of its help text, not stacked under it, and write the error so it
+still says whatever the help said that the person needs to fix the value.
+
 ## Do not hide the route to validation
 
 Good: the primary action remains available and submission explains every missing or invalid value.
@@ -38,6 +41,16 @@ that would enable it.
 
 Disable an action only when it truly cannot operate. Put the reason and the step that enables it
 nearby. Do not use low contrast as the only disabled signal.
+
+## Make Enter submit once
+
+Good: Enter in a single-line field submits the form, including a form whose submit button sits
+outside the form element; associate that button with the `form` attribute so it is still the form's
+default button. While the action is running, Enter does nothing. A field that uses Enter itself,
+such as a multi-line text area or an open list of suggestions, keeps it.
+
+Bad: Enter does nothing because the dialog's footer button is not part of the form, or a second
+Enter while saving creates a second record.
 
 ## Show pending work without creating duplicates
 
@@ -57,6 +70,10 @@ Use determinate progress only when it reflects measured completion. Do not anima
 percentage. For background work, say that the request was accepted, where its state can be checked,
 and what happens next.
 
+Acknowledge the press at once, and hold a spinner or skeleton back for about 300 ms, so work that
+finishes quickly never flashes one. Put words beside a spinner: when a Reduced Motion setting holds
+it still, a motionless mark reads as nothing happening, and the words still say what is.
+
 ## Put feedback where the effect happened
 
 Good: update the affected content and announce a concise status without unexpectedly moving focus.
@@ -67,7 +84,10 @@ high-impact action completed.
 
 Status feedback answers: what happened, to what, whether it is complete, and what the user can do
 next. Error feedback adds a recovery action. Do not expose stack traces, transport codes, or internal
-identifiers as the explanation.
+identifiers as the explanation. Make error text selectable, so a person can copy it into a report.
+
+Let an attention mark, such as a pulsing dot on a new item, animate a few times and then rest.
+Motion that never stops pulls the eye from the task.
 
 ## Design empty and partial states as workflow states
 

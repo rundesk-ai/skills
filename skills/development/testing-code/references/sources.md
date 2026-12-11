@@ -38,6 +38,13 @@ on which side of a stored value the risk sits. Drawing partitions from what real
 existing consumers accept, rather than from the example an assignment happened to give, is the same
 conclusion applied to inputs.
 
+- Michael Feathers, [Characterization Testing](https://michaelfeathers.silvrback.com/characterization-testing),
+  read on 11 December 2026, describes a test that documents "your system's actual behavior" so a
+  change shows at once whether behavior moved. It supports recording a baseline before a
+  restructuring. Limiting the practice to restructuring, labeling the case as a record, and changing
+  it only for an approved change in behavior are this skill's conditions, which keep it from becoming
+  a case for behavior nobody specified.
+
 ## Isolation, dependencies, and nondeterminism
 
 - Bazel's normative [Test Encyclopedia](https://bazel.build/reference/test-encyclopedia) defines a

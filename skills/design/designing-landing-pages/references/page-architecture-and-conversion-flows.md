@@ -260,6 +260,10 @@ A multi-step flow must:
 - group questions by a visitor-understandable purpose;
 - show progress only when it is accurate and helpful;
 - allow Back without losing answers or duplicating effects;
+- make the browser's Back and Forward each move one step, with Forward never passing the first
+  unanswered step;
+- move focus to each new step's heading, so a keyboard or screen-reader visitor starts where the
+  step does;
 - distinguish optional stages and allow a real skip;
 - preserve context through refresh, validation, and slow responses when practical;
 - provide a review step for consequential or hard-to-correct answers; and
@@ -309,6 +313,11 @@ On submit:
 4. retain safe input and provide recovery for a failure; and
 5. confirm the exact stored outcome, expected response time and channel, reference when useful, and
    correction or contact path.
+
+A bot check on a public form is part of this handoff. Verify its token on the server with a short
+timeout, refuse the submission when the check's provider cannot be reached, and pair the check with
+a rate limit. A check that passes everyone while its provider is down is off at the moment an
+attacker would choose. The refusal keeps the visitor's input and asks them to try again.
 
 Do not fire the canonical conversion merely because the visitor clicked or loaded a thank-you URL.
 The accepted backend outcome owns conversion truth.

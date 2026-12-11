@@ -83,6 +83,9 @@ be re-checked before being quoted to a client.
   [Merchant return policy](https://developers.google.com/search/docs/appearance/structured-data/return-policy).
 - [Product data specification](https://support.google.com/merchants/answer/7052112) and the
   [2026 specification update](https://support.google.com/merchants/answer/16989427).
+- Refusing to serve a partial feed is this skill's judgment, not a documented rule. The Merchant
+  Center help pages read on 11 December 2026 did not say what happens to a product missing from a
+  fetched file, which is why `ecommerce.md` sends the reader to the surface's own diagnostics.
 
 ### AI features
 

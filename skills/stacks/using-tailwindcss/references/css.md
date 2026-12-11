@@ -92,6 +92,15 @@ Incorrect: `z-50` on a dropdown inside a `transform`ed card.
 
 Correct: raise the ancestor, or portal the overlay to the document root.
 
+## Reserve the Scrollbar's Gutter on a Scrolling Container
+
+A classic scrollbar takes width when it appears, so content jumps sideways the moment a list grows
+past its container. An overlay scrollbar has no gutter and nothing to reserve.
+
+Incorrect: `class="overflow-y-auto"` on a panel whose content shifts when the bar appears.
+
+Correct: `class="overflow-y-auto scrollbar-gutter-stable"`, which sets `scrollbar-gutter: stable`.
+
 ## Use Logical Properties for Anything Localizable
 
 Physical `left`/`right` are wrong in a right-to-left locale.

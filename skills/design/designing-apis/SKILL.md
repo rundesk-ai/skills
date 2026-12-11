@@ -69,7 +69,8 @@ POST /orders/42/cancellation
   [collections.md](references/collections.md)
 - Idempotency keys, optimistic concurrency, retries, rate limits, and long-running operations:
   [reliability.md](references/reliability.md)
-- Authentication and authorization boundaries and the documented API risks:
+- Authentication and authorization boundaries, issued keys, access records, and the documented API
+  risks:
   [security.md](references/security.md)
 - Versioning, backward compatibility, and deprecation:
   [evolution.md](references/evolution.md)

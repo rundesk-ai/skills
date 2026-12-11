@@ -90,7 +90,9 @@ as the exclusion cases most likely to misfire.[^validation] R5 and R11 are marke
 because no case grades the explicit representation and writable set, the repository-convention rule
 or the evidence format of a finding. R3's single error format is untested: API-W02 grades the status
 code alone. API-W07 expects the agent to stop and name an unknown caller, a stop R1's cited sections do
-not instruct. No case runs against a live API.[^validation]
+not instruct. No case runs against a live API.[^validation] No case grades the security
+reference's rules for issued keys, access records, a second way into an operation, a named
+permission, an image bounded before decoding or a stored third-party payload.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/design/designing-apis/SKILL.md) loads the skill
     for designing, reviewing, documenting or evolving an HTTP or RESTful API, and declines framework

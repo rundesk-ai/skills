@@ -86,7 +86,8 @@ injected time and randomness, unique state or replaced production services, or R
 copy; TST-W04 grades only the retry and TST-W05 only the sleep.[^validation] TST-W06 is graded from the transcript, where a
 model can describe observing a failure it did not observe, so R7 rests on what each run reports.[^limits]
 Every passing cell comes from one model per provider, and the Limits name TST-T03 and TST-T04, which
-the case tables do not define.[^validation][^limits]
+the case tables do not define.[^validation][^limits] No case grades the baseline recorded before a
+restructuring.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/development/testing-code/SKILL.md) loads the
     skill for designing, adding, repairing, assessing and speeding up tests and their feedback loop,

@@ -70,6 +70,9 @@ W3C establish the CSS underneath. Every link was opened and checked on 23 August
   `space-y-*` and `divide-*` selector change.
 - [Preflight](https://tailwindcss.com/docs/preflight) establishes the base reset, including
   `box-sizing: border-box` and removed default margins.
+- The [upgrade guide](https://tailwindcss.com/docs/upgrade-guide), read again on 11 December 2026,
+  states that "Buttons now use `cursor: default` instead of `cursor: pointer`" and gives the base-layer
+  rule that `responsive-and-state.md` reproduces.
 
 ## Setup and v4 contract
 
@@ -112,6 +115,15 @@ W3C establish the CSS underneath. Every link was opened and checked on 23 August
   [`oklch()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch), and
   [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
   establish the remaining mechanisms in `css.md`.
+- MDN on [`scrollbar-gutter`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-gutter)
+  establishes that `stable` reserves the scrollbar's space, "preventing unwanted layout changes as
+  the content grows", and that an overlay scrollbar has no gutter. Tailwind's
+  [scrollbar-gutter page](https://tailwindcss.com/docs/scrollbar-gutter) documents
+  `scrollbar-gutter-stable`. Both were read on 11 December 2026.
+- Tailwind's [font-size](https://tailwindcss.com/docs/font-size) and
+  [font-weight](https://tailwindcss.com/docs/font-weight) pages, read on 11 December 2026, document
+  `text-base` and `font-normal` and no `text-md` or `font-regular`, the two look-alikes named in
+  `class-detection.md`.
 - [WCAG 2.2, Understanding Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance)
   establishes that a visible focus indicator is a conformance requirement, not a preference.
 
@@ -121,6 +133,10 @@ W3C establish the CSS underneath. Every link was opened and checked on 23 August
   CSS with theme variables is the skill's reading of Tailwind's own documented example.
 - "Promote a repeated arbitrary value into a token" is a local rule; the documentation permits
   arbitrary values without a threshold.
+- Failing the build on an arbitrary value outside an allow-list, mapping a new brand onto the
+  semantic tokens before adding a brand-prefixed one, writing a colour token's contrast ratio beside
+  it, and keeping a test of look-alike class names are local rules. The documentation states none
+  of them.
 - The defaults table in `SKILL.md` and the diagnosis-before-classes framing are operational
   conclusions.
 

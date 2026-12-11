@@ -225,6 +225,10 @@ otherwise use the active integration owner and current PCI guidance.
   provider states, deadlines, evidence, false positives, and review. These volatile provider
   contracts support customer-state handoffs. When Laravel and Stripe are in use, implementation
 otherwise use the active payment-integration owner.
+- The rule for a paid download, a link with a lifetime, a download ceiling, and a revoke flag,
+  counted from a record written before the file is sent, is an operating judgment added on
+  11 December 2026. No source above states it; the named failure is downloads that start together
+  all passing a ceiling counted after the send.
 
 ## Measurement and experimentation
 

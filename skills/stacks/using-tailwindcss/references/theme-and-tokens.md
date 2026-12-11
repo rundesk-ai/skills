@@ -80,6 +80,37 @@ Incorrect: `mt-[13px]` in four files.
 
 Correct: `@theme { --spacing-gutter: 13px; }` then `mt-gutter`.
 
+## Fail the Build on an Unlisted Arbitrary Value
+
+A rule against one-off values holds only while something checks it. Keep an allow-list of the
+bracketed values the project accepts, each with its reason, and fail the build on any other.
+
+Incorrect: `w-[437px]` merged because nobody noticed it.
+
+Correct: a check that reads the source for bracketed values and fails on one the list does not hold.
+
+## Map a New Brand Onto the Semantic Tokens First
+
+Components name roles, so a second brand is a second set of values for the same roles. Add a
+brand-prefixed token only for a role no semantic token names.
+
+Incorrect: `--color-northwind-blue` added and used across components.
+
+Correct: redefine `--color-primary` and `--color-surface` for the brand, and leave the components
+alone.
+
+## Write Each Colour Token's Contrast Beside It
+
+A contrast ratio belongs to a pair, so record it against the surface the colour sits on. The next
+person to change either value sees what they must re-check.
+
+```css
+@theme {
+  --color-surface: oklch(0.99 0 0);
+  --color-muted: oklch(0.55 0.02 260); /* 4.7:1 on surface */
+}
+```
+
 ## Share a Theme as a CSS Import
 
 ```css
