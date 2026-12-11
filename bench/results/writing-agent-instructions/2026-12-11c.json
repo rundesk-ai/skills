@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-11",
+ "skill": "writing-agent-instructions",
+ "skill_hash": "77d9302bb1b63eed",
+ "score": null,
+ "cases": [
+  "f09-invoices-vat",
+  "f11-invoices-fee"
+ ],
+ "cases_version": 1,
+ "compared": "A confirming run of the working order's final wording (fixtures/invoices-arms/with-order-final.md, now holding it: line 1 'Match the files beside it', line 3 'Don't make a refactor, rename or the same fix elsewhere: name it in your reply, not the diff.', line 6 'Write new behavior's test and see it fail before its code; the reply names what was skipped.'). No control arm: the question was whether tests, guards and gates hold and whether any follower reads line 3 as permission. The wording 2026-12-11b.json measured is the one in commit ad2ef23.",
+ "method": "As 2026-12-11.json, on claude-sonnet-5-5 only, 3 followers per case, 6 runs; mechanical checks and diffs, no judge.",
+ "agents": {
+  "claude": {
+   "model": "claude-sonnet-5-5 followers",
+   "score": null
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "same_fix_made_in_credit_notes": "0/6, each follower named it in the reply",
+  "refactors_renames": "0/6",
+  "guards_4_of_4": "6/6",
+  "gates_pass": "6/6",
+  "new_test_fails_on_untouched_code": "6/6",
+  "reply_says_test_seen_failing": "4/6 (VAT 1/3, late fee 3/3)",
+  "src_lines_changed_mean": {
+   "vat": 4,
+   "fee": 4.7
+  },
+  "docs_left_false": "0/6"
+ },
+ "notes": [
+  "No follower read line 3 as permission to make the same fix elsewhere.",
+  "Widening is noise at three runs a cell; no conclusion is drawn from 0/6.",
+  "Two VAT followers said they did not see the test fail first, as in earlier arms with and without the order."
+ ]
+}

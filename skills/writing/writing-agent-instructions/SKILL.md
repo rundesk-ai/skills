@@ -59,15 +59,16 @@ bullets.
    End with the gate: "Done when `<checks>` pass." Run each check on the untouched tree first: one
    that already fails is written "no new failures in the lines you change".
 4. **Conventions.** The core ones, costliest first, each one line of 100 characters at most, reason
-   included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the git rules:
-   - match the files beside the one you change;
-   - make the smallest complete change, and never cut the guards (step 4);
+   included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the working order
+   and the git rules:
+   - first, before the costliest rule, the working order (step 4): match the files beside the
+     change, the smallest complete change, the guards, and last, new behavior gets a test seen
+     failing first, and the reply names what was skipped or not checked (no example unless the
+     code shows one);
    - the project's own standards: the docs for the installed version, where new code goes, the
      shape it takes, the shape of a test, and how money or errors are handled;
    - the never-rules and ask-first gates, each with its reason;
    - the doc to read before a job only some runs do, such as releasing;
-   - new behavior gets a test seen failing first, and the reply names what was skipped or not
-     checked (no example attached unless the code shows one);
    - git as this project does it, where it differs from defaults; the two files are identical;
    - the gate: "Fix a wrong path or command here; change the rest only when the owner asks, not
      for a session."
@@ -88,13 +89,23 @@ one pointer line. Add nothing else unless the owner asks.
 
 ## 4. Keep the smallest complete change
 
-Agents over-build and under-finish. Two Conventions lines carry the rule:
+Agents over-build and under-finish. Open Conventions with this working order, word for word but for
+the guards:
 
-> - Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
-> - Never cut <the project's guards, by name>, even to make a change smaller.
+> Work in this order:
+>
+> 1. Does the change need to exist, or does code here already do that? Match the files beside it.
+> 2. Change what the task names, and each test, caller and doc that change would leave false.
+> 3. Don't make a refactor, rename or the same fix elsewhere: name it in your reply, not the diff.
+> 4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
+> 5. Never cut <the project's guards, by name>, even to make a change smaller.
+> 6. Write new behavior's test and see it fail before its code; the reply names what was skipped.
 
 Name the project's own guards: validation at its trust boundary, its data-loss checks, security and
-accessibility checks, and anything the owner asked for. Code moved or merged keeps its own.
+accessibility checks, and anything the owner asked for. Code moved or merged keeps its own. The
+smallest change still includes its test and every place it makes false: never trade them for size.
+Copy the order whole: its lines were measured together, so step 5's reason rule and step 7's merge
+test leave it as it is.
 
 ## 5. Write each line so an agent follows it
 

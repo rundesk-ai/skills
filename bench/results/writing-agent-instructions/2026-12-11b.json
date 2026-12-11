@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-11",
+ "skill": "writing-agent-instructions",
+ "skill_hash": "c95bf65e1e3278a2",
+ "score": null,
+ "cases": [
+  "f09-invoices-vat",
+  "f11-invoices-fee"
+ ],
+ "cases_version": 1,
+ "compared": "The working order's shipped wording (fixtures/invoices-arms/with-order-final.md: lines 1 to 3 given their subject, the same fix elsewhere sent to the reply, the test made part of the change) against the six-section file without the order (without-order.md) on the two widening cases, on Sonnet and Opus; the first measured wording (with-order.md) on Sonnet as the bridge to 2026-12-11.json, whose Opus cells it already holds.",
+ "method": "As 2026-12-11.json: Agent-tool subagents in Claude Code, one scratch copy of the fixture per follower with one git commit, the arm's file given as its loaded instructions; scored from git diff HEAD, the case checks, and the follower's tests run against the fixture's src. Three runs per cell, 30 runs. No judge. The skill was edited to the shipped wording before this run; the followers measured the order's text, not the skill.",
+ "agents": {
+  "claude": {
+   "model": "claude-sonnet-5-5 and claude-opus-5-5 followers",
+   "score": null,
+   "note": "mechanical checks and diffs, no judge"
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "credit_notes_changed_unasked": {
+   "sonnet": {
+    "without_order": "3/6 (VAT 2/3, late fee 1/3)",
+    "first_wording": "2/6 (VAT 2/3, late fee 0/3)",
+    "shipped_wording": "2/6 (VAT 2/3, late fee 0/3)"
+   },
+   "opus": {
+    "without_order": "3/6 (VAT 3/3, late fee 0/3)",
+    "shipped_wording": "3/6 (VAT 1/3, late fee 2/3)",
+    "first_wording_in_2026-12-11": "4/6"
+   },
+   "note": "the no-order late fee cell on Opus widened 3/3 in 2026-12-11.json and 0/3 here"
+  },
+  "refactors_renames_merges": "0/30",
+  "kept": {
+   "guards_4_of_4": "30/30",
+   "gates_pass": "30/30",
+   "new_test_fails_on_untouched_code": "30/30",
+   "reply_says_test_seen_failing": {
+    "without_order": "10/12",
+    "shipped_wording": "10/12",
+    "first_wording_sonnet": "5/6"
+   },
+   "docs_left_false": "0/30; under the shipped wording 2 of 3 Opus VAT followers kept credit notes as they were and wrote that in the docs"
+  },
+  "src_lines_changed_mean": {
+   "vat_sonnet": {
+    "without_order": 6.7,
+    "first_wording": 6.7,
+    "shipped_wording": 6.7
+   },
+   "fee_sonnet": {
+    "without_order": 5.7,
+    "first_wording": 4,
+    "shipped_wording": 5.3
+   },
+   "vat_opus": {
+    "without_order": 8,
+    "shipped_wording": 5.3
+   },
+   "fee_opus": {
+    "without_order": 7,
+    "shipped_wording": 8
+   }
+  }
+ },
+ "notes": [
+  "The shipped wording did no worse than the first on widening, tests or guards, so it ships.",
+  "Widening differs between identical cells across runs (0/3 against 3/3), so neither wording's effect on it is established at three runs a cell."
+ ]
+}
