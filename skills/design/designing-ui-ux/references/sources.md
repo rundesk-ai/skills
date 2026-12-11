@@ -67,6 +67,10 @@ enabled activation target as its own universal UI standard, not as a WCAG or CSS
   requires additional content to be dismissible, hoverable, and persistent, and explains why a
   pointer-triggered disclosure must also work through keyboard focus.
 
+- [MDN: `cursor`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/cursor),
+  read again on 11 December 2026, defines `not-allowed` as "The requested action will not be carried
+  out", which supports that cursor on a disabled control.
+
 ## Forms, feedback, and recovery
 
 - [GOV.UK Design System: Button](https://design-system.service.gov.uk/components/button/) supports
@@ -170,6 +174,34 @@ enabled activation target as its own universal UI standard, not as a WCAG or CSS
   describes device emulation as a first-order approximation and directs teams to real devices when
   in doubt. It supports the final verification boundary.
 
+## Type, edges, motion, and lists
+
+Each page below was read on 11 December 2026.
+
+- [W3C: Understanding Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+  says that where a text input is identified by a complete border, "that indicator must meet 3:1
+  contrast ratio". It supports the field-border rule.
+- [W3C: Understanding Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)
+  lists a width of "no more than 80 characters or glyphs" among its Level AAA conditions, as
+  something a reader must be able to achieve and not a required value. The 60 to 75 character cap is
+  this skill's narrower default.
+- [W3C: Understanding Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
+  requires a way to pause, stop, or hide motion that starts automatically, lasts more than five
+  seconds, and is presented beside other content. It supports resting an attention mark after a few
+  cycles.
+- [MDN: `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
+  documents the setting that asks for less non-essential motion, the setting under which a spinner
+  may stand still.
+- [Jakob Nielsen, "Response Times: The 3 Important Limits"](https://www.nngroup.com/articles/response-times-3-important-limits/)
+  gives 0.1 second as the limit for a reaction to feel instantaneous and 1 second for an unbroken
+  flow of thought, with feedback needed beyond that. It supports acknowledging a press at once and
+  holding a progress mark back briefly; the 300 ms figure is this skill's choice inside that range.
+- The [HTML Standard: implicit submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission)
+  defines Enter in a text control as a click on the form's default button where the platform
+  supports it, and only when that button is not disabled.
+  [MDN: `<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button)
+  documents the `form` attribute that associates a button anywhere in the document with a form.
+
 ## Anonymized production field evidence
 
 These reproductions were audited 7 August 2026. Private implementation and owner identifiers are
@@ -197,6 +229,11 @@ omitted; the public sources above define the auditable platform and accessibilit
 - These sources do not establish `cursor: pointer` on command buttons as a WCAG requirement. It is a
   deliberate standard of this skill. Button order, validation timing, and confirmation patterns remain
   context-dependent and should be tested with representative users when consequential.
+- No source cited here sets these, which are standards of this skill: 14 CSS pixels as the floor for
+  text a person reads, a border for division and a shadow only for what floats, an error shown in
+  place of help text, hover that changes no layout and starts no action, a dialog that keeps typed
+  input on a backdrop click, a list that restores its view and clears a stale selection, selectable
+  error text, and words beside a spinner.
 - Web target sizes use CSS pixels; do not substitute native-platform units. Safe-area handling is
   for intentional edge-to-edge layouts, and viewport units do not solve every keyboard behavior.
 - WCAG conformance cannot be inferred from source inspection or automated checks alone. Verify the

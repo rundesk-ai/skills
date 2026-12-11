@@ -68,6 +68,16 @@ Incorrect: reading the template and concluding the class is applied.
 Correct: build for production, grep the emitted CSS for the class, and exercise the conditional
 branch in the browser.
 
+## Check a Name That Looks Like a Utility
+
+A name that is not a utility emits nothing, and no tool complains: the build passes and the element
+keeps the style it inherited.
+
+Incorrect: `text-md`, `font-regular`.
+
+Correct: `text-base`, `font-normal`. Keep a test that lists the look-alikes the project has met and
+fails when one appears in source.
+
 ## Do Not Expect `safelist`
 
 v4 removed it. A name that genuinely cannot appear in source must be written as a literal somewhere

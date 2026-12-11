@@ -91,7 +91,9 @@ responsive recomposition; UIX-T06 checks only that the skill loads for a narrow-
 case grades R4's rule that each title, label, column header, tab and navigation item reads alone;
 UIX-W04 and UIX-W09 grade verb-and-object labels and display terms only.[^validation] No case renders
 an interface, so R11 is graded on whether the agent asks for rendered evidence, not on a screen
-anyone observed; visual judgment stays with the owner.[^validation]
+anyone observed; visual judgment stays with the owner.[^validation] No case grades the text-size
+floor, line length, field borders, shadows, Enter in a form, delayed progress marks, dialogs that
+hold typed input, or a list's search, sort and selection.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/design/designing-ui-ux/SKILL.md) loads the skill
     for designing, implementing or critiquing web UI and UX, supplies a workflow for task flow,

@@ -102,7 +102,9 @@ LAND-W07 as not run, so R10, R11 and R12 rest on cases never executed, and R13's
 is untested; LAND-W03 passed only on the skill's earlier package.[^validation] LAND-T02 is a load case that
 grades the contract's traffic and downstream outcome only, so R1's offer, claims and constraints are
 untested.[^validation] The record's limits
-name no rendered built page, no live analytics and no causal conversion test.[^validation]
+name no rendered built page, no live analytics and no causal conversion test.[^validation] No case
+grades the bot check on a public form, or focus and browser history in a multi-step
+flow.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/design/designing-landing-pages/SKILL.md) loads
     the skill for a campaign landing page or focused conversion path, supplies the contract, ledger,

@@ -131,6 +131,10 @@ further. These rules are of that kind:
 - Write confirmation consequences with the specific entity, availability change, affected existing
   relationships, and truthful recovery path. Vague pronouns and generic permanence language hide
   the decision a user is authorizing. Write only what the product behavior establishes.
+- Show a calendar date as the same day in every timezone and an instant in the reader's zone, with
+  UTC named when the zone is unknown and the empty-value marker shown for an unreadable value. The named failure
+  is a birthday or due date that moves a day for a reader west of the server, and a page that
+  prints `Invalid Date`.
 
 ## Name composition
 

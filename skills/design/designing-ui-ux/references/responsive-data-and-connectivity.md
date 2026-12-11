@@ -1,7 +1,7 @@
 # Responsive data and connectivity
 
-Use these patterns for dense information on narrow screens or work that continues across slow,
-interrupted, or offline connections.
+Use these patterns for dense information on narrow screens, a list a person searches and selects
+from, or work that continues across slow, interrupted, or offline connections.
 
 ## Recompose dense data by comparison task
 
@@ -15,6 +15,17 @@ critical columns based only on viewport width.
 Preserve native table semantics and header relationships. Keep sorting, row identity, selection, and
 actions understandable after the layout changes. Required row actions stay visible when hover is
 unavailable.
+
+## Keep a list's view and selection truthful
+
+Good: a search field filters as the person types, sending the request after a short pause in typing
+instead of on every key; a sort or filter applies at once; the list's search, sort, and filters are
+restored when the person returns to it in the same session; a selection is cleared when the rows it
+named are no longer the rows shown.
+
+Bad: every keystroke sends a request and the answers arrive out of order; returning from a record
+resets the list to its first page; a bulk action runs on rows selected under a filter that no longer
+shows them.
 
 ## Treat connectivity as state, not an exception
 

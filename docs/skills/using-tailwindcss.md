@@ -82,7 +82,8 @@ using-tailwindcss has never been measured: no case in the validation record is m
 using-tailwindcss was added after the sampled run of the other technology skills.[^validation] No case
 builds a project, so TWC-W07 grades only the evidence demanded, not an observed build.[^validation]
 R7 and R10 have no workflow case, and the cases carry one expected behavior each rather than rubric
-items.[^validation]
+items.[^validation] No case grades the allow-list for arbitrary values, brand tokens, recorded
+contrast, the scrollbar gutter, the button cursor or look-alike class names.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/stacks/using-tailwindcss/SKILL.md) loads
     using-tailwindcss for styling a web interface, CSS problems and Tailwind v4 work, says it supplies

@@ -136,6 +136,12 @@ annotations, and — increasingly — assistant-driven shopping.
 populates the shopping surfaces. Structured data keeps the page consistent with it. Both are ordinary
 work with a clear mechanism.
 
+**Never serve a partial feed.** When the feed cannot be built whole, because a query timed out or a
+product failed to render, answer the fetch with an error status and `Retry-After` instead of a short
+file with `200`. Whatever fetches the feed cannot tell a short file from a smaller catalog, so the
+products left out can drop off the surface. This is a judgment from how a fetched feed is read, not
+a documented rule; confirm what a given surface does with a missing product in its own diagnostics.
+
 **Emerging, and worth watching rather than betting on:** Google's own AI optimization guide points
 ecommerce sites at Merchant Center feeds and Business Profiles for visibility in generative features,
 and mentions the Universal Commerce Protocol and "agent-friendly website best practices" for browser

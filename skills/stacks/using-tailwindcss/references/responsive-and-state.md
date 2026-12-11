@@ -51,6 +51,23 @@ Incorrect: `class="focus:outline-hidden"`
 
 Correct: `class="focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500"`
 
+## Restore the Pointer Cursor Once, in the Base Layer
+
+v4 gives a button the browser's default cursor, where v3 gave it `pointer`. A project whose design
+puts the pointer on every enabled activation target restores it in one place.
+
+Incorrect: `cursor-pointer` added to each button as someone notices.
+
+Correct:
+```css
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+```
+
 ## Theme Dark Mode With Variables, Not Paired Utilities
 
 A `dark:` twin on every element makes every future change a two-place edit, and any element missing

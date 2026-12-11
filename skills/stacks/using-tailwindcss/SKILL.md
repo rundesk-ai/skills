@@ -46,12 +46,14 @@ changed.
 
 - [css.md](references/css.md) — cascade, layers, custom properties, box model, flex and grid,
   stacking contexts, logical properties, colour.
-- [class-detection.md](references/class-detection.md) — why dynamic names fail, and `@source`.
-- [theme-and-tokens.md](references/theme-and-tokens.md) — `@theme`, namespaces, resets, sharing.
+- [class-detection.md](references/class-detection.md) — why dynamic names fail, names that only
+  look like utilities, and `@source`.
+- [theme-and-tokens.md](references/theme-and-tokens.md) — `@theme`, namespaces, resets, sharing,
+  brands, recorded contrast.
 - [composition.md](references/composition.md) — reuse, `@apply` and `@reference`, conflicts,
   `@utility`.
 - [responsive-and-state.md](references/responsive-and-state.md) — breakpoints, container queries,
-  variants, dark mode.
+  variants, the button cursor, dark mode.
 
 Read [the source map](references/sources.md) when auditing or changing a factual claim.
 

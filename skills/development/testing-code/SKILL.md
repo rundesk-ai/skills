@@ -73,6 +73,12 @@ the requirement—not current output. Never write a case for behavior nobody spe
 whose only source is the implementation records a guess as a requirement, and every later reader
 takes it for a decision someone made.
 
+Restructuring is a change whose requirement is the current output: every observable answer stays
+as it was. Before restructuring code that serves many inputs, record what it returns, prints, and
+stores for a fixed set of inputs, and compare after. Change a recorded answer only for an approved
+change in behavior, and say in the case that it records what the code did, so nobody later reads it
+as a decision.
+
 ## Replace known traps
 
 | Avoid | Do instead | Prove the replacement |

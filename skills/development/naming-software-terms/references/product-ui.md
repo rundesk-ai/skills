@@ -67,6 +67,7 @@ Use punctuation appropriate to the slot and the product style. Labels and contro
 - State the unit next to the value or in the label: `Timeout (seconds)`, `Size (MB)`.
 - Use absolute timestamps where precision matters. Relative time can suit live activity when the exact value remains available.
 - Show the timezone whenever readers could otherwise interpret an instant differently.
+- Show a calendar date, such as a birthday or a due date, as the same day in every timezone, and an instant in the reader's zone. When the zone is unknown, show UTC and say so. Show the product's empty-value marker for a value that cannot be read, never `Invalid Date`.
 - Currency with an explicit code where more than one is possible: `1,250.00 USD`.
 - Percentages, ratios, and rates get their basis stated: `Completion rate (jobs to completions)`.
 

@@ -99,7 +99,8 @@ R11's "cannot tell from here"; no case grades the one-finding-per-problem shape 
 expected impact.[^validation] SEO-T08 expects the skill not to load
 for a landing page meant to raise conversion with no organic goal, a stay-out the description does
 not state, so R12 cites only SEO-T01 to SEO-T07.[^validation][^description] No case tests the overlap
-with marketing-ecommerce on product and category pages.[^ecommerce]
+with marketing-ecommerce on product and category pages.[^ecommerce] No case grades the refusal to
+serve a partial feed.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/marketing/marketing-search-visibility/SKILL.md)
     loads the skill for search visibility, from technical SEO to being cited in AI answers, including

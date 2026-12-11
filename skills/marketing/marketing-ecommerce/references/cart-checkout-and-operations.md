@@ -100,6 +100,11 @@ Publish current cancellation and return terms before purchase. Provide status, t
 deadline, costs, and support handoff without forcing the customer to repeat order history. Confirm
 the stored result of an action, not merely receipt of a click.
 
+A paid file the customer downloads is post-purchase state too. Give its link a lifetime, a download
+ceiling, and a revoke flag, so a refund or a shared link can end access. Record each download before
+sending the file, and count the ceiling from those records; a count taken after the send lets
+downloads that start together all pass the ceiling.
+
 Implement refunds, reversals, disputes, and negative balances through the project's payment
 integration and the processor's current documentation. Prevent double compensation when a refund,
 return, store credit, replacement, dispute, or goodwill adjustment overlaps.

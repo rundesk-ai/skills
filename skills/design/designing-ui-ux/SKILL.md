@@ -63,6 +63,10 @@ pointer and keyboard states, touch targets, gestures, or mixed-input behavior.
   shared primitive only when the behavior is genuinely shared.
 - Use color to reinforce hierarchy and state, never as the only carrier of meaning. Do not rely on
   size alone for heading hierarchy.
+- Set text a person reads at 14 CSS pixels or larger, and keep smaller sizes for marks such as
+  counts and badges. Cap running text at about 60 to 75 characters a line.
+- Divide surfaces with a border, and keep a shadow for what floats over the page, such as a menu or
+  a dialog, so a shadow always means "above".
 - Use cards only when grouping or interaction needs a card. Avoid nested rounded panels, default
   dashboard mosaics, fake metrics, ornamental icon rows, and decorative gradients that dilute the
   primary task.
@@ -96,7 +100,8 @@ zoom, safe areas, dynamic viewport height, or real-device verification. Read
 [mobile-input-and-navigation.md](references/mobile-input-and-navigation.md) for on-screen keyboards,
 mobile forms, hidden or fixed navigation, and action reach. Read
 [responsive-data-and-connectivity.md](references/responsive-data-and-connectivity.md) for narrow-screen
-tables, dense data, slow or interrupted requests, and offline transitions.
+tables, dense data, a list's search, sort, and selection, slow or interrupted requests, and offline
+transitions.
 
 ## Make accessibility part of quality
 
@@ -107,7 +112,9 @@ tables, dense data, slow or interrupted requests, and offline transitions.
   required formats and programmatically associated errors when needed.
 - Make the complete flow work by keyboard, touch, pointer, voice, zoom, and reflow. Do not infer a
   user's input method from viewport width.
-- Verify text, control, focus, and status contrast; never encode meaning with color alone.
+- Verify text, control, focus, and status contrast; never encode meaning with color alone. Draw a
+  field's border at 3:1 or more against its background, darker than a plain divider, so the field
+  can be found by its edge.
 - Provide text alternatives for meaningful images, empty alternatives for decoration, live status
   announcements where needed, and reduced-motion behavior.
 - Use practical touch targets above the WCAG minimum when space permits; dense layouts still need

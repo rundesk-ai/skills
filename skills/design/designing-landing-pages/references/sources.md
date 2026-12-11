@@ -120,6 +120,15 @@ sources and are not a promise of a universal conversion lift.
   content improved email capture. Its email-offer context does not prove short pages always win; it
   supports removing redundant content while retaining the proof and objections needed for the
   actual decision.
+- The [WAI Forms Tutorial: Multi-page forms](https://www.w3.org/WAI/tutorials/forms/multi-page/),
+  read on 11 December 2026, puts each step's progress in the page title and main heading. It
+  supports treating the step's heading as where a step begins; moving focus there and tying the
+  browser's Back and Forward to one step each are this skill's rules, which the tutorial does not
+  state.
+- [Cloudflare Turnstile: server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/),
+  read on 11 December 2026, requires the token to be verified on the server, with a timeout and a
+  planned behavior for a failed call. It does not say which way to fail; refusing the submission and
+  pairing the check with a rate limit is this skill's choice.
 
 ## Mobile, accessibility, and performance
 
