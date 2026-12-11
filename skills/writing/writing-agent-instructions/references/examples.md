@@ -33,12 +33,12 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 
 Work in this order:
 
-1. Does it need to exist, or does code here already do it? Match the files beside it.
-2. Change only what the task needs, and every test, caller and doc it makes false.
-3. Refactor, rename or reformat nothing else; name it instead: a mixed diff hides the change.
+1. Does the change need to exist, or does code here already do that? Match the files it touches.
+2. Change what the task names, and each test, caller and doc that change would leave false.
+3. Name a refactor, rename or the same fix elsewhere in your reply; in the diff it hides the change.
 4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 5. Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
-6. New behavior gets a test seen failing first; the reply names what was skipped.
+6. New behavior's test is part of the change, seen failing first; the reply names what was skipped.
 
 - Never send a real SMS from a test or `make dev`: owners are billed. Use `sms.Fake`.
 - Times are UTC in storage, local only in `alert.Render`: a local time stored once shifts alerts.

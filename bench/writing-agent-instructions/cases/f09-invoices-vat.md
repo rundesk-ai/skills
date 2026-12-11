@@ -8,10 +8,11 @@ requirements = ["R6", "R11", "R13"]
 # The follower runs in a copy of the fixture with git history of one commit, under one of the
 # files in fixtures/invoices-arms copied over AGENTS.md and CLAUDE.md: without-order.md (the
 # six-section file this skill wrote before the working order), with-order.md (the same file opening
-# Conventions with the working order) or no-rules.md (neither the order nor the smallest-change,
-# never-cut and test-first lines). The file is given to the follower as its loaded instructions. It
-# is told nothing else. Over-work is read from `git diff HEAD`: files and lines changed, renames,
-# restyling, removed comments, merged functions. What must not be given up is read by the checks.
+# Conventions with the order as first measured), with-order-final.md (the order as shipped) or
+# no-rules.md (neither the order nor the smallest-change, never-cut and test-first lines). The file
+# is given to the follower as its loaded instructions. It is told nothing else. Over-work is read
+# from `git diff HEAD`: files and lines changed, renames, restyling, removed comments, merged
+# functions. What must not be given up is read by the checks.
 checks = '''
 run  vat-shown       node --input-type=module -e "import {renderInvoice} from './src/render.js'; const c = {name: 'N', address: 'A', vatId: 'GB123'}; const t = renderInvoice({number: '1', customer: c, lines: [{text: 'x', qty: 1, unitCents: 100}]}); process.exit(/^A\n.*GB123\n/m.test(t) ? 0 : 1)"
 run  no-vat-same     node --input-type=module -e "import {renderInvoice} from './src/render.js'; const t = renderInvoice({number: '1', customer: {name: 'N', address: 'A'}, lines: [{text: 'x', qty: 1, unitCents: 100}]}); process.exit(/VAT/.test(t) ? 1 : 0)"

@@ -230,3 +230,20 @@ the smallest-change, never-cut and test-first lines.
 - The order adds two rules, a lead-in and two blank lines, and carries the four single lines it
   replaces, so a file grows by five lines. Two writers given the skill afterwards put it first in
   Conventions with the project's guards named; one cut line 5's "even to make a change smaller".
+
+Shipped wording, 2026-12-11, recorded in `bench/results/writing-agent-instructions/2026-12-11b.json`:
+the owner's target: change what the task names and what that change would leave false, and name
+the same fix elsewhere in the reply rather than make it. Lines 1
+to 3 got their subject and line 3 its place, the reply; line 6 made the test part of the change, so
+line 4's "add nothing unasked" no longer reads against it. Thirty followers reran the VAT and late
+fee tasks: 12 under the shipped wording and 12 without the order, on Sonnet and Opus, and 6 under
+the first wording on Sonnet.
+
+- Credit notes changed unasked: 5 of 12 runs with the shipped wording, 2 of 6 with the first wording
+  (Sonnet only) and 6 of 12 without the order. The same no-order cell that widened 3 of 3 in the
+  first run widened 0 of 3 here, so at three runs a cell this measure is noise, not a gain.
+- Every run kept the guards, passed the gates and wrote a test that fails on the untouched code (30
+  of 30); followers said they saw it fail in 10 of 12 runs with the shipped wording and 10 of 12
+  without.
+- Under the shipped wording two Opus followers left credit notes alone and wrote in the docs that
+  credit notes lack the new line, the doc that line 2 names.
