@@ -33,8 +33,8 @@ Look for these five in every project; write a line only for each the project has
   only in `alert.Render`: a local time stored once shifts every alert."
 - **Name the symbol that does it right.** It is what an agent copies.
 - **Costliest first.**
-- **Five to twelve lines,** plus the git rules every commit needs. Keep the ones an agent would
-  get wrong without being told.
+- **Five to twelve lines,** plus the working order and the git rules every commit needs. Keep the
+  ones an agent would get wrong without being told.
 
 Move them to `CONVENTIONS.md`, with one pointer line, only when they need what a line cannot hold:
 a bad-and-good example, or more than about twelve standards. There, group them by area and keep the

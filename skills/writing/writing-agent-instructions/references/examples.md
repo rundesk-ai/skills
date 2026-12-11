@@ -5,7 +5,7 @@ every line must be true of the project it lands in.
 
 ## A whole file
 
-A tide-alert service, in the six sections. 50 lines.
+A tide-alert service, in the six sections. 55 lines.
 
 ```markdown
 # AGENTS
@@ -31,16 +31,21 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 
 ## Conventions
 
+Work in this order:
+
+1. Does it need to exist, or does code here already do it? Match the files beside it.
+2. Change only what the task needs, and every test, caller and doc it makes false.
+3. Refactor, rename or reformat nothing else; name it instead: a mixed diff hides the change.
+4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
+5. Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
+6. New behavior gets a test seen failing first; the reply names what was skipped.
+
 - Never send a real SMS from a test or `make dev`: owners are billed. Use `sms.Fake`.
 - Times are UTC in storage, local only in `alert.Render`: a local time stored once shifts alerts.
 - Every alert gets an idempotency key from `alert.Key`: owners pay per alert; a retry texts once.
 - Never edit a migration that has run; add the next numbered file.
 - Ask before adding a dependency: the service builds from the standard library and two modules.
 - Read `docs/gauges.md` before adding a harbour: each feed has its own quirks.
-- Match the files beside the one you change before adding anything new.
-- Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
-- Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
-- New behavior gets a test seen failing first; the reply names what was skipped.
 - Branch from `main`; CI must pass before merge.
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.

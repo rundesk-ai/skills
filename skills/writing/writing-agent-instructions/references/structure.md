@@ -22,14 +22,19 @@ bullets. Adapt every line to the project and keep it true of its code.
 
 ## Conventions
 
+Work in this order:
+
+1. Does it need to exist, or does code here already do it? Match the files beside it.
+2. Change only what the task needs, and every test, caller and doc it makes false.
+3. Refactor, rename or reformat nothing else; name it instead: a mixed diff hides the change.
+4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
+5. Never cut <the project's guards, by name>, even to make a change smaller.
+6. New behavior gets a test seen failing first; the reply names what was skipped.
+
 - Never <the costliest mistake>: <why, in a clause>; <what to do instead>.
 - <A core standard>: <why>. <The symbol that does it right>.
 - Ask the owner before <a gate>: <why>.
 - Read `<doc>` before <a job only some runs do>.
-- Match the files beside the one you change before adding anything new.
-- Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
-- Never cut <the project's guards, by name>, even to make a change smaller.
-- New behavior gets a test seen failing first; the reply names what was skipped.
 - <Git, where it differs from defaults.>
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
@@ -53,7 +58,8 @@ Check every subagent you have, not only these, and use each at the moment its li
 - **Commands:** every command leaves the tree unchanged; give a rewriting script's check form. A
   slow one gets "run it in the background". A check that already fails gets "no new failures in
   the lines you change". The last line names the checks that must pass before work is done.
-- **Conventions:** five to twelve lines plus the git rules, each one line of 100 characters at most.
+- **Conventions:** the working order, then five to twelve lines plus the git rules, each one line
+  of 100 characters at most.
   A fact the layout already states is not repeated here. See
   [Conventions](conventions.md). Link `CONVENTIONS.md` in one line only when it exists.
 - **Skills:** installed skills, in the project or for the user, about eight at most: those

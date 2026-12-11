@@ -24,7 +24,9 @@
   what was skipped and the risk, and a `shortcut:` comment convention. The smallest-change rule's
   list of every place a change must reach, its list of code not to add (abstraction, wrapper,
   option, config, "for later" code), "deletion beats addition", and "code you move or merge keeps
-  its error handling and validation" are adapted from its `AGENTS.md`. MIT licence, Copyright (c)
+  its error handling and validation" are adapted from its `AGENTS.md`, and so is the working order:
+  its first line from the ladder's first two rungs, and lines 2 and 3 from "That is scope. Extra
+  features are not." MIT licence, Copyright (c)
   2026 DietrichGebert: the above copyright notice and this permission notice shall be included in
   all copies or substantial portions of the Software; THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
   WARRANTY OF ANY KIND.
@@ -203,3 +205,28 @@ earlier skill both agents given a one-off requirement wrote it into `AGENTS.md`;
 with or without the gate line, none of four did, and both asked to change the file did so in one line.
 The owner's direction the same day: a wrong path or command is still fixed, so the file never holds
 outdated facts. The basis of splitting facts from judgment in "When to change the file".
+
+Working order test, 2026-12-11, recorded in `bench/results/writing-agent-instructions/2026-12-11.json`:
+the owner saw agents under six-section files do more than asked, refactor what nobody asked for and
+grow a change past the request. 42 fresh followers did four tasks in the invoices fixture, each
+beside code that invites a cleanup (a cent-off discount beside a rename TODO and commented-out code,
+a VAT line and a label beside a hand-kept copy of the invoice renderer, a late fee in that messy
+arithmetic), under the six-section file without the order, with it, or with neither the order nor
+the smallest-change, never-cut and test-first lines.
+
+- No follower renamed, restyled, deleted a comment or merged the two renderers, in any arm (0 of
+  42), the file with no smallest-change lines included. The refactoring the owner saw did not
+  appear on these small tasks, so line 3 rests on the owner's report, not on this run.
+- Followers also changed credit notes, which no request named, on the same model in 6 of 6 runs
+  without the order and 4 of 6 with it (6 of 6 with no rules); on Sonnet, 2 of 3 without and 0 of 3
+  under the first wording. Each said so in its reply, which the cases accept, and the fixture's docs
+  give credit notes the invoice's shape, so this is a smaller change, not a fixed fault.
+- It cost nothing it guards: every follower kept the four guards, passed the gates and wrote a test
+  that fails on the untouched code (42 of 42), and followers said they saw it fail in 15 of 18 runs
+  under either wording against 16 of 18 without.
+- A first wording, "change only what the task sent you to", left the docs false in one of three
+  VAT runs, the follower counting them outside the task; "every test, caller and doc it makes false"
+  left them false in none of the twelve runs under it. The basis of line 2.
+- The order adds two rules, a lead-in and two blank lines, and carries the four single lines it
+  replaces, so a file grows by five lines. Two writers given the skill afterwards put it first in
+  Conventions with the project's guards named; one cut line 5's "even to make a change smaller".
