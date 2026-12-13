@@ -84,34 +84,51 @@ change, a migration, a reset setting, a security fix worth updating for.
 
 ```markdown
 ## What's new
-- Added <what customers can now do>, <where they start it>. ([#41](<issue link>))
+- Added <the thing> to <where it is>. ([#41](<issue link>))
 
 ## Changes
-- Improved <what works better>, <by how much, when measured>.
-- Changed <what now works differently>, instead of <what it did before>.
-- Removed <what is gone>.
+- Improved <what> <by how much, when measured>.
+- Changed <what> to <what it does now>.
+- Removed <what>.
 
 ## Fixes
-- Fixed <what went wrong>, <when or where it happened>. ([#48](<issue link>))
+- Fixed <what went wrong> when <the exact condition>. ([#48](<issue link>))
+- Fixed a crash when <the exact condition>.
+
+## <A section for another reader, such as API or CLI>
+- Added <the endpoint, option or flag>.
 
 ## Action needed
-- <What they must do>.
+- <What to do>.
 ```
 
 Use the project's own section names when it has them, and omit an empty section.
 
 - **Open every line but Action needed with its verb in the past tense:** Added, Improved,
   Changed, Removed, Fixed. The verb tells a scanning customer what kind of change the line holds.
+- **Say what changed, and stop.** Name the thing and where it is. Add what it does only when the
+  name does not say it, and never a tail after a comma in any shape: no "so…", "which…",
+  "since…", or a participle such as "…, moving the album to another library". "Added search to the
+  'Select album' window", not "Added search to the 'Select album' window, so finding an album is
+  quick". Most such lines are fixed by cutting at the comma. Name a thing, not an activity: "Added
+  **Move to** to the album menu", not "Added moving an album to another library". Most lines run under 20 words; a fix's exact condition may
+  run longer. For a change to a setting or to instructions, write "Changed <what> to <what it does
+  now>": "Changed the instructions given to agents to allow a project change only on request",
+  not "Changed the instructions, so agents change a project only when asked".
 - **State a change as done only when the diff or a test shows it works.** Then write "Fixed",
-  never "should fix", "may improve" or "attempts to": a hedge reads as doubt about the product,
-  and confidence comes from a long run of specific lines, not from adjectives. A change you cannot
-  confirm gets no line; name it to the requester.
-- **One sentence per line, never grouped.** A customer looking for their bug searches for its own
-  line.
+  never "should fix", "may improve" or "attempts to": a hedge reads as doubt about the product.
+  A change you cannot confirm gets no line; name it to the requester. A fact that limits the
+  scope, such as "in some cases" or "on Windows", is precision, not a hedge: keep it when true.
+- **One sentence per line, never grouped, however small.** "Fixed the color of red buttons in
+  Settings" gets its own line: a long run of exact fixes is what shows customers the product
+  moving, and a customer looking for their bug searches for its own line.
 - **Cite the issue the line closes** as a link at the end, or the pull request when no issue
   exists, even in a private repository: the citation shows the line traces to tracked work, and
   readers with access can follow it. Use the tracker's own address, such as github.com, never an
   internal hostname, and never quote an issue's text. Cite nothing you cannot find.
+- **Give another reader their own section.** Changes only developers or administrators use, such
+  as an API, a command-line option or a plugin hook, go after Fixes under a heading of their own,
+  with the identifiers they type.
 - **A change customers must act on goes under Action needed only,** with its citation, not also
   under Changes.
 - **Order each section by impact.** The two to four changes that carry the release lead.
@@ -120,7 +137,7 @@ Use the project's own section names when it has them, and omit an empty section.
 
 ```markdown
 ## What's new
-- **<What they can now do>.** <One sentence: why it matters, or the one control that starts it.>
+- **<The new thing>.** <One sentence: what it does, or the one control that starts it.>
 
 ## Improvements
 - <Improved …, one line each.>
@@ -129,7 +146,7 @@ Use the project's own section names when it has them, and omit an empty section.
 - <Fixed …, one line each.>
 
 ## Action needed
-- <What they must do, one line each.>
+- <What to do, one line each.>
 ```
 
 - **What's new holds the two to four headline changes,** each a bold name and one sentence.
@@ -148,19 +165,40 @@ In both formats, **Action needed is its own section,** never cut and never folde
 item. Every line:
 
 - **Stands alone.** A customer often reads one bullet, or only its first words. Use no "it", "this"
-  or "they" unless the noun is in the same line. "**See your book as printed pages, and export a
-  PDF.**", not "**Read it as printed pages, then export it.**"
-- **Leads with the payoff.** "Added a **Share link** to the album menu, so anyone you send the link
-  to can see the album", not "Added album link-sharing functionality". Name the one button or
-  command that starts it, and nothing more.
-- **Names the symptom, for a fix,** never only the corrected behavior: "Fixed photos imported from
-  a phone showing the import date instead of the date they were taken", not "Fixed dates
-  displaying incorrectly". In the changelog, add the screen, action or setting that triggered it,
-  because that is how customers recognize their bug.
-- **Uses the customer's words:** the label on the screen. No branch names, codenames, file or
-  function names; an issue number appears only as the cited link.
+  or "they" unless the noun is in the same line. "**Print preview for a whole book, with PDF
+  export.**", not "**Read it as printed pages, then export it.**"
+- **Names things exactly as the product shows them,** in quotes or bold, a dialog by its title
+  and a setting by its label: "Added a 'Share link' item to the album menu", not "Added album
+  link-sharing functionality"; "Added a 'Delete album?' confirmation", not "Added a question
+  before deleting". No branch names,
+  codenames, file or function names; an issue number appears only as the cited link.
+- **Has the product or the thing as its subject, never the reader.** Customers read the notes to
+  learn what the software does now, so no line but Action needed says "you" or "your". "Fixed open
+  albums closing after the sidebar switched to Places", not "Fixed your albums closing when you
+  switched to Places". People appear in the third person only when the failure depends on them:
+  "when two people edited the same album".
+- **Holds one change.** Never join two with ";", ":" or "and a": "Fixed a ⌘-click on a deleted file
+  doing nothing; the error bar now shows why" is two lines, a Fixed and a Changed. Keep one term
+  per thing.
+- **Leaves the mechanism out.** Parsers, hooks, address checks, caches and refactors stay out of
+  the line; name only what a customer saw. A security fix names the failure customers could meet,
+  never how an attack works. A change with no visible effect gets no line.
+- **Names the failure, for a fix, in the past tense:** "Fixed a crash when an album was renamed
+  during a sync", "Fixed that thumbnails didn't refresh after a photo was edited in another app".
+  Use the failure's plain name where one fits: a crash, an error message, a freeze, a lost
+  setting, a wrong value. Never "Fixed <thing> being able to <fail>", and never only the corrected
+  behavior: not "Fixed dates displaying incorrectly". The changelog adds one plain condition, the
+  action, screen or setting that triggered it, because that is how customers recognize their bug;
+  short notes may drop it when the failure alone is recognizable. A condition that needs chained
+  passives or a gerund inside a gerund gets rewritten around the triggering action: "Fixed an error
+  when an album was dragged right after another was deleted", not "Fixed an error, and a lost
+  order, when an album was dragged within five seconds of deleting another".
+- **Gives the product only operational verbs:** shows, opens, saves, sends, runs, stops, refuses.
+  Software never tells, asks, knows, decides, notices, remembers or tries: "Changed the
+  instructions given to agents to allow a project change only on request", not "Changed what the
+  app tells agents". A line that makes software a person reads as marketing and hides the
+  mechanism.
 - **Carries no hype:** no "powerful", "seamless", "exciting", exclamation marks or puns.
-- **Holds one change,** with one term per thing.
 
 ## 6. Check before handing over
 
@@ -180,6 +218,11 @@ Then confirm:
 - Every required action is present and easy to find.
 - Every changelog line but Action needed opens with its verb; every item runs one sentence.
 - Every change stated as done is one the diff or a test shows working.
+- No line but Action needed says "you" or "your", and no line has software telling, asking,
+  knowing, deciding, noticing, remembering or trying.
+- Every fix names the failure in the past tense, with "when" and its condition; no line carries a
+  tail after a comma ("so…", "which…", or a participle).
+- Every line holds one change, with no internal mechanism in it.
 - Every cited issue or pull request exists and is the one the line describes.
 - Short notes are 150 words or fewer.
 - Every number has a source you can name.
@@ -189,5 +232,6 @@ Then confirm:
 Then tell the requester, in a few lines, what you left out and why, and any gap you marked, so they
 can overrule you.
 
-Read [Examples](references/examples.md) before writing or reviewing notes. Read
+Read [Examples](references/examples.md) before writing or reviewing notes, and its real
+changelog lines before writing a changelog. Read
 [Sources](references/sources.md) when auditing or changing a rule here.
