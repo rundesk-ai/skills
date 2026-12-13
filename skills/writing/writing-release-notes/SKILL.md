@@ -99,9 +99,6 @@ change, a migration, a reset setting, a security fix worth updating for.
 - Fixed <what went wrong> when <the exact condition>. ([#48](<issue link>))
 - Fixed a crash when <the exact condition>.
 
-## <A section for another reader, such as API or CLI>
-- Added <the endpoint, option or flag>.
-
 ## Action needed
 - <What to do>.
 ```
@@ -130,9 +127,7 @@ Use the project's own section names when it has them, and omit an empty section.
   exists, even in a private repository: the citation shows the line traces to tracked work, and
   readers with access can follow it. Use the tracker's own address, such as github.com, never an
   internal hostname, and never quote an issue's text. Cite nothing you cannot find.
-- **Give another reader their own section.** Changes only developers or administrators use, such
-  as an API, a command-line option or a plugin hook, go after Fixes under a heading of their own,
-  with the identifiers they type.
+
 - **A change customers must act on goes under Action needed only,** with its citation, not also
   under Changes.
 - **Order each section by impact.** The two to four changes that carry the release lead.

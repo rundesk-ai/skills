@@ -158,7 +158,6 @@ Read these before writing a changelog: they show the line rules at a real change
 | Fixed texture seams in space platform background planet shader which were visible on some graphics driver configurations. | A true scope fact, kept |
 | Fixed styling of red buttons in Factoriopedia. | A small fix on its own line |
 | Added search to the 'Select planet to drop to' GUI. | What was added and where, then stop; the label quoted |
-| Added LuaGuiElement::opacity read/write for sprite and sprite-button elements. | A developer change, in its own Scripting section |
 
 **Rewritten lines, from a desktop app's published notes:**
 
