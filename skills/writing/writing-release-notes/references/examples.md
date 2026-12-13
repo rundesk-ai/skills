@@ -131,6 +131,19 @@ Each line now names what customers saw and where, so a customer who hit the bug 
 "Should fix" became a change stated as done once the diff showed the wider scrollbar; had nothing
 confirmed it, the line would go and the requester would hear why.
 
+## Internal work, with its reason
+
+A rebuild customers cannot see gets a line only with a reason they feel, taken from the work's
+pull request or issue.
+
+| Not this | This | Why |
+|---|---|---|
+| Rebuilt how Lumen stores albums. | Rebuilt how Lumen stores albums to stop a crash during a save from losing album order. | The what alone tells a customer nothing |
+| Refactored the sync engine for a cleaner architecture. | Rebuilt the sync engine to cut a full sync of 50,000 photos from twenty minutes to four. | "Cleaner architecture" is a reason only the team feels |
+| Rebuilt the import pipeline to make the code easier to maintain. | No line. | No reason a customer feels; tell the requester it was left out |
+| Rebuilt the photo database to prepare for syncing between devices. | No line, until syncing between devices ships. | Announces a feature customers cannot use |
+| Improved stability with a rewritten thumbnail cache. | Rebuilt the thumbnail cache to stop blank tiles after a library moved to another drive. | "Improved stability" is vague and the mechanism leads |
+
 ## Real changelog lines
 
 Read these before writing a changelog: they show the line rules at a real changelog's length.
