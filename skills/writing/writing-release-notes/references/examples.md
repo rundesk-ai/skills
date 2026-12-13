@@ -7,7 +7,7 @@ A fictional photo app, Lumen, moving from v3.2.0 to v3.3.0.
 The range, as `git log --oneline v3.2.0..v3.3.0` shows it:
 
 ```text
-c9  chore: upgrade image library, bump lint rules
+c9  chore: upgrade image library, bump lint rules (closes #198)
 c8  feat: shared albums take comments (#212)
 c7  Revert "feat: map view for places (#205)"
 c6  perf: cache thumbnail metadata on open (#209)
@@ -26,8 +26,8 @@ Reading the net diff and the code at both ends turns that into:
 | c2 | Smart albums code is merged, but `smart_albums` defaults to `false` and no menu reaches it. | **Out**: not released. |
 | c3, c7 | Map view added, then reverted. The net diff holds nothing of it. | **Out**: never reached anyone. |
 | c6 | `bench/open-library.md`: a 50,000-photo library opens in 2.1 s, down from 9.4 s (median of 10). | **Improvement**, with the measured number. |
-| c4 | Sync moves to a background worker. No behavior change a customer can see. | Folds into one internal line, since the owner wants the work visible. |
-| c9 | The image library upgrade fixes HEIC photos from newer phones importing as blank tiles (its release notes say so; verified on a sample). | **Fix**: a customer symptom, though the commit called it a chore. |
+| c4 | Sync moves to a background worker. No behavior change a customer can see. | **Out**: internal, with no effect a customer sees. |
+| c9 | The image library upgrade fixes HEIC photos from newer phones importing as blank tiles (its release notes say so; verified on a sample). Issue #198 is the customers' report of it. | **Fix**: a customer symptom, though the commit called it a chore. Cites #198. |
 | c9 | Lint rules. | **Out**: internal. |
 
 The commit messages misled twice: "feat: smart albums" reads as shipped and is not, and "chore:
@@ -70,8 +70,10 @@ What is wrong with it, line by line:
   tiles, and the chore line hides it beside lint rules.
 - **The catch-all ends it.** "Various bug fixes and performance improvements" tells a customer
   whose bug was fixed nothing at all.
-- **Ticket numbers and "functionality"** belong to the team's tracker and vocabulary, not the
-  customer's.
+- **"Functionality" is the team's word,** and a bare `(#201)` cites a pull request with no link to
+  follow. The changelog links the issue a line closes, at the end of its line.
+- **The fix line states the cure, not the bug.** The changelog's "Fixed HEIC photos from newer
+  phones showing as blank tiles after import" names what customers saw, so the ones who hit it find it.
 
 ## Short notes
 
@@ -84,29 +86,52 @@ What is wrong with it, line by line:
 >
 > ## Fixes
 >
-> - HEIC photos from newer phones import properly, instead of showing as blank tiles.
+> - Fixed HEIC photos from newer phones importing as blank tiles.
 
-Sixty-one words, one sentence an item. The sync rebuild is left for the full list, because no
-customer would miss it here.
+Fifty-six words, one sentence an item. The changelog below adds the issue links.
 
-## Full list
+## Changelog
+
+The default: every change customers will notice, each on its own line, opened by its verb and
+ending on the issue it closes.
 
 > ## What's new
 >
-> - **Share an album with a link.** Pick **Share link** from an album's menu, and anyone you send
->   it to can see the photos and leave comments, no account needed.
+> - Added a **Share link** to the album menu, so anyone you send the link to can see the album's
+>   photos and leave comments, no account needed. ([#201](https://github.com/example/lumen/pull/201))
 >
-> ## Improvements
+> ## Changes
 >
-> - A library of 50,000 photos opens in about two seconds, down from nine.
-> - Sync now runs in the background, separate from the rest of the app, and we rebuilt it so it is
->   easier to improve and harder to break.
+> - Improved opening large libraries: a library of 50,000 photos opens in about two seconds, down
+>   from nine. ([#209](https://github.com/example/lumen/pull/209))
 >
 > ## Fixes
 >
-> - HEIC photos from newer phones import properly, instead of showing as blank tiles.
+> - Fixed HEIC photos from newer phones showing as blank tiles after import.
+>   ([#198](https://github.com/example/lumen/issues/198))
 
-## Grouping a run of polish
+The HEIC fix cites issue #198, the customers' report; the other lines cite their pull requests,
+because no issue exists for them. The sync rebuild has no line: customers see no change from it.
+
+## One fix per line in the changelog
+
+**Draft**, from a later release:
+
+> - Fixed an issue with dates.
+> - Dialogs now open correctly.
+> - Should fix the photo grid's scrollbar being too thin.
+
+**Rewrite:**
+
+> - Fixed a wrong date in the footer of printed contact sheets. ([#231](https://github.com/example/lumen/issues/231))
+> - Fixed the Share dialog opening behind the window on a second display. ([#236](https://github.com/example/lumen/issues/236))
+> - Improved the photo grid's scrollbar, which is now wider.
+
+Each line now names what customers saw and where, so a customer who hit the bug finds the line.
+"Should fix" became a change stated as done once the diff showed the wider scrollbar; had nothing
+confirmed it, the line would go and the requester would hear why.
+
+## Grouping a run of polish, in short notes
 
 **Draft**, from a later release with many small changes:
 
@@ -120,12 +145,12 @@ customer would miss it here.
 
 **Rewrite:**
 
-> - Smoother scrolling and resizing in the sidebar, the photo grid and Settings.
-> - Fixes for printed contact sheets and for dialogs on a second display.
+> - Improved scrolling and resizing in the sidebar, the photo grid and Settings.
+> - Fixed wrong dates on printed contact sheets and dialogs hiding on a second display.
 
 Seven lines of equal weight became two that name their areas, so the headline above them is still
 the first thing read. Had customers reported the Share dialog bug, it would keep its own line and
-say what they saw.
+say what they saw. The changelog keeps all seven lines.
 
 ## Cutting a headline that became a manual
 
