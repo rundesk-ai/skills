@@ -79,8 +79,8 @@ What is wrong with it, line by line:
 
 > ## What's new
 >
-> - **Share an album with a link.** Pick **Share link** from an album's menu, and anyone you send
->   it to can see the photos and leave comments, no account needed.
+> - **Album links.** **Share link** in an album's menu opens the album to anyone with the link, to
+>   view the photos and comment, with no account needed.
 > - **Big libraries open fast.** A library of 50,000 photos opens in about two seconds, down from
 >   nine.
 >
@@ -88,7 +88,7 @@ What is wrong with it, line by line:
 >
 > - Fixed HEIC photos from newer phones importing as blank tiles.
 
-Fifty-six words, one sentence an item. The changelog below adds the issue links.
+Fifty-three words, one sentence an item. The changelog below adds the issue links.
 
 ## Changelog
 
@@ -97,13 +97,13 @@ ending on the issue it closes.
 
 > ## What's new
 >
-> - Added a **Share link** to the album menu, so anyone you send the link to can see the album's
->   photos and leave comments, no account needed. ([#201](https://github.com/example/lumen/pull/201))
+> - Added album links, from **Share link** in the album menu, for viewing and commenting without
+>   an account. ([#201](https://github.com/example/lumen/pull/201))
 >
 > ## Changes
 >
-> - Improved opening large libraries: a library of 50,000 photos opens in about two seconds, down
->   from nine. ([#209](https://github.com/example/lumen/pull/209))
+> - Improved opening time for a library of 50,000 photos to about two seconds, down from nine.
+>   ([#209](https://github.com/example/lumen/pull/209))
 >
 > ## Fixes
 >
@@ -125,11 +125,52 @@ because no issue exists for them. The sync rebuild has no line: customers see no
 
 > - Fixed a wrong date in the footer of printed contact sheets. ([#231](https://github.com/example/lumen/issues/231))
 > - Fixed the Share dialog opening behind the window on a second display. ([#236](https://github.com/example/lumen/issues/236))
-> - Improved the photo grid's scrollbar, which is now wider.
+> - Changed the photo grid's scrollbar to be wider.
 
 Each line now names what customers saw and where, so a customer who hit the bug finds the line.
 "Should fix" became a change stated as done once the diff showed the wider scrollbar; had nothing
 confirmed it, the line would go and the requester would hear why.
+
+## Real changelog lines
+
+Read these before writing a changelog: they show the line rules at a real changelog's length.
+
+**Good lines, quoted from Factorio's published changelogs:**
+
+| Line | What it shows |
+|---|---|
+| Fixed a crash when closing the game while Technology GUI and Factoriopedia were both open. | A crash, then the one exact action that triggered it |
+| Fixed that pipette didn't use the quality of things marked for upgrade. | "Fixed that X didn't Y": the failure in the past tense |
+| Fixed game freeze when game speed was set above 16666666. | The failure's plain name, and a precise condition |
+| Fixed texture seams in space platform background planet shader which were visible on some graphics driver configurations. | A true scope fact, kept |
+| Fixed styling of red buttons in Factoriopedia. | A small fix on its own line |
+| Added search to the 'Select planet to drop to' GUI. | What was added and where, then stop; the label quoted |
+| Added LuaGuiElement::opacity read/write for sprite and sprite-button elements. | A developer change, in its own Scripting section |
+
+**Rewritten lines, from a desktop app's published notes:**
+
+| Published | Rewrite | What was wrong |
+|---|---|---|
+| Changed what Rundesk tells agents, so an agent creates or changes a project, workspace or page in Pages only when you asked. | Changed the instructions given to Rundesk agents to allow a project, workspace or Pages change only on request. | Software as a speaker, a "so" tail, and "you" |
+| Fixed a reply from an integration you connected being able to crash Rundesk. | Fixed a crash when a connected integration sent a deeply nested reply. | The failure buried in "being able to", and "you" |
+| Fixed an agent you asked to put something in its notes writing it in your Pages instead of the note beside the agent. | Fixed an agent writing to Pages instead of its own note when asked to update its notes. | The reader as the actor |
+| Fixed an error, "the sessions changed meanwhile; try again", and a lost order when an agent or terminal was dragged within five seconds of archiving another. | Fixed a "the sessions changed meanwhile; try again" error when an agent was dragged right after another was archived. | Two failures and a tangled condition in one line |
+| Fixed a freeze when a connected integration sent a reply built to slip past the parser's nesting limit. | Fixed a freeze when a connected integration sent a malformed reply. | The mechanism, and a reply given an intent |
+| Added a question before quitting Rundesk or archiving a working agent, naming what is still at work; turn it off with **Confirm before stopping work in progress** in Settings › General. | Added a "Quit Rundesk?" confirmation that lists the agents, terminals and commands still running. / Added **Confirm before stopping work in progress** to Settings › General. | Two changes in one line, a dialog not named by its title, and an instruction to the reader |
+
+## Lines that say what changed, and stop
+
+Each draft repeats a mistake found in published notes, moved to Lumen; each rewrite follows the
+line rules in step 5.
+
+| Draft | Rewrite | What was wrong |
+|---|---|---|
+| Changed what Lumen tells the sync service, so it only uploads on Wi-Fi when you asked. | Changed sync to upload only on Wi-Fi when **Wi-Fi only** is on. | Software as a speaker, and "you" |
+| Fixed a reply from a connected service you added being able to crash Lumen. | Fixed a crash when a connected service sent an oversized reply. | The failure buried in "being able to", and "you" |
+| Fixed your albums closing when you switched the sidebar to Places. | Fixed open albums closing after the sidebar switched to Places. | The reader as the subject |
+| Added a **Duplicates** view, so you can quickly find and clean up copies of the same photo. | Added a **Duplicates** view to the Library sidebar. | A selling clause the name already makes |
+| Quitting Lumen during an import now asks first and tells you what is still running. | Added a confirmation, listing the imports still running, when Lumen quits during an import. | Software that asks and tells |
+| Fixed thumbnails sometimes not updating. | Fixed that thumbnails didn't refresh after a photo was edited in another app. | No condition, so no customer recognizes the bug |
 
 ## Grouping a run of polish, in short notes
 
@@ -164,8 +205,8 @@ say what they saw. The changelog keeps all seven lines.
 
 **Rewrite:**
 
-> - **Share an album with a link.** Pick **Share link** from an album's menu, and anyone you send
->   it to can see the photos and leave comments, no account needed. [Sharing options →]
+> - **Album links.** **Share link** in an album's menu opens the album to anyone with the link, to
+>   view the photos and comment, with no account needed. [Sharing options →]
 
 What changed: the payoff leads, and only the one control a customer needs to start stays in.
 Expiry, covers, shortcuts and comment management move to the linked help page, where someone who

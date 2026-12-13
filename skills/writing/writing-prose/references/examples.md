@@ -64,12 +64,13 @@ worth noting" and "an important aspect" are gone; no stance was needed, only the
 
 **Rewrite:**
 
-> - You can now export invoices as CSV from the Invoices page.
-> - Search results load in about a second on accounts with 10,000+ contacts, down from five.
-> - Fixed: saving Settings no longer signs you out on Safari.
+> - Added CSV export to the Invoices page.
+> - Improved search on accounts with 10,000+ contacts, which now shows results in about a second,
+>   down from five.
+> - Fixed an unexpected sign-out when Settings was saved in Safari.
 
-What changed: each line is one change, with the reader as the actor and what they can now do or
-no longer suffer. "Various improvements" is either named or cut. The numbers come from the release
+What changed: each line is one change, saying what the software now does, opened by its verb, with
+no "you": the reader came to learn what changed in the product, not to be told what they did. "Various improvements" is either named or cut. The numbers come from the release
 being described; with none to hand, the line says what changed without a figure.
 
 ## Short form: a status email

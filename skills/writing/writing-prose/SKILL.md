@@ -173,8 +173,10 @@ of the data is conducted." If you cannot name the actor, you may not understand 
 enough to make it; find out before writing it.
 
 **Give software only the verbs software does.** Code stores, sends, counts, matches, totals,
-applies a rule and refuses. People and the business learn, know, decide, judge, want and
-understand. "Insights learns what each lead is worth" hides who learns, and from what, and states
+applies a rule and refuses. People and the business learn, know, decide, judge, want,
+understand, tell, ask, remember, notice and try. "The app tells agents to ask first" makes the
+app a speaker; write "the instructions given to agents now say to ask first". "Insights learns
+what each lead is worth" hides who learns, and from what, and states
 something nobody can build or test; write "insights totals what each lead earned, so the team sees
 which sources pay". "Routing decides where a lead goes" becomes "routing applies the rule sales
 set". A system with a mind in the prose is a decision nobody owns. A goal the requester gave as
@@ -346,9 +348,10 @@ The rules hold everywhere; their weight changes with what the reader came to do.
   test`", "you'll see…") and with exact commands, values and names. "Take a position" applies
   less: say which option to choose by default and when to choose another.
 - **Short forms** (release notes, a commit or pull request summary, a status update, an email): one
-  point per line or paragraph, with the reader or their users as the actor ("You can now export
-  invoices as CSV", not "CSV export functionality has been introduced"). Lead with what changed for
-  them; put the ask or the decision on its own short line where it lands; stop when the point is
+  point per line or paragraph. Release notes describe what the software now does, with no "you":
+  "Added CSV export to the Invoices page", not "CSV export functionality has been introduced" or
+  "You can now export invoices". Other short forms may make the reader the actor. Lead with what
+  changed for them; put the ask or the decision on its own short line where it lands; stop when the point is
   made. Text from one person to another (an email, an announcement, a reply) is where a reader
   punishes machine text hardest: plain sentences with the real detail, never a bullet list of
   loosely related points.
@@ -410,7 +413,7 @@ reviewing, report each C by name, pass or fail, with the passage behind it.
 - [ ] **Subject scan.** Read the subject of every sentence and every clause, including the one
       after "so", "which" or "and". Most should be people or concrete
       things; rewrite each one where an abstraction acts. Then search for learn, know, decide,
-      judge, want, understand, think, own and care, and confirm each subject is a person or the
+      judge, want, understand, think, own, care, tell, ask, remember, notice and try, and confirm each subject is a person or the
       business, not software.
 - [ ] **Read-aloud check.** Say each sentence, bullet and line out loud as an American talking to
       a colleague. Wherever you would add a word to say it ("can", "will", "the", "so"), add it;
