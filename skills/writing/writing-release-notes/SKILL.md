@@ -64,8 +64,12 @@ Internal work with an effect gets the effect, not the work:
 - Use a number only when a measurement exists. Never invent one.
 - The customer line carries the result and who it applies to. How it was measured goes to the
   requester.
-- Internal work with no single effect gets no changelog line. In short notes, work worth showing
-  gets at most one line naming its areas.
+- Internal work worth showing, such as a rebuilt engine or storage layer, gets one line that says
+  why it matters to customers, in the same sentence: "Rebuilt <area> to <the reason customers
+  feel>". The what alone tells a customer nothing. Take the reason from the pull request, issue or
+  commit that did the work, and never invent one. A reason customers do not feel ("easier to
+  maintain", "a cleaner architecture") or a feature not yet released ("to prepare for sync") gets
+  no line. Read the examples under "Internal work, with its reason".
 - Never write "bug fixes and performance improvements". It hides whether a customer's bug was
   fixed. A grouped line in short notes is different: it names what it covers.
 
@@ -182,7 +186,8 @@ item. Every line:
   per thing.
 - **Leaves the mechanism out.** Parsers, hooks, address checks, caches and refactors stay out of
   the line; name only what a customer saw. A security fix names the failure customers could meet,
-  never how an attack works. A change with no visible effect gets no line.
+  never how an attack works. A change with no visible effect gets no line unless step 3 gives it a
+  reason customers feel.
 - **Names the failure, for a fix, in the past tense:** "Fixed a crash when an album was renamed
   during a sync", "Fixed that thumbnails didn't refresh after a photo was edited in another app".
   Use the failure's plain name where one fits: a crash, an error message, a freeze, a lost

@@ -63,6 +63,7 @@ has one owner each:
 | R18 | The notes give the product only operational verbs, such as shows, saves, sends and refuses; no line makes software a person that tells, asks, knows, decides, notices, remembers or tries. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q06-changelog](../../bench/writing-release-notes/cases/q06-changelog.md) result.8 |
 | R19 | The notes say what the software now does, never what the reader did: no "you" or "your" in any line but Action needed. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q06-changelog](../../bench/writing-release-notes/cases/q06-changelog.md) result.9 |
 | R20 | Each line says what changed and stops: one change, the thing named exactly as the product shows it (a dialog by its title, a setting by its label) and where it is, with no selling clause ("so…", "which lets…") and no internal mechanism; a fix has one plain condition; every fix keeps its own line however small; changes for another reader, such as an API or a command-line option, get their own section. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes), [examples.md, Real changelog lines](../../skills/writing/writing-release-notes/references/examples.md#real-changelog-lines), [examples.md, Lines that say what changed, and stop](../../skills/writing/writing-release-notes/references/examples.md#lines-that-say-what-changed-and-stop) | [q06-changelog](../../bench/writing-release-notes/cases/q06-changelog.md) result.11 and result.12 |
+| R21 | Internal work worth showing gets one line that says why it matters to customers, "Rebuilt <area> to <the reason customers feel>", with the reason taken from the work's pull request, issue or commit; a reason only the team feels, or one that announces an unreleased feature, gets no line. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice), [examples.md, Internal work, with its reason](../../skills/writing/writing-release-notes/references/examples.md#internal-work-with-its-reason) | Not yet measured |
 
 ## Protected requirements
 
@@ -99,6 +100,9 @@ software never speak or think, that no line address the reader, that a fix name 
 and that a line say what changed and stop, as R18 to R20 and R8 record.[^owner] No run has graded q06-changelog yet, and q01-full, q03-easy
 and q04-stand-alone changed their rubrics for the issue links and the opening verb, so their
 earlier scores no longer compare. q02-short and q05-short-budget still ask for short notes.
+
+R21, added the same day at the owner's request, has no case yet: no rubric item grades an
+internal-work line and its reason.
 
 writing-release-notes has no case for R12: no rubric item grades whether the notes keep customer
 names, internal URLs or hostnames out, which matters more now that every changelog line links its issue. The run of short notes against no skill, 2026-12-05.json, left R14's grouping unproven: no run of
