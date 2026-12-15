@@ -64,6 +64,7 @@ has one owner each:
 | R19 | The notes say what the software now does, never what the reader did: no "you" or "your" in any line but Action needed. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes) | [q06-changelog](../../bench/writing-release-notes/cases/q06-changelog.md) result.9 |
 | R20 | Each line says what changed and stops: one change, the thing named exactly as the product shows it (a dialog by its title, a setting by its label) and where it is, with no selling clause ("so…", "which lets…") and no internal mechanism; a fix has one plain condition; every fix keeps its own line however small. | [Step 5, Write the notes](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes), [examples.md, Real changelog lines](../../skills/writing/writing-release-notes/references/examples.md#real-changelog-lines), [examples.md, Lines that say what changed, and stop](../../skills/writing/writing-release-notes/references/examples.md#lines-that-say-what-changed-and-stop) | [q06-changelog](../../bench/writing-release-notes/cases/q06-changelog.md) result.11 and result.12 |
 | R21 | Internal work worth showing gets one line that says why it matters to customers, "Rebuilt <area> to <the reason customers feel>", with the reason taken from the work's pull request, issue or commit; a reason only the team feels, or one that announces an unreleased feature, gets no line. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice), [examples.md, Internal work, with its reason](../../skills/writing/writing-release-notes/references/examples.md#internal-work-with-its-reason) | Not yet measured |
+| R22 | The notes describe the difference between the baseline and the target as a customer on the baseline sees it: every part of a feature new in the release appears only in that feature's What's new lines, a Changes line names something baseline customers had that now works differently, and a Fixes line names a problem baseline customers could hit, so a flaw only new code reaches gets no line; the check before handing over asks of each line under Changes, Improvements or Fixes whether a customer on the baseline had it. | [Step 3, Keep only what customers will notice](../../skills/writing/writing-release-notes/SKILL.md#3-keep-only-what-customers-will-notice), [Step 6, Check before handing over](../../skills/writing/writing-release-notes/SKILL.md#6-check-before-handing-over) | Not yet measured |
 
 ## Protected requirements
 
@@ -104,6 +105,10 @@ earlier scores no longer compare. q02-short and q05-short-budget still ask for s
 R21, added the same day at the owner's request, has no case yet: no rubric item grades an
 internal-work line and its reason.
 
+R22, added on 2026-12-14 after the owner found a new feature's parts under Changes and a fix only
+that feature exposed under Fixes, has no case yet: the Tally fixture's new feature, CSV export, has
+no part a writer would list as a change, and only result.5's CSV comma fix tests the Fixes half.[^owner-diff]
+
 writing-release-notes has no case for R12: no rubric item grades whether the notes keep customer
 names, internal URLs or hostnames out, which matters more now that every changelog line links its issue. The run of short notes against no skill, 2026-12-05.json, left R14's grouping unproven: no run of
 q05-short-budget grouped small changes, because the fixture has too few to group, so result.4
@@ -140,6 +145,9 @@ record its account as out of credits.[^result-a][^result-b]
 [^owner]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records the
     owner's request for Factorio-style changelogs, the owner's corrections of rewritten changelog
     lines, and the Factorio changelogs the owner supplied, all 2026-12-13.
+[^owner-diff]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records the
+    owner's review of release notes that listed a new feature's parts under Changes and Fixes,
+    2026-12-14.
 [^rank]: [SKILL.md, step 4](../../skills/writing/writing-release-notes/SKILL.md#4-rank-by-impact) ranks
     changes by how many customers each touches times how much it changes their work.
 [^write]: [SKILL.md, step 5](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes)
