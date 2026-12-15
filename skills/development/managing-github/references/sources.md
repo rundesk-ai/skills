@@ -65,6 +65,10 @@ are labeled separately.
 - The current [`gh release create` reference](https://cli.github.com/manual/gh_release_create)
   documents draft creation, existing-tag verification, generated notes, comparison start tags,
   prereleases, titles, and the no-new-commits guard.
+- GitHub's [Automatically generated release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes)
+  says generated notes list merged pull requests, contributors and a link to the full changelog.
+  A pull-request title records intent, not what reached users, so this skill treats generated
+  notes as leads and writes the published body from the change between the two releases.
 - The current [`gh release verify` reference](https://cli.github.com/manual/gh_release_verify) and
   [`gh release verify-asset` reference](https://cli.github.com/manual/gh_release_verify-asset)
   define attestation and asset-digest verification. They support the explicit warning that these

@@ -27,9 +27,11 @@ it: issues, pull requests, or releases.[^choose]
 
 ## Neighboring work
 
-managing-github shares release notes with writing-release-notes: releases.md has the agent rewrite
-GitHub's generated notes into lines customers read, while writing-release-notes owns customer release
-notes, an open overlap.[^notes][^release-notes] A bug report filed as a GitHub issue also matches
+managing-github shares release notes with writing-release-notes. Because a project can install
+managing-github alone, releases.md carries a short form of writing-release-notes' rules: generated
+notes are leads, and the published body has one past-tense line per change users notice, each with
+its issue or pull-request link.[^notes][^alone] The full workflow for finding and ranking what
+changed stays in writing-release-notes.[^release-notes] A bug report filed as a GitHub issue also matches
 writing-bug-tickets, whose description names GitHub issues among the trackers it writes for.[^bug-tickets]
 The rest of the nearby work has one owner each:
 
@@ -95,7 +97,7 @@ skill.[^bench]
 ## Known gaps
 
 managing-github has never been measured: every requirement is marked Not yet measured, because no
-case, validation record or result exists for the skill.[^bench] The open overlaps with
+case, validation record or result exists for the skill.[^bench] The overlaps with
 writing-release-notes over generated release notes and with writing-bug-tickets over a bug filed as a
 GitHub issue have no routing case.[^notes][^bug-tickets]
 
@@ -117,8 +119,10 @@ GitHub issue have no routing case.[^notes][^bug-tickets]
     links one reference each for issues, pull requests and releases, and has the agent read several
     only when the request spans them.
 [^notes]: [releases.md, Tag and prepare notes](../../skills/development/managing-github/references/releases.md#tag-and-prepare-notes)
-    has the agent rewrite GitHub's generated notes into what the user can now do and keep internal
-    chores out.
+    treats GitHub's generated notes as leads and replaces the draft's body with notes written from the
+    change between the two releases: one past-tense line per change users notice, each with its issue
+    or pull request, every breaking change, migration and security fix under Action needed, and
+    internal work and catch-alls left out.
 [^release-notes]: [writing-release-notes' SKILL.md](../../skills/writing/writing-release-notes/SKILL.md)
     loads for customer release notes and changelogs, and declines tagging or publishing the release.
 [^bug-tickets]: [writing-bug-tickets' SKILL.md](../../skills/writing/writing-bug-tickets/SKILL.md)
