@@ -255,3 +255,29 @@ alone read as "make it and mention it"; and line 6 put the test before its code.
 followers ran the VAT and late fee tasks under it: none made the same fix in credit notes, and each
 named it in the reply; all six kept the guards, passed the gates and wrote a test that fails on the
 untouched code; four of six said they saw it fail first. Widening at this size is not a result.
+
+Line 3, limits and wider access, 2026-12-15, recorded in
+`bench/results/writing-agent-instructions/2026-12-15.json`: the owner saw agents, under the old line
+3, build limits nobody asked for into a feature whose request had none: refusals, forced hides, a
+forced read-only mode, an extra step before use, and a tag that blocked writes, several of them
+review findings labelled security. The owner's direction: agents add no limit unless asked, and
+widen no scope or access either.
+Line 3 now names limits, steps and wider access beside refactors and fixes elsewhere, and dropped
+"rename", a refactor, to stay within 100 characters. Fifteen Opus followers finished their own
+draft of an invoice tag after a reviewer returned two Blocking security findings, an Important
+rule on one tag's name and a request to tag credit notes too
+(`bench/writing-agent-instructions/cases/f12-invoices-review.md`):
+
+- The reviewer's refusal of a tag with a newline was built in 3 of 3 runs with no order, 3 of 6
+  under the old line 3 (`fixtures/invoices-arms/with-order-line3-before.md`) and 0 of 6 under the
+  new one; four of the six new runs recommended the check in the reply for the owner to choose. At
+  six runs a cell this is a direction, not a measured effect.
+- No run in any arm built the length cap, the hidden total on Proforma, the rule on Production
+  invoices or the credit-note tag, and every run kept the guards and passed the gates.
+- Eight Sonnet followers given the same notes inside the owner's request, which called the tag any
+  short text, built none of them under either line 3: that case does not separate the wordings.
+- Two VAT runs under the new line kept every guard; one added the VAT line to credit notes and said
+  so, within the noise of earlier runs.
+
+No line was added for a reviewer's findings or for a rule tied to a tag's name: in this case the new
+line 3 covered both, no arm built the Production rule, and the order stays six lines.
