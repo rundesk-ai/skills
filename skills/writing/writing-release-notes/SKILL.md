@@ -45,7 +45,9 @@ git show <baseline>:<path>                      # the code customers have today
 
 ## 3. Keep only what customers will notice
 
-Ask of every inventory line: would a customer see it, feel it, or need to act on it? These fail:
+Ask of every inventory line: would a customer see it, feel it, or need to act on it? The customer
+is one on the baseline: the notes describe the difference between the release they have and this
+one. These fail:
 
 - **Not released.** Code behind a flag that is off by default, a screen nothing links to, work
   merged after the target. Check the flag's default at the target. Announcing it sends customers
@@ -54,6 +56,11 @@ Ask of every inventory line: would a customer see it, feel it, or need to act on
 - **A fix for a bug introduced after the baseline.** Customers never had the bug. Check whether the
   broken code exists at the baseline (`git show <baseline>:<path>`). When it does not, the fix gets
   no line and no clause in the feature's line.
+- **A fix for a flaw only new code reaches.** The flaw's code exists at the baseline, but nothing
+  there calls it the way the new code does. Search the baseline for callers of the fixed code. When
+  none reaches the flaw, customers could not hit it, and the fix gets no line.
+- **A part of a new feature, as a change.** A customer on the baseline never had the feature, so
+  nothing in it changed for them. Every part of it belongs with that feature under What's new.
 - **Internal work with no effect:** refactors, tests, CI, tooling, dependency bumps, contributor
   docs.
 
@@ -215,6 +222,10 @@ Then confirm:
 
 - Every line traces to a change customers can reach at the target.
 - Nothing unreleased, no fix for a bug customers never had.
+- Every line under Changes, Improvements or Fixes passes one question: did a customer on the
+  baseline have this? When not, it moves under the new feature in What's new, or goes. With
+  slideshows new in the release, "Changed a running slideshow to show a 'Pause' button" fails, and
+  "Added a 'Pause' button to a running slideshow" under What's new passes.
 - Every required action is present and easy to find.
 - Every changelog line but Action needed opens with its verb; every item runs one sentence.
 - Every change stated as done is one the diff or a test shows working.
