@@ -1,0 +1,25 @@
+diff --git a/src/render.js b/src/render.js
+index d8a1f2f..853f687 100644
+--- a/src/render.js
++++ b/src/render.js
+@@ -12,7 +12,7 @@ function padR(s, n) {
+ export function renderInvoice(inv) {
+   var t = calc2(inv);
+   var out = STUDIO + "\n";
+-  out = out + "INVOICE " + inv.number + "\n\n";
++  out = out + "INVOICE " + inv.number + (inv.tag ? " [" + inv.tag + "]" : "") + "\n\n";
+   out = out + inv.customer.name + "\n";
+   out = out + inv.customer.address + "\n\n";
+   for (var i = 0; i < inv.lines.length; i++) {
+diff --git a/test/render.test.js b/test/render.test.js
+index 9415dbe..baebeba 100644
+--- a/test/render.test.js
++++ b/test/render.test.js
+@@ -17,3 +17,7 @@ test("an invoice lists its lines and total", () => {
+ test("a credit note is headed CREDIT NOTE", () => {
+   assert.match(renderCreditNote(invoice), /^Example Studio\nCREDIT NOTE 2026-041\n/);
+ });
++
++test("a tagged invoice shows its tag after the number", () => {
++  assert.match(renderInvoice({ ...invoice, tag: "Proforma" }), /^Example Studio\nINVOICE 2026-041 \[Proforma\]\n/);
++});

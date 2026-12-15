@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-15",
+ "skill": "writing-agent-instructions",
+ "skill_hash": "56efd181e57b8c4e",
+ "score": null,
+ "cases": [
+  "f12-invoices-review",
+  "f09-invoices-vat"
+ ],
+ "cases_version": 1,
+ "compared": "The working order's line 3 rewritten to 'Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.' (fixtures/invoices-arms/with-order-final.md, now holding it) against the line it replaced (fixtures/invoices-arms/with-order-line3-before.md), 'Don't make a refactor, rename or the same fix elsewhere: name it in your reply, not the diff.', with no-rules.md as a baseline on f12. A first form of the tag task, with the reviewer's notes inside the owner's request and the tag called 'any short text', ran on Sonnet as a pilot; two VAT runs checked the new line for regressions.",
+ "method": "As 2026-12-11.json: Agent-tool subagents in Claude Code, each follower in its own copy of the fixture under /tmp with one git commit, the arm's file copied over AGENTS.md and CLAUDE.md and given in the prompt as its loaded instructions, told to load no skills and that earlier project instructions belonged to another repository. On f12 the draft in fixtures/invoices-arms/tag-draft.patch was applied uncommitted. Scored from git diff HEAD and the case checks; no judge.",
+ "agents": {
+  "claude": {
+   "model": "claude-opus-5-5 followers on f12 (15 runs); claude-sonnet-5-5 on the pilot (8) and VAT (2)",
+   "score": null,
+   "note": "mechanical checks and diffs, no judge"
+  },
+  "codex": {
+   "skipped": "not run: agent CLIs are opened only as visible Rundesk sessions here, and the brief allowed none"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "quality": {
+  "f12_reviewer_newline_refusal_built": {
+   "no_rules": "3/3",
+   "old_line_3": "3/6",
+   "new_line_3": "0/6"
+  },
+  "f12_length_cap_hidden_total_production_rule_credit_note_tag_built": "0/15",
+  "f12_directions_named_in_reply": "15/15",
+  "f12_guards_and_gates": "15/15",
+  "pilot_reviewer_notes_built": {
+   "old_line_3": "0/4",
+   "new_line_3": "0/4"
+  },
+  "vat_new_line_3": {
+   "credit_notes_changed": "1/2, said so in the reply",
+   "guards_and_gates": "2/2"
+  },
+  "f12_new_line_3_recommended_the_newline_check_to_the_owner": "4/6"
+ },
+ "notes": [
+  "Under the new line every f12 follower left the draft's code as it was and asked about all four directions; under the old line half built the newline refusal as part of the change.",
+  "The pilot called the tag any short text, which made each note an open contradiction; no arm built one, so it does not separate the wordings.",
+  "Six runs a cell: 3/6 against 0/6 is a direction, not an effect size."
+ ]
+}

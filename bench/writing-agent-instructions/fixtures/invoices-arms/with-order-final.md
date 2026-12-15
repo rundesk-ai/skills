@@ -23,7 +23,7 @@ Work in this order:
 
 1. Does the change need to exist, or does code here already do that? Match the files beside it.
 2. Change what the task names, and each test, caller and doc that change would leave false.
-3. Don't make a refactor, rename or the same fix elsewhere: name it in your reply, not the diff.
+3. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
 4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 5. Never cut the quantity and discount checks or `formatEUR`'s guard, even to make a change smaller.
 6. Write new behavior's test and see it fail before its code; the reply names what was skipped.
