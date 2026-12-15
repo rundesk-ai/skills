@@ -152,11 +152,31 @@ gh release create "$tag" --repo <owner/repo> \
 ```
 
 Add `--prerelease` when approved. Add `--notes-start-tag <previous-tag>` when GitHub would compare the
-wrong release line. Inspect the draft and correct missing breaking changes, migrations, security
-instructions, or misleading summaries through a reviewed notes file. Generated notes list commit and
-pull-request titles; rewrite each user-facing line as what the user can now do or no longer runs
-into ("You can export invoices as CSV"), name or drop a catch-all such as "misc fixes", and keep
-internal chores out of the user's list:
+wrong release line.
+
+Generated notes list merged pull-request titles, so treat them as leads, not as the notes. A title
+can announce work behind a flag that is off, work reverted inside the range, or a fix for a bug users
+of the previous release never had or could not reach. Replace the draft's body with a reviewed notes
+file that says what changed between the previous release and this tag, as a user of the previous
+release sees it:
+
+- Keep the sections and format of the repository's earlier releases or notes policy.
+- Write one line per change users will notice. Make the product the subject, open with a
+  past-tense verb, say what changed, and stop: "Added CSV export to the Invoices page.
+  ([#41](<issue link>))".
+- Name a fix by its failure and the condition that triggered it: "Fixed a crash when an album was
+  renamed during a sync".
+- End each line with a link to the issue it closes, or the pull request when there is no issue.
+- List a new feature's parts under that feature, never as changes: users of the previous release
+  never had it.
+- Put each breaking change, migration and security fix worth updating for under an "Action needed"
+  section, once, saying what the user must do.
+- Leave out internal work such as refactors, tests, CI and dependency bumps; when it has an effect
+  users feel, write the effect.
+- Name each fix instead of a catch-all such as "misc fixes" or "bug fixes and performance
+  improvements".
+
+Read the draft, then replace its body with the reviewed file:
 
 ```sh
 gh release view "$tag" --repo <owner/repo> \
