@@ -1,6 +1,6 @@
 ---
 name: using-laravel
-description: Use when building, reviewing, debugging, or refactoring Laravel backend behavior, including controllers and routing, form requests and authorization, Eloquent and migrations, queues, caching, outbound HTTP, events, mail, scheduling, Blade behavior, Laravel-specific testing, and deployment-sensitive behavior. It supplies version-aware, example-driven Laravel rules and production traps. Do not use for a non-Laravel PHP project, for visual-only work with no Laravel behavior, or for database-engine tuning that never touches Laravel code.
+description: Use when building, reviewing, debugging, or refactoring Laravel backend behavior, including controllers and routing, form requests and authorization, Eloquent and migrations, queues, caching, outbound HTTP, events, mail, scheduling, Blade behavior, Laravel-specific testing, and deployment-sensitive behavior. It supplies version-aware, example-driven Laravel rules and production traps. Do not use for a non-Laravel PHP project, for Laravel for Rust (a Rust project), for visual-only work with no Laravel behavior, or for database-engine tuning that never touches Laravel code.
 ---
 
 # Use Laravel

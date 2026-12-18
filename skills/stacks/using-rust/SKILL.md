@@ -1,6 +1,6 @@
 ---
 name: using-rust
-description: Use when writing, reviewing, debugging, refactoring, designing, organizing, optimizing or testing Rust code or its Cargo build, including errors that never name the language, such as a borrow-checker, lifetime or `Send` error at `tokio::spawn`. It supplies Rust defaults with paired do and do-not examples, design and naming rules for isolated, testable code, production traps, version-aware checks and the commands that prove a change. Do not use for another language that only calls Rust through bindings, or for merely installing a Rust-built tool.
+description: Use when writing, reviewing, debugging, refactoring, designing, organizing, optimizing or testing Rust code or its Cargo build, including a Laravel for Rust or axum web service and errors that never name the language, such as a borrow-checker, lifetime or `Send` error at `tokio::spawn`. It supplies Rust defaults with paired do and do-not examples, design and naming rules for isolated, testable code, production traps, version-aware checks and the commands that prove a change. Do not use for another language that only calls Rust through bindings, or for merely installing a Rust-built tool.
 ---
 
 # Use Rust
@@ -50,7 +50,8 @@ sleeping or standing up the world, so its edge cases go untested.
 
 - **Keep together what changes together; keep apart what changes for different reasons.** A
   module owns one responsibility, never one kind of item (`utils.rs`, `models.rs`; a crate-level
-  `error.rs` is the exception). Parsing, deciding, storing and presenting are separate functions:
+  `error.rs` is the exception, and a web service keeps Laravel's folders by kind, grouped by
+  domain inside: [Laravel for Rust](references/laravel-for-rust.md)). Parsing, deciding, storing and presenting are separate functions:
   decide in pure functions with one job each, tested beside them, and do I/O at the edges. The
   database stores state and never holds the rule: an `async fn` loads rows, passes them to a plain
   `fn` that decides, then writes, and one database test proves that wiring.
@@ -171,6 +172,7 @@ small inputs, thin LTO, `target-cpu=native` on Apple Silicon). Read
 | a job a crate may already solve, or an old crate to replace | [ecosystem](references/ecosystem.md) |
 | borrows, lifetimes, error types, traits, public API | [ownership, errors and APIs](references/ownership-errors-and-apis.md) |
 | a new module, crate, workspace member, binary or feature; build shape | [organization](references/organization.md) |
+| a web service's routes, handlers, validation, models, jobs or tests; `laravel-rust` in `Cargo.toml` | [Laravel for Rust](references/laravel-for-rust.md) |
 | async, Tokio, threads, locks, atomics, channels | [async and concurrency](references/async-and-concurrency.md) |
 | `unsafe`, FFI, raw pointers, `Send`/`Sync` impls | [unsafe](references/unsafe.md) |
 | speed, profiling, benchmarks, release profile, slow builds | [performance](references/performance.md) |

@@ -295,6 +295,27 @@ The write-once rules come from the cleanup history of a private multi-project C#
 
 - Observed with rustc 1.91.1 (2021 edition) on a library crate: an unused parameter and a never-read private field warned, an unused `pub(crate)` function warned, and an unused `pub` function did not.
 
+## Laravel for Rust (checked 2026-12-18)
+
+- `laravel-rust` 0.4.0, MIT, Laravel's official framework ([crates.io](https://crates.io/crates/laravel-rust),
+  [docs.rs](https://docs.rs/laravel-rust), [laravel.com/rust](https://laravel.com/rust)). Read from
+  the docs shipped in the crate: `docs/structure.md` (layout, `[lib]` named `app`, discovery only in
+  declared modules), `routing.md` (`resource!`, groups), `handlers.md` (one module per resource,
+  `Valid<T>` last), `validation.md` (`#[laravel::input]`, every type declares `anyone`,
+  `authenticated` or `authorize`), `authorization.md` (`#[policy]`, no gates, policies callable
+  directly), `responses.md` and `models.md` (no API Resource type; a `Serialize` struct), `factories.md`
+  (factory beside the model, always inserts), `migrations.md` (forward-only, `make:migration` the
+  only generator), `testing.md` (a sync `#[laravel::test]` with no argument is a plain test;
+  `refresh_database` copies coordinated by lock files, run in an uncommitted transaction; fakes
+  return guards; `freeze_second`; ids not reset), `mail.md` (queue from handlers), `tasks.md`
+  (`laravel::task` over `tokio::spawn`), `installation.md` ("currently in beta").
+- Laravel-style community crates surveyed on crates.io the same day: Ruvel 0.22.0 ("not ready for
+  production"), Ferro 0.3.10 ("Pre-1.0"), Kit 0.1.66, Ruskit archived; Loco 1.4.0 follows Rails on
+  SeaORM. Hence "add no framework unasked".
+- Observed in three private Rust web workspaces built on the framework: handlers only call
+  services, rules as pure functions in `services/<domain>/` or `rules` modules, a shared crate only
+  once a second app needs code, versioned `http/requests`, `http/resources` and `policies`.
+
 ## Observed on a private multi-crate Postgres web platform (2026-12)
 
 Measured on a 16-core Mac and on GitHub's 2-vCPU private-repository runner, with cargo-nextest

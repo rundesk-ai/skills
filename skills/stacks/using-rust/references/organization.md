@@ -24,7 +24,10 @@ consequence beyond style: a compile error, a broken release, or a slower build.
   them, its error type, its CLI subcommands and its test fake live in `queue/`, not in shared
   `config`, `errors` or `console` modules. A shared module that collects each subsystem's piece
   splits every change in two, and an agent editing `queue/` never sees the other half. Only what
-  belongs to the whole binary, such as `main` and the command list, sits at the top.
+  belongs to the whole binary, such as `main` and the command list, sits at the top. A web service
+  is the exception: it keeps Laravel's top-level folders by kind (`http/handlers`, `models`,
+  `services`, `jobs`, `console`, `config`), grouped by domain inside each, as
+  [Laravel for Rust](laravel-for-rust.md) lays out.
 - **Order within a file:** the type first, its `impl` blocks after it, public items before
   private ones, and `mod tests` last.
 
