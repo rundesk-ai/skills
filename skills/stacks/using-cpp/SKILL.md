@@ -49,7 +49,8 @@ Code that reads files, sockets, a database or the clock mid-rule can only be tes
 those up, so its edges go untested and the suite is slow.
 
 - **Put each rule in a free function** that takes values and returns a result: no I/O and no
-  `std::chrono::system_clock::now()` inside it.
+  `std::chrono::system_clock::now()` inside it. Declare it in an internal header, not an
+  anonymous namespace, so a test can call it.
 - **Keep I/O at the edge,** in a thin function that reads, calls the rule and writes; one
   integration test proves it.
 - **Pass in time, random engines and configuration** as arguments, created once at the edge.

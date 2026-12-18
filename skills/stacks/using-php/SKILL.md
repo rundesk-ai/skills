@@ -98,14 +98,16 @@ that way.
 ## Shape code for its test
 
 Code that queries, calls out or reads the clock mid-rule can only be tested by standing those up,
-so its edges go untested and the suite is slow.
+so its edges go untested and the suite is slow. Where the project or its framework already has a
+place for rules, put them there.
 
 - **Put each rule in a plain method or function** that takes values and returns a result: no
   query, HTTP call, file read or `new DateTimeImmutable()` inside it.
 - **Keep I/O at the edge,** in a thin method that loads, calls the rule and stores; one
   integration test proves it.
 - **Pass in time, randomness and configuration:** a `Psr\Clock\ClockInterface` (PSR-20) when the
-  project already requires `psr/clock`, otherwise the current time as an argument, read once at the edge.
+  project already requires `psr/clock`, otherwise the current time as an argument, read once at the
+  edge.
 - **Test the rule with PHPUnit and plain values,** no mock of the project's own classes: needing
   one to reach a rule means the rule is in the wrong place.
 

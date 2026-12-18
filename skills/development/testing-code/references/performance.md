@@ -59,8 +59,8 @@ so one improvement does not conceal a regression elsewhere.
 4. **Stop rebuilding irrelevant state.** Create only the rows, files, services, application boots,
    seed data, or compiled targets the case needs. Attribute fixture setup and teardown separately
    from the call before changing either. Creating a database per case was the largest cost on the
-   same platform: running every migration plus a dump restore per case took 3.6 s alone and 21 s each
-   with 54 running at once. Copying a migrated template database and rolling back a transaction
+   same platform: running every migration plus a dump restore per case took 3.6 s alone and 21 s
+   each with 54 running at once. Copying a migrated template database and rolling back a transaction
    per case was the cheap pattern in the same suite.
 5. **Share only safe setup.** Move expensive setup to a wider fixture or class scope only when the
    result is read-only or reset between cases, cleanup is guaranteed, and running alone, reordered,
@@ -82,15 +82,16 @@ so one improvement does not conceal a regression elsewhere.
    suite, coverage, mutation testing) takes one machine-wide lock inside each of the project's own
    build and test scripts, not a wrapper an agent can skip; a second run waits and prints one line.
    Concurrent runs collide on a shared database or port, and parallel full builds contend for the
-   same cores, so each runs slower than they would in turn. The stack's own guidance names a runner's
-   collisions and the lock command its platform has. Workers past one per core may not help: on that
-   platform, 16, 32 and 48 threads on a 16-core machine all took 25–28 s. Measure a database setting such as
-   durability off before keeping it: it halved one group that created and dropped databases, and
-   changed nothing once that group was gone.
+   same cores, so each runs slower than they would in turn. The stack's own guidance names a
+   runner's collisions and the lock command its platform has. Workers past one per core may not
+   help: on that platform, 16, 32 and 48 threads on a 16-core machine all took 25–28 s. Measure a
+   database setting such as durability off before keeping it: it halved one group that created and
+   dropped databases, and changed nothing once that group was gone.
 
-9. **Balance shards by time.** Split a suite across CI machines only after one-machine concurrency is
-   sound. Historical duration data usually balances better than test counts; new and changed cases
-   still need deterministic assignment. Merge reports and prove the union discovered the same suite.
+9. **Balance shards by time.** Split a suite across CI machines only after one-machine concurrency
+   is sound. Historical duration data usually balances better than test counts; new and changed
+   cases still need deterministic assignment. Merge reports and prove the union discovered the same
+   suite.
 10. **Cache reproducible inputs, not correctness.** Key dependency and build caches by every input
    that changes their validity: operating system, architecture where relevant, runtime or compiler,
    lockfile, build mode, and configuration. Do not cache mutable databases, generated test outcomes,

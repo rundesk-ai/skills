@@ -5,10 +5,9 @@ what proves a change.
 
 ## Where tests go
 
-- **A rule's tests sit beside it** in a `#[cfg(test)] mod tests`, with no database or server:
-  parsing, formatting, calculations and decisions, every edge. Tests in `tests/` start the app, a
-  database or a process, so they prove wiring: one per route or command path, plus what only the
-  database decides (SQL, constraints, locks, plans).
+- **`tests/` proves wiring, not rules.** Tests there start the app, a database or a process, so
+  keep them to one per route or command path plus what only the database decides (SQL,
+  constraints, locks, plans). Every edge of a rule is a unit test beside it, with no database.
 - **Each file in `tests/` compiles as its own crate and binary**, so many files multiply link time;
   one `tests/<name>/main.rs` with modules is faster. On macOS it is far worse: the system scans
   every freshly linked executable on its first run, and an edit relinks every test binary. With 42
@@ -37,8 +36,8 @@ what proves a change.
 
 - **Keep coverage out of the working loop.** An incremental `cargo-llvm-cov` build of one changed
   crate took 21.6 s, a plain one 2.4 s, because instrumentation relinks every test binary. Run
-  `cargo nextest run -p <crate>` while working, pass a filter after `--`, and run coverage in the
-  full gate.
+  `cargo nextest run -p <crate>` (or `cargo test -p`) while working, through the project's test
+  script when it has one, pass a filter after `--`, and run coverage in the full gate.
 - **Select the changed crates and their dependents.** A quick check that tests only the crates
   holding changed files passes a broken shared crate whose callers live elsewhere. Add every
   crate that depends on them, from `cargo metadata`. With `-p`, a coverage report also holds only
@@ -47,8 +46,9 @@ what proves a change.
   binaries and `.profraw` files mid-run and fail falsely. Use a separate directory per concurrent
   run; a shared compiler cache such as `sccache` keeps the cold build short (clippy 32 s, a
   coverage build 77 s, on a 16-core machine).
-- **Threads past one per core do not help.** nextest at 16, 32 and 48 threads on 16 cores all took
-  25–28 s. On a 2-vCPU CI runner, summed test time over wall time was 2.0: CPU-bound.
+- **Threads past one per core did not help** where measured: nextest at 16, 32 and 48 threads on 16
+  cores all took 25–28 s. Measure before raising them. On a 2-vCPU CI runner, summed test time over
+  wall time was 2.0: CPU-bound.
 - **Test settings, not production ones.** A test app left at production's bcrypt cost of 12 in a
   debug build took one crate's 184 tests 14.2 s; cost 4 took 1.9 s.
 - **Run a slow group on demand.** Tests that need an extra server, or prove a one-time job, can

@@ -63,18 +63,24 @@ Order numbered tasks by dependency. Each must leave a coherent state and contain
 
 **Files:**
 - Modify: `confirmed/path`
-- Test: `confirmed/test/path`
+- Test: `confirmed/test/path` (unit, or database for wiring)
 
 **Change:** <behavior, interfaces, data flow, edge cases, and preserved behavior>
 
 **Verify:** <confirmed command or observable check> — expect <specific observable result>
 ```
 
-Name created, modified, and tested files. Prefer modifying and deleting to creating: a task that adds
-a wrapper, configuration option, base class or "for later" code needs a requirement that demands it.
-Give non-trivial logic — a branch, a loop, a parser, money or security — one small test; trivial
-changes need none. A deliberate shortcut names its limit and when to upgrade. Include signatures or data shapes only when downstream
-work depends on them. Use code only to resolve ambiguity; a plan is not a speculative patch.
+Name created, modified, and tested files. Prefer modifying and deleting to creating: a task that
+adds a wrapper, configuration option, base class or "for later" code needs a requirement that
+demands it. Give non-trivial logic — a branch, a loop, a parser, money or security — one small test;
+trivial changes need none. A database stores the application's state and the rules live in code that
+takes data, so plan each rule as a small function taking values, unit-tested by passing it data, and
+plan database access at a thin edge with one database test per route, command or job for the wiring.
+A task that changes a rule sitting inside a query first extracts it. Each task's Verify runs that
+task's narrow check; the full suite runs once, in the last task, in the background when it is slow.
+A deliberate shortcut names its limit and when to upgrade. Include signatures or data shapes only
+when downstream work depends on them. Use code only to resolve ambiguity; a plan is not a
+speculative patch.
 
 Keep implementation and proof together. Split at independently reviewable outcomes, not file
 counts. Keep setup, configuration, and documentation with the outcome they enable. Put prerequisite

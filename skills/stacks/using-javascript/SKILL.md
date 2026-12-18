@@ -106,8 +106,10 @@ Validate data where it enters, and run the type check as its own step (the comma
 Code that fetches, queries, touches the DOM or reads `Date.now()` mid-rule can only be tested by
 faking those, so its edges go untested and the suite is slow.
 
-- **Put each rule in a plain exported function** that takes values and returns a result: no
-  `fetch`, database call, DOM access or `Date.now()` inside it.
+- **Put each rule in a plain function** that takes values and returns a result: no `fetch`,
+  database call, DOM access or `Date.now()` inside it. Export it when the edge that calls it lives
+  in another module; a rule called only in its own file is exported for its test, and that export
+  is the one exception to keeping a helper unexported.
 - **Keep I/O at the edge,** in a thin function that loads, calls the rule and stores or renders;
   one integration test proves it.
 - **Pass in the time, random values and configuration** as arguments, read once at the edge.

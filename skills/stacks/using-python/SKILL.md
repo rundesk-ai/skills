@@ -140,8 +140,8 @@ by standing those up or patching them, so its edges go untested and the suite is
 - **Keep I/O at the edge,** in a thin function that loads, calls the rule and stores; one
   integration test proves it.
 - **Pass in `now`, random seeds and settings** as arguments, read once at the edge.
-- **Test the rule with plain values,** no `mock.patch` of the project's own code: needing a patch
-  to reach a rule means the rule is in the wrong place.
+- **Test the rule with plain values** and no patching: needing a patch to reach a rule means the
+  rule is in the wrong place. The edge's own test may still patch what leaves the process.
 
 ## Write code once, for a reader that exists
 

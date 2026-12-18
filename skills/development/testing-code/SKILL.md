@@ -57,10 +57,10 @@ Bad:  mock the serializer and call the result an integration test.
 
 ### Unit tests first; the database proves wiring
 
-A database stores the application's state; the rules belong in code that takes data, so a rule
-is tested by passing it data. A database-backed case is a feature test: it costs a migrated
-database, a connection and often seconds, so it proves what only the database can. A rule tested only through the database is slow
-to run and has its edges untested, because each edge costs a full setup.
+A database stores the application's state; the rules belong in code that takes data, so a rule is
+tested by passing it data. A database-backed case is a feature test: it costs a migrated database, a
+connection and often seconds, so it proves what only the database can. A rule tested only through
+the database is slow to run and has its edges untested, because each edge costs a full setup.
 
 1. **Test rules as units first.** Parsing, formatting, calculation, validation, state transitions
    and output shaping get unit cases beside the code, covering every edge: they run in

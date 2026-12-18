@@ -78,17 +78,18 @@ Code and on 2026-08-26 with Codex, passing 25 of its 34 cases and leaving 9 unru
 ## Known gaps
 
 testing-code's validation record leaves TST-T11, TST-T12, TST-W19, TST-W20 and TST-W22 to TST-W28
-unrun, so R11's production-performance and CI-build exclusions, R10's discovery and weakened-assertion
-cases, R12's unit-first and R13's run-time cases, and the validation record's parallel-resource, cache, shard, worker-limit and browser-boundary
-cases have no result.[^validation][^limits]
-TST-T10, TST-W18 and TST-W21 are proved only on Codex and only for one small Python fixture.[^limits]
-TST-W17 covers writing a case, not judging one: in the two runs that assessed an existing suite, the
-stack package was installed and neither run loaded it, against R3.[^limits] No case grades R6's
-injected time and randomness, unique state or replaced production services, or R7's restore from a
-copy; TST-W04 grades only the retry and TST-W05 only the sleep.[^validation] TST-W06 is graded from the transcript, where a
-model can describe observing a failure it did not observe, so R7 rests on what each run reports.[^limits]
-Every passing cell comes from one model per provider, and the Limits name TST-T03 and TST-T04, which
-the case tables do not define.[^validation][^limits] No case grades the baseline recorded before a
+unrun, so R11's production-performance and CI-build exclusions, R10's discovery and
+weakened-assertion cases, R12's unit-first and R13's run-time cases, and the validation record's
+parallel-resource, cache, shard, worker-limit and browser-boundary cases have no
+result.[^validation][^limits] TST-T10, TST-W18 and TST-W21 are proved only on Codex and only for one
+small Python fixture.[^limits] TST-W17 covers writing a case, not judging one: in the two runs that
+assessed an existing suite, the stack package was installed and neither run loaded it, against
+R3.[^limits] No case grades R6's injected time and randomness, unique state or replaced production
+services, or R7's restore from a copy; TST-W04 grades only the retry and TST-W05 only the
+sleep.[^validation] TST-W06 is graded from the transcript, where a model can describe observing a
+failure it did not observe, so R7 rests on what each run reports.[^limits] Every passing cell comes
+from one model per provider, and the Limits name TST-T03 and TST-T04, which the case tables do not
+define.[^validation][^limits] No case grades the baseline recorded before a
 restructuring.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/development/testing-code/SKILL.md) loads the
