@@ -101,6 +101,19 @@ TypeScript checks nothing at run time, and Node and most bundlers strip types wi
 Validate data where it enters, and run the type check as its own step (the command is below). Read
 [TypeScript](references/typescript.md) for the compiler options that decide what it catches.
 
+## Shape code for its test
+
+Code that fetches, queries, touches the DOM or reads `Date.now()` mid-rule can only be tested by
+faking those, so its edges go untested and the suite is slow.
+
+- **Put each rule in a plain exported function** that takes values and returns a result: no
+  `fetch`, database call, DOM access or `Date.now()` inside it.
+- **Keep I/O at the edge,** in a thin function that loads, calls the rule and stores or renders;
+  one integration test proves it.
+- **Pass in the time, random values and configuration** as arguments, read once at the edge.
+- **Test the rule with plain values,** no module mock of the project's own code: needing one to
+  reach a rule means the rule is in the wrong place.
+
 ## Write code once, for a reader that exists
 
 Duplication and dead code arrive one reasonable edit at a time, often from different agents each

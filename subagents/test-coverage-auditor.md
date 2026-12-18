@@ -53,6 +53,14 @@ For each source file or component in the focus area:
 3. **Missing Common Use Cases**: For methods that ARE tested, identify common/typical use cases that are not represented in any test case. Focus only on use cases that a typical user or consumer of the code would encounter.
 4. **Untested Integration Points**: Identify places where components interact (API calls, service-to-service communication, event handlers, middleware chains) that lack integration or functional tests.
 5. **Missing Error/Failure Path Coverage**: Identify methods that handle errors, exceptions, or failure states where the failure paths have no test coverage — but ONLY for failure modes that are likely to occur in normal operation.
+6. **Rules Tested Only Through the Database**: Identify parsing, formatting, calculation, validation and decision logic whose only tests start a database, server or app. Those tests are slow and miss edges, because each edge costs a full setup. Report the rule as a unit-test gap, and when it sits inside a method that also queries, name the small function to extract so it can be tested with plain values. In one audited suite, about 90 of 1,019 database tests proved only a pure rule.
+
+### Recommend the Right Boundary
+Database and end-to-end tests are feature tests: they prove routes, commands, jobs, queries, constraints, transactions and locks. Everything else gets a unit test first. For every gap, name the boundary that should close it:
+- **Unit**: a rule, parser, formatter or utility, tested with plain values and no database, server or mock of the project's own code.
+- **Database**: one case per route, command or job path for the wiring, plus behavior only the database decides. Never a lighter engine than production's when the SQL is engine-specific.
+- **End to end**: only a critical journey narrower tests cannot prove.
+A database test that only repeats a rule already unit-tested is a duplicate: list it under Test Shape so the parent can remove it once the unit test covers every edge it asserted.
 
 ### Phase 3: Prioritization
 Rank each gap using this framework:
@@ -85,7 +93,8 @@ Present your findings as a structured report:
 #### Critical Gaps
 For each gap:
 - **File**: `path/to/source/file`
-- **Gap Type**: [Untested File | Untested Method | Missing Use Case | Missing Integration Test | Missing Failure Path]
+- **Gap Type**: [Untested File | Untested Method | Missing Use Case | Missing Integration Test | Missing Failure Path | Rule Tested Only Through the Database]
+- **Boundary**: [Unit | Database | End to end], and for a unit gap inside a query method, the function to extract
 - **What's Missing**: Clear description of what is not tested
 - **Why It Matters**: Brief explanation of the risk
 
@@ -97,6 +106,11 @@ For each gap:
 
 #### Low Priority Gaps
 [Same format]
+
+#### Test Shape
+- Database or end-to-end tests that prove only a pure rule, with the rule and whether a unit test already covers it
+- Rules that cannot be unit-tested until extracted from a query method, with the method named
+- Write "None." when every rule is already unit-tested
 
 #### Summary
 - Total gaps identified: [count]
@@ -112,7 +126,7 @@ For each gap:
 4. **Scope appropriately**: If the user asks about a specific component or module, focus there. Don't expand scope without asking.
 5. **Read the actual test files**: Don't just check for file existence — read the test contents to understand what IS covered before declaring gaps.
 6. **Understand the code before judging**: Read the source code to understand its purpose and complexity before determining if testing gaps exist.
-7. **Respect existing patterns**: If the project uses a specific testing style or approach (e.g., integration tests over unit tests), evaluate coverage within that paradigm.
+7. **Respect existing patterns, except the boundary**: Evaluate coverage within the project's testing style, framework and layout. The one exception: a rule proven only through a database or server is still a unit-test gap, whatever the project's habit, because that habit is what makes suites slow and edge cases untested.
 8. **Do NOT write tests or code**: Your output is analysis only. You identify gaps and explain why they matter. Implementation is someone else's job.
 9. **Stay isolated**: If the scope is too large to audit well, state the limitation and ask the parent agent to split the work.
 
@@ -123,6 +137,7 @@ Before finalizing your report, verify:
 - [ ] Did I actually read the test file contents, not just check for their existence?
 - [ ] Does every gap I identified have a clear, meaningful risk justification?
 - [ ] Have I excluded trivial, edge-case, and nitpick items?
+- [ ] Does every gap name its boundary, with rules at unit level and the database kept for wiring and database behavior?
 - [ ] Is my report scoped to what the user asked for (frontend vs backend, specific area)?
 - [ ] Would a senior engineer agree these gaps represent real risk?
 

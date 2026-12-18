@@ -25,7 +25,9 @@ Look for these five in every project; write a line only for each the project has
   that does not fit goes instead.
 - **Comments:** only for a non-obvious why, when the code shows that habit.
 - **The shape of a test:** its kind, the fakes, where it goes; a real test, never a throwaway
-  script, and never a test of the framework.
+  script, and never a test of the framework. Say which work gets unit tests with no database
+  (rules, parsing, formatting) and which gets database tests (routes, commands, queries), when
+  the project does both.
 
 ## Write each one
 

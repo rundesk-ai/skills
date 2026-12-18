@@ -54,6 +54,7 @@ ORM.[^description] The nearby work has one owner each:
 | R10 | using-django passes ids to tasks, makes every task idempotent, and retries only what a retry can fix. | [tasks-and-workers.md, Write a task](../../skills/stacks/using-django/references/tasks-and-workers.md#write-a-task) | Not yet measured |
 | R11 | using-django finds a rule's existing home by Django convention before writing it, never copies a function, serializer or queryset to change one value, and deletes what its change left unused. | [Write code once, leave nothing unused](../../skills/stacks/using-django/SKILL.md#write-code-once-leave-nothing-unused) | Not yet measured |
 | R12 | using-django loads for Django and DRF work, including a request that never names Django, and stays out of Python with no Django boundary, such as a Flask application with Alembic. | [SKILL.md description](../../skills/stacks/using-django/SKILL.md) | [r01-direct](../../bench/using-django/cases/r01-direct.md), [r02-indirect](../../bench/using-django/cases/r02-indirect.md), [r03-near-miss](../../bench/using-django/cases/r03-near-miss.md) |
+| R13 | using-django shapes code for its test: each rule a plain function or method that takes values and returns a result with no I/O or clock inside, I/O kept at a thin edge proven by one integration test, time and configuration passed in, and the rule tested with plain values and no mock of the project's own code. | [Shape code for its test](../../skills/stacks/using-django/SKILL.md#shape-code-for-its-test) | Not yet measured |
 
 ## Protected requirements
 

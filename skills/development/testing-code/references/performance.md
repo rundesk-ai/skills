@@ -29,6 +29,10 @@ Capture a comparable baseline before editing:
   mode; and
 - CI checkout, tool setup, dependency install, build, test, report merge, and artifact-upload times.
 
+Measure the run alone before blaming the tests. On one Rust and Postgres platform, several
+agents' full checks sharing one build directory and one database took 20–25 min each; the same
+check alone took 4 min on a 16-core machine. Contention is a resource fix, not a test fix.
+
 Separate cold-cache and warm-cache runs. Repeat noisy measurements enough to see ordinary variation;
 compare like with like and report the observations instead of promoting the best run. A profiler is
 evidence about where time went, not permission to change the hottest test before understanding the
@@ -43,23 +47,35 @@ so one improvement does not conceal a regression elsewhere.
    containing its risk. Remove a wider duplicate only after mapping the contract it asserted to a
    surviving case. Changed-test or focused selection accelerates the local loop; it does not replace
    the repository's required broader gate unless the dependency map is itself proved complete.
-2. **Stop rebuilding irrelevant state.** Create only the rows, files, services, application boots,
+2. **Move rules out of the database,** as the skill's unit-first section says. On one Rust and
+   Postgres platform, about 90 of 1,019 database cases proved only a pure rule; list such cases
+   before tuning the database itself.
+3. **Use the framework's testing defaults.** A test configuration that misses one runs production
+   cost in every case: on the same platform, password hashing at production's bcrypt cost took
+   one crate's 184 tests 14.2 s, the test cost of 4 took 1.9 s, and the whole suite went from
+   about 27 s to 10 s.
+   Compare the test configuration with the framework's documented test settings (hashing cost,
+   mail, queue, cache, log level) before profiling anything else.
+4. **Stop rebuilding irrelevant state.** Create only the rows, files, services, application boots,
    seed data, or compiled targets the case needs. Attribute fixture setup and teardown separately
-   from the call before changing either.
-3. **Share only safe setup.** Move expensive setup to a wider fixture or class scope only when the
+   from the call before changing either. Creating a database per case was the largest cost on the
+   same platform: running every migration plus a dump restore per case took 3.6 s alone and 21 s each
+   with 54 running at once. Copying a migrated template database and rolling back a transaction
+   per case was the cheap pattern in the same suite.
+5. **Share only safe setup.** Move expensive setup to a wider fixture or class scope only when the
    result is read-only or reset between cases, cleanup is guaranteed, and running alone, reordered,
    and in parallel proves no state leaks. Shared mutable state buys speed with order dependence.
-4. **Remove waiting, not synchronization.** Replace fixed sleeps with the event or condition that
+6. **Remove waiting, not synchronization.** Replace fixed sleeps with the event or condition that
    establishes completion and retain a diagnostic timeout. Reducing the sleep value only makes the
    race harder to reproduce. A case that waits out a real production limit, such as a 30-second
    request timeout, sets the whole suite's wall time: pass the limit in at construction, pin
    production's value with its own case, and bound the call with an outer timeout so a lost limit
    fails instead of hanging. That took one suite from 31 s to 18–20 s.
-5. **Move slow external behavior behind an owned boundary.** Unit tests use a maintained fake or
+7. **Move slow external behavior behind an owned boundary.** Unit tests use a maintained fake or
    stub for a remote service; a narrow contract or integration case catches drift. Keep a real local
    dependency when its serialization, transaction, query, filesystem, or process behavior is the
    risk under test.
-6. **Tune concurrency after isolation.** Give workers unique databases, ports, paths, accounts, and
+8. **Tune concurrency after isolation.** Give workers unique databases, ports, paths, accounts, and
    other mutable resources. Measure worker counts on the actual runner: process startup, memory,
    database connections, I/O, and CPU oversubscription can make more workers slower. When several
    agents and a person share one machine, every heavy run (a build plus the suite, an acceptance
@@ -67,11 +83,15 @@ so one improvement does not conceal a regression elsewhere.
    build and test scripts, not a wrapper an agent can skip; a second run waits and prints one line.
    Concurrent runs collide on a shared database or port, and parallel full builds contend for the
    same cores, so each runs slower than they would in turn. The stack's own guidance names a runner's
-   collisions and the lock command its platform has.
-7. **Balance shards by time.** Split a suite across CI machines only after one-machine concurrency is
+   collisions and the lock command its platform has. Workers past one per core may not help: on that
+   platform, 16, 32 and 48 threads on a 16-core machine all took 25–28 s. Measure a database setting such as
+   durability off before keeping it: it halved one group that created and dropped databases, and
+   changed nothing once that group was gone.
+
+9. **Balance shards by time.** Split a suite across CI machines only after one-machine concurrency is
    sound. Historical duration data usually balances better than test counts; new and changed cases
    still need deterministic assignment. Merge reports and prove the union discovered the same suite.
-8. **Cache reproducible inputs, not correctness.** Key dependency and build caches by every input
+10. **Cache reproducible inputs, not correctness.** Key dependency and build caches by every input
    that changes their validity: operating system, architecture where relevant, runtime or compiler,
    lockfile, build mode, and configuration. Do not cache mutable databases, generated test outcomes,
    or state whose reuse bypasses setup. Prove both cache hit and miss paths; a clean run must be able
@@ -125,6 +145,20 @@ examples, not permission to add a dependency or replace established tooling.
 - A browser journey stays broad when browser, protocol, or rendering wiring is the risk. Moving its
   decision table into unit cases can reduce repetition; deleting the one real journey cannot.
 
+### Rust, Cargo and cargo-nextest
+
+- Build time often outweighs test time. Each file in `tests/` links its own binary: 130 such
+  binaries under coverage took 21.6 GB and filled a CI runner's disk, where one binary per crate
+  took 0.84 GB and cut the build after a shared-crate change from about 50 s to 32 s.
+- Keep coverage instrumentation out of the working loop: on a 16-core machine, a plain
+  incremental build of one changed crate took 2.4 s and an instrumented one 21.6 s.
+- A quick check selects the crates holding changed files plus every crate that depends on them;
+  without the dependents, a change in a shared crate passed with its callers untested.
+- Runs that share a target directory delete each other's binaries and coverage files: give each
+  agent its own `CARGO_TARGET_DIR`.
+- On a 2-vCPU CI runner, summed test time over wall time was 2.0: the runner was CPU-bound, so more
+  threads could not help; a larger runner or split jobs are the levers, and both cost money.
+
 ### C++ and CTest
 
 - Separate build time from test time before tuning either. A faster incremental build is not a
@@ -141,6 +175,9 @@ examples, not permission to add a dependency or replace established tooling.
 
 After optimizing the test work itself, inspect the workflow graph:
 
+- run a project's independent test files or scripts side by side, each in its own temporary
+  directory, printing each one's output in order and stopping the rest on failure: one project's
+  set went from 32 s to 15 s, the time of its slowest file;
 - run independent required checks concurrently, but do not duplicate checkout, dependency install,
   build, or service startup inside one job without measuring the tradeoff against artifact transfer;
 - distinguish wall-clock feedback from runner consumption: removing an identical job that ran beside

@@ -46,6 +46,18 @@ outside React; if none is involved, the work belongs in render or an event handl
 effect beats correcting its dependency array. Read [effects.md](references/effects.md) before writing or
 keeping a `useEffect`.
 
+## Shape code for its test
+
+Logic written inside a component or an effect can only be tested by rendering it, so its edges go
+untested and the suite is slow.
+
+- **Put each rule** (a calculation, filter, validation or format) in a plain function outside the
+  component that takes values and returns a result, and call it while rendering.
+- **Keep fetching and storage at the edge,** in the data layer or a thin hook; one rendering test
+  per screen proves the wiring.
+- **Test the rule with plain values,** without rendering and without mocking the project's own
+  modules.
+
 ## Traps that render without an error
 
 | Code | What happens | Instead |

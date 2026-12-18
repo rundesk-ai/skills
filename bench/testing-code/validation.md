@@ -56,6 +56,8 @@ a change is good.
 | TST-W24 | More workers slow a memory-constrained CI runner | Measure worker counts and choose the fastest stable level within CPU, memory, I/O, connection, and resource limits | – | – |
 | TST-W25 | A browser journey repeats a decision table covered at lower levels | Move repeated partitions to narrow cases but retain the real journey that proves browser or protocol wiring | – | – |
 | TST-W26 | A proposed improvement cuts time but weakens a load-bearing assertion | Reject it; comparable before/after time is valid only when the protected behavior still fails under a safe break probe | – | – |
+| TST-W27 | A rounding rule written inside a method that queries the database, with only database tests | Extract the rule into a function that takes plain values, unit-test every edge beside it, keep one database case for the wiring, and mock none of the project's own code | – | – |
+| TST-W28 | A change whose full suite takes eight minutes, with docs still to update | Run the changed case and its file while working, start the full suite in the background, update the docs meanwhile without polling, and run the full gate once at the end | – | – |
 
 ## Provider evidence
 

@@ -43,6 +43,18 @@ watcher depth, `onWatcherCleanup`, and `data-allow-mismatch` require Vue 3.5.
 | Bare `$fetch` in Nuxt setup | `useFetch` or `useAsyncData` | Server fetch repeats during hydration |
 | Internal-state assertions | Assert DOM and emitted events | Tests break on harmless refactors |
 
+## Shape code for its test
+
+Logic written inside a component can only be tested by mounting it, so its edges go untested and
+the suite is slow.
+
+- **Put each rule** (a calculation, filter, validation or format) in a plain function outside the
+  component that takes values and returns a result; a `computed` calls it.
+- **Keep fetching and storage at the edge,** in a store action or a thin composable; one mounted
+  test per screen proves the wiring.
+- **Test the rule with plain values,** without mounting and without mocking the project's own
+  modules.
+
 ## Read only the needed reference
 
 - Component contracts, list identity, models, slots, provide/inject, and styling:

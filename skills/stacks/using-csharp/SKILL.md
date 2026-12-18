@@ -96,6 +96,22 @@ Read [Saves and serialization](references/saves-and-serialization.md) before wri
 
 Read [Anti-patterns](references/anti-patterns.md) for the rest that compile clean and fail later.
 
+## Shape code for its test
+
+Code that queries, calls out or reads the clock mid-rule can only be tested by standing those
+up, so its edges go untested and the suite is slow.
+
+- **Put each rule in a plain method** (often `static`) that takes values and returns a result: no
+  `DbContext` query, `HttpClient` call or file read inside it.
+- **Keep I/O at the edge,** in a thin service method that loads, calls the rule and saves; one
+  integration test proves it.
+- **Pass in time, randomness and configuration:** a `TimeProvider` (.NET 8+) or the time as an
+  argument, never `DateTime.Now`, `DateTime.UtcNow` or `DateTimeOffset.UtcNow` inside the rule. In
+  simulation code pass the simulation's tick instead, because `TimeProvider.System` is the wall
+  clock.
+- **Test the rule with plain values,** no mock of the project's own types: needing one to reach a
+  rule means the rule is in the wrong place.
+
 ## Write code once, for a reader that exists
 
 Duplication and dead code arrive one reasonable edit at a time, often from different agents each

@@ -66,6 +66,18 @@ Cross-cutting changes often need more than one rule file.
 | Code-review triage across Laravel concerns | [`references/review-triage.md`](references/review-triage.md) |
 | Finding an existing rule before writing one; removing what a change left unused | [`references/duplication-and-dead-code.md`](references/duplication-and-dead-code.md) |
 
+## Shape Code for Its Test
+
+A rule written inside a controller, an Eloquent query or a model event can only be tested with a
+feature test, so its edges go untested and the suite is slow.
+
+- **Put each rule in a plain method** on an action, service or value object that takes values and
+  returns a result: no query, `now()`, `config()` or facade call inside it.
+- **Keep Eloquent at the edge,** in the controller, job or action that loads, calls the rule and
+  saves; one feature test per route, command or job proves the wiring.
+- **Pass in the time and configuration** as arguments, read once at the edge.
+- **Test the rule in `tests/Unit`** with plain values or unsaved models, booting nothing.
+
 ## Write Code Once, Leave Nothing Unused
 
 Duplication and dead code arrive one reasonable change at a time, often from different agents each

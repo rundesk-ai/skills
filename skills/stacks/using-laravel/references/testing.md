@@ -1,5 +1,17 @@
 # Testing Best Practices
 
+## Test a Rule as a Unit Before a Feature Test
+
+A feature test boots the application and resets the database, so it costs far more than a unit
+test. Put a calculation, parse, format or decision in a plain class or method that takes values,
+and test it in `tests/Unit` with PHPUnit's own `TestCase`, which boots nothing. Keep a feature test
+for each route, command or job path, and for what only the database decides: queries, constraints,
+transactions and locks. A rule written inside an Eloquent query or a controller can be tested only
+through a feature test, so extract it first.
+
+Keep the skeleton's `BCRYPT_ROUNDS=4` in `phpunit.xml`: without it every user a factory creates
+hashes at production cost.
+
 ## Choose the Repository's Database Reset Trait
 
 `RefreshDatabase` and `LazilyRefreshDatabase` have different lifecycle and performance tradeoffs.

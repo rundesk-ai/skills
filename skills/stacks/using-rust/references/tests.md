@@ -1,10 +1,14 @@
 # Tests
 
-Read this when writing or repairing Rust tests, when a test is flaky, or when deciding what proves
-a change.
+Read this when writing or repairing Rust tests, when a test is flaky or slow, or when deciding
+what proves a change.
 
 ## Where tests go
 
+- **A rule's tests sit beside it** in a `#[cfg(test)] mod tests`, with no database or server:
+  parsing, formatting, calculations and decisions, every edge. Tests in `tests/` start the app, a
+  database or a process, so they prove wiring: one per route or command path, plus what only the
+  database decides (SQL, constraints, locks, plans).
 - **Each file in `tests/` compiles as its own crate and binary**, so many files multiply link time;
   one `tests/<name>/main.rs` with modules is faster. On macOS it is far worse: the system scans
   every freshly linked executable on its first run, and an edit relinks every test binary. With 42
@@ -13,10 +17,48 @@ a change.
   Privacy & Security › Developer Tools exempts what it starts (a 67 MB test binary's first start
   went from 0.40 s to 0.01 s); `spctl developer-mode enable-terminal` shows the pane, and the app
   needs a relaunch. That is the owner's machine setting: suggest it, never change it.
+  The same layout keeps CI's disk: 130 per-file binaries built under coverage took 21.6 GB and
+  ran a runner out of space, losing the job's log; 4, one per crate, took 0.84 GB.
   A binary-only crate cannot be tested by import: move its logic into `lib.rs`. Helpers that
   `tests/` needs from the crate: see the `test-util` feature in [organization](organization.md).
+- **Merging files into one test crate.** Set `autotests = false` and declare the crate with
+  `[[test]] name = "<name>" path = "tests/<name>/main.rs"`, each old file a `mod` in `main.rs`.
+  `autotests = false` silently drops any file nobody declares: one folder of 116 tests went
+  unrun. Add a test in `main.rs` that lists `tests/` and fails on a `.rs` file or a folder with a
+  `main.rs` that has no `mod` line. Then fix what the merge moves: a test that reruns itself with
+  `--exact NAME` needs the module prefix, a name built from a function's Rust path gains the
+  binary's name, a `#[path]` helper loaded from several files is declared once at the root
+  ("file loaded as a module multiple times"), and an `allow(dead_code)` whose reason was "each
+  binary uses part" now hides code that is really dead.
 - **Doctests** run only for library targets, and only under plain `cargo test` or `cargo test --doc`.
   Mark an example `no_run` when it must compile but not execute, and give `ignore` a reason.
+
+## Fast local runs
+
+- **Keep coverage out of the working loop.** An incremental `cargo-llvm-cov` build of one changed
+  crate took 21.6 s, a plain one 2.4 s, because instrumentation relinks every test binary. Run
+  `cargo nextest run -p <crate>` while working, pass a filter after `--`, and run coverage in the
+  full gate.
+- **Select the changed crates and their dependents.** A quick check that tests only the crates
+  holding changed files passes a broken shared crate whose callers live elsewhere. Add every
+  crate that depends on them, from `cargo metadata`. With `-p`, a coverage report also holds only
+  the selected packages, so a changed file in another crate goes unmeasured, not covered.
+- **One `CARGO_TARGET_DIR` per agent.** Runs sharing a target directory delete each other's test
+  binaries and `.profraw` files mid-run and fail falsely. Use a separate directory per concurrent
+  run; a shared compiler cache such as `sccache` keeps the cold build short (clippy 32 s, a
+  coverage build 77 s, on a 16-core machine).
+- **Threads past one per core do not help.** nextest at 16, 32 and 48 threads on 16 cores all took
+  25–28 s. On a 2-vCPU CI runner, summed test time over wall time was 2.0: CPU-bound.
+- **Test settings, not production ones.** A test app left at production's bcrypt cost of 12 in a
+  debug build took one crate's 184 tests 14.2 s; cost 4 took 1.9 s.
+- **Run a slow group on demand.** Tests that need an extra server, or prove a one-time job, can
+  leave the default run with `default-filter = "not (package(x) & test(/^group::/))"` in
+  `[profile.default]`, which every other profile inherits, and run under
+  `[profile.<group>] default-filter = "package(x) & test(/^group::/)"`. Whether such tests may
+  leave the gate is the owner's decision, and the code they cover is then outside the coverage
+  gate: record the reason.
+- **Profile the database before tuning the queries.** Slow database tests that created and dropped
+  a database each were waiting on checkpoints and WAL writes, not their queries.
 
 ## Property tests
 
@@ -104,6 +146,7 @@ on a file descriptor the shell holds open.
 each generic instantiation is a separate copy of a function, and the summary counts, per function,
 the best-covered copy, so a line run only in another copy shows as missed while the lcov output and
 `--show-missing-lines` list nothing. Cover the line within one binary, ideally with a unit test in
-the same module.
+the same module. `llvm-cov report --show-functions` lists each instantiation and finds the copy
+that missed it.
 
 Async tests: see `#[tokio::test]` in [async and concurrency](async-and-concurrency.md).

@@ -139,6 +139,21 @@ few-step change yourself: writing the handoff and checking what returns cost mor
 
 - Finish everything the change breaks: callers, tests and fixtures. New logic with a branch, a loop,
   a parser, money or security leaves one small test; trivial changes need none.
+- **Write code for its test.** Before writing a piece, decide how it will be tested, then shape
+  it so that test is cheap, because code that can only be tested against a database gets slow
+  tests with untested edges:
+  - put each rule (a calculation, parse, validation, decision or format) in a small function that
+    takes values and returns a result, with no query, request, file or clock inside it;
+  - keep the query, request or file access at the edge, thin enough that one wiring test proves it;
+  - pass in time, randomness and configuration instead of reading them inside the rule.
+  The rule's unit test then needs no database, server or mock of the project's own code.
+- **Time is money:** the owner pays for your time and the machine's. While building, run the
+  narrowest check that covers the edit, because a full suite after each edit repeats work.
+- Start anything slower than about a minute (a full suite, a coverage or release build) in the
+  background, and do the docs, the README or the next small edit while it runs. Never poll it or
+  sit waiting, because waiting does no work.
+- Run the full gate once, when the slice is complete. Report a run that takes far longer than the
+  project says, because contention or setup is usually the cause and the next agent pays it too.
 - A deliberate shortcut gets a comment naming its limit and when to upgrade, so "later" is findable.
 - New scope that surfaces becomes a `~` or a later slice, never part of the slice in progress. When a
   slice runs past double its expected size, stop and re-slice.

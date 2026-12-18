@@ -56,6 +56,9 @@ sleeping or standing up the world, so its edge cases go untested.
   instead of flags that exclude each other (a lone, independent yes or no stays a `bool`); outside
   data parsed once into a type (`Email`, `Cents`) that inner code takes; typestate when steps must
   run in order.
+- **Keep the rule out of the query.** An `async fn` that loads rows, decides and writes can be
+  tested only against a database. Load, pass the rows to a plain `fn` that decides, then write; the
+  `fn` gets unit tests for every edge, and one database test proves the wiring.
 - **Pass in time, randomness and configuration,** read once at the edge.
 - **Take the narrowest input:** `&[Order]`, `impl Write`, not `&mut App`.
 - **Add a trait only at a real boundary,** tested with an in-memory fake, never a mock per struct.
@@ -93,7 +96,9 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-features
 ```
 
-Use CI's scope and flags where it defines them. Four traps hide a failure:
+Use CI's scope and flags where it defines them. While working, run only the changed crate and
+its dependents with nextest and no coverage, and start the full workspace run in the background
+once the change is done: [tests](references/tests.md) has the fast loop. Four traps hide a failure:
 
 - Clippy without `--all-targets` skips `#[cfg(test)]` code, `tests/`, benches and examples.
 - `cargo test --all-targets` and nextest skip doctests; add `cargo test --doc`.
@@ -167,6 +172,6 @@ small inputs, thin LTO, `target-cpu=native` on Apple Silicon). Read
 | async, Tokio, threads, locks, atomics, channels | [async and concurrency](references/async-and-concurrency.md) |
 | `unsafe`, FFI, raw pointers, `Send`/`Sync` impls | [unsafe](references/unsafe.md) |
 | speed, profiling, benchmarks, release profile, slow builds | [performance](references/performance.md) |
-| writing, repairing or choosing tests, property tests | [tests](references/tests.md) |
+| writing, repairing or choosing tests, property tests, slow tests or builds of tests | [tests](references/tests.md) |
 | reviewing a diff or a crate | [review](references/review.md) |
 | auditing a claim in this skill | [sources](references/sources.md) |

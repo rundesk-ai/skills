@@ -56,6 +56,20 @@ also touches the databases, so in CI give it the test database.
   the symptom is 403s everywhere else. Derive only when the source field changed, or compute it as a
   property, and test the explicit path.
 
+## Shape code for its test
+
+A rule written inside a view, a queryset chain or a `save()` can only be tested with the test
+database, so its edges go untested and the suite is slow.
+
+- **Put each rule in a model method, property or plain function** that takes values (model
+  instances already loaded, numbers, strings) and returns a result: no query and no
+  `timezone.now()` inside it. A rule with a branch, a calculation or a decision is worth extracting
+  for that alone; a one-line assignment is not.
+- **Keep queries at the edge,** in the view or service function that loads, calls the rule and
+  saves; one `django_db` test per view, command or task proves the wiring.
+- **Pass in `now` and settings** as arguments, read once at the edge.
+- **Test the rule without `django_db`,** with plain values or unsaved model instances.
+
 ## Write code once, leave nothing unused
 
 Duplication and dead code arrive one reasonable change at a time, often from different agents each
