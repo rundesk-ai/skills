@@ -320,6 +320,12 @@ and cargo-llvm-cov; one agent's session, before and after each change.
   `--show-functions`.
 - [nextest default-filter](https://nexte.st/docs/filtersets/default-set/): set per profile and
   inherited; observed that the `ci` profile listed 0 of the excluded group.
+- perl lock on macOS (2026-12-18, perl 5 on macOS): with `$^F = 99` a second
+  `flock(LOCK_EX|LOCK_NB)` saw the lock held while the wrapped command ran, and the wrapper returned
+  its exit code (7); without it the lock was free once `exec` ran. Lexical handles above `$^F` get
+  close-on-exec: [perlvar `$^F`](https://perldoc.perl.org/perlvar#$%5EF). A blind comparison of
+  agents writing the lock themselves found it released at `exec` or stored in a shell variable that
+  did not run.
 
 ## Observed on a private axum, sqlx and Postgres service (2026-11)
 

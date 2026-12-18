@@ -138,9 +138,22 @@ reporting that generic or const code compiles, build or test it.
 **Two runs of `#[sqlx::test]` against one Postgres server destroy each other.** Each test's
 database is named from a hash of the test's path, and an existing one of that name is dropped
 first, so the owner's run and an agent's (or two agents') delete each other's databases mid-test and
-fail with 23505 on `pg_database_datname_index`. Run the tests only through a project script that
-takes one machine-wide lock first: `flock` on Linux; macOS has no `flock(1)`, so use perl's `flock`
-on a file descriptor the shell holds open.
+fail with 23505 on `pg_database_datname_index`. Every run that reaches the database takes one
+machine-wide lock first, the baseline and a single filtered test included: through the project's
+test script when it has one, otherwise with this command, the same lock file for everyone on the
+machine:
+
+```sh
+# Linux
+flock /tmp/<project>-db-tests.lock cargo nextest run -p <crate>
+# macOS has no flock(1); this holds the lock until cargo exits and returns cargo's exit code
+perl -MFcntl=:flock -e '$^F = 99; open my $f, ">", shift or die; flock $f, LOCK_EX or die;
+  exec @ARGV or die' /tmp/<project>-db-tests.lock cargo nextest run -p <crate>
+```
+
+Write the command out each time; a command kept in a shell variable splits on its quotes and does
+not run. Without `$^F = 99`, perl closes the lock file when `exec` starts cargo, so the lock is
+released before the tests run and protects nothing.
 
 **cargo-llvm-cov's per-file summary can report a covered line as missed.** Each test binary and
 each generic instantiation is a separate copy of a function, and the summary counts, per function,

@@ -151,8 +151,9 @@ few-step change yourself: writing the handoff and checking what returns cost mor
 - **Time is money:** the owner pays for your time and the machine's. While building, run the
   narrowest check that covers the edit, because a full suite after each edit repeats work.
 - Start anything slower than about a minute (a full suite, a coverage or release build) in the
-  background, and do the docs, the README or the next small edit while it runs. Never poll it or
-  sit waiting, because waiting does no work.
+  background, chained into one command when there are several, and do the docs, the README or the
+  report while it runs, editing nothing it compiles. Never poll it or sit waiting, because
+  waiting does no work.
 - Run the full gate once, when the slice is complete. Report a run that takes far longer than the
   project says, because contention or setup is usually the cause and the next agent pays it too.
 - A deliberate shortcut gets a comment naming its limit and when to upgrade, so "later" is findable.

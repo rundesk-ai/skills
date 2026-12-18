@@ -97,7 +97,7 @@ cargo test --workspace --all-features
 
 Use CI's scope and flags where it defines them. While working, test only the changed crate and
 its dependents, without coverage, and start the full workspace run in the background
-once the change is done: [tests](references/tests.md) has the fast loop. Four traps hide a failure:
+once the change is done: [tests](references/tests.md) has the fast loop. Five traps hide a failure:
 
 - Clippy without `--all-targets` skips `#[cfg(test)]` code, `tests/`, benches and examples.
 - `cargo test --all-targets` and nextest skip doctests; add `cargo test --doc`.
@@ -105,6 +105,9 @@ once the change is done: [tests](references/tests.md) has the fast loop. Four tr
   each publishable crate with `-p`, and with `--no-default-features` when it has features.
 - "Blocking waiting for file lock" is another build, often the editor's, not a hang. Wait, or give
   a parallel job its own `CARGO_TARGET_DIR`.
+- Tests that create databases on a shared server, such as `#[sqlx::test]`, destroy each other
+  when two runs overlap. Run every one through the machine-wide lock in
+  [tests](references/tests.md), the baseline included.
 
 Workspaces, features, the lockfile, lint baselines and CI: [Cargo and verification](references/cargo-and-verification.md).
 

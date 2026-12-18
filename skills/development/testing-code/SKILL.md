@@ -121,11 +121,17 @@ The owner pays for your time and the machine's, so a suite you sit watching wast
   coverage, mutation testing and the full gate out of this loop, because instrumentation rebuilds
   far more than the edit touched.
 - **Start anything slower than about a minute in the background,** and do the docs, the README or
-  the next small edit while it runs. Come back when it reports; never poll it or sleep on it.
+  the report while it runs, editing nothing the run compiles or tests. Come back when it reports;
+  never poll it or sleep on it.
+- **Run one heavy job at a time.** Chain the slow steps (lint, build, full suite, coverage) into
+  one background command, because two builds at once compete for the same cores and both run
+  slower.
 - **Run the full gate once,** when the change is complete and before handing it over or
   committing, because a gate after every edit repeats work the narrow check already did.
 - **Run on your own resources,** because runs sharing a build directory, a database or a port
-  slow or break each other. Give each run its own, as the project's scripts allow.
+  slow or break each other. Give each run its own, as the project's scripts allow. Where a
+  resource stays shared, such as one database server, every run that reaches it takes the
+  project's machine-wide lock, the baseline and a single test included.
 - **Measure a run that got slower** with [performance.md](references/performance.md) before
   accepting it or working around it, because the cause is usually setup or contention rather
   than the tests.
