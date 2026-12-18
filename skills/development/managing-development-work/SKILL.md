@@ -139,9 +139,10 @@ few-step change yourself: writing the handoff and checking what returns cost mor
 
 - Finish everything the change breaks: callers, tests and fixtures. New logic with a branch, a loop,
   a parser, money or security leaves one small test; trivial changes need none.
-- **Write code for its test.** Before writing a piece, decide how it will be tested, then shape
-  it so that test is cheap, because code that can only be tested against a database gets slow
-  tests with untested edges:
+- **Write code for its test.** A database stores the application's state; the rules belong in
+  code that takes data and returns a result, testable by passing it data. When designing or
+  writing a piece, decide how it will be tested and shape it so that test is cheap, because code
+  that can only be tested against a database gets slow tests with untested edges:
   - put each rule (a calculation, parse, validation, decision or format) in a small function that
     takes values and returns a result, with no query, request, file or clock inside it;
   - keep the query, request or file access at the edge, thin enough that one wiring test proves it;
