@@ -49,13 +49,6 @@ that Rundesk installs into developers' projects.
    - `change-analyst`: what changed between two tags, before writing release notes.
 10. Run `./scripts/check.sh` and matching tests while working, and all tests once, at the end.
 
-## Done when
-
-- `./scripts/check.sh` and `./tests/run.sh` pass on the final tree.
-- A changed skill's manifest entry, sources, bench cases, docs page and README match it.
-- A change to a skill's rules ran with and without it, both read; a wording fix says so instead.
-- The reply names what was skipped or not checked.
-
 ## Rules
 
 - Never publish anything personal or secret: everything committed is public for good.
@@ -71,3 +64,10 @@ that Rundesk installs into developers' projects.
 - Commit only when asked, on a branch, with no agent sign-off.
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
+
+## Done when
+
+- `./scripts/check.sh` and `./tests/run.sh` pass on the final tree.
+- A changed skill's manifest entry, sources, bench cases, docs page and README match it.
+- A change to a skill's rules ran with and without it, both read; a wording fix says so instead.
+- The reply names what was skipped or not checked.

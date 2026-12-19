@@ -36,12 +36,6 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
    - `<subagent>`: <the moment and the job>.
 10. Run the fast check while working and the full gate once, at the end.
 
-## Done when
-
-- The full gate passes on the final tree.
-- <A finish step only this project has: a docs page, a migration check, a benchmark.>
-- The reply names what was skipped or not checked.
-
 ## Rules
 
 - Never <the costliest mistake>: <why, in a clause>; <what to do instead>.
@@ -51,6 +45,12 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
 - <Git, where it differs from defaults.>
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
+
+## Done when
+
+- The full gate passes on the final tree.
+- <A finish step only this project has: a docs page, a migration check, a benchmark.>
+- The reply names what was skipped or not checked.
 ```
 
 - **Brief:** one sentence: what the project is and its stack at a high level, with its audience in a

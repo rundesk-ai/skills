@@ -48,12 +48,6 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
    - `code-reviewer`: a code diff, before you commit.
 10. Run the fast check while working and the full gate once, at the end.
 
-## Done when
-
-- The full gate passes on the final tree.
-- A new harbour has a recorded feed in `testdata/` that its test replays.
-- The reply names what was skipped or not checked.
-
 ## Rules
 
 - Never send a real SMS from a test or `make dev`: owners are billed. Use `sms.Fake`.
@@ -65,6 +59,12 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 - Branch from `main`; CI must pass before merge.
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
+
+## Done when
+
+- The full gate passes on the final tree.
+- A new harbour has a recorded feed in `testdata/` that its test replays.
+- The reply names what was skipped or not checked.
 ```
 
 ## Lines that work

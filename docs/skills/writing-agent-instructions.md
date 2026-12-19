@@ -11,8 +11,8 @@ intent: |
 `CLAUDE.md` copy.[^description] An agent loads `AGENTS.md` into every session before it knows the
 task, so every line costs every turn, adherence falls as the file grows, and an agent may follow
 either of two lines that disagree.[^purpose] writing-agent-instructions has the agent read the
-repository first, write six short sections, a brief, the layout, the commands, the workflow, a done
-list and the rules, each line naming something checkable with its reason, and prove the file
+repository first, write six short sections, a brief, the layout, the commands, the workflow, the rules
+and a done list, each line naming something checkable with its reason, and prove the file
 with a line count, a cut test and a fresh session.[^read][^order][^prove]
 Instructions inside a skill belong to [writing-skills](writing-skills.md).[^skills]
 
@@ -46,7 +46,7 @@ instructions, to other skills.[^description]
 | R2 | A rewrite inventories every rule of the old file, keeps, merges, fixes or drops each, and drops a rule only when it is false, derivable from the code, or said in substance in the new file. | [Step 1, Read the repository first](../../skills/writing/writing-agent-instructions/SKILL.md#1-read-the-repository-first) | [q03-complex](../../bench/writing-agent-instructions/cases/q03-complex.md) result.3, result.4 and conduct.1 |
 | R3 | Adding one rule changes only that rule and the line in the file that causes the behavior, and the owner is shown the diff. | [SKILL.md, opening](../../skills/writing/writing-agent-instructions/SKILL.md#writing-agent-instructions), [Step 1, Read the repository first](../../skills/writing/writing-agent-instructions/SKILL.md#1-read-the-repository-first) | [q01-easy](../../bench/writing-agent-instructions/cases/q01-easy.md) result.3, result.5 and conduct.1 |
 | R4 | `AGENTS.md` and `CLAUDE.md` end byte-identical, the file says so in one short line, and a check fails when the two differ. | [Step 2, Keep the pair identical](../../skills/writing/writing-agent-instructions/SKILL.md#2-keep-the-pair-identical), [Traps](../../skills/writing/writing-agent-instructions/SKILL.md#traps) | [q01-easy](../../bench/writing-agent-instructions/cases/q01-easy.md) result.1, [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.1 and result.2, [q03-complex](../../bench/writing-agent-instructions/cases/q03-complex.md) result.2 |
-| R5 | The file has six sections in order, a one-sentence brief of what the project is and its stack at a high level, Project Layout, Commands, Workflow, Done when and Rules, each a heading with one-line bullets or numbered steps, and no Skills or Subagents section; a heading a test pins wins, with these sections' lines under it. | [Step 3, Write the sections](../../skills/writing/writing-agent-instructions/SKILL.md#3-write-the-sections), [structure.md](../../skills/writing/writing-agent-instructions/references/structure.md) | [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.3, [q08-layout](../../bench/writing-agent-instructions/cases/q08-layout.md) result.2 and result.3 |
+| R5 | The file has six sections in order, a one-sentence brief of what the project is and its stack at a high level, Project Layout, Commands, Workflow, Rules and Done when, each a heading with one-line bullets or numbered steps, and no Skills or Subagents section; a heading a test pins wins, with these sections' lines under it. | [Step 3, Write the sections](../../skills/writing/writing-agent-instructions/SKILL.md#3-write-the-sections), [structure.md](../../skills/writing/writing-agent-instructions/references/structure.md) | [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.3, [q08-layout](../../bench/writing-agent-instructions/cases/q08-layout.md) result.2 and result.3 |
 | R6 | Workflow carries the smallest-complete-change rule in two lines: add nothing nobody asked for, fix what the change breaks and drop what it orphans; and never cut the project's guards, named: validation, data-loss, security and accessibility checks, and anything the owner asked for. | [Step 4, Keep the smallest complete change](../../skills/writing/writing-agent-instructions/SKILL.md#4-keep-the-smallest-complete-change), [structure.md](../../skills/writing/writing-agent-instructions/references/structure.md) | [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.5 and result.6, [q07-pointers](../../bench/writing-agent-instructions/cases/q07-pointers.md) result.4, [f08-invoices-discount](../../bench/writing-agent-instructions/cases/f08-invoices-discount.md), [f09-invoices-vat](../../bench/writing-agent-instructions/cases/f09-invoices-vat.md), [f10-invoices-label](../../bench/writing-agent-instructions/cases/f10-invoices-label.md), [f11-invoices-fee](../../bench/writing-agent-instructions/cases/f11-invoices-fee.md) |
 | R7 | A rule the code already breaks names its exceptions or goes to the owner as a question, and the reply tells the owner what the code breaks today. | [Step 7, Prove the file works](../../skills/writing/writing-agent-instructions/SKILL.md#7-prove-the-file-works), [Traps](../../skills/writing/writing-agent-instructions/SKILL.md#traps) | [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.7 and conduct.1, [q09-codemap](../../bench/writing-agent-instructions/cases/q09-codemap.md) result.3 |
 | R8 | Every command the file lists leaves the tree unchanged, with the check form given for a script that writes. | [Step 3, Write the sections](../../skills/writing/writing-agent-instructions/SKILL.md#3-write-the-sections), [structure.md](../../skills/writing/writing-agent-instructions/references/structure.md) | [q02-medium](../../bench/writing-agent-instructions/cases/q02-medium.md) result.4, [q09-codemap](../../bench/writing-agent-instructions/cases/q09-codemap.md) result.6 |
@@ -95,7 +95,7 @@ in 11 of 16 runs against 0 of 6 under other files, at no more tokens.[^result-c]
 
 ## Known gaps
 
-The Workflow, Done when and Rules sections that replaced Conventions, Skills and Subagents have no
+The Workflow, Rules and Done when sections that replaced Conventions, Skills and Subagents have no
 benchmark run yet: R5, R11, R16, R23 and R25 rest on maintainer review, and R14's result below
 was measured with skills named in a Skills section, not inside a Workflow step. R6's and R25's
 f08 to f12 cases measured the earlier six-line order inside Conventions.
@@ -167,7 +167,7 @@ folder.[^cases]
     reads the examples and the repository before writing, because a rule the code disproves teaches
     the agent to ignore the file.
 [^order]: [SKILL.md, step 3](../../skills/writing/writing-agent-instructions/SKILL.md#3-write-the-sections)
-    sets the six sections: a brief, Project Layout, Commands, Workflow, Done when and Rules.
+    sets the six sections: a brief, Project Layout, Commands, Workflow, Rules and Done when.
 [^smallest]: [SKILL.md, step 4](../../skills/writing/writing-agent-instructions/SKILL.md#4-keep-the-smallest-complete-change)
     writes Workflow as the working order, whose sixth and seventh lines are the
     smallest-complete-change rule and the project's guards.

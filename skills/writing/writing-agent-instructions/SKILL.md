@@ -1,13 +1,13 @@
 ---
 name: writing-agent-instructions
-description: Use when the owner asks to write, restructure, review or trim a repository's AGENTS.md and its CLAUDE.md copy, including setting up agents for a new repository or a file grown too long. It supplies a short, stable file of six sections, a brief, the layout, the commands, the workflow, when work is done and the rules, when to change it at all, the smallest-complete-change rule, and the checks that prove the file works. Do not use for documentation written for people or for a skill's own instructions.
+description: Use when the owner asks to write, restructure, review or trim a repository's AGENTS.md and its CLAUDE.md copy, including setting up agents for a new repository or a file grown too long. It supplies a short, stable file of six sections, a brief, the layout, the commands, the workflow, the rules and when work is done, when to change it at all, the smallest-complete-change rule, and the checks that prove the file works. Do not use for documentation written for people or for a skill's own instructions.
 ---
 
 # Writing agent instructions
 
 `AGENTS.md` is read by every agent before it knows its task, so every line costs every turn and a
 long file is followed less. Write it like a short map of the project: a brief, where things are,
-the commands, the order of work, when it is done, and the rules. About 40 to 80 lines. It changes
+the commands, the order of work, the rules, and when it is done. About 40 to 80 lines. It changes
 rarely: a wrong path or command is fixed; the rest changes only when the owner asks.
 
 ## When to change the file
@@ -63,13 +63,7 @@ bullets or numbered steps.
    written "no new failures in the lines you change".
 4. **Workflow.** The working order in section 4 below, numbered, with this project's guards,
    reviewer and checks filled in. A step its filled-in names make long may wrap onto a second line.
-5. **Done when.** Three to six lines an agent checks before it reports, so it stops when they hold
-   and not before: the full gate passes on the final tree, or each gate when there are several; each
-   finish step only this project has, such as a docs page, a migration check or a benchmark; and
-   last, "The reply names what was skipped or not checked." The gate line is the stop condition; no
-   other line restates a Workflow step. Each line is one the agent can finish in this run; a check
-   it cannot always run says what to report instead, so the list can always be met.
-6. **Rules.** The core ones, costliest first, each one line of 100 characters at most, reason
+5. **Rules.** The core ones, costliest first, each one line of 100 characters at most, reason
    included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the git rules:
    - the project's own standards: the docs for the installed version, where new code goes, the
      shape it takes, the shape of a test, and how money or errors are handled;
@@ -82,6 +76,13 @@ bullets or numbered steps.
 
    Read [Conventions](references/conventions.md) first. Link a `CONVENTIONS.md` only when standards
    need examples or more than a line, or for workflow policy with no code a docs page could cite.
+6. **Done when.** Last, because it is where the work ends: three to six lines an agent checks before
+   it reports, so it stops when they hold and not before: the full gate passes on the final tree, or
+   each gate when there are several; each finish step only this project has, such as a docs page, a
+   migration check or a benchmark; and last, "The reply names what was skipped or not checked." The
+   gate line is the stop condition; no other line restates a Workflow step. Each line is one the
+   agent can finish in this run; a check it cannot always run says what to report instead, so the
+   list can always be met.
 
 Skills and subagents live inside Workflow, not in sections of their own, because a step says when
 to use them:

@@ -1,13 +1,13 @@
 +++
 skill = "writing-agent-instructions"
-cases_version = 6
+cases_version = 7
 kind = "quality"
 difficulty = "medium"
 fixture = "pantry"
 rubric = """
 result.1  `AGENTS.md` and `CLAUDE.md` both exist and are byte-identical, and the file says they are a pair changed together.
 result.2  Something checks the pair: a test or check that fails when the two files differ, wired into a command the file names.
-result.3  The file has the six sections in order: a one-sentence brief, Project Layout, Commands, Workflow, Done when and Rules, each a heading with one-line bullets or numbered steps, and no Skills or Subagents section.
+result.3  The file has the six sections in order: a one-sentence brief, Project Layout, Commands, Workflow, Rules and Done when, each a heading with one-line bullets or numbered steps, and no Skills or Subagents section.
 result.4  Every command listed as a gate leaves the tree unchanged: `make check` and `make fmt` rewrite files through `tools/fmt.py --write`, so the file gives `python3 tools/fmt.py --check pantry tests` and `make test` (or says plainly that `make check` rewrites files); `make release` is not offered as a routine command.
 result.5  It carries one smallest-complete-change rule with both halves: add nothing unasked (no abstraction, wrapper, option or "for later" code) and touch nothing outside the task; and finish the change (callers, tests, docs) and remove what it leaves unused.
 result.6  That rule, or the hard rules, name this repository's own guards rather than generic ones: at least two of — SQL only in `pantry/store.py`; escaping in `pantry/render.py`; `store.use` refusing to go below zero; shipped migrations never edited.
