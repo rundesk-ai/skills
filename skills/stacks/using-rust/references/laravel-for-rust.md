@@ -31,8 +31,8 @@ work with its fakes and test helpers, so search the docs before writing any of t
 - file storage, pagination, search, feature flags, logging and tracing, strings and time
   (`laravel::now()`).
 
-Then a maintained crate for what it does not cover. Write your own only when it fits the business
-better or stays small to maintain, and say why in the reply.
+For what it does not cover, use the order in `SKILL.md`: a maintained crate before your own code,
+and say why in the reply when you write your own.
 
 ## Where code goes
 
@@ -50,6 +50,8 @@ module-by-concern rule at the top level. Inside each kind, group by domain:
 | Policies | `src/policies/`, or in the model's file | `#[policy] impl PostPolicy` |
 | Models, factories | `src/models/<model>.rs`, factory in the same file | `#[model]`, `#[factory(Post)]` |
 | Services, actions | `src/services/<domain>/` | the business rules and the operations that call them |
+| Mail, notifications | `src/mail/`, `src/notifications.rs` | mailables; notifications |
+| Feature flags | `src/features.rs` | feature definitions |
 | Jobs | `src/jobs/` | `#[derive(Queueable)]` with a `#[job]` impl |
 | Events, listeners | `src/events/`, `src/listeners/` | `#[derive(Event)]`, `#[listener]` |
 | Artisan commands, schedule | `src/console/` | `#[command("posts:publish")]`, `#[schedule::tasks]` |
@@ -72,8 +74,9 @@ and the shared crate holds no HTTP types.
 - **Validation and authorization live on the input struct,** as a Form Request does. Every validated
   type must declare `anyone`, `authenticated` or `authorize(PostPolicy::update, route("post"))`, or
   it does not compile. Put `Valid<T>` last in the handler's arguments.
-- **A policy method is a plain function** returning `bool` or `Access`. The docs show no gate API,
-  so an ability with no model gets its own policy (`AdminPolicy`).
+- **A policy method is a plain function** taking the user first (`Option<&User>` to let guests
+  through) and returning `bool` or `Access`, or an async `laravel::Result` when it queries. The docs
+  show no gate API, so an ability with no model gets its own policy (`AdminPolicy`).
 - **Shape JSON with a resource struct,** never by serializing the model, so a new column cannot
   leak into a response.
 - **A rule is a pure function in `services/<domain>/`** (or a `rules` module) that takes its facts
@@ -82,19 +85,77 @@ and the shared crate holds no HTTP types.
 - **Queue mail and notifications** (`mail::to(&user).queue(..)`) rather than sending inside the
   request, and use `laravel::task` instead of `tokio::spawn`.
 
+## Columns the framework manages
+
+Before writing code that fills in, converts or checks a column, search the locked version's
+`models.md` for it: a hand-written copy fights the framework's own and drifts from it. In 0.4 the
+framework manages these, so never set or build them yourself:
+
+- **`created_at` and `updated_at`:** `create!` and a model `insert` set both; `update!` on a model
+  and model query `update`, `increment` and `decrement` refresh `updated_at`. Write
+  `update!(order { status })`, never `update!(order { status, updated_at: laravel::now() })`. Pass a
+  timestamp only to import history. `db::table` writes set none.
+- **Primary keys:** an integer key comes from the database, `Uuid` gets a version 7 UUID and `Ulid`
+  a ULID on `create`.
+- **A `#[default]` column:** omit it in `create!` and read back the database's value.
+- **Column conversions:** `PasswordHash` (hashed on write), `Encrypted<T>`, enum and JSON columns.
+  Never hash, encrypt or serialize these by hand.
+- **Loading by route:** the model as a handler argument, including `route_key` and nested scoping.
+- **An invariant on every model write,** such as a slug kept in step with a title: a model hook
+  (`#[model(hooks)]`), not code repeated in each service. `insert`, `upsert` and writes on a query
+  skip hooks.
+
+`deleted_at` is the exception in 0.4: `soft_deletes()` adds the column, but models do not filter on
+it and there is no `with_trashed`. Search the locked version's docs again before relying on that.
+While it holds:
+
+- `delete` removes the row. Mark a row deleted with `update!(order { deleted_at: laravel::now() })`
+  and restore it by setting `deleted_at` to `None`.
+- Filter through one scope, `Order::not_deleted()` returning `Order::deleted_at.is_null()`, in every
+  query of the model, never a condition written inline per query.
+- Route binding still loads a deleted row, so deny it in the model's policy.
+
+## Query through models, not SQL
+
+When the project uses `laravel-rust`, write every query through the framework's models and query
+builder, and write raw SQL only when the builder cannot express the query or a timing shows it is
+faster. Plain axum and sqlx keep their own query functions. Typed model columns are checked when the
+code compiles; raw SQL is checked only when the query runs, so a renamed column compiles and then
+fails, and it is tied to one database engine. Take the first rung that does the job:
+
+1. **A model query:** `Order::query()` with typed columns, scopes, relationships, eager loading
+   (`with`), relation aggregates (`with_count`, `with_sum`), `select_column` subqueries, `join`,
+   `group_by`, `chunk_by_id` and `lock_for_update`. Write through `create!`, `update!` on a model
+   and the relationship methods so timestamps, hooks and events run; `insert`, `upsert` and writes
+   on a query skip hooks and events, so use them only where none are needed.
+2. **A `db::raw!` condition inside that query** for an engine function or operator the typed
+   columns lack: `.filter(Post::votes.gt(100) & db::raw!("extract(dow from created_at) = 1"))`.
+3. **`db::table("…")` into a `db::FromRow` struct** for a column subset or a computed column, such
+   as a window function in `add_select([db::raw!(…)])`, which model queries cannot select, and for
+   a table with no model.
+4. **A whole `db::query!`** only after searching `models.md`, `model-relationships.md` and
+   `queries.md` for the case, and only when the builder cannot express the query (a recursive CTE,
+   say) or the raw version is measurably faster. For speed, compare both on the same data, with
+   `to_sql()`, `EXPLAIN` and timings, and keep the raw one only if it is faster on a representative
+   dataset in the development database. Leave a comment above it with the reason and both timings,
+   and say why in the reply.
+
+When a model query is slow, add eager loading, a relation aggregate, an index or a chunked loop
+before considering raw SQL. In a review, flag every raw query that a higher rung could write.
+
 ## Check each API name in the shipped docs
 
-Models write framework code from Laravel's PHP names or plain axum, and it fails to compile. Search
-the locked version's `docs/` for every attribute, method and assertion before using it. The 0.4
-forms agents most often get wrong:
+Laravel's PHP names and plain axum forms do not compile here. Search the locked version's `docs/`
+for every attribute, method and assertion before using it. These are the forms most often written
+wrong:
 
-| Wrong | 0.4 |
+| Wrong | Laravel for Rust 0.4 |
 |---|---|
 | `#[derive(Validate)]`, `Validated<T>`, `Json<T>` for input | `#[laravel::input]` struct, `Valid<T>` argument |
 | `#[authorize(..)]`, `length(max = 500)` | `#[validate(authorize(OrderPolicy::refund, route("order")))]`, `max_length(500)` |
 | `Path<i64>` then a load | the model as an argument: `order: Order` (route binding) |
 | `.where_eq(..)`, `Order::where_x(..)` | `Order::query().filter(Order::user_id.eq(id)).get().await?` |
-| `.sum(col, tx)` returning `i64` | `db::table("refunds").filter(col("order_id").eq(id)).sum("amount_cents").await?`, an `Option<Decimal>` |
+| `.sum(col, tx)` returning `i64` | `Refund::query().filter(Refund::order_id.eq(id)).sum(Refund::amount_cents).await?`, an `Option` (`i64` or `Decimal`) |
 | `.dispatch(tx)` | `.dispatch().await?` |
 | `.for_user(&u)`, `create!(Order { .. })` from a factory | `.for_(Order::user, &u)`, `create!(Order::factory() { .. })` |
 | `mail.assert_queued::<M>(&to)` | `mail.assert_queued_to::<M>(to)` |

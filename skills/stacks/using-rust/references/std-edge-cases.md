@@ -1,8 +1,7 @@
 # std edge cases
 
 Read this when code handles text, paths, files, floats, collections, child processes, stdout or
-time. Each item below compiles, passes a happy-path test and then fails on input the community has
-learned to expect.
+time. Each item below compiles and passes a happy-path test, then fails on real input.
 
 ## Text
 

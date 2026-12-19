@@ -309,6 +309,30 @@ The write-once rules come from the cleanup history of a private multi-project C#
   `refresh_database` copies coordinated by lock files, run in an uncommitted transaction; fakes
   return guards; `freeze_second`; ids not reset), `mail.md` (queue from handlers), `tasks.md`
   (`laravel::task` over `tokio::spawn`), `installation.md` ("currently in beta").
+- Querying, from the same shipped 0.4.0 docs: `models.md` (typed columns checked at compile time;
+  aggregates, `select_column` subqueries, scopes, `chunk_by_id`; `db::raw!` combined with typed
+  conditions; model queries select every column, so a subset or custom projection goes through
+  `db::table`; hooks and events run only for writes on model instances), `model-relationships.md`
+  (`with`, `with_count`, `with_sum` and the other relation aggregates), `queries.md` (joins, unions,
+  upserts, `lock_for_update`, `db::raw!` wherever the builder takes a condition, value, column,
+  ordering or table; `to_sql`; no CTE method), and `database.md` (`db::query!` "doesn't check the
+  SQL against your schema when you compile"; raw SQL is not translated across engines). In the
+  `laravel-rust-database` 0.4.0 source, `Model::query()` returns `db::Builder<Self>`, and
+  `lock_for_update` and `to_sql` are defined on `Builder<M>` for every `M`, so model queries have
+  both.
+- Agents writing `db::query!` where a model query would do: maintainer direction from field use,
+  2026-12-19.
+- Managed columns, from the same shipped 0.4.0 docs: `models.md` "Timestamps" (`create!` sets
+  `created_at` and `updated_at`, updates refresh `updated_at`, `db::table` writes do not; the same
+  paragraph says bulk `insert` does not either, but "Inserting many rows" says a model `insert`
+  "still sets timestamps", and `model/write.rs` returns insert values "with their timestamps and
+  generated keys", so the skill follows the latter), "Deleting models" (`delete` removes the row),
+  "Primary keys" (`Uuid` v7, `Ulid`), field types (`PasswordHash`, `Encrypted<T>`), "Hooks" and
+  "Scopes" (a scope returns `db::Condition`). `schema.md` lists `soft_deletes()` as a nullable
+  `deleted_at` column; no shipped doc and no source in `laravel-rust-database` or
+  `laravel-rust-model-macros` 0.4.0 filters on it or offers `with_trashed`, checked 2026-12-19.
+  Letting the framework set timestamps and the other managed columns, and filtering `deleted_at`
+  through one scope: maintainer direction, 2026-12-19.
 - Laravel-style community crates surveyed on crates.io the same day: Ruvel 0.22.0 ("not ready for
   production"), Ferro 0.3.10 ("Pre-1.0"), Kit 0.1.66, Ruskit archived; Loco 1.4.0 follows Rails on
   SeaORM. Hence "add no framework unasked".

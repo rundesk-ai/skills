@@ -106,11 +106,11 @@ those values in, as [design](design.md) shows, and assert on exact values.
 before the code under test runs. Always write `#[should_panic(expected = "...")]`, or better, return
 a `Result` and assert on the error.
 
-**A test that cannot fail.** Tests written for your own code tend to assert what the code does
-rather than what it should do: a value read straight back after setting it, an expected value
-computed by calling the function under test, or a mock that returns the answer the test then
-checks. Each passes against a broken implementation. Write the expected value by hand from the
-specification, and check the test fails when the behavior is broken: invert the condition and run it.
+**A test that cannot fail.** Assert what the code should do, not what it does. A value read straight
+back after setting it, an expected value computed by calling the function under test, or a mock that
+returns the answer the test then checks: each passes against a broken implementation. Write the
+expected value by hand from the specification, and check the test fails when the behavior is broken:
+invert the condition and run it.
 
 **Shared state.** Tests in one binary run in parallel threads. Environment variables, the working
 directory, fixed ports and fixed file paths make them order-dependent. `-- --test-threads=1` confirms
@@ -137,7 +137,7 @@ reporting that generic or const code compiles, build or test it.
 
 **Two runs of `#[sqlx::test]` against one Postgres server destroy each other.** Each test's
 database is named from a hash of the test's path, and an existing one of that name is dropped
-first, so the owner's run and an agent's (or two agents') delete each other's databases mid-test and
+first, so two concurrent runs delete each other's databases mid-test and
 fail with 23505 on `pg_database_datname_index`. Every run that reaches the database takes one
 machine-wide lock first, the baseline and a single filtered test included: through the project's
 test script when it has one, otherwise with this command, the same lock file for everyone on the

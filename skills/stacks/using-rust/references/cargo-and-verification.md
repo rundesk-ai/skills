@@ -30,9 +30,9 @@ RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps   # broken intra-doc 
   with the warning still there. Check `cargo -V` before relying on it.
 - **`cargo test` stops at the first failing test binary**, and nextest at the first failing test.
   Add `--no-fail-fast` to either to see every failure before deciding what broke.
-- **sqlx's query macros read `.env` before honouring `SQLX_OFFLINE`.** A malformed `.env` (an
+- **sqlx's query macros read `.env` before honoring `SQLX_OFFLINE`.** A malformed `.env` (an
   unterminated `DATABASE_URL="`) fails every build with dozens of identical "error reading dotenv
-  file" errors. A project script checks `.env` and the database first and stops with one line.
+  file" errors. Check `.env` first when a build fails that way.
 - **Features.** `--all-features` alone misses breakage with defaults off and with single features.
   For a crate with features, add `cargo check --no-default-features` and, where installed,
   `cargo hack check --each-feature --no-dev-deps`.
@@ -68,8 +68,9 @@ asked for.
   `<0.3.0`. Write all three components of the version whose API you actually use: depending on an
   API added in 1.2.5 while declaring `"1.2"` works with today's lockfile and breaks for a consumer who
   resolves 1.2.0.
-- **`Cargo.lock` is committed by default, libraries included** — `cargo new` no longer ignores it.
-  The older "libraries should not commit it" rule was withdrawn. Follow the repository's choice.
+- **`Cargo.lock` is committed by default, libraries included.** The older "libraries should not
+  commit it" rule was withdrawn, and `cargo new` no longer ignores it. Follow the repository's
+  choice.
 - Change one dependency at a time: `cargo update -p <crate> --precise <version>`. A bare
   `cargo update` rewrites the whole graph and turns a small change into an unreviewable one.
 - `cargo tree -d` lists crates present in several versions; `cargo tree -i <crate>` shows who pulls
@@ -107,10 +108,10 @@ asked for.
 
 ### A lint baseline for a new crate or workspace
 
-Use this only where the project has no lint table yet, and propose it before adding it: lints
-change what every contributor's build reports. Each entry is in use in at least three of twelve
-large open-source Rust projects (see sources). The workspace table holds only lints that are right
-for every crate, binaries included:
+Use this only where the project has no lint table yet, and propose it before adding it: lints change
+what every contributor's build reports. Each entry is in use in at least three of twelve large
+open-source Rust projects, except `allow_attributes_without_reason`, in two (see sources). The
+workspace table holds only lints that are right for every crate, binaries included:
 
 ```toml
 [workspace.lints.rust]
@@ -130,9 +131,8 @@ they fire on every `pub` item and on the output that is its job:
 #![warn(clippy::print_stdout, clippy::print_stderr)] // the binary owns output
 ```
 
- `forbid` cannot be overridden by an attribute
-lower down, so a crate with one justified `unsafe` block uses `deny` and an `#[expect]` on that
-module.
+A `forbid` lint cannot be overridden by an attribute lower down, so a crate with one justified
+`unsafe` block uses `deny` and an `#[expect]` on that module.
 
 - **`disallowed-methods` in `clippy.toml`** is how a project routes a std call through its own
   seam: the clock, the environment, spawning processes. Each entry carries a `reason` naming the

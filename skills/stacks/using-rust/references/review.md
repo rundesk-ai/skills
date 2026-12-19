@@ -12,12 +12,14 @@ When the change adds or changes a public item in a published library, run `cargo
 
 ## Read the diff for what the tools miss
 
-Check each changed line against the skill's Defaults and Traps tables: Clippy's default groups
-pass most of them, such as `.unwrap()` on input, a narrowing `as`, `let _ =` on a `Result`, a `_`
-arm, blocking calls in `async fn`, an unbounded channel and `Relaxed` publishing. Then look for
+Check each changed line against the Defaults and Traps tables in `SKILL.md`: Clippy's default groups
+let most of them through, such as `.unwrap()` on input, a narrowing `as`, `let _ =` on a `Result`, a
+`_` arm, blocking calls in `async fn`, an unbounded channel and `Relaxed` publishing. Then look for
 what neither table covers:
 
 - A new `pub` item, re-export, feature or dependency: each is an API commitment.
+- In a Laravel for Rust service, a raw query where a model query or `db::table` would do: the
+  order is in [Laravel for Rust](laravel-for-rust.md#query-through-models-not-sql).
 - A rule that reads the clock, randomness or the environment, a function that parses, decides and
   writes in one body, or a `&mut App` parameter: the fixes are in [design](design.md).
 - A new name that differs from the codebase's word for the same concept: see [naming](naming.md).

@@ -9,7 +9,7 @@ consequence beyond style: a compile error, a broken release, or a slower build.
 - **Follow the file layout the crate already uses.** For a new crate, use `src/net.rs` beside a
   `src/net/` directory rather than `src/net/mod.rs`, so the editor does not fill with tabs named
   `mod.rs`. Never create both: `E0761 file for module 'net' found at both "src/net.rs" and
-  "src/net/mod.rs"`. Agents hit this when they add a submodule next to an existing file.
+  "src/net/mod.rs"`. It happens when you add `net/` next to an existing `net.rs`.
   `clippy::mod_module_files` enforces the choice.
 - **Name imports; do not glob them.** `use crate::a::*; use crate::b::*;` compiles until `b` gains an
   item with a name `a` already has. Then it fails with `E0659 ... is ambiguous`. Cargo's SemVer rules
@@ -23,7 +23,7 @@ consequence beyond style: a compile error, a broken release, or a slower build.
 - **A module owns everything about its concern:** its settings type and the function that reads
   them, its error type, its CLI subcommands and its test fake live in `queue/`, not in shared
   `config`, `errors` or `console` modules. A shared module that collects each subsystem's piece
-  splits every change in two, and an agent editing `queue/` never sees the other half. Only what
+  splits every change in two, and an edit to `queue/` misses the other half. Only what
   belongs to the whole binary, such as `main` and the command list, sits at the top. A web service
   is the exception: it keeps Laravel's top-level folders by kind (`http/handlers`, `models`,
   `services`, `jobs`, `console`, `config`), grouped by domain inside each, as
@@ -70,7 +70,7 @@ semver-major bump of a public dependency is a semver-major change for you.
   `[dev-dependencies]` (`mycrate = { path = ".", features = ["test-util"] }`). The helpers then stay
   out of normal builds.
 
-## Naming that changes behavior
+## Names that change what Cargo or the compiler does
 
 - A `-sys` crate only declares the C items and links the library. Cargo allows one package per
   `links` value in a graph, so two crates linking the same C library conflict. Depend on the

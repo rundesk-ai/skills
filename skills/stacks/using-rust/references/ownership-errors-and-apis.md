@@ -105,9 +105,10 @@ as a design decision to state, not a side effect of making something compile.
   order panics since 1.81.
 - **The common traits.** Every public type implements `Debug`. Derive `Clone`, `PartialEq`, `Eq`,
   `Hash`, `Default` and `Copy` where they mean something for the type — a caller cannot add them
-  later. Put trait bounds on `impl` blocks and functions, not on the struct definition, where every
-  `impl` and every generic user must repeat them and adding one later breaks callers — unless a
-  field needs the bound (`T::Item`).
+  later.
+- **Put trait bounds on `impl` blocks and functions, not on the struct:** a bound on the struct
+  must be repeated by every `impl` and generic user, and adding one later breaks callers. Keep it
+  only when a field needs it (`T::Item`).
 - **`#[must_use]`** on a function whose result is the point, such as one returning a new value
   instead of mutating, so a dropped result warns.
 - **Document the contract.** A public function that returns `Result` says when in `# Errors`; one

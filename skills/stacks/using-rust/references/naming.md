@@ -9,8 +9,8 @@ every search miss.
 
 Before naming anything, search for how the code already names the concept and its operations:
 `rg -w 'account|user|customer' src/`, then the verbs beside them (`fetch_`, `load_`, `get_`,
-`find_`). Agents rename by accident: each edit picks a fresh synonym, often the one the request
-used, and after a few changes one concept has three names.
+`find_`). Use those names, not the request's words: the request's word is often a synonym, and
+every synonym gives the concept a second name that a search for the first misses.
 
 - **One term per concept, everywhere it appears:** the type, its fields, function parameters,
   local variables, module and file names, config keys, CLI flags, log fields, metrics, error
@@ -24,7 +24,7 @@ used, and after a few changes one concept has three names.
   `remove` for the same kind of thing.
 
 ```rust
-// Good: the new code speaks the codebase's language (it already has `Account` and `fetch_*`).
+// Good: the new code uses the codebase's terms (it already has `Account` and `fetch_*`).
 pub fn fetch_account(store: &Store, account_id: AccountId) -> Result<Account, StoreError>;
 pub fn fetch_invoices(store: &Store, account_id: AccountId) -> Result<Vec<Invoice>, StoreError>;
 

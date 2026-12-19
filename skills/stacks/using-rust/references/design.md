@@ -75,7 +75,7 @@ arguments, the environment, logging setup and the exit code.
 
 ## Make invalid states impossible to build
 
-A rule the type system enforces cannot be forgotten by a caller, an agent or the next edit, and it
+A rule the type system enforces cannot be forgotten by a caller or the next edit, and it
 is checked once at compile time instead of on every call. Before adding a flag, an `Option` field
 or a runtime check, ask whether a type can make the wrong value impossible to build.
 
@@ -102,15 +102,15 @@ pub struct Subscription {
 Each `match` on the enum is exhaustive, so a new state fails to compile wherever it is not yet
 handled.
 
-A `bool` field is right for one independent yes or no that every combination allows:
-`is_verified`, `is_archived`, `has_avatar`. When the fact needs its when or why kept, as consent
-or a deletion does, store that instead: `email_consent: Option<Consent>` with the time and source,
-not `has_email_consent: bool`. Reach for an enum only when flags exclude each other
-(`is_trial` and `is_canceled` both true is meaningless), when a flag decides which other fields
-are valid, or when a third value is likely ("paused"). Several independent switches stored or sent
-together, such as permissions, are a set: the `bitflags` crate, or a small struct of `bool`
-fields. A `bool` *parameter* is a different problem, because `true` at the call site says nothing:
-see the signatures pair in [idioms](idioms.md).
+A `bool` field is right for one independent yes or no that every combination allows: `is_verified`,
+`is_archived`, `has_avatar`. When the fact needs its when or why kept, as consent or a deletion
+does, store that instead: `email_consent: Option<Consent>` with the time and source, not
+`has_email_consent: bool`. Reach for an enum only when flags exclude each other (`is_trial` and
+`is_canceled` both true is meaningless), when a flag decides which other fields are valid, or when a
+third value is likely ("paused"). Several independent switches stored or sent together, such as
+permissions, are a set: the `bitflags` crate, or a small struct of `bool` fields. A `bool`
+*parameter* is a different problem, because `true` at the call site does not show what it sets: see
+the signatures pair in [idioms](idioms.md).
 
 **Parse at the edge, then pass the parsed type.** Check outside data once, where it enters, into a
 type whose constructor is the only way in (`Email::parse`, `NonEmpty::from_vec`). Functions inside

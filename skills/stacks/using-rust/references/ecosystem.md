@@ -40,7 +40,7 @@ versions (reqwest 0.13 made rustls its default TLS and dropped `rustls-tls`), an
 | Temporary files, atomic writes | `tempfile` | `NamedTempFile::persist` renames atomically; `sync_all` first, since it does not |
 | User directories | `directories` or `dirs` | never assemble `~/.config` by hand; it differs on every platform |
 | Small-vector and arena storage | `smallvec`, `slotmap`, `typed-arena` | `slotmap` gives graph nodes stable, generation-checked keys |
-| Terminal colour | `anstream` with `anstyle` | `anstream` strips colour when output is not a terminal; `owo-colors` does only through `if_supports_color` |
+| Terminal color | `anstream` with `anstyle` | `anstream` strips color when output is not a terminal; `owo-colors` does only through `if_supports_color` |
 | Cryptography | RustCrypto crates (`sha2`, `hmac`, `aes-gcm`), `ring`, `argon2` for passwords | never write a primitive, a password hash or a comparison of secrets yourself |
 | Secrets in memory | `secrecy`; `subtle` for constant-time comparison | `==` on a token leaks its length and prefix through timing |
 | Fuzzing | `cargo fuzz` | for parsers and anything taking untrusted bytes |
@@ -48,7 +48,7 @@ versions (reqwest 0.13 made rustls its default TLS and dropped `rustls-tls`), an
 
 ## Replaced crates
 
-An agent recalling older code reaches for these. Each has a successor:
+In new code, use the successor, not these:
 
 | Instead of | Use |
 |---|---|
