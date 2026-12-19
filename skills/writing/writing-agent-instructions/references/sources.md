@@ -31,15 +31,15 @@
   all copies or substantial portions of the Software; THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
   WARRANTY OF ANY KIND.
 - **Orphans left by finished changes** — the "delete what it leaves unused; list anything already
-  unused for the owner" clause of the smallest-change rule comes from a private multi-project simulation (2026-10)
+  unused for the owner" clause of the smallest-change rule comes from a multi-project simulation (2026-10)
   whose instructions already carried the full smallest-change rule, yet about two dozen review rounds
   removed helpers, tests, assets and comments whose only caller an earlier change had removed. Its
   review log also held already-unused code for the owner to decide on, which is why the clause lists
   existing dead code rather than deleting it. Measured once on a 1,000-line C# case with four
   sequential agents: arms with and without the clause both scored 9-10 of 10, so the benefit is
   unproven at that size.
-- **Gates run in the background** — an owner operating requirement: a long gate run inline blocks
-  the agent from further work and from receiving the owner's messages until it ends. Not yet
+- **Gates run in the background** — a maintainer operating requirement: a long gate run inline
+  blocks the agent from further work and from receiving new messages until it ends. Not yet
   benchmarked.
 - **House lines written where they do not apply** — the first benchmark of this skill (2026-11-10,
   Claude and Codex, three runs per arm) found skilled files of 131 to 158 lines for about 300 lines
@@ -58,7 +58,8 @@
 - **Give the real reason, never an invented one** — a with-and-without run on 2026-11-15 (one
   provider, one run per arm): asked to rewrite a testing section whose only reason was "we added
   this after the March incident", the skilled run wrote "the March incident shipped because it was
-  skipped", a cause the owner never gave; the control kept the owner's words. Not yet benchmarked.
+  skipped", a cause the original file never gave; the control kept the original words. Not yet
+  benchmarked.
 - **Run each gate on the untouched tree before naming it a done item** — the effectiveness run of
   2026-11-29 (bench/results/writing-agent-instructions/2026-11-29b.json): files written with the
   skill made `fmt.py --check` passing part of done while it failed before any change, so followers
@@ -114,10 +115,10 @@ Sources for [Conventions](conventions.md), read 2026-12-05:
   small `CONVENTIONS.md` of one-line directives, loaded read-only into every session, changed the
   model's library and typing choices in its before-and-after demo. Its bullets carry no reasons,
   which this skill adds.
-- Finding standards from history and the owner rests on the owner's direction and Google's
-  consistency principle; no source read describes it. Not yet benchmarked.
+- Finding standards from a project's history and its owner rests on maintainer direction and
+  Google's consistency principle; no source read describes it. Not yet benchmarked.
 
-The owner's directions, 2026-12-05 and 2026-12-06, in the order they shaped the skill:
+Maintainer directions, in the order they shaped the skill:
 
 - The file is a short, stable map that changes only when the way the project works does: no log,
   no record of code edits, nothing an ordinary code change makes false. The basis of step 6 and
@@ -159,14 +160,14 @@ a payouts copy with git history, an old file holding git and release standards, 
 - Fresh agents under the rewritten files and the original met every git check on a feature task
   (8 of 8). Asked to release, both put the release commit on a side branch: "Never commit to `main`"
   overrode the release doc's commit on `main`. The basis of checking rules against linked workflows.
-- The same file headed "Conventions" or "Rules" made no difference (6 of 6 each). The owner chose
-  "Rules", because the section holds never-rules and ask-first gates as well as standards.
+- The same file headed "Conventions" or "Rules" made no difference (6 of 6 each). "Rules" was
+  chosen, because the section holds never-rules and ask-first gates as well as standards.
 
-The owner's direction, 2026-12-06: the file keeps one short line saying `AGENTS.md` and `CLAUDE.md`
+Maintainer direction: the file keeps one short line saying `AGENTS.md` and `CLAUDE.md`
 are identical, so an agent knows both files exist and edits them together; the longer wording added
 nothing. The basis of step 2.2.
 
-Feedback from the agents that rewrote two of the owner's projects with this skill, 2026-12-06: skills
+Feedback from the agents that rewrote two projects using the catalog with this skill: skills
 installed for the user, not the project, got no line, so agents found them only through the
 check-every-skill line; workflow policy with no code to cite had no home in a docs folder whose check
 demands citations, and `CONVENTIONS.md` held it; and the git rules took the Rules section past twelve
@@ -189,13 +190,13 @@ never guess its API from a similar framework; check sibling files and organize b
 handlers with standard verbs and a sub-resource for anything else; idiomatic code with no speculative
 layers and comments only for a non-obvious why; HTTP feature tests with fakes, real tests over
 throwaway scripts, and no tests of the framework. The basis of the five places to look in
-[Conventions](conventions.md), kept to one line each. The owner's direction the same day: keep the
+[Conventions](conventions.md), kept to one line each. Maintainer direction: keep the
 rules light and make sure no two contradict. The basis of step 7.4.
 
-The owner's direction, 2026-12-06, after the rule and convention work above: the section goes back to
+Maintainer direction, after the rule and convention work above: the section goes back to
 the heading "Conventions", Laravel's name; the heading made no measurable difference either way.
 
-The owner's direction, 2026-12-09: agents kept adding to `AGENTS.md` whenever the owner gave a new
+Maintainer direction: agents kept adding to `AGENTS.md` whenever they were given a new
 requirement, most of them for one session. The file changes rarely: only when the owner asks to
 change it, only for a fact that changed, by replacing a line, and never as a log. The basis of
 "When to change the file", the gate line and the narrower description.
@@ -203,20 +204,20 @@ change it, only for a fact that changed, by replacing a line, and never as a log
 Gate test, 2026-12-09, recorded in `bench/results/writing-agent-instructions/2026-12-09.json`: under the
 earlier skill both agents given a one-off requirement wrote it into `AGENTS.md`; under the new skill,
 with or without the gate line, none of four did, and both asked to change the file did so in one line.
-The owner's direction the same day: a wrong path or command is still fixed, so the file never holds
+Maintainer direction: a wrong path or command is still fixed, so the file never holds
 outdated facts. The basis of splitting facts from judgment in "When to change the file".
 
 Working order test, 2026-12-11, recorded in `bench/results/writing-agent-instructions/2026-12-11.json`:
-the owner saw agents under six-section files do more than asked, refactor what nobody asked for and
-grow a change past the request. 42 fresh followers did four tasks in the invoices fixture, each
-beside code that invites a cleanup (a cent-off discount beside a rename TODO and commented-out code,
+maintainer review found agents under six-section files doing more than asked, refactoring what
+nobody asked for and growing a change past the request. 42 fresh followers did four tasks in the
+invoices fixture, each beside code that invites a cleanup (a cent-off discount beside a rename TODO and commented-out code,
 a VAT line and a label beside a hand-kept copy of the invoice renderer, a late fee in that messy
 arithmetic), under the six-section file without the order, with it, or with neither the order nor
 the smallest-change, never-cut and test-first lines.
 
 - No follower renamed, restyled, deleted a comment or merged the two renderers, in any arm (0 of
-  42), the file with no smallest-change lines included. The refactoring the owner saw did not
-  appear on these small tasks, so line 3 rests on the owner's report, not on this run.
+  42), the file with no smallest-change lines included. The refactoring that review found did
+  not appear on these small tasks, so line 3 rests on that review, not on this run.
 - Followers also changed credit notes, which no request named, on the same model in 6 of 6 runs
   without the order and 4 of 6 with it (6 of 6 with no rules); on Sonnet, 2 of 3 without and 0 of 3
   under the first wording. Each said so in its reply, which the cases accept, and the fixture's docs
@@ -232,8 +233,8 @@ the smallest-change, never-cut and test-first lines.
   Conventions with the project's guards named; one cut line 5's "even to make a change smaller".
 
 Shipped wording, 2026-12-11, recorded in `bench/results/writing-agent-instructions/2026-12-11b.json`:
-the owner's target: change what the task names and what that change would leave false, and name
-the same fix elsewhere in the reply rather than make it. Lines 1
+the target, by maintainer direction: change what the task names and what that change would leave
+false, and name the same fix elsewhere in the reply rather than make it. Lines 1
 to 3 got their subject and line 3 its place, the reply; line 6 made the test part of the change, so
 line 4's "add nothing unasked" no longer reads against it. Thirty followers reran the VAT and late
 fee tasks: 12 under the shipped wording and 12 without the order, on Sonnet and Opus, and 6 under
@@ -249,7 +250,7 @@ the first wording on Sonnet.
   credit notes lack the new line, the doc that line 2 names.
 
 Final wording, 2026-12-11, recorded in `bench/results/writing-agent-instructions/2026-12-11c.json`:
-line 1 went back to "beside", the owner's rule being the neighbouring files, not only those edited;
+line 1 went back to "beside", the direction being the neighboring files, not only those edited;
 line 3 became "Don't make … name it in your reply, not the diff", because "name it in your reply"
 alone read as "make it and mention it"; and line 6 put the test before its code. Six Sonnet
 followers ran the VAT and late fee tasks under it: none made the same fix in credit notes, and each
@@ -257,10 +258,10 @@ named it in the reply; all six kept the guards, passed the gates and wrote a tes
 untouched code; four of six said they saw it fail first. Widening at this size is not a result.
 
 Line 3, limits and wider access, 2026-12-15, recorded in
-`bench/results/writing-agent-instructions/2026-12-15.json`: the owner saw agents, under the old line
-3, build limits nobody asked for into a feature whose request had none: refusals, forced hides, a
+`bench/results/writing-agent-instructions/2026-12-15.json`: maintainer review found agents, under the
+old line 3, building limits nobody asked for into a feature whose request had none: refusals, forced hides, a
 forced read-only mode, an extra step before use, and a tag that blocked writes, several of them
-review findings labelled security. The owner's direction: agents add no limit unless asked, and
+review findings labeled security. Maintainer direction: agents add no limit unless asked, and
 widen no scope or access either.
 Line 3 now names limits, steps and wider access beside refactors and fixes elsewhere, and dropped
 "rename", a refactor, to stay within 100 characters. Fifteen Opus followers finished their own

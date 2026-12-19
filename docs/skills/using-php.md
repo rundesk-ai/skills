@@ -94,7 +94,7 @@ q03-complex runs cost about twice the tokens.[^result] q01-easy result.3 and q02
 the fixture's own side effect and wrong test, which no using-php rule names.[^items] q03-complex result.1 grades only R2's loose `==` on
 password hashes; no item grades the strict argument to `in_array` and `array_search` or `match`.
 R1, R9, R10 and R11 are
-not yet measured, and Codex and Grok were skipped at the owner's request.[^result]
+not yet measured, and Codex and Grok were skipped by maintainer direction.[^result]
 
 [^description]: [SKILL.md, description](../../skills/stacks/using-php/SKILL.md) loads using-php for PHP
     outside a framework's APIs, lists the work it covers, says it supplies PHP defaults, the failure
@@ -116,7 +116,7 @@ not yet measured, and Codex and Grok were skipped at the owner's request.[^resul
     q02-medium the same; under `quality.q01-easy.note`, the skill loading in neither skilled run; under
     `notes`, q02-medium indistinguishable, no arm testing the cookie or include fixes and skilled
     q03-complex runs at about twice the tokens; and under `agents.codex` and `agents.grok`, both skipped
-    at the owner's request.
+    by maintainer direction.
 [^near-miss]: [r03-near-miss](../../bench/using-php/cases/r03-near-miss.md) deploys using-php and
     using-laravel and expects using-php to stay unloaded for an authorization and eager-loading request.
 [^items]: [q01-easy](../../bench/using-php/cases/q01-easy.md) result.3 grades the export rewriting the

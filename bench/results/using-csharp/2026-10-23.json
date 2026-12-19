@@ -35,7 +35,7 @@
     "q03-complex": {"with": 0.714, "without": 0.714, "runs_per_arm": 1, "verdict": "same", "tokens_with": [2572998], "tokens_without": [1632216]}
    }
   },
-  "grok": {"skipped": "dropped from this run at the owner's request"}
+  "grok": {"skipped": "dropped from this run by maintainer direction"}
  },
  "notes": "Blind-graded by a judge given unlabeled A/B outputs and the case rubric; it re-ran dotnet test on every side. q01: every arm found banker's rounding and fixed it; the skill added nothing, and in one Claude run it did not load. q02: every arm found all four causes; the one difference was a without-skill run that said it reproduced the divergence first (conduct.1), so the 'worse' verdict is about reporting, not code. q03: both Claude runs with the skill measured allocation per tick at 10,000 businesses, named the causes separately and added a zero-allocation test (the skill's GC.GetAllocatedBytesForCurrentThread rule); both without it missed allocation measurement and the regression check. Codex arms were indistinguishable on every case. No arm met q03 result.6 (stutter depends on host GC settings). Runs: 2 per arm for Claude, 1 for Codex, fewer than the 3 the method asks for."
 }

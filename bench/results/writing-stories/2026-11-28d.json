@@ -79,7 +79,7 @@
   }
  },
  "known_gaps": {
-  "q06-tenser-half": "Deliberate, accepted by the owner: judge overall 3.5 vs 4 while the rubric favors the skill (0.94 vs 0.75); the skill adds nothing, the baseline gains tension partly by invention. One skilled run cut 'and then go back the way they had come', which changes what happens, and flagged it."
+  "q06-tenser-half": "Deliberate, accepted in maintainer review: judge overall 3.5 vs 4 while the rubric favors the skill (0.94 vs 0.75); the skill adds nothing, the baseline gains tension partly by invention. One skilled run cut 'and then go back the way they had come', which changes what happens, and flagged it."
  },
  "notes": "q07 now better (5 vs 4.5): both skilled runs joined the stacked 'He was' sentences. q10 (new: filter, padding, vague, nominalisation, dangling modifier, name variation): with 4.5 vs 3; both no-skill runs cut the protected 'Then she realised' and one added words; both skilled runs kept it, left 'something' vague, and flagged the dropped 'widow' detail instead of silently cutting it. q04 with 4 vs 1.5 (no-skill: 11 invented details). q03 with 4.5 vs 4. Zero additions in any skilled run."
 }

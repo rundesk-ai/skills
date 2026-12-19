@@ -79,8 +79,8 @@ traps its instructions teach.
 ## Benchmark history
 
 writing-quality-reviewer's results are listed in [Benchmark history](../reports/benchmarks.md#writing-quality-reviewer);
-the newest, 2026-12-01.json, measured naming slop by its signature on five cases built from the
-owner's projects and six earlier ones: recall 0.97 against 0.94 for v1.10.0 and 0.85 with no agent,
+the newest, 2026-12-01.json, measured naming slop by its signature on five cases built from
+projects using the catalog and six earlier ones: recall 0.97 against 0.94 for v1.10.0 and 0.85 with no agent,
 the slop signature reported present in all 10 runs on slop cases and absent in all 3 on a clean
 README, which passed with no changes in 2 of 3 runs against 1 of 3 for v1.10.0.[^result-s]
 

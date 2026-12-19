@@ -71,7 +71,7 @@ The evidence behind this skill. Read it when a rule here is questioned or needs 
   believe to a Truth through choices under pressure; a flat arc keeps a character who already holds
   the Truth and tests it; negative arcs move the other way.
   https://www.helpingwritersbecomeauthors.com/write-character-arcs/
-- The owner's direction, 2026-11-28: pacing, arc and plot-hole feedback is given only when the
+- Maintainer direction: pacing, arc and plot-hole feedback is given only when the
   writer asks for it, not reported by default.
 
 ## Rundesk's Pages
@@ -85,6 +85,6 @@ The evidence behind this skill. Read it when a rule here is questioned or needs 
   (https://rundesk.app/docs/page-settings.md), read 2026-12-05: where a chapter starts its page,
   what Reader view, the exports and the counts leave out, comments in `<!-- … -->`, and export and
   import.
-- The owner's direction, 2026-12-05: the skill is renamed from writing-manuscripts, stays an
+- Maintainer direction: the skill is renamed from writing-manuscripts, stays an
   editor of the writer's stories and never their author, and keeps everything about Rundesk in one
   reference read only when the story is in Rundesk.

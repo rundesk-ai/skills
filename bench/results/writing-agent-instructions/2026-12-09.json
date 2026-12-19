@@ -6,7 +6,7 @@
   "cases": [
     "q02-medium"
   ],
-  "compared": "When an agent may change AGENTS.md. A payouts copy with git history and a six-section file. Round 1: the released skill v2.0.7 with no gate line (O), the new skill with no gate line (N), and the new skill with the gate line (G), on tasks carrying a one-off owner requirement ('from now on\u2026', 'remember\u2026'), plus two controls where the owner asks to add a convention. Round 2, after the owner's direction that wrong facts are still fixed: the new skill and gate line on a task that moves a file, a task under a file naming a command that does not exist, and the one-off requirement again.",
+  "compared": "When an agent may change AGENTS.md. A payouts copy with git history and a six-section file. Round 1: the released skill v2.0.7 with no gate line (O), the new skill with no gate line (N), and the new skill with the gate line (G), on tasks carrying a one-off owner requirement ('from now on\u2026', 'remember\u2026'), plus two controls where the owner asks to add a convention. Round 2, after maintainer direction that wrong facts are still fixed: the new skill and gate line on a task that moves a file, a task under a file naming a command that does not exist, and the one-off requirement again.",
   "method": "Agent-tool subagents in Claude Code, git repositories under /tmp, the skill installed in the project. Scored from git diffs of AGENTS.md and CLAUDE.md and each reply. No judge; Claude only; one run per cell.",
   "agents": {
     "claude": {

@@ -44,7 +44,7 @@ and controls change; check the selected model's documentation before relying on 
 - [MasterClass — Continuity editing](https://www.masterclass.com/articles/continuity-editing-in-film-explained) and [Epidemic Sound — Continuity editing techniques](https://www.epidemicsound.com/blog/what-is-continuity-editing/): match on action, eyeline match, the 180-degree rule and the 30-degree rule as the standard techniques that make cuts read as continuous.
 - [Filmdaft — The 30-degree rule](https://filmdaft.com/what-is-the-30-degree-rule-in-film/): a camera change under about 30 degrees between shots of the same subject reads as a jump cut.
 - [StudioBinder — Walter Murch's Rule of Six](https://www.studiobinder.com/blog/walter-murch-rule-of-six/): emotion, story, rhythm, eye-trace, the two-dimensional screen plane and three-dimensional space, in priority order, from Murch's *In the Blink of an Eye*. Basis for "emotion and story outrank geometry" and for matching the eye across a cut. Secondary summaries; the book itself was not read.
-- Trimming generated clips to the action (static starts, drifting ends) is owner practice.
+- Trimming generated clips to the action (static starts, drifting ends) is field experience.
 
 ## Frame extraction and assembly
 
@@ -53,10 +53,10 @@ and controls change; check the selected model's documentation before relying on 
 - [ffmpeg filters — timeline editing](https://ffmpeg.org/ffmpeg-filters.html): `n` is the "sequential number of the input frame, starting from 0", so the last frame is N−1.
 - The commands in [frames and assembly](frames-and-assembly.md) were run on ffmpeg 8.1 against a synthetic 72-frame clip: the frame count, the N−1 select, the stream strip, the trim and the concat frame total (72 + 71 = 143) behaved as written.
 
-## Owner practice, not externally sourced
+## Field experience, not externally sourced
 
-From the catalog owner's production experience directing continuous character footage. No public
-source states these; they are the first rules to re-test when models change.
+From production experience directing continuous character footage. No public source states these;
+they are the first rules to re-test when models change.
 
 - Subtle by default: movements and expressions sized small unless the brief asks for more, and
   small human expressions (blinks, breaths, a forming smile) rather than theatrical ones.

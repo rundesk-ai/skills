@@ -51,7 +51,7 @@ advice is marked in the owning reference instead of maintaining a patch/support 
   [one-of-many relationships](https://laravel.com/docs/13.x/eloquent-relationships#has-one-of-many),
   and [relationship aggregates](https://laravel.com/docs/13.x/eloquent-relationships#aggregating-related-models)
   — supported ways to ask SQL for one related scalar or aggregate without hydrating a collection.
-- [The owner's report in issue #46](https://github.com/rundesk-ai/skills/issues/46) — recorded
+- [A report in issue #46](https://github.com/rundesk-ai/skills/issues/46) — recorded
   experience: an agent with this skill loaded put a "skip it when a newer related row exists" rule
   inside a lazily read `HasOne` as a hand-built correlated subquery, without reading the mapped rule
   files, where a scope and one `exists()` call at the two call sites did the same job. Source for

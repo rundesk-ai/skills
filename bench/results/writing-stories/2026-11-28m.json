@@ -12,6 +12,6 @@
     "q17 arc": {"announced_turn_found": {"new": "2/2", "none": "2/2"}, "runs_prescribing_new_events_or_offering_to_draft": {"new": "0/2", "none": "2/2"}},
     "q18 proofread": {"typos_fixed_only": {"new": "2/2", "old": "2/2"}, "unrequested_structure_critique_in_reply": {"new": 0, "old": 0}},
     "better": 2, "same": 1, "worse": 0}},
-  "method": "Scratch folders outside the repository; counted by hand against each case's rubric, no blind judge (the owner asked for a light benchmark).",
+  "method": "Scratch folders outside the repository; counted by hand against each case's rubric, no blind judge (a light benchmark, by maintainer direction).",
   "notes": "Finding the problems was a tie: the baseline already reads structure well. The gain is stance: with the reference every fix came back as questions or options, while without it both runs on each case prescribed or invented content. Both arms also found an unplanted issue, footprints that start at the bottom although Tomas came in at the top."
 }

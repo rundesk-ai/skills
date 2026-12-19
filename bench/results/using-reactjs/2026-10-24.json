@@ -95,10 +95,10 @@
    }
   },
   "codex": {
-   "skipped": "Claude-only benchmark at the owner's request"
+   "skipped": "Claude-only benchmark by maintainer direction"
   },
   "grok": {
-   "skipped": "Claude-only benchmark at the owner's request"
+   "skipped": "Claude-only benchmark by maintainer direction"
   }
  },
  "notes": "Blind-graded by a judge given unlabeled A/B outputs and the case rubric; it re-ran npm test on every side, ran each new test against the original code, and measured idle and keystroke cost itself at 5,000 products. Routing 2/3: the direct review loaded the skill; the indirect 'counter lags' question was answered correctly without loading it (a description miss on a question the model answers unaided); the api.js near miss loaded the JavaScript skill only. q01: every arm keyed by id and tested it; none noticed the quantity lives only in row state; the skill never loaded. q02: every arm fixed the race, the derived count and the cleared box; one skilled run derived the empty result during render and tested it where its unskilled pair set state in the effect; the other pair was even. q03: both skilled runs measured before and after with the Profiler and added an idle-render test that fails on the original (the skill's measure-first and useSyncExternalStore guidance); both unskilled runs made the same structural fix without measuring, said so, and slowed the clock instead of colocating it. Skilled q03 runs cost about 4.5 times the tokens. Runs: 2 per arm. Standing cost not measured."

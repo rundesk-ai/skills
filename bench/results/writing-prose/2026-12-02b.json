@@ -34,7 +34,7 @@
       }
     },
     "codex": {
-      "skipped": "owner asked for Claude only"
+      "skipped": "Claude only, by maintainer direction"
     }
   },
   "notes": [

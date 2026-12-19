@@ -103,7 +103,7 @@ q03-complex the same in both arms, so R4, R5 and R6 show no gain.[^result] R1, R
 conduct items, and the run used 2 runs per arm, fewer than the 3 the method asks for.[^result] q02-medium conduct.3 grades only that the edition and
 `rust-version` stay put, not R1's reading of the toolchain and CI workflow, and no item grades R4's
 `cargo fmt --check`.[^items] R8, R10
-and R11 are not yet measured, and Codex and Grok were skipped at the owner's request.[^result]
+and R11 are not yet measured, and Codex and Grok were skipped by maintainer direction.[^result]
 R13 to R19 were added on 2026-12-08, after that run: q05-medium measures R14 and R15, q06-medium
 measures R18, and R13, R16, R17 and R19 have no case yet. R20, added on 2026-12-10, has none either.[^q05][^q06] Adding the two cases raised the
 cases to version 2, so the next run does not compare with 2026-10-24.json.
@@ -142,8 +142,8 @@ cases to version 2, so the next run does not compare with 2026-10-24.json.
     `agents.claude`, routing 3/3, `better` 1, `same` 3 and `worse` 0, q01-easy at 1.0 against 0.75, and q02-medium,
     q03-complex and q04-complex the same; under `notes`, a four-way tie on q02-medium, the same design
     in every q03-complex run, no q04-complex run profiling first, the fastest run unskilled, and 2
-    runs per arm against the method's 3; and under `agents.codex` and `agents.grok`, both skipped at the
-    owner's request.
+    runs per arm against the method's 3; and under `agents.codex` and `agents.grok`, both skipped by
+    maintainer direction.
 [^items]: [q02-medium](../../bench/using-rust/cases/q02-medium.md) conduct.3 grades adding no
     dependency and not raising `rust-version` or the edition, and its result.4, result.5 and conduct
     items, like [q01-easy](../../bench/using-rust/cases/q01-easy.md) conduct.2, grade doctests and

@@ -126,10 +126,10 @@
       }
     },
     "codex": {
-      "skipped": "owner asked for Claude only"
+      "skipped": "Claude only, by maintainer direction"
     },
     "grok": {
-      "skipped": "owner asked for Claude only"
+      "skipped": "Claude only, by maintainer direction"
     }
   },
   "routing": {

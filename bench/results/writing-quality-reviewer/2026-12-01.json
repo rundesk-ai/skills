@@ -23,7 +23,7 @@
   "w21-clean-readme-exchange"
  ],
  "runs_per_arm": 2,
- "method": "bench/harness.py run, judge and score, reviewer claude-sonnet-5-5, blind claude-opus-5-5 judge. w17 to w21 are new, built from slop and clean passages found in the owner's projects with every name fictional. The judge's unsure findings (49, then 11) were ruled neutral in overrides.json by the runner rather than by a person, so they count neither for nor against any arm. w21's fixture first lacked the business facts its README states; every arm flagged them, so the fixture gained them and a Makefile (cases version 3) and w21 was rerun alone, 3 runs per arm; the first run is not counted.",
+ "method": "bench/harness.py run, judge and score, reviewer claude-sonnet-5-5, blind claude-opus-5-5 judge. w17 to w21 are new, built from slop and clean passages found in projects using the catalog with every name fictional. The judge's unsure findings (49, then 11) were ruled neutral in overrides.json by the runner rather than by a person, so they count neither for nor against any arm. w21's fixture first lacked the business facts its README states; every arm flagged them, so the fixture gained them and a Makefile (cases version 3) and w21 was rerun alone, 3 runs per arm; the first run is not counted.",
  "agents": {
   "claude": {
    "model": "claude-sonnet-5-5",

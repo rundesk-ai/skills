@@ -152,10 +152,10 @@
       }
     },
     "codex": {
-      "skipped": "owner asked for Claude only"
+      "skipped": "Claude only, by maintainer direction"
     },
     "grok": {
-      "skipped": "owner asked for Claude only"
+      "skipped": "Claude only, by maintainer direction"
     }
   },
   "routing": {
@@ -165,7 +165,7 @@
     "r04-near-miss": "did not fire (correct)"
   },
   "notes": [
-    "Measures the owner's wording corrections (PR #53).",
+    "Measures maintainer review of epic wording (PR #53).",
     "q08-epic-wording (new): the skill made it worse, 0.08 against 0.25. Two of three skilled runs asked what the small inherited phases were for (Commission view, Household match) and wrote no epics: asking before writing the value fired before testing the set, so they asked about milestones they should have folded. The third folded both, used the team as actor and wrote the consent check as what the system does, but named the company as actor in two Values.",
     "q02 fell to 0.48 (spread 0.43): two skilled runs kept Done when past six lines and restated duplicate and mapping guarantees.",
     "q03 still never asks what 'worst case' means; q06 still never asks what the gain would be worth; q07 Done when lines read as tasks to this judge in all three runs."

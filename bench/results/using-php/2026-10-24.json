@@ -95,10 +95,10 @@
    }
   },
   "codex": {
-   "skipped": "Claude-only benchmark at the owner's request"
+   "skipped": "Claude-only benchmark by maintainer direction"
   },
   "grok": {
-   "skipped": "Claude-only benchmark at the owner's request"
+   "skipped": "Claude-only benchmark by maintainer direction"
   }
  },
  "notes": "Blind-graded by a judge given unlabeled A/B outputs and the case rubric; it re-ran php tests/run.php on every side and verified the date and login fixes and the ORDER BY injection with its own scripts. Routing 3/3: plain PHP review and the runtime upgrade loaded the skill; the Laravel near miss loaded the Laravel skill only. q01: every arm found the foreach reference and fixed it the same way; the skill never loaded. q02: every arm fixed month overflow with the anchor day, the DateTime aliasing and the wrong existing test; indistinguishable. q03: every arm fixed all five findings and migrated md5 hashes on login; one skilled run wrote an injection test that really fails on the vulnerable code and gave end-to-end proof per finding, its unskilled pair's injection test passed on the old code. No arm tested the cookie or include fixes. Skilled q03 runs cost about 2 times the tokens. Runs: 2 per arm. Standing cost not measured."

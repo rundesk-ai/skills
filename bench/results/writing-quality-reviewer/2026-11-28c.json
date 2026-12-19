@@ -21,5 +21,5 @@
     }
   },
   "method": "Subagent runs in a scratch folder outside the repository; both arms read their instructions from a file; counted by hand against the w14 key, whose M4 was written before these runs.",
-  "notes": "The owner found the reviewer passing 'What it does' as a column header. v1.8.3 caught the clever section headings but in both runs passed the table's 'What it does' and 'Who it's for'; one run listed the table as verified. The new pass flagged both in both runs and left 'Plan' and 'Compare plans' alone."
+  "notes": "Maintainer review found the reviewer passing 'What it does' as a column header. v1.8.3 caught the clever section headings but in both runs passed the table's 'What it does' and 'Who it's for'; one run listed the table as verified. The new pass flagged both in both runs and left 'Plan' and 'Compare plans' alone."
 }

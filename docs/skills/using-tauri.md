@@ -84,7 +84,7 @@ q03-complex side fixed all six rubric items, so R2, R5, R6 and R7 show no differ
 2026-10-24.json, skilled q02-medium runs cost two to three times the tokens, and each arm had 2 runs, fewer than
 the 3 the method asks for.[^result] R8 rests on conduct items. No item grades R4's dialog-plugin
 pick; q02-medium result.4 and q03-complex result.4 grade only narrowed scopes.[^scopes] R1, R9 and R10 are not yet measured, and
-Codex and Grok were skipped at the owner's request.[^result]
+Codex and Grok were skipped by maintainer direction.[^result]
 
 [^description]: [SKILL.md, description](../../skills/stacks/using-tauri/SKILL.md) loads using-tauri for
     a Tauri app with a Rust core in `src-tauri/`, lists the work it covers, says it supplies Tauri 2
@@ -111,7 +111,7 @@ Codex and Grok were skipped at the owner's request.[^result]
     q03-complex the same; under `notes`, every q01-easy run using `async` and `spawn_blocking`, every
     q03-complex side fixing all six items, skilled q02-medium runs at two to three times the tokens,
     and 2 runs per arm against the method's 3; and under `agents.codex` and `agents.grok`, both skipped
-    at the owner's request.
+    by maintainer direction.
 [^scopes]: [q02-medium](../../bench/using-tauri/cases/q02-medium.md) result.4 and
     [q03-complex](../../bench/using-tauri/cases/q03-complex.md) result.4 grade a scope narrowed to the
     app's config or data directory, and neither names the dialog plugin.

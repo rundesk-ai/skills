@@ -256,18 +256,18 @@ duration; prove the shard union; optimize the CI graph after test work; and acce
 when comparable before/after runs preserve discovery, assertion strength, failure sensitivity, and
 clean regeneration.
 
-- Observed on a private Rust service (2026-11): a case waiting out a 30 s production request
+- Field experience on a Rust service in a project using the catalog: a case waiting out a 30 s production request
   timeout set the suite at 31 s; passing the limit in at construction took the suite to 18–20 s and
   that case to 3 s. Two CI pushes each revealed one new failure under fail-fast, where one local run
   in CI's Linux image with fail-fast off showed all nine. An acceptance harness that hid the server's
   log left CI showing only the failed assertion.
-- The machine-wide lock for heavy runs is an owner operating requirement from the same service:
-  concurrent runs by the owner and agents destroyed each other's test databases. That parallel full
+- The machine-wide lock for heavy runs is a maintainer operating requirement from the same service:
+  concurrent runs by people and agents destroyed each other's test databases. That parallel full
   builds run slower than serial ones follows from contention for the same cores; not measured here.
-- Observed on a private multi-crate Rust and Postgres platform (2026-12), on a 16-core Mac and
-  GitHub's 2-vCPU private-repository runner, each change measured before and after: an audit of
+- Field experience on a multi-crate Rust and Postgres platform in a project using the catalog, on a
+  16-core Mac and GitHub's 2-vCPU private-repository runner, each change measured before and after: an audit of
   1,019 database-backed tests found about 90 proving only a pure rule, about half of those already
-  unit-tested; the owner set the standard of unit tests beside each rule and one database test per
+  unit-tested; maintainer direction set the standard of unit tests beside each rule and one database test per
   route or command path. Production bcrypt cost in tests: one crate 14.2 s, test cost 1.9 s, suite
   about 27 s to 10 s. Migrations plus a dump restore per case: 3.6 s alone, 21 s each with 54
   concurrent. Shared build directory and database: 20–25 min per full check, 4 min alone.

@@ -140,7 +140,7 @@ holds.[^result-l]
     story is in a Rundesk project's Pages, says Rundesk keeps the writing in its own data, and
     names the Pages tools that read, save and reorder it.
 [^renamed]: [sources.md, Rundesk's Pages](../../skills/writing/writing-stories/references/sources.md#rundesks-pages)
-    records the owner's direction of 2026-12-05 renaming the skill from writing-manuscripts.
+    records the maintainer direction renaming the skill from writing-manuscripts.
 [^result-l]: [2026-11-28l.json](../../bench/results/writing-stories/2026-11-28l.json) records, under
     `method`, a skill arm told to write a folder's `.order` file when Rundesk's guide was
     unavailable.

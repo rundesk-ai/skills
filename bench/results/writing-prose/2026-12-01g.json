@@ -11,7 +11,7 @@
   "none": "no skill"
  },
  "runs_per_arm": 3,
- "method": "Four cases shaped from slop found in the owner's projects, every name fictional: a strategy section (q29), a PRD 'What this is' (q30), a docs purpose page (q31) and homepage copy (q32). Claude only, a fresh folder per run, skilled arms told to use the skill, files the agent wrote graded with its reply, blind claude-opus-5-5 judge. Each rubric adds essay.signature: the piece is not smooth links around no point.",
+ "method": "Four cases shaped from slop found in projects using the catalog, every name fictional: a strategy section (q29), a PRD 'What this is' (q30), a docs purpose page (q31) and homepage copy (q32). Claude only, a fresh folder per run, skilled arms told to use the skill, files the agent wrote graded with its reply, blind claude-opus-5-5 judge. Each rubric adds essay.signature: the piece is not smooth links around no point.",
  "agents": {
   "claude": {
    "version": "2.1.334",

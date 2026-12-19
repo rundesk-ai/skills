@@ -111,8 +111,8 @@ universal development ceremony.
   independent-evidence principle above rules out.
 - The per-slice order — plan, load the stack's skills, build, review with a subagent, then the
   slice's own tests — and running the full gate once after the last slice are operational
-  conclusions from the owner's 2026-12-19 report that agents ran long suites after every piece and
-  delivered slowly. The subagent review applies the independent-evidence principle above; the
+  conclusions from a report from a project using the catalog that agents ran long suites after
+  every piece and delivered slowly. The subagent review applies the independent-evidence principle above; the
   single full run keeps Google's rule that each change carries the tests that prove it.
 - The slice-size rule — one outcome, its own proof, one working session — and the doubling
   threshold for re-slicing are operational conclusions. The sources establish small integrated

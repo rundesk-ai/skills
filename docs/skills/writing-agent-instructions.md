@@ -109,7 +109,7 @@ courier fixtures, which inflated skilled scores on those cases in it and in earl
 The final candidate ran once per case, on Claude only, and the brief's wording on the core audience
 was checked by two writers without a judge.[^result-c] f04-payouts and q06-payouts-skills still
 grade every installed skill getting a line, where the skill now lists only those an agent would
-miss. Finding a project's standards from its history and its owner rests on the owner's direction
+miss. Finding a project's standards from its history and its owner rests on maintainer direction
 and no measured case, since the fixtures carry no git history.
 
 The run of the rewritten skill against no skill, 2026-12-05.json, found R9 slipping: both skilled
