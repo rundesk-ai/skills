@@ -29,7 +29,8 @@ The file changes rarely. Facts are kept true; judgment changes only when the own
 1. Read [Examples](references/examples.md) and match their length and voice.
 2. Read the manifests, real commands, docs, and what went wrong before. A rule the code disproves
    teaches the agent to ignore the file.
-3. Search the tests and CI for the file's name. Keep any heading or order they pin.
+3. Search the tests, CI and docs for the file's name and for links into its headings
+   (`AGENTS.md#`). Keep any heading or order they pin.
 
 - **Rewriting:** list every old rule and mark it keep, merge, move, fix or drop. Drop only what is
   false, derivable from the code, or said elsewhere. Report a named skill that is not installed.
@@ -61,11 +62,12 @@ bullets or numbered steps.
    and money doing nothing. Run each check on the untouched tree first: one that already fails is
    written "no new failures in the lines you change".
 4. **Workflow.** The working order of step 4, numbered, with this project's guards, reviewer and
-   checks filled in.
+   checks filled in. A step its filled-in names make long may wrap onto a second line.
 5. **Done when.** Three to six lines an agent checks before it reports, so it stops when they hold
    and not before: the full gate passes on the final tree; each finish step only this project has,
    such as a docs page, a migration check or a benchmark; and last, "The reply names what was
-   skipped or not checked." A line here never repeats a Workflow step.
+   skipped or not checked." A line here names this project's own finish steps, never a Workflow
+   step's general words.
 6. **Rules.** The core ones, costliest first, each one line of 100 characters at most, reason
    included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the git rules:
    - the project's own standards: the docs for the installed version, where new code goes, the
@@ -103,11 +105,13 @@ finishing. Write Workflow as this order, word for word but for the angle bracket
 > 9. Have <the review subagent> review the diff once, and fix what is in scope.
 > 10. Run <the fast check> while working and <the full gate> once, at the end.
 
-Leave out step 9 when no review subagent is installed. Name the project's own guards: validation at
-its trust boundary, its data-loss checks, security and accessibility checks, and anything the owner
-asked for. Code moved or merged keeps its own. The smallest change still includes its test and
-every place it makes false: never trade them for size. Copy the order whole: its lines were
-measured together, apart from step 5, so the reason rule and the merge test below leave it as it is.
+Leave out step 9 when no review subagent is installed; where one reviews code and another prose,
+name each with its kind of change. In step 2 name at most about three skills. Name the project's own
+guards: validation at its trust boundary, its data-loss checks, security and accessibility checks,
+and anything the owner asked for. Code moved or merged keeps its own. The smallest change still
+includes its test and every place it makes false: never trade them for size. Copy the order whole:
+its lines were measured together, apart from step 5, so the reason rule and the merge test below
+leave it as it is.
 
 ## 5. Write each line so an agent follows it
 
