@@ -30,7 +30,9 @@ db.orders.find(filter).sort(sort).explain("executionStats")
 - `totalDocsExamined: 0` with `IXSCAN`: a covered query. Every filtered and returned field is in the
   index and `_id` is excluded unless indexed. A multikey index can't cover an array field.
 
-Set `notablescan` on a test server to make every collection scan fail during tests. Never set it on
+On a test server for an application whose queries should all be indexed, set `notablescan` to
+make every collection scan fail during tests. It fails any tool that sorts or filters on unindexed
+fields by design, such as a data grid. Never set it on
 production.
 
 ## Index types
@@ -74,8 +76,23 @@ production.
 
 ## Pagination
 
-`skip(n)` walks past n documents on every page, so deep pages slow down steadily. Page by range on
-the sort field plus `_id`, so documents sharing a sort value aren't skipped or repeated:
+`skip(n)` walks past n documents on every page, so deep pages slow down steadily. A range page is
+faster, but it is correct only when the sort field holds one BSON type and is present in every
+document:
+
+- Comparison operators match only values of the operand's BSON type (type bracketing), while
+  `sort` walks all types. On a collection with 10 string `_id`s and 110 `ObjectId`s, paging with
+  `find({ _id: { $gt: last } }).sort({ _id: 1 })` reached 10 of the 120 documents, because
+  `{ _id: { $gt: "SKU-00120" } }` matches no `ObjectId`.
+- A range like `{ city: { $gt: "" } }` never reaches documents where the field is missing or
+  `null`; in one test it reached 445 of 500.
+- Check before choosing: `db.c.aggregate([{ $group: { _id: { $type: "$field" }, n: { $sum: 1 } } }])`
+  lists the types present, `"missing"` included.
+- When there is more than one type, keep `skip`, or page through each type's range separately in
+  sort order. Data grids that sort on any column usually need `skip`.
+
+When the field qualifies, page by range on it plus `_id`, so documents sharing a sort value aren't
+skipped or repeated:
 
 ```js
 db.orders.find({ $or: [

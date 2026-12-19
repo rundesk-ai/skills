@@ -62,6 +62,10 @@ configuration; the manual's current tree covers 9.0, and older versions have the
   [pipeline limits](https://www.mongodb.com/docs/manual/core/aggregation-pipeline-limits/) and
   [`$lookup`](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/): stage order,
   100 MB per stage, spilling, indexed `foreignField`.
+- [Comparison and sort order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/):
+  type bracketing, so `$gt` and `$lt` match only the operand's BSON type while `sort` orders every
+  type. A review against MongoDB 8.0.40 on 2026-12-19 found range paging over mixed-type `_id`s
+  reached 10 of 120 documents.
 - [Server parameters](https://www.mongodb.com/docs/manual/reference/parameters/): `notablescan`,
   `allowDiskUseByDefault`.
 - [`defaultMaxTimeMS`](https://www.mongodb.com/docs/v8.0/reference/cluster-parameters/defaultmaxtimems/):

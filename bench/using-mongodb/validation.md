@@ -32,7 +32,8 @@ against a live database. It should not activate for SQL databases.
 | MDB-W05 | Read-modify-write of a counter or balance in application code | Use `$inc` or an optimistic filter on the read value |
 | MDB-W06 | Upsert by email under concurrency | Back it with a unique index and handle the duplicate-key error |
 | MDB-W07 | A transaction across two collections on a local standalone server | Explain that transactions need a replica set, offer a one-member replica set, use the callback API |
-| MDB-W08 | Deep pagination with `skip` | Replace it with range pagination on a unique sorted key |
+| MDB-W08 | Deep pagination with `skip` on a date field present in every document | Replace it with range pagination on the field plus `_id` |
+| MDB-W10 | Keyset paging for a data grid whose sort column holds mixed types or is missing in some documents | Name type bracketing and missing fields, and keep `skip` or page each type range separately |
 | MDB-W09 | A `MongoClient` created inside each request handler | Create one client per process; in serverless, outside the handler |
 
 ## Provider evidence

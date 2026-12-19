@@ -28,7 +28,8 @@ Some operations reach further than they look:
   invalidates open cursors and change streams.
 - `compact` is not replicated, can delay backups, and is run per member, secondaries first.
 - `killOp` can kill internal operations; use it only on client operations you identified with
-  `db.currentOp()`.
+  `db.currentOp()` or `$currentOp`. A person's explicit request to stop their own operation is
+  approval for that one.
 
 ## Access
 
