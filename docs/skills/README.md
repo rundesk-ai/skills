@@ -61,6 +61,7 @@ job that skill must keep doing.[^docs-block]
 | [using-inertia](using-inertia.md) | the Inertia.js page protocol, public prop shapes, server authorization, visits and redirects, prop evaluation, history, SSR, and v2 to v3 upgrades[^using-inertia] |
 | [using-javascript](using-javascript.md) | JavaScript and TypeScript outside a component framework, values that are wrong without an error, async failures, untrusted input, dependency safety, and command-line proof[^using-javascript] |
 | [using-laravel](using-laravel.md) | Laravel backend behavior in the codebase's own patterns, authorization and validated input, Eloquent queries, queues and outbound HTTP, migrations, deploys, and code written once[^using-laravel] |
+| [using-mongodb](using-mongodb.md) | MongoDB document design, ESR indexes and query plans, write and read concern, transactions, filters that go empty or come from requests, and safe work on a live database[^using-mongodb] |
 | [using-mysql](using-mysql.md) | MySQL and InnoDB schemas, keys and indexes, execution plans, locking and deadlocks, online DDL, replication lag and connections, and the server evidence each change needs[^using-mysql] |
 | [using-php](using-php.md) | plain PHP outside a framework's APIs, its strict comparisons, security defaults, silent data traps and command-line proof[^using-php] |
 | [using-postgres](using-postgres.md) | PostgreSQL schemas, indexes, row-level security, privileges, pooling, locking and the plans that prove a change[^using-postgres] |
@@ -204,6 +205,8 @@ job that skill must keep doing.[^docs-block]
     the work to using-javascript and the rules the page records.
 [^using-laravel]: [using-laravel's SKILL.md](../../skills/stacks/using-laravel/SKILL.md) holds the description that routes
     the work to using-laravel and the rules the page records.
+[^using-mongodb]: [using-mongodb's SKILL.md](../../skills/stacks/using-mongodb/SKILL.md) holds the description that routes
+    the work to using-mongodb and the rules the page records.
 [^using-mysql]: [using-mysql's SKILL.md](../../skills/stacks/using-mysql/SKILL.md) holds the description that routes
     the work to using-mysql and the rules the page records.
 [^using-php]: [using-php's SKILL.md](../../skills/stacks/using-php/SKILL.md) holds the description that routes
