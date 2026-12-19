@@ -150,6 +150,11 @@ few-step change yourself: writing the handoff and checking what returns cost mor
   - pass the facts the rule decides on (a date, an amount), not a yes or no a query already
     decided, which would leave part of the rule in the query.
   The rule's unit test then needs no database, server or mock of the project's own code.
+- **Keep tool output small.** Every line a command prints stays in your context for the rest of
+  the session, paid for on every later turn and pushing earlier work out when context is
+  compacted. Search before reading, count before listing, read a large file in ranges, and send
+  long output to a file, then show its summary and the lines that matter (`tail`, `grep`, `head`).
+  Never cut output blind: a filtered run that hides the failing line costs more than it saved.
 - **Time is money:** the owner pays for your time and the machine's. While building, run the
   narrowest check that covers the edit, because a full suite after each edit repeats work.
 - Start anything slower than about a minute (a full suite, a coverage or release build) in the
