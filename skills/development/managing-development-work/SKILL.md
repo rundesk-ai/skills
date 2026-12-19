@@ -173,6 +173,11 @@ gate passed, a representative path produced the expected result, named risks hav
 temporary files and processes are gone. A clean exit status, a started process or "should work" is
 not proof.
 
+Before the report, read your own diff as a reviewer would: each rule decides from facts and lives
+in one place, nothing runs twice or for nothing, side effects happen after the commit, every name
+the code calls exists in the installed version, and nothing was added that the task did not ask
+for. These are the defects that pass their own tests.
+
 End with this report, so the requester checks each claim instead of trusting it. Direct work gives
 only the last three parts.
 

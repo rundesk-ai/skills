@@ -114,6 +114,22 @@ once the change is done: [tests](references/tests.md) has the fast loop. Five tr
 
 Workspaces, features, the lockfile, lint baselines and CI: [Cargo and verification](references/cargo-and-verification.md).
 
+### Read your diff before handing it over
+
+Each line below is a defect agents shipped in code that compiled and passed its own tests.
+
+- **A rule decides from facts,** whole: no `bool` a query computed, no half of the check in a
+  policy and half in the rule, no positional `bool` parameters (take an enum or a struct).
+- **No work done twice or for nothing:** a file parsed twice to feed a pure function, a query run
+  for a case that never uses its answer.
+- **Side effects after the commit:** a job, mail or event queued inside a transaction can run
+  against rows that roll back.
+- **Every name exists in the locked version:** `cargo check --all-targets` compiles the tests too,
+  and every async assertion is awaited.
+- **Values carry their meaning in types:** an enum for a currency or a rejection reason, not a
+  `String` compared in several places.
+- **Nothing unasked:** no extra outputs, rejections, commands or helpers the task did not name.
+
 ## 4. Report with evidence
 
 Cite the compiler error, lint, failing test, benchmark or Miri report behind each finding; a
