@@ -36,12 +36,6 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
    - `<subagent>`: <the moment and the job>.
 10. Run the fast check while working and the full gate once, at the end.
 
-## Done when
-
-- The full gate passes on the final tree.
-- <A finish step only this project has: a docs page, a migration check, a benchmark.>
-- The reply names what was skipped or not checked.
-
 ## Rules
 
 - Never <the costliest mistake>: <why, in a clause>; <what to do instead>.
@@ -51,6 +45,12 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
 - <Git, where it differs from defaults.>
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
+
+## Done when
+
+- The full gate passes on the final tree.
+- <A finish step only this project has: a docs page, a migration check, a benchmark.>
+- Each Workflow step was followed, checked once; the reply names any skipped, and why.
 ```
 
 - **Brief:** one sentence: what the project is and its stack at a high level, with its audience in a
@@ -68,10 +68,10 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
   lists every installed skill for the stack, then for the project's other regular work, however
   many that is. Step 9 lists every subagent the work should use. Both lists end by sending the
   agent on to check the rest. Leave out step 9 when no subagent is installed.
-- **Done when:** three to six lines, each a check an agent can see pass. The full gate first, as
-  the stop condition, then only the finish steps this project adds, and last the reply line. A
-  check that cannot always run says what to report instead.
 - **Rules:** five to twelve lines plus the git rules, each one line of 100 characters at most.
   A fact the layout already states is not repeated here. See
   [Conventions](conventions.md). Link `CONVENTIONS.md` in one line only when it exists.
+- **Done when:** three to six lines, each a check an agent can see pass. The full gate first, as the
+  stop condition, then only the finish steps this project adds, and last the line that each Workflow
+  step was followed, checked once. A check that cannot always run says what to report instead.
 - A test that pins other headings wins: keep them, and put these sections' lines under them.
