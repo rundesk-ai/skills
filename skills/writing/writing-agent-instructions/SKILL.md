@@ -79,10 +79,10 @@ bullets or numbered steps.
 6. **Done when.** Last, because it is where the work ends: three to six lines an agent checks before
    it reports, so it stops when they hold and not before: the full gate passes on the final tree, or
    each gate when there are several; each finish step only this project has, such as a docs page, a
-   migration check or a benchmark; and last, "The reply names what was skipped or not checked." The
-   gate line is the stop condition; no other line restates a Workflow step. Each line is one the
-   agent can finish in this run; a check it cannot always run says what to report instead, so the
-   list can always be met.
+   migration check or a benchmark; and finish with "The reply names what was skipped or not
+   checked." The gate line is the stop condition; no other line restates a Workflow step. Each line
+   is one the agent can finish in this run; a check it cannot always run says what to report
+   instead, so the list can always be met.
 
 Skills and subagents live inside Workflow, not in sections of their own, because a step says when
 to use them:
