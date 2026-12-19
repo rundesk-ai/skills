@@ -1,29 +1,28 @@
 # Fallback GitHub pull-request template
 
 Use this only when the target repository has no applicable pull-request template. A reviewer decides
-in under a minute whether to read the diff, so the body says what changed and why, and how it was
-checked — never what the diff already shows.
+in under a minute whether to read the diff, so the body says why the change is needed, where to
+start reading, what could go wrong and how it was checked, never what the diff already shows. Fill
+each section by the rules in [Write the merge case](pull-requests.md#write-the-merge-case).
 
 ````md
-## Summary
+## What this PR does / why we need it
 
-<!-- What was wrong or missing, and what is true now. One or two sentences. -->
+<!-- Two to four sentences: the problem as someone meets it, its cost, and the one fact that explains it. -->
 
-## Changes
+## What changed
 
-- <!-- One change per bullet, as someone using it would notice it — not a file list. -->
+<!-- One to three sentences, or a bullet per change, and the file or function to open first. -->
 
-## Testing
+## What to look out for
 
+<!-- Up to three one-line bullets, a **Breaking:** or **Risk:** one first; or "Nothing special" and why. -->
+
+## How did you test this change?
+
+- [x] <!-- The test that failed before and passes now. -->
 - [x] <!-- Each check run on this exact head, with what it showed. -->
-- [x] Required GitHub checks pass for the exact head commit.
+- [ ] <!-- What wasn't run, and why. -->
 
-<!-- One standalone `Closes #<number>.` line per completed issue; `Refs` for partial work. -->
+<!-- One standalone `Closes #<number>` line per completed issue; `Refs #<number>` for partial work. -->
 ````
-
-- Put **Breaking:** or **Risk:** as one bold line under **Changes** when the change breaks a public
-  contract or carries a security, privacy, data, billing, destructive or deployment risk. A risk in
-  the middle of a paragraph goes unread.
-- Leave a check unticked and say why when it could not be run. A ticked box is a claim that it ran.
-- Append nothing after the last section — no agent name, identity block, generated-by footer or
-  co-author line. The change is judged on the diff, not on who typed it.
