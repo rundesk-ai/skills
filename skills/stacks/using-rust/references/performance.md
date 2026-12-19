@@ -2,8 +2,9 @@
 
 Read this before making Rust faster, claiming a speedup, choosing release-profile settings, or when
 builds are slow. The numbers are release-build medians measured on one Apple Silicon machine
-(method in [sources](sources.md)); the ratios carry over, the absolute times do not. Several
-popular optimizations measured as zero or negative, and they are listed with the rest.
+(method in [sources](sources.md)): the ratios carry over, the absolute times do not, and an entry
+named for one machine holds only there. Popular optimizations that measured zero or negative are
+listed with the rest, so skip them unless your own measurement disagrees.
 
 ## Measure first, and measure the right thing
 
@@ -116,7 +117,7 @@ error-formatting path gave 13%.
 | `format!` per row; a new `Vec` per iteration | one buffer, `clear()`, `write!` / `extend` | 1.7x; 4.7x |
 | `collect()` into a `Vec` only to iterate it again | keep the iterator lazy | 2.9x |
 | `for line in reader.lines()` | `fs::read` then `memchr` over bytes; or `read_line` into one reused `String` | 6.5x; 1.4x. `BufReader` capacity changed nothing |
-| `iter().position(|&b| b == x)`; `windows(n).any(..)` | `memchr`, `memchr::memmem::Finder` | 22x; 12x |
+| `iter().position(\|&b\| b == x)`; `windows(n).any(..)` | `memchr`, `memchr::memmem::Finder` | 22x; 12x |
 | `HashMap` with the default SipHash on keys an attacker does not choose | `FxHashMap` (`rustc-hash`) | 3.5x inserts, 5.7x `u64` lookups, 2.2x `String` lookups |
 | `entry(word.to_string())` on a hit-heavy map | `get_mut(word)`, and insert an owned key only on a miss | 1.8x |
 | `HashMap::new()` / `Vec::new()` when the size is known | `with_capacity` | 1.7x / 1.5x |

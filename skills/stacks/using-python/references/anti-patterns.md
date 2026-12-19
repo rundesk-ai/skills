@@ -27,7 +27,7 @@ Flag an anti-pattern only when you can name the concrete cost or the defect risk
 | Don't | Do | Because |
 |---|---|---|
 | Return `Result` or `None` or `False` from one function | One return type; raise on failure | Every caller writes a different guard, and one of them checks the wrong falsy value |
-| `def render(data, True, False)` | Keyword-only flags, or separate functions | A boolean parameter at a call site says nothing; two of them say less |
+| `def render(data, True, False)` | Keyword-only flags, or separate functions | `True` at a call site does not show what it sets; two of them show less |
 | Take and mutate a caller's list | Return a new one, or document the mutation loudly | The caller's variable changes under them, through a second name for the same object |
 | Pass a dict of options through three layers | A dataclass, or explicit parameters | Nothing can tell you what keys exist, and a typo is a silent default |
 | `str` for an id, a path, a currency, a state | `NewType`, `Path`, `Decimal`, `Enum` | Primitive obsession: the type system cannot stop you passing a user id where an order id goes |

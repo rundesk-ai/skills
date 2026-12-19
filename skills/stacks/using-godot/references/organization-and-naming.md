@@ -1,7 +1,7 @@
 # Organization and naming
 
 Names in Godot are lookups: a path, a class name, a node name, a group or an action is a string resolved
-at run time, and most of the failures below are silent. Observed on Godot 4.7.2 unless marked.
+at run time, and most of the failures below raise no error. Observed on Godot 4.7.2 unless marked.
 
 ## Paths that work in the editor and fail in the export
 

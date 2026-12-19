@@ -79,8 +79,8 @@ Take the first rung that fully works, and record which one and why:
    codebase already has, and say in one line why the framework and packages did not fit.
 
 **Add nothing on the way:** no abstraction, wrapper, type conversion, option, configuration or "for
-later" code the outcome does not need. The ladder alone stops at "the minimum code", and an agent
-counts a wrapper or an option as part of the minimum. Keep values in the form the platform gives
+later" code the outcome does not need. The ladder alone stops at "the minimum code", which a wrapper
+or an option can pass for, so rule them out by name. Keep values in the form the platform gives
 them, prefer deleting to adding, and between options of equal size take the one correct on edge
 cases.
 

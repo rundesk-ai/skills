@@ -114,9 +114,9 @@ up, so its edges go untested and the suite is slow.
 
 ## Write code once, for a reader that exists
 
-Duplication and dead code arrive one reasonable edit at a time, often from different agents each
-revising code they did not write, and every copy is a place the next fix misses. A project rule saying
-"search before writing" does not stop it; acting at these moments does:
+Duplicated rules and dead code each come from an edit that looks reasonable alone, and every copy
+is a place the next fix misses. A project rule saying "search before writing" does not stop them;
+acting at these moments does:
 
 - **Before writing a formula, threshold, tolerance, lookup or list of cases, search for it by its
   inputs**, not by the name you would give it: a copy someone else wrote has another name or none.

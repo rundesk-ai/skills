@@ -82,8 +82,8 @@ a pattern for rules (actions, services, value objects), put them there.
 
 ## Write Code Once, Leave Nothing Unused
 
-Duplication and dead code arrive one reasonable change at a time, often from different agents each
-revising code they did not write, and every copy is a place the next fix misses:
+Duplicated rules and dead code each come from an edit that looks reasonable alone, and every copy
+is a place the next fix misses:
 
 - **Before writing a rule, find its existing home by convention, not by name.** A scope is called as
   `->active()`, an accessor read as `$order->total_with_vat_cents`, a view, route, config key, policy or

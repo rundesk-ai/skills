@@ -11,10 +11,10 @@ grep -rnE "propTypes|defaultProps|contextTypes|getChildContext|createFactory|Rea
 
 - `propTypes` on a function component is ignored, not an error: the code still runs and the validation
   silently stops. `defaultProps` on a function component is ignored too; use default parameters.
-- Errors thrown during render are no longer re-thrown. An uncaught error goes to `window.reportError` and
-  one caught by an error boundary goes to `console.error`, so reporting that listened for a global
-  `error` event goes quiet without failing. Move it to the `onUncaughtError` and `onCaughtError` options
-  of `createRoot` or `hydrateRoot`.
+- Errors thrown during render are no longer re-thrown. An uncaught error goes to
+  `window.reportError` and one caught by an error boundary goes to `console.error`, so reporting
+  that listened for a global `error` event stops receiving them, with no error. Move it to the
+  `onUncaughtError` and `onCaughtError` options of `createRoot` or `hydrateRoot`.
 - `ref` is a regular prop, so new code does not need `forwardRef`; reading `element.ref` is deprecated in
   favour of `element.props.ref`.
 - In TypeScript, `useRef` requires an argument, a ref callback may not return a value implicitly,

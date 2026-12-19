@@ -1,9 +1,9 @@
 # Idioms: do and do not
 
 Read this for the code behind a rule: each pair shows a default from the skill's table, or a rule
-from [ownership, errors and APIs](ownership-errors-and-apis.md), next to the version an agent writes
-from habit and the failure that habit causes. The rules and their reasons live in those places; this
-file only shows them. Every **Good** block compiles on stable Rust.
+from [ownership, errors and APIs](ownership-errors-and-apis.md), next to the habitual version and
+the failure it causes. The rules and their reasons live in those places. Every **Good** block
+compiles on stable Rust once its elided parts are filled in.
 
 ## Errors
 
@@ -45,7 +45,7 @@ let cfg = load(&path)?;
 
 ```rust
 // Good: input failure is an error; only a true invariant panics, and says why.
-let port: u16 = args.port.parse().context("port must be a number from 1 to 65535")?;
+let port: u16 = args.port.parse().context("port must be a number from 0 to 65535")?;
 static VERSION: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^\d+\.\d+\.\d+$").expect("the version regex literal is valid"));
 

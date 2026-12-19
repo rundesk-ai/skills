@@ -67,8 +67,8 @@ Default implementation:
 Build a plain Dijkstra over the same graph beside it. Assert equal cost and legal steps on fixtures and
 on seeded random pairs. With the heuristic set to zero the result must not change; if it does, the
 heuristic overestimates. Read [search patterns](references/search-patterns.md) for the code: A*,
-labels, flow fields, time-sliced search and funnel string-pulling, each with the bad version agents
-usually write.
+labels, flow fields, time-sliced search and funnel string-pulling, each with the common slow version
+beside it.
 
 ## Schedule requests; never path inline
 

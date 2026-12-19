@@ -31,7 +31,7 @@ Defaults for system text in any register; a product's documented voice takes pre
 | Em dashes used as routine asides | Period, parentheses, or restructure | Keeps operator text direct. A product may choose another punctuation style; `—` may also be its null marker |
 | Vague pronouns for named entities (`Something here already exists`) | Name the entity | The system knows what it is; say it |
 | Unchosen first-person voice (`we couldn't find`, `our records`) | The product's defined voice or a factual statement | Prevents one screen from inventing a different speaker |
-| Marketing adjectives in functional text (powerful, seamless, robust, smart) | Nothing | Says nothing to someone doing the task |
+| Marketing adjectives in functional text (powerful, seamless, robust, smart) | Nothing | Gives someone doing the task nothing to act on |
 | Unchosen exclamation marks and emoji in system text | The product's defined feedback style | Prevents accidental tone changes in operational text |
 | Minimizers (simply, just, easily, only) | Omit | They add no recovery information and can understate difficulty |
 | Hedging (`it looks like`, `it seems`, `apparently`) | State what is known | Erodes trust in every other message |
@@ -479,7 +479,7 @@ reliable reversal and the interaction fits the risk.
 
 ## 8. Outside the screen
 
-The same grammar applies wherever the product speaks.
+The same grammar applies to every string the product shows.
 
 - **Email subject:** noun phrase naming the event and the object. `Invoice 4021 overdue`. Not `Action required!` or `A quick note about your invoice`.
 - **Notification title:** subject plus past-tense verb plus object, as with audit entries.

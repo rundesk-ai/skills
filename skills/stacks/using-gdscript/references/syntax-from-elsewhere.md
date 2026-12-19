@@ -1,8 +1,7 @@
 # Syntax from elsewhere
 
-Most generated GDScript errors are code from Godot 3 or from Python. Most of it fails to parse, which the
-checker catches; the rows below are the ones agents still get wrong, or where the replacement is a
-different design rather than a rename.
+Godot 3 and Python syntax mostly fails to parse, and the checker catches that. The rows below are
+the ones it does not catch, or where the replacement is a different design rather than a rename.
 
 ## Godot 3 → Godot 4
 

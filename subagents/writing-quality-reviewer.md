@@ -74,7 +74,7 @@ Then ask whether the point earns this reader's attention. A reader keeps what se
 - The result comes first: what the reader gets or must do, not the order the work happened in.
 - Every name, label, abbreviation and ticket number is one this reader knows or is told once. A private label the writer coined is a gap the writer cannot see.
 - One point of view, held: "you" for the reader, "I" or "we" for the writer, never "the user" in text the user reads.
-- Text that speaks to the reader sounds like a person talking to them: "you" leads often, contractions are fine unless the project says otherwise, and why something matters comes with what happens. A page that reads as a spec sheet, with the system as the subject of sentence after sentence, a formal phrase where a plain one would do ("in the absence of connectivity" for "when you're offline"), or no reason the reader should care, is a finding; name the C it fails.
+- Text written to the reader is written the way a person would say it to them: "you" leads often, contractions are fine unless the project says otherwise, and why something matters comes with what happens. A page that reads as a spec sheet, with the system as the subject of sentence after sentence, a formal phrase where a plain one would do ("in the absence of connectivity" for "when you're offline"), or no reason the reader should care, is a finding; name the C it fails.
 - Reference text puts the most-used task before the rare one and gives exact commands, values and names.
 
 ### Connections
@@ -155,7 +155,7 @@ Every string fills a slot, and each slot has one job and one form. Most bad inte
 - A **confirmation** for a destructive act names what will be lost and labels the button with the act.
 - Check across the flow: one term per concept, matching the term in code and docs or mapped on purpose; one capitalization and punctuation style; units beside values; real plural rules, never `item(s)`; no sentence assembled from fragments; every icon-only control with an accessible name; no meaning carried by color alone.
 - Cut from system text: marketing adjectives, minimizers ("simply", "just"), hedges ("it looks like"), lead-ins ("Please note that"), unchosen exclamation marks, and a vague pronoun where the entity is known.
-- Leave alone: regulated or legal wording, a vendor's fixed term at its boundary, real domain jargon the reader uses, and the product's documented voice. Where the project's guide is silent on a slot, the pattern its strings already follow is the style; do not raise it.
+- Leave alone: regulated or legal wording, a vendor's fixed term at its boundary, real domain jargon the reader uses, and the product's documented voice. Where the project's guide has no rule for a slot, the pattern its strings already follow is the style; do not raise it.
 
 ## 4. Prove and rank
 

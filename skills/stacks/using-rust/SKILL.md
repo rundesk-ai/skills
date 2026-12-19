@@ -21,8 +21,8 @@ cargo metadata --no-deps --format-version 1    # members, edition, rust-version,
 - **Read what the project decided:** the CI workflow (it defines green), `[lints]` and
   `clippy.toml` (a `disallowed-methods` entry names the replacement to call), `rustfmt.toml`,
   `deny.toml`, `AGENTS.md` or `CONTRIBUTING.md`, and how sibling code does the same job. Follow it
-  over this skill's defaults; only the traps and safety rules here apply everywhere. Name any
-  deviation in your reply.
+  over this skill's defaults; only the traps and safety rules here apply everywhere. Say in your
+  reply where the project's rules overrode a default here.
 - **Record a baseline:** `cargo check`, clippy and the tests on the untouched tree, and the failure
   reproduced with the narrowest command (`cargo test -p <crate> <test_name>`). Without it, "it was
   already failing" is a guess.
@@ -30,15 +30,13 @@ cargo metadata --no-deps --format-version 1    # members, edition, rust-version,
 ## 2. While writing
 
 - **Read the real API** of the locked version, under `$CARGO_HOME/registry/src` or with
-  `cargo doc -p <crate>`. Model success on APIs changed after training falls from 56% to 33%.
+  `cargo doc -p <crate>`, never from memory.
 - **Reuse before adding:** the framework the project is built on first, then what `Cargo.toml`
   already has, then std, then the established crate in [ecosystem](references/ecosystem.md). Write
   your own only when it fits the business better than a crate, or stays small to maintain. A
   hand-written parser, date calculation, retry loop or secret comparison repeats bugs those crates
-  fixed. Check a new crate exists with `cargo info`: about a fifth of crate names models produce do
-  not, and a typo-squatted one is a supply-chain risk.
-- **Shape the rule before writing it,** as the design rules below say, so the test can state exact
-  inputs and outputs.
+  fixed. Check a new crate exists with `cargo info`: a recalled name may not exist, and a squatter
+  may have registered it, which is a supply-chain risk.
 - **Stop after the second failed fix to one compiler error.** Each `clone`, lifetime, `'static` or
   `Box` moves the error elsewhere. Read the whole message and its `help:` lines, then the real
   definition it names (E0599 often means a trait not in scope or a bound not met, and sometimes a
@@ -66,14 +64,14 @@ sleeping or standing up the world, so its edge cases go untested.
 - **Take the narrowest input:** `&[Order]`, `impl Write`, not `&mut App`.
 - **Add a trait only at a real boundary,** tested with an in-memory fake, never a mock per struct.
 - **Reuse the codebase's own term for each concept and verb for each operation;** search before
-  naming. Agents drift into synonyms edit by edit, and every search then misses.
+  naming. A synonym makes every later search for the concept miss.
 
 Examples and Clippy enforcement: [design](references/design.md). Names: [naming](references/naming.md).
 
 ### Write code once, for a reader that exists
 
-Duplication and dead code arrive one reasonable edit at a time, often from agents revising code
-they did not write, and every copy is a place the next fix misses.
+Every copy is a place the next fix misses, and the compiler does not report copies, so search
+before writing and delete what your change leaves unused.
 
 - **Search for a formula, threshold, lookup or list of cases by its inputs** before writing one; a
   copy has another name or none. Found, call it; not found, give it one home beside its inputs.
@@ -117,16 +115,23 @@ Workspaces, features, the lockfile, lint baselines and CI: [Cargo and verificati
 
 ### Read your diff before handing it over
 
-Each line below is a defect agents shipped in code that compiled and passed its own tests.
+The compiler and the change's own tests pass each of these, so read the diff for them.
 
 - **A rule decides from facts,** whole: no `bool` a query computed, no half of the check in a
   policy and half in the rule, no positional `bool` parameters (take an enum or a struct).
 - **No work done twice or for nothing:** a file parsed twice to feed a pure function, a query run
   for a case that never uses its answer.
-- **Side effects after the commit:** a job, mail or event queued inside a transaction can run
-  against rows that roll back.
+- **Side effects after the commit:** without a framework that defers them, a job, mail or event
+  queued inside a transaction can run against rows that roll back. Laravel for Rust holds jobs,
+  mail, notifications and events until the commit and drops them on rollback, so dispatch them
+  inside the transaction, except `dispatch_sync` and `at_dispatch` listeners, which run at once.
 - **Every name exists in the locked version:** `cargo check --all-targets` compiles the tests too,
   and every async assertion is awaited.
+- **In Laravel for Rust, queries go through models:** no `db::query!` where a model query or
+  `db::table` does the job, and no `db::table` where a model query does; a raw query left in says
+  why.
+- **In Laravel for Rust, managed columns are left to the framework:** no `updated_at`, generated
+  key or password hash set by hand.
 - **Values carry their meaning in types:** an enum for a currency or a rejection reason, not a
   `String` compared in several places.
 - **Nothing unasked:** no extra outputs, rejections, commands or helpers the task did not name.
@@ -170,14 +175,14 @@ finding without one goes last, labeled as a suspicion.
 | `Vec::with_capacity(n)` with `n` read from input | an abort `catch_unwind` cannot catch | check `n` against the bytes present |
 | a `u64` ID sent as a JSON number to a browser | IDs above 2^53 change | serialize IDs as strings |
 
-The rest, each with its reproduction, are in the references below.
+The references below hold the rest, each with its reproduction.
 
 ## Performance is measured, never assumed
 
 Release build, a profile naming the hot function, a `black_box`ed benchmark against a saved
-baseline, one change at a time, both numbers reported, the output diffed. Several popular moves
-measured zero or worse on real workloads (`sort_unstable` on nearly sorted data, `par_iter` on
-small inputs, thin LTO, `target-cpu=native` on Apple Silicon). Read
+baseline, one change at a time, both numbers reported, the output diffed. Measure these too, since
+each can gain nothing or slow the code down: `sort_unstable` on nearly sorted data, `par_iter` on
+small inputs, thin LTO, `target-cpu=native` on Apple Silicon. Read
 [performance](references/performance.md) before claiming a speedup.
 
 ## Read only what the task needs
@@ -191,7 +196,7 @@ small inputs, thin LTO, `target-cpu=native` on Apple Silicon). Read
 | a job a crate may already solve, or an old crate to replace | [ecosystem](references/ecosystem.md) |
 | borrows, lifetimes, error types, traits, public API | [ownership, errors and APIs](references/ownership-errors-and-apis.md) |
 | a new module, crate, workspace member, binary or feature; build shape | [organization](references/organization.md) |
-| a web service's routes, handlers, validation, models, jobs or tests; `laravel-rust` in `Cargo.toml` | [Laravel for Rust](references/laravel-for-rust.md) |
+| a web service's routes, handlers, validation, models, queries, jobs or tests; `laravel-rust` in `Cargo.toml` | [Laravel for Rust](references/laravel-for-rust.md) |
 | async, Tokio, threads, locks, atomics, channels | [async and concurrency](references/async-and-concurrency.md) |
 | `unsafe`, FFI, raw pointers, `Send`/`Sync` impls | [unsafe](references/unsafe.md) |
 | speed, profiling, benchmarks, release profile, slow builds | [performance](references/performance.md) |

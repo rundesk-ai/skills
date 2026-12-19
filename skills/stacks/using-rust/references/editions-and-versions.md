@@ -29,7 +29,7 @@ except building with the floor itself — `cargo +<floor> check`.
 | `build.warnings = "deny"` / `CARGO_BUILD_WARNINGS=deny` | Cargo 1.97 |
 | a member's `default-features = false` overriding a workspace dependency | 1.99 and edition 2024 |
 
-Newer std replaces code and crates an agent writes from habit. Use them only where the floor allows:
+In new code, where the floor allows, use newer std in place of these older forms and crates:
 
 | Instead of | Use | Needs |
 |---|---|---|

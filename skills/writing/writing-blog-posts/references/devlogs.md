@@ -2,7 +2,7 @@
 
 A devlog is the owner's record of making a game. Its readers are players and other developers, and the
 reason they read is the process: what was tried, what broke, what got cut, and why. Honesty about failure is
-what makes a devlog credible, and it's exactly what AI-polished writing tends to sand off.
+what makes a devlog credible, and polishing sands it off, so leave the failures in.
 
 ## Editing a devlog
 

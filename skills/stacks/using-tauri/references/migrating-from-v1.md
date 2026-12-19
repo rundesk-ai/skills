@@ -1,7 +1,7 @@
 # Moving from Tauri 1
 
 Read this when the project is on Tauri 1, when moving it to Tauri 2, or when code or an answer may
-come from Tauri 1 memory — most published examples and much of an agent's recall are Tauri 1.
+be written for Tauri 1: most published examples are, and Tauri 1 code fails against Tauri 2.
 
 ## What no longer exists
 

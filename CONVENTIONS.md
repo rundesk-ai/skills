@@ -36,6 +36,17 @@ Read this before adding, renaming, moving, splitting or changing a skill or suba
 - **A skill changes only in this repository.** A skill in a project's `.agents/skills` or
   `.claude/skills`, or in an installed package, is a copy the next release overwrites.
 
+## How a skill is written
+
+- **A skill instructs its reader; it never describes agents.** Every sentence in `SKILL.md` and
+  its references is an instruction or the reason for one, stated as a fact about the work. "Agents
+  reach for raw SQL too often" becomes "Write every query through the models first", followed by
+  why. What agents were seen doing, how often, and how a rule came about go in
+  `references/sources.md` as evidence, where the rule's reader never needs them. Subagents follow
+  the same rule and keep that evidence in their docs page.
+- **Text is not a voice.** Give a file, page or line only verbs that name what it contains or
+  lacks, never speaks, says, tells, states, addresses, is silent or goes quiet.
+
 ## Requirements and benchmarks
 
 - **A requirement the owner gives is recorded in the same change:** a row in the page's

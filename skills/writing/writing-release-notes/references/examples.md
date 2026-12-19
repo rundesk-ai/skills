@@ -35,8 +35,7 @@ upgrade image library" hides the fix customers will notice most.
 
 ## Bad notes, written from the commit log
 
-This is what an agent writes from the commit messages alone, and it is the draft to recognize and
-refuse:
+Notes written from the commit messages alone read like this. Recognize the draft and rewrite it:
 
 > ## Lumen 3.3.0
 >

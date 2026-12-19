@@ -19,7 +19,7 @@ npm ls electron electron-builder @electron-forge/cli electron-updater
 
 Electron supports only its three newest majors with security fixes, and each major brings a new
 Chromium and Node, so an app more than two majors behind ships known browser vulnerabilities.
-Answers recalled from older Electron are often wrong now — see the version table in
+Electron changes defaults and APIs every major, so check any answer against the version table in
 [Shipping](references/shipping.md).
 
 ## The traps, and how to prove each one

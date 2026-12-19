@@ -6,10 +6,10 @@ containers, and keep the properties the comments name.
 
 ## A* with preallocated nodes, generation stamps and total-order ties
 
-The version agents usually write allocates a priority queue and hash maps on every call, iterates
-neighbours from an unordered container, uses float costs, skips a node once it has been seen even when a
-cheaper route arrives later, uses squared distance as the heuristic, and floods the whole component
-before returning nothing. Every one of those is a measured failure.
+Do not allocate a priority queue and hash maps on every call, iterate neighbours from an unordered
+container, use float costs, skip a node once it has been seen even when a cheaper route arrives
+later, use squared distance as the heuristic, or flood the whole component before returning nothing.
+Every one of those is a measured failure.
 
 ```text
 # Allocated once per map (or once per worker thread). N = cell count.

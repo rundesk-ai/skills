@@ -62,8 +62,9 @@ promise the advertiser appears to make.
 
 Preserve voice across variants while changing the persuasive hypothesis. A brand does not become a
 different character merely because one treatment leads with the problem and another with proof.
-Never paste a memorable voice-sample line without explicit reuse authority. Infer how the sample
-speaks, not what the new ad may claim: never turn a sample's subject, metaphor, memorable word, or
+Never paste a memorable voice-sample line without explicit reuse authority. Infer how the sample is
+written, not what the new ad may claim: never turn a sample's subject, metaphor, memorable word, or
 implied value into the ad's offer, benefit, differentiator, proof, audience problem, or attraction
-angle unless another approved source supports it. For example, a sample about making state
-`legible` does not authorize `legible` as the product value, just as a sample about quiet launches does not establish reliability.
+angle unless another approved source supports it. For example, a sample about making state `legible`
+does not authorize `legible` as the product value, just as a sample about quiet launches does not
+establish reliability.
