@@ -5,7 +5,7 @@ every line must be true of the project it lands in.
 
 ## A whole file
 
-A tide-alert service, in the six sections. 55 lines.
+A tide-alert service, in the six sections. 49 lines.
 
 ```markdown
 # AGENTS
@@ -24,21 +24,30 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 
 ## Commands
 
-- Run tests: `go test ./...`
-- Lint: `golangci-lint run`
+- Fast check for one package: `go test ./internal/<package>/`, seconds.
+- Full gate: `go test ./... && golangci-lint run`, about two minutes; run it in the background.
 - Run locally against recorded feeds: `make dev`
-- Done when `go test ./...` and `golangci-lint run` pass.
 
-## Conventions
-
-Work in this order:
+## Workflow
 
 1. Does the change need to exist, or does code here already do that? Match the files beside it.
-2. Change what the task names, and each test, caller and doc that change would leave false.
-3. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
-4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
-5. Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
-6. Write new behavior's test and see it fail before its code; the reply names what was skipped.
+2. Load every skill that fits the work, such as `owner-notes` for any message a boat owner reads.
+3. Change what the task names, and each test, caller and doc that change would leave false.
+4. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
+5. Build only what is needed, as plainly as it works: no abstraction or option it doesn't need.
+6. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
+7. Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
+8. Write new behavior's test and see it fail before its code.
+9. Have `code-reviewer` review the diff once, and fix what is in scope.
+10. Run the fast check while working and the full gate once, at the end.
+
+## Done when
+
+- The full gate passes on the final tree.
+- A new harbour has a recorded feed in `testdata/` that its test replays.
+- The reply names what was skipped or not checked.
+
+## Rules
 
 - Never send a real SMS from a test or `make dev`: owners are billed. Use `sms.Fake`.
 - Times are UTC in storage, local only in `alert.Render`: a local time stored once shifts alerts.
@@ -49,20 +58,6 @@ Work in this order:
 - Branch from `main`; CI must pass before merge.
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
-
-## Skills
-
-Check every skill you have, not only these, and load each one that relates before editing.
-
-- `go-house-style`: any Go code.
-- `test-practice`: adding or changing a test.
-- `owner-notes`: messages or notes for boat owners.
-
-## Subagents
-
-Check every subagent you have, not only these, and use each at the moment its line names.
-
-- `code-reviewer`: before you commit a change, have it review the diff.
 ```
 
 ## Lines that work

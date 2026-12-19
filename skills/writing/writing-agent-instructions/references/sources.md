@@ -281,3 +281,15 @@ rule on one tag's name and a request to tag credit notes too
 
 No line was added for a reviewer's findings or for a rule tied to a tag's name: in this case the new
 line 3 covered both, no arm built the Production rule, and the order stays six lines.
+
+Sources for the Workflow, Done when and Rules sections, set 2026-12-19:
+
+- The owner's direction: agents under the six-section file with Conventions, Skills and Subagents
+  kept checking and reworking instead of finishing, because the finish line was one gate line in
+  Commands while the steps that also had to happen sat among a dozen Conventions bullets. The
+  owner asked for the earlier file's ordered workflow and definition of done back, kept short.
+- The working order keeps its six measured lines and adds four the owner asked for: load every
+  skill that fits the work, build only what is needed with no abstraction or option the change does
+  not need, one review by a subagent, and the full gate once at the end. Skills and subagents are
+  named inside the step that uses them instead of in their own sections, so a list of names is not
+  read and skipped. These are operational conclusions, not yet measured by a follower run.

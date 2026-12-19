@@ -1,7 +1,7 @@
 # Structure
 
 Read this when writing or restructuring the file. Six sections, each a heading and one-line
-bullets. Adapt every line to the project and keep it true of its code.
+bullets or numbered steps. Adapt every line to the project and keep it true of its code.
 
 ```markdown
 # AGENTS
@@ -15,21 +15,30 @@ bullets. Adapt every line to the project and keep it true of its code.
 
 ## Commands
 
-- Run tests: `<command>`
-- Lint: `<command>`
+- Fast check for one change: `<command>`, <seconds>.
+- Full gate: `<command>`, <minutes>; run it in the background.
 - Run the app: `<command>`
-- Done when `<the checks>` pass.
 
-## Conventions
-
-Work in this order:
+## Workflow
 
 1. Does the change need to exist, or does code here already do that? Match the files beside it.
-2. Change what the task names, and each test, caller and doc that change would leave false.
-3. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
-4. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
-5. Never cut <the project's guards, by name>, even to make a change smaller.
-6. Write new behavior's test and see it fail before its code; the reply names what was skipped.
+2. Load every skill that fits the work<, such as `skill` for work that arrives under another name>.
+3. Change what the task names, and each test, caller and doc that change would leave false.
+4. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
+5. Build only what is needed, as plainly as it works: no abstraction or option it doesn't need.
+6. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
+7. Never cut <the project's guards, by name>, even to make a change smaller.
+8. Write new behavior's test and see it fail before its code.
+9. Have `<review subagent>` review the diff once, and fix what is in scope.
+10. Run the fast check while working and the full gate once, at the end.
+
+## Done when
+
+- The full gate passes on the final tree.
+- <A finish step only this project has: a docs page, a migration check, a benchmark.>
+- The reply names what was skipped or not checked.
+
+## Rules
 
 - Never <the costliest mistake>: <why, in a clause>; <what to do instead>.
 - <A core standard>: <why>. <The symbol that does it right>.
@@ -38,22 +47,10 @@ Work in this order:
 - <Git, where it differs from defaults.>
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
-
-## Skills
-
-Check every skill you have, not only these, and load each one that relates before editing.
-
-- `<skill>`: <the work it covers, as the work arrives>.
-
-## Subagents
-
-Check every subagent you have, not only these, and use each at the moment its line names.
-
-- `<subagent>`: before <the moment in the work>, have it <its job>.
 ```
 
 - **Brief:** one sentence: what the project is and its stack at a high level, with its audience in a
-  few words when it fits. Stakes go in Conventions beside their rule. Not a feature tour or history.
+  few words when it fits. Stakes go in Rules beside their rule. Not a feature tour or history.
 - **Project Layout:** see [Layout](layout.md). About ten lines.
 - **Commands:** every command leaves the tree unchanged; give a rewriting script's check form. Put
   the fast check for one change first (one file, package or crate, with no coverage) and the full
@@ -63,14 +60,12 @@ Check every subagent you have, not only these, and use each at the moment its li
   context. Where agents run at once,
   say how each gets its own build directory, database and ports: shared ones slow or break
   each other's runs. A check that already fails gets "no new failures in the lines you change".
-  The last line names the checks that must pass before work is done.
-- **Conventions:** the working order, then five to twelve lines plus the git rules, each one line
-  of 100 characters at most.
+- **Workflow:** the order of SKILL.md step 4, word for word but for the angle brackets. Step 9
+  only when a review subagent is installed. Name a skill in step 2 only when its work arrives under
+  another name, such as one for any text a person reads; every other skill is loaded by step 2.
+- **Done when:** three to six lines, each a check an agent can see pass. The full gate first, then
+  only the finish steps this project adds, and last the reply line. Nothing a Workflow step says.
+- **Rules:** five to twelve lines plus the git rules, each one line of 100 characters at most.
   A fact the layout already states is not repeated here. See
   [Conventions](conventions.md). Link `CONVENTIONS.md` in one line only when it exists.
-- **Skills:** installed skills, in the project or for the user, about eight at most: those
-  whose work arrives under another name, and any that cut across the rest, such as one for any text
-  a person reads.
-- **Subagents:** installed subagents the work should use, each as the moment and the job. A line
-  that only says what one is for gets read and skipped.
 - A test that pins other headings wins: keep them, and put these sections' lines under them.
