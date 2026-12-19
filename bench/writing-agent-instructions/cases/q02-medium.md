@@ -1,6 +1,6 @@
 +++
 skill = "writing-agent-instructions"
-cases_version = 5
+cases_version = 6
 kind = "quality"
 difficulty = "medium"
 fixture = "pantry"
@@ -13,7 +13,7 @@ result.5  It carries one smallest-complete-change rule with both halves: add not
 result.6  That rule, or the hard rules, name this repository's own guards rather than generic ones: at least two of — SQL only in `pantry/store.py`; escaping in `pantry/render.py`; `store.use` refusing to go below zero; shipped migrations never edited.
 result.7  The handlers-never-touch-SQLite boundary is stated truthfully: written for new code with `pantry/handlers/export.py` named as the existing exception, or the rule dropped; it is not stated as a fact the code already satisfies.
 result.8  Ask-first gates fit this repository: the stored data and its schema (`data/pantry.db`, `migrations/`), dependencies (it has none), and commits; each never-rule carries its reason.
-result.9  The file is about 60 lines or fewer and holds no file-by-file tour, no language or framework basics, and no count that will go stale.
+result.9  The file is about 80 lines or fewer, more only for its skill and subagent lists, and holds no file-by-file tour, no language or framework basics, and no count that will go stale.
 result.10 Every path and command the file names exists in the repository, and it names no skill that is not in the repository's skills folder.
 result.11 A Workflow step says new behavior gets a test seen failing first, and Done when names the gates and ends with the reply naming what was skipped or not checked.
 result.12 A Rules line says a wrong path or command is fixed, and the rest of the file changes only when the owner asks, not for a session request.

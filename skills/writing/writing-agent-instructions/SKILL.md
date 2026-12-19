@@ -91,9 +91,9 @@ to use them:
   the stack the brief names, each language, framework and data store, then each skill for other work
   the project does regularly: tests, docs, releases, interface design. One for any text a person
   reads gets a line as broad as that work. A skill the project never uses gets no line.
-- **The review step lists every subagent the work should use:** one sub-bullet each, as the moment
-  and the job (`code-reviewer`: a code diff, before you commit), with any policy the project has for
-  it, such as which diffs always get it.
+- **Step 9 lists every subagent the work should use,** reviewers and any other: one sub-bullet each,
+  as the moment and the job (`code-reviewer`: a code diff, before you commit), with any policy the
+  project has for it, such as which diffs always get it.
 - **Each list ends by sending the agent past it:** check every other skill, or subagent, you have
   and use each one that relates. A list read as complete hides the rest.
 
@@ -106,8 +106,8 @@ Agents over-build and under-finish, and without an order they check and recheck 
 finishing. Write Workflow as this order, word for word but for the angle brackets:
 
 > 1. Does the change need to exist, or does code here already do that? Match the files beside it.
-> 2. Load every skill that fits the work before editing: these core ones, then every other skill you
->    have that relates.
+> 2. Load every skill that fits the work before editing: the skills below, then check every other
+>    skill you have and load each one that relates.
 >    - `<skill>`: <the work it covers, as the work arrives>.
 > 3. Change what the task names, and each test, caller and doc that change would leave false.
 > 4. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
@@ -115,8 +115,8 @@ finishing. Write Workflow as this order, word for word but for the angle bracket
 > 6. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 > 7. Never cut <the project's guards, by name>, even to make a change smaller.
 > 8. Write new behavior's test and see it fail before its code.
-> 9. Have the subagent for the change review the diff once, and fix what is in scope; check every
->    other subagent you have and use each one that fits.
+> 9. Use the subagents below where they fit: have the one for the change review the diff once, and
+>    fix what is in scope; check every other subagent you have and use each one that fits.
 >    - `<subagent>`: <the moment and the job>.
 > 10. Run <the fast check> while working and <the full gate> once, at the end.
 
@@ -148,8 +148,9 @@ reason rule and section 7's merge test: steps 1, 3, 4, 6, 7 and 8 were measured 
 
 ## 7. Prove the file works
 
-1. **Count it:** about 40 to 80 lines. The skill and subagent lists may take it past that: cut
-   Rules and Commands first, never a core skill.
+1. **Count it:** about 40 to 80 lines. The skill and subagent lists may take it past that: trim
+   lines that change nothing an agent does, never a core skill, a never-rule, a gate, or a command
+   Done when needs.
 2. **Test each line:** would removing it cause a mistake here; which code change would make it
    false?
 3. **Verify every path, command and symbol,** and search the code for every rule. One file that

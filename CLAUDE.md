@@ -25,9 +25,9 @@ that Rundesk installs into developers' projects.
 ## Workflow
 
 1. Does the change need to exist, or does code here already do that? Match the files beside it.
-2. Load every skill that fits the work before editing: these core ones, then every other skill you
-   have that relates.
-   - `writing-skills`: anything in a skill: creating, editing, splitting, reviewing, benchmarking.
+2. Load every skill that fits the work before editing: the skills below, then check every other
+   skill you have and load each one that relates.
+   - `writing-skills`: anything in a skill, such as creating, editing, splitting or benchmarking it.
    - `writing-prose`: any text a person reads: docs, `README.md`, pull requests, a skill's prose.
    - `writing-docs`: a page in `docs/`.
    - `writing-agent-instructions`: this file and `CLAUDE.md`.
@@ -42,8 +42,8 @@ that Rundesk installs into developers' projects.
 7. Never cut a safety rule, a data-loss guard, a trap a skill teaches, or anything the owner asked,
    even to make a change smaller.
 8. Write new behavior's test and see it fail before its code.
-9. Have the subagent for the change review the diff once, and fix what is in scope; check every
-   other subagent you have and use each one that fits.
+9. Use the subagents below where they fit: have the one for the change review the diff once, and
+   fix what is in scope; check every other subagent you have and use each one that fits.
    - `senior-code-reviewer`: a script or test diff, before you commit.
    - `writing-quality-reviewer`: a skill's prose or a docs page, before it ships.
    - `change-analyst`: what changed between two tags, before writing release notes.

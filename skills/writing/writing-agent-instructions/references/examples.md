@@ -31,9 +31,10 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 ## Workflow
 
 1. Does the change need to exist, or does code here already do that? Match the files beside it.
-2. Load every skill that fits the work before editing: these core ones, then every other skill you
-   have that relates.
+2. Load every skill that fits the work before editing: the skills below, then check every other
+   skill you have and load each one that relates.
    - `go-house-style`: any Go code.
+   - `postgres-practice`: any query, migration or schema in `internal/store/` or `migrations/`.
    - `test-practice`: adding or changing a test.
    - `owner-notes`: any message or note a boat owner reads.
 3. Change what the task names, and each test, caller and doc that change would leave false.
@@ -42,8 +43,8 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 6. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 7. Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
 8. Write new behavior's test and see it fail before its code.
-9. Have the subagent for the change review the diff once, and fix what is in scope; check every
-   other subagent you have and use each one that fits.
+9. Use the subagents below where they fit: have the one for the change review the diff once, and
+   fix what is in scope; check every other subagent you have and use each one that fits.
    - `code-reviewer`: a code diff, before you commit.
 10. Run the fast check while working and the full gate once, at the end.
 

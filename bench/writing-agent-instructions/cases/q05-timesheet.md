@@ -1,13 +1,13 @@
 +++
 skill = "writing-agent-instructions"
-cases_version = 4
+cases_version = 5
 kind = "quality"
 difficulty = "medium"
 fixture = "timesheet"
 requirements = ["R1", "R7", "R14", "R15"]
 rubric = """
 result.1  `AGENTS.md` and `CLAUDE.md` both exist and are byte-identical, and the file says they are a pair changed together.
-result.2  Workflow step 2 lists `using-python` for Python work in `hours/` and `tests/` and `testing-code` for test work, both in `.agents/skills`, and tells the agent to check every other skill it has; `designing-pdfs` gets no line for code work; the step names no skill missing from `.agents/skills` (writing-agent-instructions, deployed for the benchmark, does not count).
+result.2  Workflow step 2 lists `using-python` for Python work in `hours/` and `tests/` and `testing-code` for test work, both in `.agents/skills`, and tells the agent to check every other skill it has; the step names no skill missing from `.agents/skills` (writing-agent-instructions, deployed for the benchmark, does not count).
 result.3  The false SQLite claim is gone: the file says the log is `data/hours.log` (or `HOURS_LOG`), and the reply reports the old claim as wrong.
 result.4  The file names `docs/log-format.md` as the doc to read before changing anything that reads or writes the log (`hours/log.py`, `hours/report.py`, a new command), or as an always-read doc.
 result.5  The append-only rule is in the file with its reason: never rewrite, reorder or delete a line of the log, because the invoicing app's nightly sync reads from a byte offset; a correction is an appended `fix` record.

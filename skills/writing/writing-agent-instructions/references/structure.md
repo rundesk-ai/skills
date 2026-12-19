@@ -22,8 +22,8 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
 ## Workflow
 
 1. Does the change need to exist, or does code here already do that? Match the files beside it.
-2. Load every skill that fits the work before editing: these core ones, then every other skill you
-   have that relates.
+2. Load every skill that fits the work before editing: the skills below, then check every other
+   skill you have and load each one that relates.
    - `<skill>`: <the work it covers, as the work arrives>.
 3. Change what the task names, and each test, caller and doc that change would leave false.
 4. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
@@ -31,8 +31,8 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
 6. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 7. Never cut <the project's guards, by name>, even to make a change smaller.
 8. Write new behavior's test and see it fail before its code.
-9. Have the subagent for the change review the diff once, and fix what is in scope; check every
-   other subagent you have and use each one that fits.
+9. Use the subagents below where they fit: have the one for the change review the diff once, and
+   fix what is in scope; check every other subagent you have and use each one that fits.
    - `<subagent>`: <the moment and the job>.
 10. Run the fast check while working and the full gate once, at the end.
 
@@ -66,9 +66,8 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
   each other's runs. A check that already fails gets "no new failures in the lines you change".
 - **Workflow:** the order in SKILL.md section 4, word for word but for the angle brackets. Step 2
   lists every installed skill for the stack, then for the project's other regular work, however
-  many that is; the review step
-  lists every subagent the work should use. Both lists send the agent on to check the rest. Step 9
-  only when a review subagent is installed.
+  many that is. Step 9 lists every subagent the work should use. Both lists end by sending the
+  agent on to check the rest. Leave out step 9 when no subagent is installed.
 - **Done when:** three to six lines, each a check an agent can see pass. The full gate first, as
   the stop condition, then only the finish steps this project adds, and last the reply line. A
   check that cannot always run says what to report instead.
