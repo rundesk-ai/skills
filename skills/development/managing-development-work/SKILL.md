@@ -64,11 +64,19 @@ Take the first rung that fully works, and record which one and why:
    and name them in one line. A vague request gets the smallest version that does the core job.
 2. **Is it already here?** Reuse the helper, component, service or pattern the codebase has, the
    way the surrounding code uses it.
-3. **Does the language or platform do it?** A standard-library, framework or browser feature
-   beats new code; the project's own component beats a native one.
+3. **Does the framework or the language do it?** The framework the project is built on comes
+   first: its validation, authorization, queues, scheduler, mail, cache, HTTP client and test
+   helpers replace code you would otherwise write and maintain. Then the standard library or the
+   browser. The project's own component beats a native one.
 4. **Does an installed dependency do it?** Never add a dependency for a few lines.
 5. **Is it a setting or one readable line?** Change the configuration before writing code.
-6. **Only then** write the minimum code that works, in the structure the codebase already has.
+6. **Does a maintained package do it?** For a whole system (payments, search, PDFs, imports,
+   sign-in with another provider), add a widely used, maintained package rather than build one,
+   because its bugs are already found and someone else keeps it current with the services it
+   talks to.
+7. **Only then** write your own: when it fits the business better than any package does, or the
+   code stays small enough to maintain. Write the minimum that works, in the structure the
+   codebase already has, and say in one line why the framework and packages did not fit.
 
 **Add nothing on the way:** no abstraction, wrapper, type conversion, option, configuration or "for
 later" code the outcome does not need. The ladder alone stops at "the minimum code", and an agent
@@ -97,7 +105,7 @@ Outcome: <what the requester receives>
 Proof: <the observable checks; a ticket's Done when lines, unchanged>
 
 1. [x] <outcome> — rung: <2, reuses X> — proof: <observed check>
-2. [ ] <outcome> — rung: <6> — proof: <check> — after: 1
+2. [ ] <outcome> — rung: <7> — proof: <check> — after: 1
 ~ <nice-to-have, cut first>
 ```
 

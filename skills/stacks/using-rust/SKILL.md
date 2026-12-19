@@ -31,11 +31,12 @@ cargo metadata --no-deps --format-version 1    # members, edition, rust-version,
 
 - **Read the real API** of the locked version, under `$CARGO_HOME/registry/src` or with
   `cargo doc -p <crate>`. Model success on APIs changed after training falls from 56% to 33%.
-- **Reuse before adding:** what `Cargo.toml` already has, then std, then the established crate in
-  [ecosystem](references/ecosystem.md). A hand-written parser, date calculation, retry loop or
-  secret comparison repeats bugs those crates fixed. Check a new crate exists with `cargo info`:
-  about a fifth of crate names models produce do not, and a typo-squatted one is a supply-chain
-  risk.
+- **Reuse before adding:** the framework the project is built on first, then what `Cargo.toml`
+  already has, then std, then the established crate in [ecosystem](references/ecosystem.md). Write
+  your own only when it fits the business better than a crate, or stays small to maintain. A
+  hand-written parser, date calculation, retry loop or secret comparison repeats bugs those crates
+  fixed. Check a new crate exists with `cargo info`: about a fifth of crate names models produce do
+  not, and a typo-squatted one is a supply-chain risk.
 - **Shape the rule before writing it,** as the design rules below say, so the test can state exact
   inputs and outputs.
 - **Stop after the second failed fix to one compiler error.** Each `clone`, lifetime, `'static` or

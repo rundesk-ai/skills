@@ -17,6 +17,23 @@ allows, so a developer who knows Laravel finds everything where they expect it.
   section. Never add a framework to an existing service unasked: the community crates that copy
   Laravel or Rails are pre-1.0 with few users, and swapping the ORM rewrites every query.
 
+## Use the framework before writing your own
+
+Laravel for Rust 0.4 already ships most of what a web service would otherwise build, each with a
+page in the shipped `docs/`. A hand-written version repeats bugs the framework fixed and does not
+work with its fakes and test helpers, so search the docs before writing any of these:
+
+- validation and authorization (`#[laravel::input]`, policies), authentication, passwords,
+  email verification, sessions, cookies, CSRF, rate limiting, encryption and hashing;
+- queued jobs with retries, uniqueness and debounce; the scheduler; events and listeners; durable
+  workflows; background tasks (`laravel::task`);
+- mail, notifications, SMS and Slack; the HTTP client with its fake; caching and Redis;
+- file storage, pagination, search, feature flags, logging and tracing, strings and time
+  (`laravel::now()`).
+
+Then a maintained crate for what it does not cover. Write your own only when it fits the business
+better or stays small to maintain, and say why in the reply.
+
 ## Where code goes
 
 Laravel organizes an app by kind (handlers, models, jobs), which overrides the usual

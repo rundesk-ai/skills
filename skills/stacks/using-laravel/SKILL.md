@@ -116,7 +116,14 @@ kind of reader appears and the paired examples.
   where the relation is read, and the relation keeps its meaning. A correlated subquery inside the
   relation is for a relation eager-loaded across many parents, or a measured query count or plan.
   Open [`references/eloquent.md`](references/eloquent.md) first.
-- Prefer framework features and existing application abstractions over new helpers or dependencies.
+- **Use what Laravel already does before writing your own,** because a hand-built version
+  repeats bugs the framework fixed and is yours to maintain: Form Requests for validation,
+  policies for authorization, jobs and the scheduler, `Http::` with `retry()`, notifications and
+  mail, the cache and `RateLimiter`, `Storage`, `Crypt` and `Hash`, pagination, events, and the
+  `Str`, `Arr`, collection and Carbon helpers. Then a first-party package (Sanctum, Cashier,
+  Socialite, Scout, Horizon), then a maintained community package. Write your own only when it
+  fits the business better or stays small to maintain, and say why in the reply.
+- Prefer existing application abstractions over new helpers or dependencies.
 - Avoid speculative abstractions. Extract code when it creates a clear domain boundary, removes
   meaningful duplication, or makes behavior independently testable.
 - Keep database access out of Blade views and prevent hidden N+1 queries across controllers,
