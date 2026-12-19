@@ -121,6 +121,10 @@ length, several of them twice.
 **Write each rule so it is followed.**
 
 - Use imperative steps. Assume the reader reasons well and uses ordinary tools.
+- **Instruct the reader; never describe agents.** Turn what you saw agents or models do into the
+  instruction it calls for, with the reason as a fact about the work: "Search the shipped docs for
+  each name: the PHP name does not compile", not "Models write framework code from PHP names". The
+  reader can act on an instruction but not on commentary; the observation goes in the sources.
 - **Explain why a rule exists.** An agent given the reason applies the rule to the case you did not
   foresee. Capitals are usually a sentence missing its reason.
 - Open each step with what the agent will see or decide.

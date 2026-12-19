@@ -5,14 +5,14 @@ description: Use before writing or editing any text a person will read, even one
 
 # Writing prose
 
-People who read model-written prose feel their time was wasted even when they cannot say why. The
-cause is usually the same: the sentences link to each other well (**cohesion**), but the piece does
-not build to a point (**coherence**), and every sentence has the same rhythm (**cadence**). The
-fixes come in that order of importance: **coherence, then cadence, then cohesion.** A reader
-forgives a clumsy sentence around a clear point; polished sentences with no point leave them
-cheated, and no amount of polish rescues that. Underneath all three is perspective, from both
-ends: write from where the reader sits, in the reader's own words, and from what you actually saw,
-about who does what.
+Readers of prose that links well but makes no point feel their time was wasted, even when they
+cannot say why. The cause is usually the same: the sentences link to each other well (**cohesion**),
+but the piece does not build to a point (**coherence**), and every sentence has the same rhythm
+(**cadence**). The fixes come in that order of importance: **coherence, then cadence, then
+cohesion.** A reader forgives a clumsy sentence around a clear point; polished sentences with no
+point leave them cheated, and no amount of polish rescues that. Underneath all three is perspective,
+from both ends: write from where the reader sits, in the reader's own words, and from what you
+actually saw, about who does what.
 
 These rules are the English layer for anything a person reads: a whole document, one line of
 interface text, a code comment. When a skill or template owns the form (release notes, a docs page,
@@ -78,10 +78,10 @@ you what they are missing, because to you it all reads as obvious.
 - **Lead with what the reader gets, not what you did.** "Exports now finish in under a minute," then
   how, only if they need the how to trust or repeat it. A report that narrates the work in the order
   it happened ("First I looked at…, then I tried…") makes the reader dig for the result.
-- **Hold one point of view.** Where the text speaks to the reader, call them "you" and the writer
-  "I" or "we", and keep it. Never call the reader "the user" in text they read, and don't drift
-  between "we", "the team" and "one".
-- **Sound like a person talking to them.** Where the text speaks to the reader, write it the way
+- **Hold one point of view.** Where the text is written to the reader, call them "you" and the
+  writer "I" or "we", and keep it. Never call the reader "the user" in text they read, and don't
+  drift between "we", "the team" and "one".
+- **Sound like a person talking to them.** Where the text is written to the reader, write it the way
   you'd explain it across a desk: "you" leads often, contractions are fine unless the project's
   style says otherwise, and why it matters to them comes in the same breath as what happens. Plain
   is not flat: "it opens even when you're offline" beats "it opens without a network connection",
@@ -118,11 +118,11 @@ you what they are missing, because to you it all reads as obvious.
 
 ## Connections: every word points at something the reader has
 
-Cohesion is callbacks between nearby words, and model text is full of them: "the totals", "the
-limit", "these checks", "the same numbers". Each one tells the reader to look back for the thing it
-names. When nothing is there, the sentence sounds connected and says nothing: "Reports show the same
-totals" leaves the reader asking which reports, totals of what, and the same as what. This is the
-slop a reader feels without being able to say why, and it survives every other check.
+Cohesion is callbacks between nearby words: "the totals", "the limit", "these checks", "the same
+numbers". Each one tells the reader to look back for the thing it names. When nothing is there, the
+sentence reads as connected and gives the reader nothing: "Reports show the same totals" leaves the
+reader asking which reports, totals of what, and the same as what. This is the slop a reader feels
+without being able to say why, and it survives every other check.
 
 - **Every "the", "that", "these" and "same" resolves.** The thing it names was introduced earlier in
   this text, or the reader can see it, or everyone in this audience already knows it. If not,
@@ -151,17 +151,17 @@ readers hear it at once. Keep the third person for people you are not: "Finance 
 at each close".
 
 A person explaining something has looked at it: they start where the reader will start, say which
-part matters, mention what they noticed and how sure they are. Model text explains from nowhere,
-every part at the same distance and weight, and the reader can't picture the thing. When the piece
-explains how something works, what happened or what the data shows, read
+part matters, mention what they noticed and how sure they are. Explain from there too: an
+explanation with every part at the same distance and weight leaves the reader unable to picture
+the thing. When the piece explains how something works, what happened or what the data shows, read
 [Explaining](references/explaining.md) before drafting.
 
 ## Sentences: actors, not abstractions
 
 The most reliable tell of machine prose is an abstract noun doing the action: "That number changes
 everything." "Accumulated shortcuts create friction across the lifecycle." Nobody can say such a
-sentence is wrong, which is why it says nothing. People write about what people and concrete things
-do, software included:
+sentence is wrong, which is why it gives the reader nothing to check. People write about what people
+and concrete things do, software included:
 
 - "That number means we can't hire until Q3."
 - "Our engineers spend three of every ten days working around the old builder."
@@ -172,16 +172,23 @@ subject the one who acts and the verb what they do. "We analyze the data," not "
 of the data is conducted." If you cannot name the actor, you may not understand the claim well
 enough to make it; find out before writing it.
 
-**Give software only the verbs software does.** Code stores, sends, counts, matches, totals,
-applies a rule and refuses. People and the business learn, know, decide, judge, want,
-understand, tell, ask, remember, notice and try. "The app tells agents to ask first" makes the
-app a speaker; write "the instructions given to agents now say to ask first". "Insights learns
-what each lead is worth" hides who learns, and from what, and states
-something nobody can build or test; write "insights totals what each lead earned, so the team sees
-which sources pay". "Routing decides where a lead goes" becomes "routing applies the rule sales
-set". A system with a mind in the prose is a decision nobody owns. A goal the requester gave as
-theirs ("we want to learn which leads bind") stays theirs; don't let it drift into a feature. A
-company that learns, as when a seller learns which leads convert, is a real actor and fine.
+**Give software only the verbs software does.** Code stores, sends, counts, matches, totals, applies
+a rule and refuses. People and the business learn, know, decide, judge, want, understand, tell, ask,
+remember, notice and try. "The app tells agents to ask first" makes the app a speaker; write "the
+instructions given to agents now include a step to ask first". "Insights learns what each lead is
+worth" hides who learns, and from what, and states something nobody can build or test; write
+"insights totals what each lead earned, so the team sees which sources pay". "Routing decides where
+a lead goes" becomes "routing applies the rule sales set". A system with a mind in the prose is a
+decision nobody owns. A goal the requester gave as theirs ("we want to learn which leads bind")
+stays theirs; don't let it drift into a feature. A company that learns, as when a seller learns
+which leads convert, is a real actor and fine.
+
+**A document is text, not a voice.** Give a file, page, doc or line only verbs that name what it
+contains or lacks, never a verb of speech or silence: not speaks, says, tells, states, addresses,
+is silent or goes quiet. Write "without a line naming the version, the agent writes code for the
+wrong API", not "code is written for the wrong API when the file is silent". For code that fails
+with no error, write "raises no error" or "logs nothing", not "goes quiet". A person or company
+that states a claim is a real actor and fine.
 
 **Write the sentence an American would say to a colleague.** A rule to be short or factual
 tempts you to strip the small words that make English read as speech, and to put everything in the
@@ -258,8 +265,8 @@ prose:
 - **Signposts:** "In this section, we'll explore…", "This page covers…", "It's worth noting that".
   Say the thing.
 - **The tidy ending:** a last line that sums up, restates the point or looks hopefully ahead ("In
-  summary,", "Together, these changes…", "so you can focus on what matters"). Readers who know
-  model text name this ending first. Stop on the last thing the reader needs; a summary is earned
+  summary,", "Together, these changes…", "so you can focus on what matters"). Readers spot
+  this ending first. Stop on the last thing the reader needs; a summary is earned
   only by a long piece.
 - **Empty praise and reassurance:** "great progress", "the team has been amazing", "rest assured",
   "moving in the right direction". Replace with the fact behind it or cut it. A thank-you that names
@@ -267,13 +274,13 @@ prose:
   it.
 - **Catch-alls:** "various improvements", "and more", "other fixes". Name the items or leave them
   out.
-- **Hedge stacks and inflation:** "may potentially help to", "truly", "incredibly", and the words
-  model text overuses: "delve", "underscore", "showcase", "crucial", "pivotal", "intricate",
+- **Hedge stacks and inflation:** "may potentially help to", "truly", "incredibly", and these
+  overused words: "delve", "underscore", "showcase", "crucial", "pivotal", "intricate",
   "meticulous", "robust", "seamless", "leverage", "navigate", "landscape", "realm", "tapestry",
   "testament", "multifaceted", "groundbreaking". Also "serves as" where "is" would do, a trailing
   clause that asserts significance (", highlighting the importance of…"), and anything in threes by
-  reflex: three adjectives ("fast, reliable and scalable"), three examples, three bullets. One honest
-  qualifier where the doubt is real; otherwise the plain claim, with a plain verb.
+  reflex: three adjectives ("fast, reliable and scalable"), three examples, three bullets. One
+  honest qualifier where the doubt is real; otherwise the plain claim, with a plain verb.
 - **Vague attribution:** "experts say", "studies show", "many users feel". Name who, or drop it.
 - **Talk about the writing instead of the subject:** "The skill I'm following says…", "Per the
   guidelines…", a preamble on how the draft was built. The reader came for the piece; a note to the
@@ -299,12 +306,12 @@ Readers skim long sentences and slow down on short ones. Use that on purpose.
 ## Specifics: real, or asked for
 
 "Four duplicate send functions" can be checked and proven wrong, and that is why a reader believes
-it. "Creates friction" cannot be, and that is why it says nothing. Replace a vague claim with the
-concrete fact from your context: the number, the name, the file, the date, the person's role.
-**Never invent a specific** to make a sentence land. A made-up figure presented as fact misleads a
-reader who will act on it. When the real figure isn't in your context, ask before drafting, or
-write the claim without it. Never leave a bracketed placeholder ("[conversion rate?]") in text
-someone will read: it goes out as it is. A helpful inference is a specific too: "so nobody
+it. "Creates friction" cannot be, and that is why it gives the reader nothing to check. Replace a
+vague claim with the concrete fact from your context: the number, the name, the file, the date, the
+person's role. **Never invent a specific** to make a sentence land. A made-up figure presented as
+fact misleads a reader who will act on it. When the real figure isn't in your context, ask before
+drafting, or write the claim without it. Never leave a bracketed placeholder ("[conversion rate?]")
+in text someone will read: it goes out as it is. A helpful inference is a specific too: "so nobody
 at the company can read your files" added to copy the requester did not write that way is a new
 claim, and so is "sent as an email attachment" when nobody said how it is sent. The test: if you
 would mark it "check this" in your note to the requester, it is not in the text. Suggest it beside
@@ -459,5 +466,5 @@ reviewing, report each C by name, pass or fail, with the passage behind it.
 
 Read [Examples](references/examples.md) for worked rewrites (an argument, a doc section, release
 notes, a status email, a report of finished work, and stiff product and docs copy made to sound like
-a person) before writing or rewriting copy that speaks to the reader, and when teaching the
+a person) before writing or rewriting copy written to the reader, and when teaching the
 difference, and [Sources](references/sources.md) when auditing or changing a rule here.
