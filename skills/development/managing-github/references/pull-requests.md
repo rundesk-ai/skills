@@ -89,16 +89,22 @@ test transcript. Use the repository template when one applies. Otherwise complet
 
 The work is done, so the body reports it rather than specifying it:
 
-- **Summary:** what was wrong or missing, and what is true now, in one or two sentences.
-- **Changes:** one change per bullet, as someone using it would notice it, with a non-obvious
-  decision's reason in the same line. Link deeper artifacts rather than pasting algorithms or
-  chronology.
-- **Testing:** each check run on the exact head, with what it showed; anything unrun stays unticked
+- **What this PR does / why we need it:** the problem as someone using the product meets it, what
+  it costs them, and the one fact about how that part works that explains it, in two to four
+  sentences. For a feature, what they could not do before.
+- **What changed:** what the change does and the file or function to open first, in one to three
+  sentences, or one bullet per change when there are several. Link deeper artifacts rather than
+  pasting algorithms or chronology.
+- **What to look out for:** up to three one-line bullets on what could break, an edge case or what
+  wasn't tested, or "Nothing special" and why. A breaking change or material risk is the first
+  bullet, beginning **Breaking:** or **Risk:**.
+- **How did you test this change?** Two to four boxes: the test that failed before and passes now,
+  and each check run on the exact head, with what it showed. When no test could fail before, as for
+  docs or a refactor, say so and name the check that shows it works. Anything unrun stays unticked
   with the reason.
-- State a breaking change or material risk in one bold line, and blockers or readiness plainly.
 
-Write it for a reviewer who was not there. Lead with the result, not the order you worked in ("First
-I…, then I…"). Make the person or thing that acts the subject: "Exports now skip archived invoices",
+Write it for a reviewer who was not there. Open with why the change is needed, not the order you
+worked in ("First I…, then I…"). Make the person or thing that acts the subject: "Exports now skip archived invoices",
 not "Archive handling has been improved". Use the names a reviewer knows (the screen, the command,
 the endpoint) and keep private labels and session shorthand out. Name each change; "various fixes"
 and "misc cleanup" tell the reviewer there is something they cannot see. A number is one you

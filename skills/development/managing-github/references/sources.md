@@ -101,6 +101,9 @@ are labeled separately.
 - Applicable repository templates precede bundled fallbacks. The sources establish template
   locations and purpose; the precedence and line-by-line compliance check are safety conclusions for
   operating consistently across repositories.
+- The fallback pull-request template's sections follow the owner's reviewer-first shape: why the
+  change is needed, what changed with the file to open first, at most three things to look out for,
+  and how it was tested. This is an owner operating requirement, not a GitHub platform rule.
 - User attestations remain unchecked until the user confirms them. A request to file is authority to
   file, not evidence that every policy or agreement statement is true.
 - GitHub delivery stays with the agent responsible for the outcome. This prevents account,
