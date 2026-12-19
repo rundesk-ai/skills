@@ -26,8 +26,9 @@ product moving forward.
 
 ## 2. Find what actually changed
 
-Commits record what people intended. The diff between baseline and target is what customers get.
-Build the list from the diff, and use commits only to explain it.
+Commits and pull requests record what people intended, and issues record what customers
+reported. The diff between baseline and target is what customers get. Build the list from the
+diff, and use commits, pull requests and issues to explain it.
 
 ```sh
 git log --oneline <baseline>..<target>          # the leads, with their stated intent
@@ -39,9 +40,23 @@ git show <baseline>:<path>                      # the code customers have today
 - Write one inventory line per change: what a customer did or saw before, what they do or see
   now, where, and the evidence.
 - When the diff does not show the behavior, read the code around it at both ends.
+- **Read the pull request and issues behind each change.** Find them from the `(#41)`, `Merge
+  pull request #41` and `closes #48` references in the log, and read each one's description and
+  discussion, such as `gh pr view 41 --json body,comments,closingIssuesReferences` and
+  `gh issue view 48 --json body,comments` on GitHub. The issues a pull request closes count too,
+  even when no commit names them. They hold what the diff cannot show: the symptom customers
+  reported, the condition that triggered it, which customers it affects, by role or plan, the
+  reason for the work, and any measurement. Add those facts and the issue number to the change's
+  inventory line, and leave out the reporter's name and company.
+- **An issue can be closed by work that was later reverted or left behind a flag,** and a pull
+  request records only what someone meant to do. Use them to describe a change the diff shows,
+  never to add one it doesn't. When one claims a change the diff lacks, leave the claim out and
+  name it to the requester.
+- When the tracker cannot be reached, write from the diff and tell the requester which pull
+  requests and issues went unread.
 - When you can hand work to a separate agent, give it this step: the two refs, the reader, and a
-  request for every net change with its evidence. A large diff fills your context before you write
-  a line.
+  request for every net change with its evidence, including the pull requests and issues behind
+  it. A large diff fills your context before you write a line.
 
 ## 3. Keep only what customers will notice
 
@@ -80,8 +95,21 @@ Internal work with an effect gets the effect, not the work:
 - Never write "bug fixes and performance improvements". It hides whether a customer's bug was
   fixed. A grouped line in short notes is different: it names what it covers.
 
-**Keep everything customers must act on, at any length:** a removed feature or endpoint, a breaking
-change, a migration, a reset setting, a security fix worth updating for.
+**Keep everything customers must act on, at any length, and put only that under Action needed.**
+Customers must act when they have to do something themselves to keep the product working as
+before, keep their data or stay safe: a removed feature or endpoint they use, a migration to run,
+a setting that was reset, a security fix worth updating for. Most releases need no Action needed
+section, and a long one buries the item that matters.
+
+- **A change to something that still exists is a Changes line, not an instruction:** a reply
+  field that moved or was renamed, a new place to read the same data, a help topic under a new
+  name. Write "Changed an album's comments to come from `album_read` instead of `albums_list`", not
+  "Read an album's comments with `album_read` in any script that read them from `albums_list`". A
+  tool or endpoint name belongs in a line only when the readers call it by name.
+- **"In any script that…" is the tell** that an instruction is really a Changes line, written for
+  the customers who built on the old behavior.
+- **A change the product makes for itself,** such as to the instructions it gives its own agents,
+  gets a Changes line or none, never an Action needed item.
 
 ## 4. Rank by impact
 
@@ -226,7 +254,9 @@ Then confirm:
   baseline have this? When not, it moves under the new feature in What's new, or goes. With
   slideshows new in the release, "Changed a running slideshow to show a 'Pause' button" fails, and
   "Added a 'Pause' button to a running slideshow" under What's new passes.
-- Every required action is present and easy to find.
+- Every required action is present and easy to find, and every Action needed item is something
+  customers must do to keep the product working as before, keep their data or stay safe; a change
+  to something that still exists sits under Changes.
 - Every changelog line but Action needed opens with its verb; every item runs one sentence.
 - Every change stated as done is one the diff or a test shows working.
 - No line but Action needed says "you" or "your", and no line has software telling, asking,
@@ -235,6 +265,7 @@ Then confirm:
   tail after a comma ("so…", "which…", or a participle).
 - Every line holds one change, with no internal mechanism in it.
 - Every cited issue or pull request exists and is the one the line describes.
+- Every pull request and issue behind a line was read, or is named to the requester as unread.
 - Short notes are 150 words or fewer.
 - Every number has a source you can name.
 - Nothing private: no customer names, internal URLs or hostnames, and no security detail beyond
