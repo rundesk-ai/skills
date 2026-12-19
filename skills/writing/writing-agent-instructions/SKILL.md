@@ -87,7 +87,7 @@ Skills and subagents live inside Workflow, not in sections of their own, because
 to use them:
 
 - **Step 2 lists every core skill,** installed in the project or for the user, one sub-bullet each,
-  phrased as the work arrives (`using-rust`: any Rust in `src-tauri/`). First every skill for the
+  phrased as the work arrives (`<language-skill>`: any code in `<folder>/`). First every skill for the
   stack the brief names, each language, framework and data store, then each skill for other work
   the project does regularly: tests, docs, releases, interface design. One for any text a person
   reads gets a line as broad as that work. A skill the project never uses gets no line.
