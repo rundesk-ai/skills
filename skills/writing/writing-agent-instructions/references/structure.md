@@ -64,7 +64,8 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
   only when a review subagent is installed. Name a skill in step 2 only when its work arrives under
   another name, such as one for any text a person reads; every other skill is loaded by step 2.
 - **Done when:** three to six lines, each a check an agent can see pass. The full gate first, as
-  the stop condition, then only the finish steps this project adds, and last the reply line.
+  the stop condition, then only the finish steps this project adds, and last the reply line. A
+  check that cannot always run says what to report instead.
 - **Rules:** five to twelve lines plus the git rules, each one line of 100 characters at most.
   A fact the layout already states is not repeated here. See
   [Conventions](conventions.md). Link `CONVENTIONS.md` in one line only when it exists.

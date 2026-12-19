@@ -43,7 +43,7 @@ that Rundesk installs into developers' projects.
 
 - `./scripts/check.sh` and `./tests/run.sh` pass on the final tree.
 - A changed skill's manifest entry, sources, bench cases, docs page and README match it.
-- A changed skill was run with and without it, and both runs were read.
+- A change to a skill's rules ran with and without it, both read; a wording fix says so instead.
 - The reply names what was skipped or not checked.
 
 ## Rules

@@ -67,7 +67,8 @@ bullets or numbered steps.
    and not before: the full gate passes on the final tree; each finish step only this project has,
    such as a docs page, a migration check or a benchmark; and last, "The reply names what was
    skipped or not checked." The gate line is the stop condition; no other line restates a
-   Workflow step.
+   Workflow step. Each line is one the agent can finish in this run; a check it cannot always run
+   says what to report instead, so the list can always be met.
 6. **Rules.** The core ones, costliest first, each one line of 100 characters at most, reason
    included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the git rules:
    - the project's own standards: the docs for the installed version, where new code goes, the
