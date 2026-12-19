@@ -19,9 +19,13 @@ Before implementation:
 3. Map the shortest successful path and the decisions, interruptions, and recovery points along it.
 4. Inventory initial, loading, empty, partial, success, error, disabled, and permission-limited
    states. Include long content, translation, narrow viewports, zoom, keyboard, and touch.
-5. Derive a visual thesis from the subject's real language, materials, artifacts, and environment.
-   Turn it into typography roles, palette roles, composition, density, imagery, and motion choices.
-   When appropriate, choose one signature element; let everything else support the task.
+5. In an existing product, take the visual direction from the product: open the closest existing
+   screen of the same kind and match its components, spacing, type, and layout, because a screen
+   that looks different from its siblings reads as broken or bolted on.
+6. For a new product, or a redesign the brief asks for, derive a visual thesis from the subject's
+   real language, materials, artifacts, and environment. Turn it into typography roles, palette
+   roles, composition, density, imagery, and motion choices. When appropriate, choose one signature
+   element; let everything else support the task.
 
 When evidence is missing, state the assumption and choose a reversible direction. Do not turn a
 personal preference or current aesthetic trend into a user requirement.
@@ -40,15 +44,21 @@ personal preference or current aesthetic trend into a user requirement.
   contrast, placement, state changes, and cursor together.
 - Apply `cursor: pointer` to every enabled activation target, as specified in
   [interaction-and-actions.md](references/interaction-and-actions.md#make-clickability-visible).
-- Make the entire visible control activate the action. Use generous hit areas; provide a single-
-  pointer alternative to dragging and never hide required behavior behind hover.
+- Make the entire visible control activate the action. Use generous hit areas, and never hide
+  required behavior behind hover.
+- When the task calls for dragging, make the drag work, then add a single-pointer alternative beside
+  it, such as move buttons or keyboard shortcuts. The alternative supplements the drag and never
+  replaces it.
 
 Decide what a control is called while designing it, not in a copy pass afterwards: a control the
 user cannot name is usually one whose behavior is not decided. Follow the product's interface-
 language conventions for titles, labels, column headers, empty states, errors, and confirmations.
 Each title, label, column header, tab and navigation item makes sense read alone, because a
 scanning user reads little else: it names its subject, with no pronoun whose noun is elsewhere
-(`What it does` becomes `Description`) and no riddle the screen has to decode.
+(`What it does` becomes `Description`) and no riddle the screen has to decode. Use the shortest
+label that is unambiguous in its place: one or two words for a navigation item, tab, column, or
+field, a noun for a tab or navigation item, and the same grammatical shape for every sibling. Drop a
+qualifier the screen already supplies: `Header`, not `Running header`.
 
 Read [interaction-and-actions.md](references/interaction-and-actions.md) when building or reviewing
 buttons, links, clickable cards, menus, dialogs, icon controls, destructive actions, cursor behavior,
@@ -59,24 +69,47 @@ pointer and keyboard states, touch targets, gestures, or mixed-input behavior.
 - Establish task order with composition, alignment, spacing, type, contrast, scale, and imagery.
 - Make the visual thesis critiqueable: name what each type role, color role, layout move, and motion
   communicates. Do not substitute a font-and-color list for a direction tied to the subject.
-- Reuse project tokens for color, type, spacing, radius, borders, elevation, and motion. Extend a
-  shared primitive only when the behavior is genuinely shared.
+- Reuse project tokens for color, type, spacing, radius, borders, elevation, and motion, and keep
+  to the project's one size and spacing scale. Extend a shared primitive only when the behavior is
+  genuinely shared.
+- Build every control from the project's own components, including selects, menus, dialogs, and
+  date pickers. Never rebuild a shared component for one page; fall back to the native element only
+  when the project has no component for it, because an unstyled native control stands out on a
+  styled screen.
+- Keep an action in the same place on every step of a flow. Keep a dialog's body short enough to fit
+  a laptop window without scrolling; move a form that does not fit to a page or a side panel.
+- On a list or dashboard, show the content first, and open filters and secondary detail on demand.
 - Use color to reinforce hierarchy and state, never as the only carrier of meaning. Do not rely on
   size alone for heading hierarchy.
 - Set text a person reads at 14 CSS pixels or larger, and keep smaller sizes for marks such as
   counts and badges. Cap running text at about 60 to 75 characters a line.
 - Divide surfaces with a border, and keep a shadow for what floats over the page, such as a menu or
   a dialog, so a shadow always means "above".
-- Use cards only when grouping or interaction needs a card. Avoid nested rounded panels, default
-  dashboard mosaics, fake metrics, ornamental icon rows, and decorative gradients that dilute the
-  primary task.
-- Let structure encode real meaning: numbering for order, badges for status, dividers for grouping,
-  and motion for continuity or state change.
+- Use cards only when grouping or interaction needs a card. Avoid nested rounded panels, colored
+  side borders or accent rails on cards and callouts, default dashboard mosaics, fake metrics,
+  ornamental icon rows, and decorative gradients that dilute the primary task.
+- Let structure encode real meaning: numbering for order, dividers for grouping, and motion for
+  continuity or state change.
 - Spend boldness in one place. Remove any decoration that does not clarify content, brand, state, or
   action.
 
 Make aesthetic choices from the subject and audience. A familiar style is valid when it fits; it is
 weak when it appears only because no decision was made.
+
+## Keep the screen quiet
+
+People scan a screen rather than read it, so every line that is not the content
+competes with the content.
+
+- Put on screen the labels, the user's data, and the messages an action needs, such as an error.
+  Add no helper sentence, tooltip, eyebrow label above a title, heading that repeats its tab or page
+  name, `Coming soon`, or `Sample` or `Demo` tag unless the brief asks for it. Two exceptions hold: a
+  field hint most people filling the field need, and a tooltip that names an icon-only control.
+- Show a status only where someone acts on it, as plain text in a table column or beside the action
+  it calls for. Keep badges, chips, and status pills off cards and list rows that nobody acts on.
+- Close a gap instead of explaining it. Build the missing behavior rather than shipping a disabled
+  control with a tooltip or a caveat line.
+- Report a gap you cannot close in your reply to the person, not on the screen.
 
 ## Give feedback and recovery
 
@@ -89,8 +122,11 @@ weak when it appears only because no decision was made.
   for longer forms, provide a linked summary and deliberate focus placement.
 - Match interruption to consequence. Prefer undo for cheap reversible actions; require explicit
   confirmation for irreversible or high-impact actions and name the object and consequence.
-- Confirm completion, not just receipt of a click. State what changed, what happens next, and how the
-  user can recover, revisit, or continue.
+- Confirm completion, not just receipt of a click: show the stored result in place, such as the new
+  row in its table, with a short toast naming what changed. Add a line on what happens next only
+  when something happens that the user cannot see, such as an email sent to an invitee, and keep a
+  receipt for a consequential transaction.
+- Keep the window responsive while slow work runs, so a long export or import never looks frozen.
 
 Read [forms-and-feedback.md](references/forms-and-feedback.md) when designing forms, validation,
 loading and submission behavior, notifications, confirmations, empty states, or error recovery.
@@ -129,7 +165,10 @@ Use real or representative content with realistic lengths. Build responsive beha
 pressure rather than arbitrary device names. Do not add a dependency or replace the design system to
 recreate a primitive the project already has.
 
-Render the result whenever tooling permits and inspect it rather than trusting source code. Verify:
+Render the result and inspect it rather than trusting source code. Open every screen the change
+touches, and every other screen that uses a component it changed, with real or realistic data:
+passing tests and compiling code do not show overlap, misalignment, or clipping. When nothing can
+render, say so in the report and do not call the interface done. Verify:
 
 1. The first viewport communicates purpose, hierarchy, current state, and the primary action.
 2. Every interactive element exposes its purpose, enabled state, hover or pointer cue, visible focus,
@@ -141,7 +180,9 @@ Render the result whenever tooling permits and inspect it rather than trusting s
 5. Destructive actions provide recovery or consequence-appropriate confirmation.
 6. Automated accessibility checks, keyboard traversal, and a representative screen-reader path pass;
    record what was tested rather than claiming general conformance.
-7. Repeated elements share components and tokens, and the result remains specific to this product.
+7. Repeated elements share components and tokens, and the screen matches the closest existing
+   screen of its kind side by side, or, in a new product, stays specific to that product.
+8. Every word on screen is a label, the user's data, or a message an action needs.
 
 Compare approved references at the same viewport. Iterate while a difference affects hierarchy,
 usability, responsiveness, accessibility, interaction feedback, or the chosen visual direction.

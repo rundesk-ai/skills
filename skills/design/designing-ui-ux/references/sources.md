@@ -202,6 +202,28 @@ Each page below was read on 11 December 2026.
   [MDN: `<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button)
   documents the `form` attribute that associates a button anywhere in the document with a form.
 
+## Quiet, consistent screens
+
+Each page below was read on 19 December 2026.
+
+- [Jakob Nielsen, "10 Usability Heuristics for User Interface Design"](https://www.nngroup.com/articles/ten-usability-heuristics/)
+  says under aesthetic and minimalist design that "Interfaces should not contain information that
+  is irrelevant or rarely needed" and that "Every extra unit of information in an interface competes
+  with the relevant units of information". Under consistency and standards it asks teams to
+  "Maintain consistency within a single product or a family of products". These support keeping the
+  screen quiet and matching the closest existing screen.
+- [Jakob Nielsen, "How Little Do Users Read?"](https://www.nngroup.com/articles/how-little-do-users-read/)
+  estimates, from 25 users' visits to ordinary web pages, published in 2008, that "users have time
+  to read at most 28% of the words during an average visit; 20% is more likely". It supports the
+  quiet-screen section's reason that people scan, by analogy for application screens.
+- [W3C: Understanding Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)
+  is met "Where functionality can be executed via dragging movements and an equivalent option
+  exists", and its slider example keeps the draggable thumb and adds a click on the track. It
+  supports a single-pointer alternative added beside a working drag, not in place of it.
+- [GOV.UK Design System: Text input](https://design-system.service.gov.uk/components/text-input/)
+  says "Use hint text for help that's relevant to the majority of users" and "Keep hint text to a
+  single short sentence, without any full stops". It supports the hint rule in forms-and-feedback.md.
+
 ## Anonymized production field evidence
 
 These reproductions were audited 7 August 2026. Private implementation and project identifiers are
@@ -223,6 +245,13 @@ omitted; the public sources above define the auditable platform and accessibilit
   competing long-press recognition to context-menu and reorder behavior. A dedicated handle,
   one gesture owner, intent tolerance, and explicit menu controls fixed the paths. Later retuning
   confirmed that exact time and distance thresholds are project/device choices.
+- Maintainer review of agent-built admin screens across several products through December 2026
+  rejected the same defects repeatedly: helper sentences, tooltips and eyebrow labels nobody
+  asked for; status badges on cards; a `Move to` menu shipped in place of a requested drag; native
+  selects and one-off components beside the product's own; long scrolling dialogs; labels carrying a
+  qualifier the screen already gave; and screens reported done that nobody had opened, with
+  overlapping menus and misaligned rows. The quiet-screen section, the product-match steps, the
+  label-length rule, and the rendering requirement are the instructions that review produced.
 
 ## Scope limits
 
@@ -234,6 +263,11 @@ omitted; the public sources above define the auditable platform and accessibilit
   place of help text, hover that changes no layout and starts no action, a dialog that keeps typed
   input on a backdrop click, a list that restores its view and clears a stale selection, selectable
   error text, and words beside a spinner.
+- No source cited here sets these either, which are standards of this skill from maintainer review:
+  a status shown only where someone acts on it, no colored side borders or accent rails, an action
+  kept in the same place across a flow's steps, a dialog body that fits a laptop window, a native
+  control used only when the project has no component for it, and one or two words for a navigation
+  item, tab, column, or field.
 - Web target sizes use CSS pixels; do not substitute native-platform units. Safe-area handling is
   for intentional edge-to-edge layouts, and viewport units do not solve every keyboard behavior.
 - WCAG conformance cannot be inferred from source inspection or automated checks alone. Verify the
@@ -253,7 +287,9 @@ work. The modifications are:
 
 - the skill is renamed `designing-ui-ux` and its routing description rewritten;
 - a sourced UI/UX workflow, interaction and cursor rules, forms and feedback guidance, responsive
-  and mobile references, accessibility criteria, and rendered-verification steps were added; and
+  and mobile references, accessibility criteria, and rendered-verification steps were added;
+- subject-specific visual direction applies only to a new product or a requested redesign, and an
+  existing product's screens match the product instead; and
 - the original `LICENSE.txt` is replaced by the full license reproduced below.
 
 ### Apache License 2.0
