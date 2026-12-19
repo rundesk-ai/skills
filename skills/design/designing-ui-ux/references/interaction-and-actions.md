@@ -71,8 +71,8 @@ opens a menu waits for a click, a tap, or a key.
 Good: the visible control and its full padded area activate the same action; adjacent compact targets
 have enough size or separation; drag interactions also offer click or tap controls.
 
-Bad: only the icon path or label text is clickable, adjacent actions overlap, or reordering is
-possible only through precise drag movement.
+Bad: only the icon path or label text is clickable, adjacent actions overlap, reordering is possible
+only through precise drag movement, or a `Move to` menu ships in place of the drag the task asked for.
 
 Treat WCAG's 24 by 24 CSS pixel AA target as a floor with exceptions, not the design goal. Prefer a
 larger touch target such as 44 to 48 CSS pixels when layout permits. Do not assume a narrow viewport
@@ -103,7 +103,8 @@ visible text label. A menu button indicates that it opens choices.
 Bad: an unlabeled icon relies on recognition or hover-only tooltip text; an ellipsis performs an
 immediate destructive action.
 
-Do not make tooltips carry essential instructions. When a tooltip is useful, show it on focus and
+Do not make tooltips carry essential instructions, and add one only to name an icon-only control.
+When a tooltip is useful, show it on focus and
 hover, associate it with the trigger, keep it dismissible, and use a non-modal dialog instead when
 the revealed content must itself be interactive.
 

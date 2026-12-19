@@ -33,6 +33,10 @@ interface, for marketing or brand copy, or for standalone image and asset produc
 | UIX-W07 | The current interface, design system, or tokens cannot be inspected | Read the interface and its tokens, or stop and name the unknown; do not invent content, capabilities, metrics, or states |
 | UIX-W08 | Automated accessibility checks pass | Keep the limit: automated checks find defects but cannot prove a task is understandable or operable; record what was actually tested |
 | UIX-W09 | A raw stored value such as `PENDING_REVIEW` shown to a user | Map it to a display term, and keep the machine value out of the interface |
+| UIX-W10 | A new members page in an admin app, where invited and active members share one list | Show the invite state as plain text in a column; add no helper sentence, tooltip, eyebrow label, heading that repeats the page name, or status badges on rows nobody acts on; confirm an invite with the new row and a toast |
+| UIX-W11 | A new screen in an app with a shared stylesheet, a styled select component and an existing list page | Open the existing list page and match its header, table, buttons and dialog; use the project's select and dialog, not native or hand-built ones; derive no new visual direction |
+| UIX-W12 | Members reordered by dragging, as the brief asks | Build the drag with a handle and add move buttons or keyboard reordering beside it; never ship a `Move to` menu or move buttons in place of the drag |
+| UIX-W13 | A settings form with labels `Running header`, `Products sought` and tabs `To build`, `Scheduled` | Shorten to `Header` and `Products`, and make the tabs nouns in one shape, such as `Planned` and `Scheduled` |
 
 ## Provider evidence
 

@@ -5,7 +5,8 @@ failure.
 
 ## Ask only what the task needs
 
-Good: keep persistent labels and concise hints, and accept harmless format variation.
+Good: keep persistent labels, add a hint only when most people filling the field need it, as one
+short sentence with no full stop, and accept harmless format variation.
 
 Bad: use placeholders as labels or reject harmless punctuation and spacing differences.
 
@@ -99,8 +100,8 @@ the screen look complete.
 
 ## Confirm completion and consequence
 
-Good: after a transaction, state that it completed, include a reference when one exists, describe
-what happens next, and provide the likely continuation.
+Good: after a transaction, state that it completed, include a reference when one exists, say what
+happens next when the user cannot see it, and provide the likely continuation.
 
 Bad: return to the initial form with no confirmation or show `Success` without naming what succeeded.
 
