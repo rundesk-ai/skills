@@ -318,6 +318,11 @@ impl SessionStore for MemoryStore {
   can stub it. A mock that asserts which methods were called breaks on every refactor and proves
   nothing about behavior. Pure logic needs no seam at all; test it with values.
 
+A database query is storage like the map above. An `async fn` that selects rows, decides inline
+and updates can be tested only against a database, one setup per edge. Select, pass the rows to a
+plain `fn` that returns the decision, then write what it returned: the `fn` gets a unit test per
+edge, and one database test per route or command proves the queries and the wiring.
+
 ## One job per function, tested where it lives
 
 - A function does one thing its name says. A name that needs "and" (`load_and_validate`) is two

@@ -1,10 +1,13 @@
 # Tests
 
-Read this when writing or repairing Rust tests, when a test is flaky, or when deciding what proves
-a change.
+Read this when writing or repairing Rust tests, when a test is flaky or slow, or when deciding
+what proves a change.
 
 ## Where tests go
 
+- **`tests/` proves wiring, not rules.** Tests there start the app, a database or a process, so
+  keep them to one per route or command path plus what only the database decides (SQL,
+  constraints, locks, plans). Every edge of a rule is a unit test beside it, with no database.
 - **Each file in `tests/` compiles as its own crate and binary**, so many files multiply link time;
   one `tests/<name>/main.rs` with modules is faster. On macOS it is far worse: the system scans
   every freshly linked executable on its first run, and an edit relinks every test binary. With 42
@@ -13,10 +16,49 @@ a change.
   Privacy & Security › Developer Tools exempts what it starts (a 67 MB test binary's first start
   went from 0.40 s to 0.01 s); `spctl developer-mode enable-terminal` shows the pane, and the app
   needs a relaunch. That is the owner's machine setting: suggest it, never change it.
+  The same layout keeps CI's disk: 130 per-file binaries built under coverage took 21.6 GB and
+  ran a runner out of space, losing the job's log; 4, one per crate, took 0.84 GB.
   A binary-only crate cannot be tested by import: move its logic into `lib.rs`. Helpers that
   `tests/` needs from the crate: see the `test-util` feature in [organization](organization.md).
+- **Merging files into one test crate.** Set `autotests = false` and declare the crate with
+  `[[test]] name = "<name>" path = "tests/<name>/main.rs"`, each old file a `mod` in `main.rs`.
+  `autotests = false` silently drops any file nobody declares: one folder of 116 tests went
+  unrun. Add a test in `main.rs` that lists `tests/` and fails on a `.rs` file or a folder with a
+  `main.rs` that has no `mod` line. Then fix what the merge moves: a test that reruns itself with
+  `--exact NAME` needs the module prefix, a name built from a function's Rust path gains the
+  binary's name, a `#[path]` helper loaded from several files is declared once at the root
+  ("file loaded as a module multiple times"), and an `allow(dead_code)` whose reason was "each
+  binary uses part" now hides code that is really dead.
 - **Doctests** run only for library targets, and only under plain `cargo test` or `cargo test --doc`.
   Mark an example `no_run` when it must compile but not execute, and give `ignore` a reason.
+
+## Fast local runs
+
+- **Keep coverage out of the working loop.** An incremental `cargo-llvm-cov` build of one changed
+  crate took 21.6 s, a plain one 2.4 s, because instrumentation relinks every test binary. Run
+  `cargo nextest run -p <crate>` (or `cargo test -p`) while working, through the project's test
+  script when it has one, pass a filter after `--`, and run coverage in the full gate.
+- **Select the changed crates and their dependents.** A quick check that tests only the crates
+  holding changed files passes a broken shared crate whose callers live elsewhere. Add every
+  crate that depends on them, from `cargo metadata`. With `-p`, a coverage report also holds only
+  the selected packages, so a changed file in another crate goes unmeasured, not covered.
+- **One `CARGO_TARGET_DIR` per agent.** Runs sharing a target directory delete each other's test
+  binaries and `.profraw` files mid-run and fail falsely. Use a separate directory per concurrent
+  run; a shared compiler cache such as `sccache` keeps the cold build short (clippy 32 s, a
+  coverage build 77 s, on a 16-core machine).
+- **Threads past one per core did not help** where measured: nextest at 16, 32 and 48 threads on 16
+  cores all took 25–28 s. Measure before raising them. On a 2-vCPU CI runner, summed test time over
+  wall time was 2.0: CPU-bound.
+- **Test settings, not production ones.** A test app left at production's bcrypt cost of 12 in a
+  debug build took one crate's 184 tests 14.2 s; cost 4 took 1.9 s.
+- **Run a slow group on demand.** Tests that need an extra server, or prove a one-time job, can
+  leave the default run with `default-filter = "not (package(x) & test(/^group::/))"` in
+  `[profile.default]`, which every other profile inherits, and run under
+  `[profile.<group>] default-filter = "package(x) & test(/^group::/)"`. Whether such tests may
+  leave the gate is the owner's decision, and the code they cover is then outside the coverage
+  gate: record the reason.
+- **Profile the database before tuning the queries.** Slow database tests that created and dropped
+  a database each were waiting on checkpoints and WAL writes, not their queries.
 
 ## Property tests
 
@@ -96,14 +138,28 @@ reporting that generic or const code compiles, build or test it.
 **Two runs of `#[sqlx::test]` against one Postgres server destroy each other.** Each test's
 database is named from a hash of the test's path, and an existing one of that name is dropped
 first, so the owner's run and an agent's (or two agents') delete each other's databases mid-test and
-fail with 23505 on `pg_database_datname_index`. Run the tests only through a project script that
-takes one machine-wide lock first: `flock` on Linux; macOS has no `flock(1)`, so use perl's `flock`
-on a file descriptor the shell holds open.
+fail with 23505 on `pg_database_datname_index`. Every run that reaches the database takes one
+machine-wide lock first, the baseline and a single filtered test included: through the project's
+test script when it has one, otherwise with this command, the same lock file for everyone on the
+machine:
+
+```sh
+# Linux
+flock /tmp/<project>-db-tests.lock cargo nextest run -p <crate>
+# macOS has no flock(1); this holds the lock until cargo exits and returns cargo's exit code
+perl -MFcntl=:flock -e '$^F = 99; open my $f, ">", shift or die; flock $f, LOCK_EX or die;
+  exec @ARGV or die' /tmp/<project>-db-tests.lock cargo nextest run -p <crate>
+```
+
+Write the command out each time; a command kept in a shell variable splits on its quotes and does
+not run. Without `$^F = 99`, perl closes the lock file when `exec` starts cargo, so the lock is
+released before the tests run and protects nothing.
 
 **cargo-llvm-cov's per-file summary can report a covered line as missed.** Each test binary and
 each generic instantiation is a separate copy of a function, and the summary counts, per function,
 the best-covered copy, so a line run only in another copy shows as missed while the lcov output and
 `--show-missing-lines` list nothing. Cover the line within one binary, ideally with a unit test in
-the same module.
+the same module. `llvm-cov report --show-functions` lists each instantiation and finds the copy
+that missed it.
 
 Async tests: see `#[tokio::test]` in [async and concurrency](async-and-concurrency.md).

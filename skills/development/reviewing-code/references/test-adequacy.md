@@ -54,7 +54,9 @@ they are where the security and data-integrity defects live.
 
 A test at the wrong level can be worse than none: an end-to-end test for a pure calculation is slow,
 flake-prone, and localizes nothing, while its existence discourages the unit test that would actually
-pin the rule.
+pin the rule. The same holds for a database test of a rule the change wrote inside a query method:
+ask for the rule as a small function that takes plain values, unit-tested beside it, and one
+database test for the wiring.
 
 Check that the test's boundary matches the risk the change introduces, and that its label is honest —
 an "integration" test that doubles the boundary it claims to integrate with is misnamed, and the

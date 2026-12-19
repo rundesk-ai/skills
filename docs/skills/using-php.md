@@ -51,6 +51,7 @@ each:
 | R10 | using-php bounds or resets `static` and global state in a queue worker or a persistent application server, so one job's state never reaches the next. | [Long-running PHP keeps state](../../skills/stacks/using-php/SKILL.md#long-running-php-keeps-state), [performance-and-memory.md, Long-running processes](../../skills/stacks/using-php/references/performance-and-memory.md#long-running-processes) | Not yet measured |
 | R11 | using-php searches for an existing formula or rule by its inputs before writing one, and deletes everything its change left unused. | [Write code once, for a reader that exists](../../skills/stacks/using-php/SKILL.md#write-code-once-for-a-reader-that-exists) | Not yet measured |
 | R12 | using-php loads for plain PHP, including a runtime upgrade that never names the language, and stays out of Laravel framework work. | [SKILL.md description](../../skills/stacks/using-php/SKILL.md) | [r01-direct](../../bench/using-php/cases/r01-direct.md), [r02-indirect](../../bench/using-php/cases/r02-indirect.md), [r03-near-miss](../../bench/using-php/cases/r03-near-miss.md) |
+| R13 | using-php shapes code for its test: each rule a plain function or method that takes values and returns a result with no I/O or clock inside, I/O kept at a thin edge proven by one integration test, time and configuration passed in, and the rule tested with plain values and no mock of the project's own code. | [Shape code for its test](../../skills/stacks/using-php/SKILL.md#shape-code-for-its-test) | Not yet measured |
 
 ## Protected requirements
 

@@ -63,7 +63,7 @@ Report an improvement only when it is worth the change. It is when its cost grow
 Judge how the code is written, named and organized, not only whether it runs. These meet the bar, each with the change it makes harder or riskier named:
 
 - **One rule, several places**: the same decision (a threshold, a formula, a state name) written in more than one place, so the next change must find every copy. Already drifted is a bug.
-- **Mixed responsibilities**: one unit that parses, decides, does I/O and formats, so its logic cannot be tested or reused without the rest, or a layer doing what the repository assigns to another.
+- **Mixed responsibilities**: one unit that parses, decides, does I/O and formats, so its logic cannot be tested or reused without the rest, or a layer doing what the repository assigns to another. The common case: a calculation, validation or decision written inside a method that also queries the database or calls a service, so the rule can be tested only by standing up a database. Name the small function to extract, taking plain values and returning a result with callers unchanged, and the unit test it makes possible. A test suite that proves such rules only through database tests is the evidence of cost.
 - **Names that mislead or drift**: see Names, below.
 - **Code nobody can follow quickly**: nesting or length that hides a path, so a reader misses a case; dead or commented-out code that a reader must check is dead.
 - **Structure nothing uses**: an interface, factory or layer with one implementation, or an option, parameter or extension point nothing reads, so every change passes through code that does nothing. Two real implementations earn the abstraction.

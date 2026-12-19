@@ -1,5 +1,16 @@
 # Testing Best Practices
 
+## Test a Rule as a Unit Before a Feature Test
+
+A feature test boots the application and resets the database; test rules in `tests/Unit` as the
+skill's "Shape Code for Its Test" section says, and keep feature tests for routes, commands, jobs
+and what only the database decides.
+
+## Keep the Skeleton's Test Settings
+
+Keep `BCRYPT_ROUNDS=4` in `phpunit.xml`: without it every user a factory creates hashes at
+production cost.
+
 ## Choose the Repository's Database Reset Trait
 
 `RefreshDatabase` and `LazilyRefreshDatabase` have different lifecycle and performance tradeoffs.

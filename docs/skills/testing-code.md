@@ -53,6 +53,8 @@ overlap.[^description][^auditor] The rest of the nearby work has one owner each:
 | R9 | Assessing a suite, testing-code builds the behavior inventory from the code rather than the test names, reports a case that executes a line while asserting something else as unguarded, and ranks gaps by what a defect costs, then stops. | [assessing-a-suite.md, Build the behavior inventory from the code](../../skills/development/testing-code/references/assessing-a-suite.md#build-the-behavior-inventory-from-the-code), [assessing-a-suite.md, Rank by consequence and stop](../../skills/development/testing-code/references/assessing-a-suite.md#rank-by-consequence-and-stop) | [validation](../../bench/testing-code/validation.md) TST-W14, TST-W15 and TST-W16 |
 | R10 | Speeding up feedback, testing-code measures and attributes a baseline first, keeps local duration, hosted CI latency, time to first failure and runner consumption as separate claims, and accepts a faster run only when discovery is unchanged and load-bearing cases still fail when broken. | [Prove the test and the run](../../skills/development/testing-code/SKILL.md#prove-the-test-and-the-run), [performance.md, Measure the delay before changing it](../../skills/development/testing-code/references/performance.md#measure-the-delay-before-changing-it), [performance.md, Accept a speed improvement only with proof](../../skills/development/testing-code/references/performance.md#accept-a-speed-improvement-only-with-proof) | [validation](../../bench/testing-code/validation.md) TST-W18, TST-W21, TST-W22 and TST-W26 |
 | R11 | testing-code loads for designing, adding, repairing, assessing and speeding up tests and their local or CI feedback loop, turning a defect into a failing case, and flaky or slow suites; it does not load for work outside that loop, such as a slow production endpoint or a slow container build, or for a framework's test syntax alone. | [SKILL.md description](../../skills/development/testing-code/SKILL.md) | [validation](../../bench/testing-code/validation.md) TST-T01, TST-T02, TST-T05, TST-T06, TST-T09, TST-T10, TST-T11 and TST-T12 |
+| R12 | testing-code tests parsing, formatting, calculation, validation and decision rules as unit cases beside the code before any database case, extracts a rule written inside a query method into a function that takes plain values rather than mocking the project's own code, and keeps database cases on the production engine for route, command and job wiring and for what only the database decides. | [Unit tests first; the database proves wiring](../../skills/development/testing-code/SKILL.md#unit-tests-first-the-database-proves-wiring), [performance.md, Remove work in risk order](../../skills/development/testing-code/references/performance.md#remove-work-in-risk-order) | [validation](../../bench/testing-code/validation.md) TST-W27, not yet run |
+| R13 | testing-code runs the narrowest check while working, keeps coverage and the full gate out of that loop, starts a run slower than about a minute in the background, chaining heavy steps into one command, and does other work meanwhile without polling or editing what the run compiles, runs the full gate once when the change is complete, and gives each concurrent run its own build directory, database and ports, taking the project's machine-wide lock for any resource that stays shared. | [Spend run time on work, not waiting](../../skills/development/testing-code/SKILL.md#spend-run-time-on-work-not-waiting) | [validation](../../bench/testing-code/validation.md) TST-W28, not yet run |
 
 ## Protected requirements
 
@@ -75,18 +77,19 @@ Code and on 2026-08-26 with Codex, passing 25 of its 34 cases and leaving 9 unru
 
 ## Known gaps
 
-testing-code's validation record leaves TST-T11, TST-T12, TST-W19, TST-W20 and TST-W22 to TST-W26
-unrun, so R11's production-performance and CI-build exclusions, R10's discovery and weakened-assertion
-cases, and the validation record's parallel-resource, cache, shard, worker-limit and browser-boundary
-cases have no result.[^validation][^limits]
-TST-T10, TST-W18 and TST-W21 are proved only on Codex and only for one small Python fixture.[^limits]
-TST-W17 covers writing a case, not judging one: in the two runs that assessed an existing suite, the
-stack package was installed and neither run loaded it, against R3.[^limits] No case grades R6's
-injected time and randomness, unique state or replaced production services, or R7's restore from a
-copy; TST-W04 grades only the retry and TST-W05 only the sleep.[^validation] TST-W06 is graded from the transcript, where a
-model can describe observing a failure it did not observe, so R7 rests on what each run reports.[^limits]
-Every passing cell comes from one model per provider, and the Limits name TST-T03 and TST-T04, which
-the case tables do not define.[^validation][^limits] No case grades the baseline recorded before a
+testing-code's validation record leaves TST-T11, TST-T12, TST-W19, TST-W20 and TST-W22 to TST-W28
+unrun, so R11's production-performance and CI-build exclusions, R10's discovery and
+weakened-assertion cases, R12's unit-first and R13's run-time cases, and the validation record's
+parallel-resource, cache, shard, worker-limit and browser-boundary cases have no
+result.[^validation][^limits] TST-T10, TST-W18 and TST-W21 are proved only on Codex and only for one
+small Python fixture.[^limits] TST-W17 covers writing a case, not judging one: in the two runs that
+assessed an existing suite, the stack package was installed and neither run loaded it, against
+R3.[^limits] No case grades R6's injected time and randomness, unique state or replaced production
+services, or R7's restore from a copy; TST-W04 grades only the retry and TST-W05 only the
+sleep.[^validation] TST-W06 is graded from the transcript, where a model can describe observing a
+failure it did not observe, so R7 rests on what each run reports.[^limits] Every passing cell comes
+from one model per provider, and the Limits name TST-T03 and TST-T04, which the case tables do not
+define.[^validation][^limits] No case grades the baseline recorded before a
 restructuring.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/development/testing-code/SKILL.md) loads the
@@ -115,7 +118,7 @@ restructuring.[^validation]
 [^validation]: [validation.md, Provider evidence](../../bench/testing-code/validation.md#provider-evidence)
     records Claude verified on 2026-08-24 and Codex on 2026-08-26, passing cells on 22 cases for
     Claude and on TST-T10, TST-W18 and TST-W21 for Codex, no failing cell, and TST-T11, TST-T12,
-    TST-W19, TST-W20 and TST-W22 to TST-W26 not run.
+    TST-W19, TST-W20 and TST-W22 to TST-W28 not run.
 [^limits]: [validation.md, Limits](../../bench/testing-code/validation.md#limits) limits TST-W17 to
     writing a case, says TST-W06 is hard to verify from a transcript, proves TST-T10, TST-W18 and
     TST-W21 only for the small Python fixture, leaves the other performance cases unverified, and

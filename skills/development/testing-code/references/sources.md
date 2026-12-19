@@ -264,6 +264,17 @@ clean regeneration.
 - The machine-wide lock for heavy runs is an owner operating requirement from the same service:
   concurrent runs by the owner and agents destroyed each other's test databases. That parallel full
   builds run slower than serial ones follows from contention for the same cores; not measured here.
+- Observed on a private multi-crate Rust and Postgres platform (2026-12), on a 16-core Mac and
+  GitHub's 2-vCPU private-repository runner, each change measured before and after: an audit of
+  1,019 database-backed tests found about 90 proving only a pure rule, about half of those already
+  unit-tested; the owner set the standard of unit tests beside each rule and one database test per
+  route or command path. Production bcrypt cost in tests: one crate 14.2 s, test cost 1.9 s, suite
+  about 27 s to 10 s. Migrations plus a dump restore per case: 3.6 s alone, 21 s each with 54
+  concurrent. Shared build directory and database: 20–25 min per full check, 4 min alone.
+  Instrumented incremental build 21.6 s against 2.4 s plain. Script test files side by side: 32 s to
+  15 s. Threads 16, 32 and 48 on 16 cores: 25–28 s. Durability off halved one database-creating
+  group and changed nothing after it was gone. 130 per-file test binaries 21.6 GB against 0.84 GB
+  for 4. CI on 2 vCPUs: summed test time over wall 2.0.
 
 ## License
 

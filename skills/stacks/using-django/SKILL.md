@@ -47,7 +47,8 @@ also touches the databases, so in CI give it the test database.
   one service function and shape the output. A rule about one row is a model method or property; a
   reusable filter is a custom `QuerySet` method; an operation that writes several rows, calls out or
   enqueues work is a service function taking typed arguments, not a request, and owning its
-  transaction. Only extract when there is a second caller, coordinated writes or side effects.
+  transaction. Only extract when there is a second caller, coordinated writes, side effects, or a
+  test boundary of its own.
 - Names become tables, reverse accessors, permissions, URL lookups and task names, so a rename can
   cost a migration or strand queued tasks. Read the architecture reference before naming or moving
   a model, app, field, task or URL.
@@ -55,6 +56,20 @@ also touches the databases, so in CI give it the test database.
   silently undoes `is_staff=True` set by an admin, a fixture or a test helper that sets no role, and
   the symptom is 403s everywhere else. Derive only when the source field changed, or compute it as a
   property, and test the explicit path.
+
+## Shape code for its test
+
+A rule written inside a view, a queryset chain or a `save()` can only be tested with the test
+database, so its edges go untested and the suite is slow.
+
+- **Put each rule in a model method, property or plain function** that takes values (model
+  instances already loaded, numbers, strings) and returns a result: no query and no
+  `timezone.now()` inside it. A rule with a branch, a calculation or a decision has a test
+  boundary of its own.
+- **Keep queries at the edge,** in the view or service function that loads, calls the rule and
+  saves; one `django_db` test per view, command or task proves the wiring.
+- **Pass in `now` and settings** as arguments, read once at the edge.
+- **Test the rule without `django_db`,** with plain values or unsaved model instances.
 
 ## Write code once, leave nothing unused
 

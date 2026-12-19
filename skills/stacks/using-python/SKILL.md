@@ -130,6 +130,19 @@ def collect(item: str, items: list[str] = []) -> list[str]:
     return items
 ```
 
+## Shape code for its test
+
+Code that reads a database, the network, the clock or the environment mid-rule can only be tested
+by standing those up or patching them, so its edges go untested and the suite is slow.
+
+- **Put each rule in a plain function** that takes values (a dataclass, a dict, numbers) and
+  returns a result: no ORM query, HTTP call, file read or `datetime.now()` inside it.
+- **Keep I/O at the edge,** in a thin function that loads, calls the rule and stores; one
+  integration test proves it.
+- **Pass in `now`, random seeds and settings** as arguments, read once at the edge.
+- **Test the rule with plain values** and no patching: needing a patch to reach a rule means the
+  rule is in the wrong place. The edge's own test may still patch what leaves the process.
+
 ## Write code once, for a reader that exists
 
 Duplication and dead code arrive one reasonable edit at a time, often from different agents each

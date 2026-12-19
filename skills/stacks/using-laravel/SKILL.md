@@ -66,6 +66,20 @@ Cross-cutting changes often need more than one rule file.
 | Code-review triage across Laravel concerns | [`references/review-triage.md`](references/review-triage.md) |
 | Finding an existing rule before writing one; removing what a change left unused | [`references/duplication-and-dead-code.md`](references/duplication-and-dead-code.md) |
 
+## Shape Code for Its Test
+
+A rule written inside a controller, an Eloquent query or a model event can only be tested with a
+feature test, so its edges go untested and the suite is slow. Where the application already has
+a pattern for rules (actions, services, value objects), put them there.
+
+- **Put each rule in a plain method** on an action, service or value object that takes values and
+  returns a result: no query, `now()`, `config()` or facade call inside it.
+- **Keep Eloquent at the edge,** in the controller, job or action that loads, calls the rule and
+  saves; one feature test per route, command or job proves the wiring.
+- **Pass in the time and configuration** as arguments, read once at the edge.
+- **Test the rule in `tests/Unit`** with plain values or unsaved models, booting nothing, unless
+  the model's casts or accessors need the app.
+
 ## Write Code Once, Leave Nothing Unused
 
 Duplication and dead code arrive one reasonable change at a time, often from different agents each
@@ -110,7 +124,8 @@ kind of reader appears and the paired examples.
 - Check the installed framework version before using a rule's version-sensitive API. New Laravel
   11+ applications use streamlined configuration, while upgraded applications may retain older
   kernel and exception-handler boundaries.
-- Choosing test layers and auditing coverage is a separate, language-neutral concern; this skill
+- Beyond "Shape Code for Its Test", choosing test layers and auditing coverage is a separate,
+  language-neutral concern; this skill
   covers only the Laravel-specific testing integration in its testing rule file.
 - Read [`references/sources.md`](references/sources.md) only when auditing or changing a factual
   claim or example.

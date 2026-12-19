@@ -21,6 +21,8 @@ addopts = --reuse-db
 
 ## Database access
 
+- A rule tests without a `django_db` mark, as the skill's "Shape code for its test" section says;
+  database tests cover views, commands and tasks, and what only the database decides.
 - A test touches the database only with `@pytest.mark.django_db` (or a fixture that requests `db`).
   The default wraps each test in a transaction that rolls back: fast, but `on_commit` callbacks never
   run and `select_for_update()` outside `atomic()` does not raise.

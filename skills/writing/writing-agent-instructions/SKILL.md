@@ -56,8 +56,11 @@ bullets.
 2. **Project Layout.** Entry points first, then one line per area saying what it owns. Read
    [Layout](references/layout.md) first.
 3. **Commands.** One bullet per command an agent runs, in a form that leaves the tree unchanged.
-   End with the gate: "Done when `<checks>` pass." Run each check on the untouched tree first: one
-   that already fails is written "no new failures in the lines you change".
+   Give the fast check for one change before the full gate, with how long each takes, and mark the
+   slow ones "run it in the background": an agent that waits on a long run spends the owner's time
+   and money doing nothing. End with the gate: "Done when `<checks>` pass." Run each check on the
+   untouched tree first: one that already fails is written "no new failures in the lines you
+   change".
 4. **Conventions.** The core ones, costliest first, each one line of 100 characters at most, reason
    included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the working order
    and the git rules:

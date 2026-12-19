@@ -295,6 +295,59 @@ The write-once rules come from the cleanup history of a private multi-project C#
 
 - Observed with rustc 1.91.1 (2021 edition) on a library crate: an unused parameter and a never-read private field warned, an unused `pub(crate)` function warned, and an unused `pub` function did not.
 
+## Laravel for Rust (checked 2026-12-18)
+
+- `laravel-rust` 0.4.0, MIT, Laravel's official framework ([crates.io](https://crates.io/crates/laravel-rust),
+  [docs.rs](https://docs.rs/laravel-rust), [laravel.com/rust](https://laravel.com/rust)). Read from
+  the docs shipped in the crate: `docs/structure.md` (layout, `[lib]` named `app`, discovery only in
+  declared modules), `routing.md` (`resource!`, groups), `handlers.md` (one module per resource,
+  `Valid<T>` last), `validation.md` (`#[laravel::input]`, every type declares `anyone`,
+  `authenticated` or `authorize`), `authorization.md` (`#[policy]`, no gates, policies callable
+  directly), `responses.md` and `models.md` (no API Resource type; a `Serialize` struct), `factories.md`
+  (factory beside the model, always inserts), `migrations.md` (forward-only, `make:migration` the
+  only generator), `testing.md` (a sync `#[laravel::test]` with no argument is a plain test;
+  `refresh_database` copies coordinated by lock files, run in an uncommitted transaction; fakes
+  return guards; `freeze_second`; ids not reset), `mail.md` (queue from handlers), `tasks.md`
+  (`laravel::task` over `tokio::spawn`), `installation.md` ("currently in beta").
+- Laravel-style community crates surveyed on crates.io the same day: Ruvel 0.22.0 ("not ready for
+  production"), Ferro 0.3.10 ("Pre-1.0"), Kit 0.1.66, Ruskit archived; Loco 1.4.0 follows Rails on
+  SeaORM. Hence "add no framework unasked".
+- Observed in three private Rust web workspaces built on the framework: handlers only call
+  services, rules as pure functions in `services/<domain>/` or `rules` modules, a shared crate only
+  once a second app needs code, versioned `http/requests`, `http/resources` and `policies`.
+
+## Observed on a private multi-crate Postgres web platform (2026-12)
+
+Measured on a 16-core Mac and on GitHub's 2-vCPU private-repository runner, with cargo-nextest
+and cargo-llvm-cov; one agent's session, before and after each change.
+
+- 130 per-file integration-test binaries under coverage: 21.6 GB, and CI failed with "No space
+  left on device"; 4 binaries, one per crate: 0.84 GB. Build after touching a shared crate about
+  50 s, then about 32 s. `autotests = false` dropped an undeclared `tests/<dir>/main.rs` with 116
+  tests until a guard test caught it.
+- Incremental build of one changed crate: instrumented 21.6 s, plain 2.4 s; debuginfo off 3.2 s,
+  within noise. Quick check of one crate with plain nextest about 15 s (330 tests in 7 s).
+- nextest at 16, 32 and 48 threads on 16 cores: 25–27.7 s. CI summed test time over wall: 2.0.
+- bcrypt cost 12 in a debug build: one crate's 184 tests 14.2 s; cost 4: 1.9 s; suite wall about
+  27 s to about 10 s.
+- Durability off on the test Postgres and MySQL: 54 database-creating tests 43 to 21 s at 16
+  threads; whole suite without them 26.5 s on, 26.3 s off. Sampled waits: checkpoints on
+  `DROP DATABASE`, `WALWrite` on per-row progress updates.
+- Shared target directory: concurrent runs deleted each other's executables and `.profraw` files;
+  per-agent `CARGO_TARGET_DIR` with a warm `sccache`: clippy 32 s, coverage build 77 s.
+- A quick check selecting only crates with changed files passed a broken shared crate; a reviewer
+  caught it, and adding path-dependents from `cargo metadata` fixed it.
+- Coverage per instantiation: [llvm-cov report](https://llvm.org/docs/CommandGuide/llvm-cov.html#llvm-cov-report)
+  `--show-functions`.
+- [nextest default-filter](https://nexte.st/docs/filtersets/default-set/): set per profile and
+  inherited; observed that the `ci` profile listed 0 of the excluded group.
+- perl lock on macOS (2026-12-18, perl 5 on macOS): with `$^F = 99` a second
+  `flock(LOCK_EX|LOCK_NB)` saw the lock held while the wrapped command ran, and the wrapper returned
+  its exit code (7); without it the lock was free once `exec` ran. Lexical handles above `$^F` get
+  close-on-exec: [perlvar `$^F`](https://perldoc.perl.org/perlvar#$%5EF). A blind comparison of
+  agents writing the lock themselves found it released at `exec` or stored in a shell variable that
+  did not run.
+
 ## Observed on a private axum, sqlx and Postgres service (2026-11)
 
 Measured on an Apple Silicon Mac under macOS and on GitHub-hosted 4-core Linux runners, with

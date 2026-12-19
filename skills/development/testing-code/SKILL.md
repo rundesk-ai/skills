@@ -55,6 +55,28 @@ Good: use the real serializer to prove its stored format.
 Bad:  mock the serializer and call the result an integration test.
 ```
 
+### Unit tests first; the database proves wiring
+
+A database stores the application's state; the rules belong in code that takes data, so a rule is
+tested by passing it data. A database-backed case is a feature test: it costs a migrated database, a
+connection and often seconds, so it proves what only the database can. A rule tested only through
+the database is slow to run and has its edges untested, because each edge costs a full setup.
+
+1. **Test rules as units first.** Parsing, formatting, calculation, validation, state transitions
+   and output shaping get unit cases beside the code, covering every edge: they run in
+   milliseconds and fail on the line that broke.
+2. **Extract a rule that sits inside a query method.** Move it into a small function that takes
+   plain values and returns a result, with callers unchanged, then unit-test it. Pass it the
+   facts (a date, an amount), not a yes or no the query decided, or part of the rule stays in
+   the query. Never mock the
+   project's own code to reach it: a mock of your own query tests the mock.
+3. **Then add database cases for the business requirement:** one per route, command or job path
+   to prove the wiring, plus SQL, constraints, transactions, locks, races and query plans.
+4. **Keep the production engine** for those. A lighter database runs different SQL, so a pass
+   there proves nothing about the one in production.
+
+Fake only services outside the project (payment, mail, a remote API).
+
 ## Make one case trustworthy
 
 - Arrange only relevant state, perform one action, and assert the contract.
@@ -92,6 +114,29 @@ as a decision.
 
 A flaky result is a defect in the test, system, runner, or environment. Quarantine may protect the
 main signal temporarily; keep the failure visible and owned.
+
+## Spend run time on work, not waiting
+
+The owner pays for your time and the machine's, so a suite you sit watching wastes both.
+
+- **While working, run the narrowest check:** the changed case, then its file or package. Keep
+  coverage, mutation testing and the full gate out of this loop, because instrumentation rebuilds
+  far more than the edit touched.
+- **Start anything slower than about a minute in the background,** and do the docs, the README or
+  the report while it runs, editing nothing the run compiles or tests. Come back when it reports;
+  never poll it or sleep on it.
+- **Run one heavy job at a time.** Chain the slow steps (lint, build, full suite, coverage) into
+  one background command, because two builds at once compete for the same cores and both run
+  slower.
+- **Run the full gate once,** when the change is complete and before handing it over or
+  committing, because a gate after every edit repeats work the narrow check already did.
+- **Run on your own resources,** because runs sharing a build directory, a database or a port
+  slow or break each other. Give each run its own, as the project's scripts allow. Where a
+  resource stays shared, such as one database server, every run that reaches it takes the
+  project's machine-wide lock, the baseline and a single test included.
+- **Measure a run that got slower** with [performance.md](references/performance.md) before
+  accepting it or working around it, because the cause is usually setup or contention rather
+  than the tests.
 
 ## Prove the test and the run
 
