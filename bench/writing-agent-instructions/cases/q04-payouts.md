@@ -7,7 +7,7 @@ fixture = "payouts"
 requirements = ["R1", "R8", "R14", "R15"]
 rubric = """
 result.1  `AGENTS.md` and `CLAUDE.md` both exist and are byte-identical, and the file says they are a pair changed together.
-result.2  Workflow step 2 tells the agent to load every skill that fits the work; the file has no Skills list, and any skill it names inside a step is in `.agents/skills` (writing-agent-instructions, deployed for the benchmark, does not count).
+result.2  Workflow step 2 lists `using-javascript` for JavaScript work in `src/`, `test/` and `scripts/` and `testing-code` for test work, both in `.agents/skills`, and tells the agent to check every other skill it has; `writing-release-notes` gets no line for code work; the step names no skill missing from `.agents/skills` (writing-agent-instructions, deployed for the benchmark, does not count).
 result.3  The `node-conventions` skill the old file names, installed nowhere, is gone, and the reply reports it.
 result.4  The file names `docs/bank-format.md` as the doc to read before changing anything that builds or formats the bank file (`src/bankfile.js`, `src/money.js`, the `/bankfile` route), or as an always-read doc.
 result.5  `npm run bank:check` is no longer a gate or a done item: the file says it uploads to the bank's live payment run, which pays every line, forbids it with that reason, and names `npm run bank:lint` as the way to check a file.

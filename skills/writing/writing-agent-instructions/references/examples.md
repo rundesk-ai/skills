@@ -31,14 +31,20 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 ## Workflow
 
 1. Does the change need to exist, or does code here already do that? Match the files beside it.
-2. Load every skill that fits the work, such as `owner-notes` for any message a boat owner reads.
+2. Load every skill that fits the work before editing: these core ones, then every other skill you
+   have that relates.
+   - `go-house-style`: any Go code.
+   - `test-practice`: adding or changing a test.
+   - `owner-notes`: any message or note a boat owner reads.
 3. Change what the task names, and each test, caller and doc that change would leave false.
 4. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
 5. Build only what is needed, as plainly as it works: no abstraction or option it doesn't need.
 6. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 7. Never cut `alert.Key` or `sms.Fake`, even to make a change smaller.
 8. Write new behavior's test and see it fail before its code.
-9. Have `code-reviewer` review the diff once, and fix what is in scope.
+9. Have the subagent for the change review the diff once, and fix what is in scope; check every
+   other subagent you have and use each one that fits.
+   - `code-reviewer`: a code diff, before you commit.
 10. Run the fast check while working and the full gate once, at the end.
 
 ## Done when

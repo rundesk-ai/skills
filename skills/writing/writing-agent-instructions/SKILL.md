@@ -7,7 +7,7 @@ description: Use when the owner asks to write, restructure, review or trim a rep
 
 `AGENTS.md` is read by every agent before it knows its task, so every line costs every turn and a
 long file is followed less. Write it like a short map of the project: a brief, where things are,
-the commands, the order of work, when it is done, and the rules. About 30 to 60 lines. It changes
+the commands, the order of work, when it is done, and the rules. About 40 to 80 lines. It changes
 rarely: a wrong path or command is fixed; the rest changes only when the owner asks.
 
 ## When to change the file
@@ -83,10 +83,18 @@ bullets or numbered steps.
    Read [Conventions](references/conventions.md) first. Link a `CONVENTIONS.md` only when standards
    need examples or more than a line, or for workflow policy with no code a docs page could cite.
 
-No Skills or Subagents section. Workflow step 2 loads every skill that fits the work. Name a skill
-or subagent only where an agent would miss it, inside the step where it is used, as the moment and
-the job: "Have `code-reviewer` review the diff once" in the review step, or a skill for any text a
-person reads in step 2. A list of names is read and then skipped.
+Skills and subagents live inside Workflow, not in sections of their own, because a step says when
+to use them:
+
+- **Step 2 lists every core skill,** installed in the project or for the user, one sub-bullet each,
+  phrased as the work arrives (`using-rust`: any Rust in `src-tauri/`). First every skill for the
+  stack the brief names, each language, framework and data store, then each skill for other work
+  the project does regularly: tests, docs, releases, interface design. One for any text a person
+  reads gets a line as broad as that work. A skill the project never uses gets no line.
+- **The review step lists every subagent the work should use:** one sub-bullet each, as the moment
+  and the job (`code-reviewer`: a code diff, before you commit).
+- **Each list ends by sending the agent past it:** check every other skill, or subagent, you have
+  and use each one that relates. A list read as complete hides the rest.
 
 A large repository may move the layout to `CODEMAP.md` and a job's steps to its own page, each with
 one pointer line. Add nothing else unless the owner asks.
@@ -97,23 +105,27 @@ Agents over-build and under-finish, and without an order they check and recheck 
 finishing. Write Workflow as this order, word for word but for the angle brackets:
 
 > 1. Does the change need to exist, or does code here already do that? Match the files beside it.
-> 2. Load every skill that fits the work<, such as `skill` for work that arrives under another name>.
+> 2. Load every skill that fits the work before editing: these core ones, then every other skill you
+>    have that relates.
+>    - `<skill>`: <the work it covers, as the work arrives>.
 > 3. Change what the task names, and each test, caller and doc that change would leave false.
 > 4. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
 > 5. Build only what is needed, as plainly as it works: no abstraction or option it doesn't need.
 > 6. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
 > 7. Never cut <the project's guards, by name>, even to make a change smaller.
 > 8. Write new behavior's test and see it fail before its code.
-> 9. Have <the review subagent> review the diff once, and fix what is in scope.
+> 9. Have the subagent for the change review the diff once, and fix what is in scope; check every
+>    other subagent you have and use each one that fits.
+>    - `<subagent>`: <the moment and the job>.
 > 10. Run <the fast check> while working and <the full gate> once, at the end.
 
 Leave out step 9 when no review subagent is installed, and renumber; where one reviews code and
-another prose, name each with its kind of change. In step 2 name at most about three skills. Name
-the project's own guards: validation at its trust boundary, its data-loss checks, security and
-accessibility checks, and anything the owner asked for. Code moved or merged keeps its own. The
-smallest change still includes its test and every place it makes false: never trade them for size.
-Copy the order whole. It is exempt from section 5's reason rule and section 7's merge test: steps 1,
-3, 4, 6, 7 and 8 were measured together, and steps 2, 5, 9 and 10 were added after.
+another prose, name each with its kind of change. Name the project's own guards: validation at its
+trust boundary, its data-loss checks, security and accessibility checks, and anything the owner
+asked for. Code moved or merged keeps its own. The smallest change still includes its test and every
+place it makes false: never trade them for size. Copy the order whole. It is exempt from section 5's
+reason rule and section 7's merge test: steps 1, 3, 4, 6, 7 and 8 were measured together, and steps
+2, 5, 9 and 10 were added after.
 
 ## 5. Write each line so an agent follows it
 
@@ -135,7 +147,7 @@ Copy the order whole. It is exempt from section 5's reason rule and section 7's 
 
 ## 7. Prove the file works
 
-1. **Count it:** about 30 to 60 lines.
+1. **Count it:** about 40 to 80 lines; the skill and subagent lists are most of the growth.
 2. **Test each line:** would removing it cause a mistake here; which code change would make it
    false?
 3. **Verify every path, command and symbol,** and search the code for every rule. One file that
