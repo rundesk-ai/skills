@@ -1,6 +1,6 @@
 # Conventions
 
-Read this before writing the standards in the Conventions section: how this project's code is written, so
+Read this before writing the standards in the Rules section: how this project's code is written, so
 the next agent writes code that looks like the code around it. Consistency with the code
 here beats any outside style guide.
 
@@ -35,7 +35,7 @@ Look for these five in every project; write a line only for each the project has
   only in `alert.Render`: a local time stored once shifts every alert."
 - **Name the symbol that does it right.** It is what an agent copies.
 - **Costliest first.**
-- **Five to twelve lines,** plus the working order and the git rules every commit needs. Keep the
+- **Five to twelve lines,** plus the git rules every commit needs. Keep the
   ones an agent would get wrong without being told.
 
 Move them to `CONVENTIONS.md`, with one pointer line, only when they need what a line cannot hold:

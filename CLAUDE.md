@@ -9,50 +9,55 @@ that Rundesk installs into developers' projects.
 - `skills/<group>/<name>/`: a skill: `SKILL.md`, `references/` (with `sources.md`), `scripts/`.
 - `subagents/<name>.md`: a subagent, in the Rundesk subagent library's format.
 - `docs/skills/`, `docs/subagents/`: each one's job and requirements.
-- `docs/development/`: one page per job, such as releasing.
+- `docs/development/`: one page per job, such as releasing; `docs/reports/`: benchmark history.
 - `bench/<name>/`: benchmark cases and fixtures; `bench/results/<name>/`: one file per run.
 - `scripts/`: the catalog gate, `deploy.sh` for benchmark folders, and `bench-status.sh`.
-- `prompts/`: task prompts for a new skill, a benchmark and a sources check.
+- `tests/run.sh`: tests for the scripts in `scripts/` and the scripts skills ship.
+- `prompts/`: task prompts for a new skill, a benchmark, a sources check and a model kit.
 
 ## Commands
 
-- Catalog gate: `./scripts/check.sh`
-- Tests: `./tests/run.sh`, in the background; it takes a while.
+- Catalog gate: `./scripts/check.sh`, about a second.
+- Tests: `./tests/run.sh [case-name-pattern]`, about 15 seconds for all; run it in the background.
 - Is a benchmark due: `./scripts/bench-status.sh <skill>`
-- Done when both gates pass; they write only to a temporary directory.
+- Both gates write only to a temporary directory.
 
-## Conventions
+## Workflow
 
-- Load every skill that relates to the work before editing; read uninstalled ones from `skills/`.
-- A skill's docs page is its job: read it first, and keep every requirement row.
-- Make the smallest complete change: also update its manifest, sources, cases, docs and README.
-- Never cut a safety rule, a data-loss guard, a trap a skill teaches, or anything the owner asked.
-- Edit skills only under `skills/` or `subagents/`, never an installed copy.
-- A skill names no other skill, path or repository: projects install any subset.
-- Naming, groups, frontmatter and what a skill may name: `CONVENTIONS.md`.
+1. Does the change need to exist, or does code here already do that? Match the files beside it.
+2. Load every skill that fits the work, such as `writing-skills` for anything in a skill,
+   `writing-prose` for any text a person reads, and `using-python` for the Python in `check.sh`,
+   `bench/harness.py` or a skill's scripts.
+3. Change what the task names, and each test, caller and doc that change would leave false.
+4. Unasked limits, steps, wider access, refactors and fixes elsewhere go in the reply, not the diff.
+5. Build only what is needed, as plainly as it works: no abstraction or option it doesn't need.
+6. Make the smallest complete change: add nothing unasked; fix what it breaks; drop what it orphans.
+7. Never cut a safety rule, a data-loss guard, a trap a skill teaches, or anything the owner asked,
+   even to make a change smaller.
+8. Write new behavior's test and see it fail before its code.
+9. Have `senior-code-reviewer` review a script or test diff, and `writing-quality-reviewer` a
+   skill's prose or a docs page, once each, and fix what is in scope.
+10. Run `./scripts/check.sh` and matching tests while working, and all tests once, at the end.
+
+## Done when
+
+- `./scripts/check.sh` and `./tests/run.sh` pass on the final tree.
+- A changed skill's manifest entry, sources, bench cases, docs page and README match it.
+- A change to a skill's rules ran with and without it, both read; a wording fix says so instead.
+- The reply names what was skipped or not checked.
+
+## Rules
+
 - Never publish anything personal or secret: everything committed is public for good.
-- Never edit a skill in the run that benchmarks it; benchmark with `prompts/benchmark-skill.md`.
+- Read `docs/development/releasing.md` before a pull request or tag: a tag reaches every project.
 - Ask before deleting or renaming a skill, adding a script, changing a requirement, or a release.
-- Releases follow `docs/development/releasing.md`; a tag reaches every project at once.
-- Run a changed skill with and without it and read both; the reply names what was skipped.
+- A skill's docs page is its job: read it first, and keep every requirement row.
+- A skill names no other skill, path or repository: projects install any subset.
+- Edit skills only under `skills/` or `subagents/`, never an installed copy.
+- Read a skill you lack from `skills/<group>/<name>/SKILL.md`: this repository installs only some.
+- Never edit a skill in the run that benchmarks it; benchmark with `prompts/benchmark-skill.md`.
+- Read `CONVENTIONS.md` before naming, grouping or writing the frontmatter of a skill.
 - Scratch files go outside the repository; delete what the task created.
 - Commit only when asked, on a branch, with no agent sign-off.
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
-
-## Skills
-
-Check every skill you have, not only these, and load each one that relates before editing.
-
-- `writing-skills`: anything in a skill, creating, editing, splitting, reviewing or benchmarking it.
-- `writing-prose`: any text a person reads: docs, `README.md`, pull requests, a skill's prose.
-- `managing-github`: a pull request, tag or release.
-- `using-python`: Python in `scripts/`, `bench/harness.py` or a skill's script.
-- `testing-code`: a test in `tests/run.sh`.
-
-## Subagents
-
-Check every subagent you have, not only these, and use each at the moment its line names.
-
-- `senior-code-reviewer`: before you commit a change to a script or test, have it review the diff.
-- `writing-quality-reviewer`: before a skill's prose or a docs page ships, have it review the text.
