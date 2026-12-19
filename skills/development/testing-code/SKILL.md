@@ -128,6 +128,9 @@ The owner pays for your time and the machine's, so a suite you sit watching wast
 - **Run one heavy job at a time.** Chain the slow steps (lint, build, full suite, coverage) into
   one background command, because two builds at once compete for the same cores and both run
   slower.
+- **Send a run's output to a log file** and read its summary line and its failures, not the whole
+  log: a full suite's output can fill much of an agent's context and stays there. Go back to the
+  file for more when a failure needs it.
 - **Run the full gate once,** when the change is complete and before handing it over or
   committing, because a gate after every edit repeats work the narrow check already did.
 - **Run on your own resources,** because runs sharing a build directory, a database or a port

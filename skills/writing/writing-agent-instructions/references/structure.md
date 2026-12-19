@@ -58,7 +58,9 @@ Check every subagent you have, not only these, and use each at the moment its li
 - **Commands:** every command leaves the tree unchanged; give a rewriting script's check form. Put
   the fast check for one change first (one file, package or crate, with no coverage) and the full
   gate after it, each with how long it takes, so an agent runs the first while working and the
-  gate once at the end. A slow one gets "run it in the background". Where agents run at once,
+  gate once at the end. A slow one gets "run it in the background". A noisy one gets its quiet form
+  or a filter (`--quiet`, `2>&1 | tail -n 40`), because every line it prints stays in the agent's
+  context. Where agents run at once,
   say how each gets its own build directory, database and ports: shared ones slow or break
   each other's runs. A check that already fails gets "no new failures in the lines you change".
   The last line names the checks that must pass before work is done.
