@@ -38,7 +38,7 @@ Context: <what you already know or ruled out, and the files to read first>
 Boundary: <the files it may change; what it must not touch, and who else is editing what>
 Constraints: <repository rules and skills that apply, compatibility, dependencies, actions it is not authorized to take>
 Decided: <choices already made, so it does not reopen them; choices left to it, to state in its report>
-Done when: <the exact checks and commands, run by the delegate, that prove the part>
+Done when: <the part's own checks and commands, run by the delegate, that prove it; the full gate is yours>
 Stop: <when to stop, and what to bring back instead of deciding: a boundary that must grow, a scope question>
 Report: <the diff or changed files, each Done when line with its output, what was skipped or not checked>
 ```
@@ -51,6 +51,6 @@ few invariants most at risk.
 ## Integrating
 
 A returned summary is not integration. Inspect the full diff, the surrounding contracts and the
-reported evidence; rerun the narrowest meaningful checks and then the repository's gate on the
-integrated result; exercise a safe representative path. Allow a focused correction for a contained
+reported evidence; rerun the narrowest meaningful checks on the integrated result; exercise a safe
+representative path. The full gate waits for the end, as Step 7 says. Allow a focused correction for a contained
 miss; if the correction reveals a different design, re-scope instead of layering patches.

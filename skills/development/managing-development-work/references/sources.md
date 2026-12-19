@@ -109,6 +109,11 @@ universal development ceremony.
 - Handing an investigator or reviewer the question rather than the expected answer is an
   operational conclusion: a delegate given a hypothesis is a confirmation request, which the
   independent-evidence principle above rules out.
+- The per-slice order — plan, load the stack's skills, build, review with a subagent, then the
+  slice's own tests — and running the full gate once after the last slice are operational
+  conclusions from the owner's 2026-12-19 report that agents ran long suites after every piece and
+  delivered slowly. The subagent review applies the independent-evidence principle above; the
+  single full run keeps Google's rule that each change carries the tests that prove it.
 - The slice-size rule — one outcome, its own proof, one working session — and the doubling
   threshold for re-slicing are operational conclusions. The sources establish small integrated
   slices and falling agent reliability with task length; they do not supply these thresholds.
