@@ -195,7 +195,7 @@ small inputs, thin LTO, `target-cpu=native` on Apple Silicon. Read
 | text, paths, files, stdout, child processes, floats, collections, time, outside data | [std edge cases](references/std-edge-cases.md) |
 | a job a crate may already solve, or an old crate to replace | [ecosystem](references/ecosystem.md) |
 | borrows, lifetimes, error types, traits, public API | [ownership, errors and APIs](references/ownership-errors-and-apis.md) |
-| a new module, crate, workspace member, binary or feature; build shape | [organization](references/organization.md) |
+| a new module, crate, workspace member, binary or feature; splitting crates by deployment or concern; shared crates; build shape | [organization](references/organization.md) |
 | a web service's routes, handlers, validation, models, queries, jobs or tests; `laravel-rust` in `Cargo.toml` | [Laravel for Rust](references/laravel-for-rust.md) |
 | async, Tokio, threads, locks, atomics, channels | [async and concurrency](references/async-and-concurrency.md) |
 | `unsafe`, FFI, raw pointers, `Send`/`Sync` impls | [unsafe](references/unsafe.md) |
