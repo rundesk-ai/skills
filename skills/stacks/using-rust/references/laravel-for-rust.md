@@ -64,8 +64,11 @@ and `#[bind]` services by attribute, but only in modules declared from `lib.rs`;
 declares is silently ignored. The only generator is
 `make:migration`: create every other file by hand, in the folder above.
 
-In a workspace of several apps, code moves into a shared crate only when a second app needs it,
-and the shared crate holds no HTTP types.
+In a workspace of several apps, lay the crates out as
+[organization](organization.md#split-crates-by-deployment-and-concern) says. The framework discovers
+attributes only in the app's own crate: a library crate registers its services, commands, listeners
+and scheduled tasks from a service provider that calls `app.discover(env!("CARGO_CRATE_NAME"))`,
+added with `with_providers` in `src/app.rs`, as `packages.md` shows.
 
 ## Keep each layer to its job
 

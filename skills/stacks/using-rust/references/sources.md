@@ -220,6 +220,24 @@ output. Read this when a claim in the skill is challenged or a new Rust release 
 - Observed: `pub(crate)` restoring dead-code warnings; a `#[cfg(test)]` helper invisible to
   `tests/` (E0425) and the `test-util` feature fix; two versions of a public dependency's type
   (E0308); an optional dependency creating a public feature; the `Result<T, E = Error>` alias.
+- Splitting crates by deployment and concern (checked 2026-12-19): matklad,
+  [Large Rust Workspaces](https://matklad.github.io/2021/08/22/large-rust-workspaces.html) (a flat
+  `crates/` directory, a virtual manifest, `version = "0.0.0"` for internal crates, and a catch-all
+  "utils" folder named as a bad option); the
+  [rust-analyzer architecture](https://rust-analyzer.github.io/book/contributing/architecture.html)
+  lists each crate's boundary as an invariant ("`syntax` crate is completely independent from the
+  rest of rust-analyzer", "`rust-analyzer` is the only crate that knows about LSP and JSON
+  serialization", "Only parts touching LSP are allowed to do IO"). Neither page gives a rule for
+  when to split; that rule, a crate per deployment and shared crates kept to one concern each, are
+  maintainer direction, 2026-12-19. Observed with Cargo 1.100.1 on a throwaway workspace of two
+  binaries and two libraries: `path` entries in `[workspace.dependencies]` resolve;
+  `cargo build -p api` built `api` and not `worker`; a dependency cycle fails with "cyclic package
+  dependency"; a dependency on a binary-only crate is skipped with "ignoring invalid dependency
+  ... which is missing a lib target"; `cargo tree -p <crate> -e normal --depth 1` lists direct
+  dependencies and `cargo tree -i <crate> -e normal --workspace` lists every dependent; `billing`
+  dev-depending on a fixtures crate that depends on `billing` failed its own tests with E0308.
+  Laravel for Rust 0.4 `packages.md`: discovery is automatic only in the application's `app` crate,
+  and a package calls `app.discover(env!("CARGO_CRATE_NAME"))` from its service provider.
 - [Large Rust Workspaces](https://matklad.github.io/2021/08/22/large-rust-workspaces.html),
   [cargo-xtask](https://github.com/matklad/cargo-xtask) (an `xtask ci` run observed),
   [Fast Rust Builds](https://matklad.github.io/2021/09/04/fast-rust-builds.html),

@@ -42,12 +42,69 @@ consequence beyond style: a compile error, a broken release, or a slower build.
   exactly like its crate. A nested tree drifts out of shape as the code grows. Put shared metadata
   in `[workspace.package]` and `[workspace.dependencies]`, and have each member inherit it
   (`version.workspace = true`, `dep = { workspace = true }`, `[lints] workspace = true`).
-  Internal crates get `publish = false`.
 - **New project automation is a Rust crate (`xtask`)** when the repository has none; keep the
   Makefile or scripts a project already uses. An xtask is portable to Windows, needs no extra
   tools, and the compiler checks it. Add
   `[alias] xtask = "run --quiet --package xtask --"` to `.cargo/config.toml`, and from inside it run
   Cargo as `Command::new(env!("CARGO"))`.
+
+## Split crates by deployment and concern
+
+**Make a separate crate only for a boundary the compiler should enforce.** A crate costs a manifest,
+its `pub` items lose dead-code warnings, and a change across crates touches several `Cargo.toml`
+files. Split when one of these holds, and use a module otherwise:
+
+- a second deployment needs the code;
+- a concern must never import a given dependency, such as billing rules that never import the
+  HTTP framework;
+- a heavy dependency, such as a cloud SDK or a PDF renderer, belongs to only some deployments, and
+  the others should neither compile nor link it;
+- a measured build gain, as in the bullet on build shape above.
+
+Size alone, tidiness and one crate per module are not reasons. In a monorepo with several
+deployments, lay the crates out by what they are:
+
+```text
+crates/
+  api/              deployment: the HTTP server
+  worker/           deployment: the queue worker
+  billing/          concern: its types, rules, errors and storage
+  accounts/         concern
+  ids/              shared: the identifier types every concern uses
+  telemetry/        shared: tracing and metrics setup
+```
+
+- **One crate per deployment, named for what ships:** `api`, `worker`. Its `main` reads the
+  configuration, builds the state, wires routes or jobs and starts; the dependencies only that
+  deployment uses, such as the HTTP framework or the queue client, go in its manifest. A change to
+  a deployment's own code then rebuilds and redeploys only it, and `cargo build -p api` builds only
+  what `api` needs. Put wiring that tests reach in a `lib.rs` beside `main.rs`: a binary-only crate
+  cannot be a dependency, and Cargo skips one with only a warning ("ignoring invalid dependency
+  ... which is missing a lib target").
+- **One library crate per concern that two deployments share or that must stay isolated:** its
+  types, rules, errors and storage functions. A concern one deployment uses stays a module inside
+  that deployment until a second one needs it.
+- **Dependencies point one way:** a deployment depends on concerns, a concern on shared crates and
+  on other concerns, and nothing depends on a deployment. Cargo refuses a cycle ("cyclic package
+  dependency"): when two concerns need each other, move the type they share down into a shared
+  crate, or let only one depend on the other.
+- **Start each library crate's docs with what it may import,** `//! Billing: invoices, their rules
+  and storage. Never imports the HTTP framework or the queue client.`, and check it with
+  `cargo tree -p billing -e normal --depth 1`, which lists the direct dependencies. Before changing
+  a shared crate, list every crate it affects with `cargo tree -i ids -e normal --workspace`, and
+  test those crates too.
+- **A shared crate holds one kind of thing and is named for it:** `ids`, `money`, `telemetry`,
+  never `common`, `utils` or `shared`. Every crate depends on a catch-all, so unrelated code
+  collects in it and each edit rebuilds the whole workspace. A shared crate takes its settings as
+  arguments and holds no environment reads, no global state and no deployment's HTTP or queue
+  types, because every deployment compiles and links it.
+- **Reference internal crates by path in `[workspace.dependencies]`,**
+  `billing = { path = "crates/billing" }`, and set `version = "0.0.0"` and `publish = false` once in
+  `[workspace.package]`, inherited as the bullet above describes.
+- **Keep a concern's test fakes in the concern,** behind its `test-util` feature under Features
+  below. A fixtures crate that depends on the concern cannot serve the concern's own tests: its
+  values are a second copy of the concern's types, and the tests fail with `E0308`. A fixtures
+  crate that combines several concerns serves only the deployments' tests.
 
 ## Public dependencies
 
