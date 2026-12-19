@@ -70,8 +70,11 @@ collation, pagination and aggregation.
 - **Anchor regexes**: `^prefix` with no `i` flag can use an index; anything else scans. For
   case-insensitive matching, create an index with a collation and send the same collation on the
   query.
-- **Page by a range, not `skip`.** `skip(n)` walks past every skipped document; filter on the last
-  seen value of a unique sorted field instead.
+- **Page by a range instead of `skip` only when the sort field has one BSON type and is present in
+  every document.** `skip(n)` walks past every skipped document, but a range filter (`$gt`, `$lt`)
+  matches only values of the bound's type while the sort walks every type, so a range page
+  silently stops before documents of another type or with the field missing. Otherwise keep `skip`,
+  or page each type range on its own.
 - **Put `$match` and `$sort` first in an aggregation**, and index the `foreignField` of every
   `$lookup`.
 
@@ -131,7 +134,9 @@ treat the database as production until it is proven otherwise.
   change will use, and a sample of the matching documents.
 - **Get a person's explicit approval before `deleteMany`, `updateMany`, `drop`, `dropDatabase`,
   `dropIndex`, `hideIndex`, `renameCollection` with `dropTarget`, a validator change, `compact`,
-  resharding, `killOp`, or a replica-set reconfiguration.** State the deployment, database, collection, filter, document count
+  resharding, `killOp`, or a replica-set reconfiguration.** A person's explicit request to stop one
+  of their own operations, identified in `$currentOp` (for example by its comment), is that
+  approval for `killOp` on that operation. State the deployment, database, collection, filter, document count
   and what is lost.
 - **Back up before destructive work**: an Atlas or volume snapshot, or `mongodump` of the affected
   collection for small data, and confirm the backup restores before relying on it.
