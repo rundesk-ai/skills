@@ -46,7 +46,7 @@
   }
  },
  "known_gaps": {
-  "q06-tenser-half": "Deliberate, accepted by the owner: the skill reaches a named length with whole cuts and keeps the writer's words exactly, so it reads 'shorter more than tenser' to the judge (3.5 vs 4), where the baseline gains tension partly by inventing details. The owner's priority is the writer's own words."
+  "q06-tenser-half": "Deliberate, accepted in maintainer review: the skill reaches a named length with whole cuts and keeps the writer's words exactly, so it reads 'shorter more than tenser' to the judge (3.5 vs 4), where the baseline gains tension partly by inventing details. The priority, set by maintainer direction, is the writer's own words."
  },
  "notes": "q03: rubric 1.0 both arms; judge 4.5 vs 4.5 (this judge rated the reused no-skill outputs 4 and 5, earlier judges 4 and 4); skill runs closer to the writer (similarity 0.91 vs 0.81) and added nothing. q07: one skilled run joined the stacked 'He was' sentences (5); the other again offered the join as a suggestion, this time on the ground that the stacking could be deliberate rather than citing the cut rule (4); 4.5 vs 5, unchanged from the previous run. The clause stopped the cut rule being cited for line edits, but the skill's 'ask when a choice could be deliberate' still leaves this one join unapplied in half the runs."
 }

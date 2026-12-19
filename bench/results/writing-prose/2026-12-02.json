@@ -69,7 +69,7 @@
     }
   },
   "codex": {
-    "skipped": "owner asked for Claude only"
+    "skipped": "Claude only, by maintainer direction"
   },
   "notes": [
     "score is the share of the 15 judged pairs where the judge found new better (9 of 15); new was better or level on average on every case.",

@@ -204,7 +204,7 @@ Each page below was read on 11 December 2026.
 
 ## Anonymized production field evidence
 
-These reproductions were audited 7 August 2026. Private implementation and owner identifiers are
+These reproductions were audited 7 August 2026. Private implementation and project identifiers are
 omitted; the public sources above define the auditable platform and accessibility contracts.
 
 - A touch-only wrapper became a sticky header's shallow containing block, so the header stopped at

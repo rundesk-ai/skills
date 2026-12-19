@@ -101,9 +101,9 @@ are labeled separately.
 - Applicable repository templates precede bundled fallbacks. The sources establish template
   locations and purpose; the precedence and line-by-line compliance check are safety conclusions for
   operating consistently across repositories.
-- The fallback pull-request template's sections follow the owner's reviewer-first shape: why the
+- The fallback pull-request template's sections follow a reviewer-first shape set by maintainer direction: why the
   change is needed, what changed with the file to open first, at most three things to look out for,
-  and how it was tested. This is an owner operating requirement, not a GitHub platform rule.
+  and how it was tested. This is a maintainer operating requirement, not a GitHub platform rule.
 - User attestations remain unchecked until the user confirms them. A request to file is authority to
   file, not evidence that every policy or agreement statement is true.
 - GitHub delivery stays with the agent responsible for the outcome. This prevents account,
@@ -112,25 +112,25 @@ are labeled separately.
 - An already-ready pull request takes a direct merge-and-release path while its recorded head OID
   remains unchanged. This reuses exact-head evidence and removes duplicate planning, delegation,
   validation, and review; it does not remove repository-required merge, default-branch, release,
-  deployment, or reconciliation gates. This is an owner operating requirement, not a GitHub platform rule.
+  deployment, or reconciliation gates. This is a maintainer operating requirement, not a GitHub platform rule.
 - Live deployment-branch reconciliation is conditional on the repository's documented deployment
   model. GitHub sources establish base/head direction and protected delivery, but no universal branch
   name or automatic back-merge policy.
 - Post-merge cleanup is part of completing a merged feature or fix: remove its disposable local
   branch, remote branch, and linked worktree, while preserving default, production, release, and
-  shared development branches and stopping on ambiguity or uncommitted work. This is an owner
+  shared development branches and stopping on ambiguity or uncommitted work. This is a maintainer
   operating requirement, not a universal GitHub platform rule.
 - Finishing a task includes cleaning up the whole workspace: the reconciliation, release-prep,
   and scratch branches, worktrees, temporary files, directories, and projects it created are
   removed, an earlier branch or worktree is removed only with proof that it merged or holds no
   commits, and any work still uncommitted, unpushed, or unmerged is reported by name instead of
-  left without a word. This is an owner operating requirement,
+  left without a word. This is a maintainer operating requirement,
   prompted by agents leaving reconciliation and release branches behind. It is not a GitHub
   platform rule.
 - Waiting on a workflow happens in the background where the runtime allows, so the wait blocks
-  neither other work nor the owner's messages. This is an owner operating requirement.
+  neither other work nor incoming messages. This is a maintainer operating requirement.
 - CI runs once for each change in content: a commit is promoted by fast-forward where policy
-  allows, and an unchanged head is not updated or rerun just to get a fresh run. This is an owner
+  allows, and an unchanged head is not updated or rerun just to get a fresh run. This is a maintainer
   operating requirement. The sources below establish that checks attach to a commit, so a new
   commit starts them again while the same commit carries them with it.
 

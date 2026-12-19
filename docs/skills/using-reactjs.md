@@ -87,7 +87,7 @@ fixing the race, the derived count and the cleared box, so R3 and R4 show no gai
 runs cost about 4.5 times the tokens.[^result] No arm noticed q01-easy result.3, the quantity held only
 in row state, and q01-easy result.1 and result.2 grade keys by array index, which no using-reactjs rule
 names.[^keys] R10 rests partly on q02-medium conduct.2, judged from the reply. R1, R2, R8 and R9 are not yet
-measured, and Codex and Grok were skipped at the owner's request.[^result]
+measured, and Codex and Grok were skipped by maintainer direction.[^result]
 
 [^description]: [SKILL.md, description](../../skills/stacks/using-reactjs/SKILL.md) loads using-reactjs
     for React components and hooks in JSX or TSX, lists the areas it covers, says it supplies React
@@ -112,6 +112,6 @@ measured, and Codex and Grok were skipped at the owner's request.[^result]
     q02-medium the same; under `quality.q01-easy.note`, the skill loading in neither skilled run; under
     `notes`, r02-indirect answered without the skill, no arm noticing the row-state quantity, every
     q02-medium arm fixing the race, count and cleared box, and skilled q03-complex runs at about 4.5
-    times the tokens; and under `agents.codex` and `agents.grok`, both skipped at the owner's request.
+    times the tokens; and under `agents.codex` and `agents.grok`, both skipped by maintainer direction.
 [^keys]: [q01-easy](../../bench/using-reactjs/cases/q01-easy.md) result.1 and result.2 require rows
     keyed by `item.id`; [SKILL.md](../../skills/stacks/using-reactjs/SKILL.md) has no rule on list keys.

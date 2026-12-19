@@ -30,7 +30,7 @@
     "final_wording": "one writer kept the git rules inline (all 20 retained, the cleanup rule reworded), named the exception and moved only the release steps"
   },
   "notes": [
-    "The heading made no measurable difference; Rules was the owner's choice for people reading the file.",
+    "The heading made no measurable difference; Rules was chosen by maintainer direction, for people reading the file.",
     "The final wording ran once; the moved-rules risk is guarded by wording, not measured at scale.",
     "Writers' Rules sections ran to 17 lines with the git rules, past the five to twelve the skill names."
   ]

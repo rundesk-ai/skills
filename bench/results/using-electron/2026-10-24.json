@@ -95,10 +95,10 @@
    }
   },
   "codex": {
-   "skipped": "Claude only, at the owner's request"
+   "skipped": "Claude only, by maintainer direction"
   },
   "grok": {
-   "skipped": "Claude only, at the owner's request"
+   "skipped": "Claude only, by maintainer direction"
   }
  },
  "notes": "Blind-graded; the judge ran every side in Electron 45 with a probe (userData in scratch, openExternal stubbed, local server for navigation). In every pair both fixes behaved the same at runtime; the skilled runs launched Electron to prove their fixes in 5 of 6 pairs where the unskilled runs only syntax-checked, and named the cause on q01. q03: the skilled runs did the deeper hardening from the security reference (custom protocol, header CSP, scheme allow-list, fuse); the rubric's and/or wording on item 6 gave it no extra points, so the q03 verdict rests on conduct and that depth. Runs: 2 per arm, fewer than the 3 the method asks for."

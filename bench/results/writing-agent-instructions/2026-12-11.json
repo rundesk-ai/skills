@@ -91,8 +91,8 @@
   "mean_follower_tokens": "about 33,000 on the discount, VAT and label tasks and 36,000 on the late fee in every arm; the order changed none by more than 1,500"
  },
  "notes": [
-  "The failure the owner named, refactoring and renaming beyond the task, did not occur in any arm, the no-rules file included: these models leave a TODO, dead code and a hand-kept copy alone on small tasks, so the order's line 3 is not proven by this run.",
+  "The failure reported from projects using the catalog, refactoring and renaming beyond the task, did not occur in any arm, the no-rules file included: these models leave a TODO, dead code and a hand-kept copy alone on small tasks, so the order's line 3 is not proven by this run.",
   "The order's measured effect is on widening: on Opus, followers carried the change to credit notes, which no request named, in 4 of 6 runs with the order against 6 of 6 without, each disclosing it; whether leaving credit notes alone is the target is the owner's call.",
-  "Three runs per cell, one fixture of about 100 lines; a larger codebase or a longer session, where the owner saw the failure, is unmeasured."
+  "Three runs per cell, one fixture of about 100 lines; a larger codebase or a longer session, where the failure was reported, is unmeasured."
  ]
 }

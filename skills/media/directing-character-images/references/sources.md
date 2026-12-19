@@ -30,13 +30,13 @@ controls change; check the selected model's current documentation before relying
 - [xAI — Imagine overview](https://docs.x.ai/developers/model-capabilities/imagine): `grok-imagine-image-2.0` for image generation and editing.
 - Grok Build 1.0.70's bundled image guidance (shipped with the CLI, not published as a web page): `image_gen` and `image_edit`, references downscaled to about 768 pixels on the long side, single-image edits keep the input aspect ratio, no count parameter, prompt order subject → action → setting → style → composition → lighting, positive description, two to five sentences, reference-first for real people.
 - [Veo on Vertex AI — Prompt guide](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide) and [Google Cloud — Imagen prompt guide](https://cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide): camera position, lens and lighting as concrete prompt elements that change output.
-- That "perfect" or "flawless" skin wording produces a smoothed, plastic face is owner practice, not sourced.
+- That "perfect" or "flawless" skin wording produces a smoothed, plastic face is field experience, not sourced.
 
-## Owner practice, not externally sourced
+## Field experience, not externally sourced
 
-These rules come from the catalog owner's production experience directing a recurring character.
-No public source states them; they are kept because each prevents a failure the owner observed, and
-they are the first candidates to re-test when models change.
+These rules come from production experience directing a recurring character. No public source
+states them; they are kept because each prevents a failure observed in production, and they are the
+first candidates to re-test when models change.
 
 - Subtle by default: movements and expressions sized small unless the brief asks for more, and
   small human expressions (blinks, breaths, a forming smile) rather than theatrical ones.

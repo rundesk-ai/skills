@@ -279,6 +279,6 @@
   "q02-medium now fired 3 of 3 on Claude (1 of 3 on 2026-11-30) after the description named rechecking docs after a code change.",
   "Cost: skilled Codex used about 3.5 times the tokens of the unskilled arm on q01, q02 and q04; skilled Claude about 1.6 to 1.8 times.",
   "q05 result.2 (albums in one home) stayed at 0.5 in most skilled runs: albums split into a concept page and a sharing section rather than one home.",
-  "An unlabeled side-by-side of eight with/without tree pairs was written for the owner to judge outside the repository; no human verdict is recorded here."
+  "An unlabeled side-by-side of eight with/without tree pairs was written for maintainer review outside the repository; no human verdict is recorded here."
  ]
 }

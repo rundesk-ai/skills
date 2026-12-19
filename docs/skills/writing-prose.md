@@ -101,7 +101,7 @@ outage usually clears, in copy and docs, against R9.[^result-f] When another ski
 (naming, Python, release notes), the agent loads only that skill in most runs, so R11 holds for
 standalone text and depends on the project's agent instructions naming writing-prose for the rest.[^result-f]
 Product copy opened with how the product works in about one run of three in earlier rounds, against R3.[^result-c]
-On four cases shaped from slop in the owner's projects (a strategy section, a PRD, a purpose page and
+On four cases shaped from slop in projects using the catalog (a strategy section, a PRD, a purpose page and
 homepage copy), the skill removed the slop signature as well at v1.10.0 as now, 0.88 in both against
 0.62 with no skill, and a purpose page still listed the app's parts instead of opening on the reader's
 problem in every arm.[^result-g] The judge is a model grading a rubric; no person has judged the outputs blind. Every run measured

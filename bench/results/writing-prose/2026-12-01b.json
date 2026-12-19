@@ -205,6 +205,6 @@
   "q15 (personal section with no story given): 0.83 new against 0.67 old and 0.57 none; invented backstory fell from 3 of 3 runs to one partial.",
   "q13 0.81 and q14 1.0 new, against 0.71 and 0.95 old.",
   "Regression on guide and doc openings: the old arm scored 0.878 and 0.883 on two separate rounds of q06 to q10, while this version scored 0.844 and the 2026-12-01.json version 0.906. On result.1, opening from the reader's moment (R4), old scored 0.90 and 0.90 over 15 runs each, against 0.83 and 0.80 for the two new versions; the scope sentence did not stop the Viewpoint rules, read on every task, from pulling openings toward how the product works.",
-  "The owner chose to move the Viewpoint rules into a reference read only for explanations, and to measure that on fresh doc-opening cases."
+  "Maintainer direction moved the Viewpoint rules into a reference read only for explanations, and to measure that on fresh doc-opening cases."
  ]
 }

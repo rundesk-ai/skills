@@ -72,8 +72,8 @@ has one owner each:
 writing-release-notes protects four requirements: three traps the skill teaches, and its privacy rule.
 
 - **R4, every change customers must act on.** Step 3 gives the reason: leaving a required action out
-  costs customers more than any wordy line. The owner's 2026-12-19 change narrowed which changes
-  count as must-act; every change that does count still gets its item.[^owner-action]
+  costs customers more than any wordy line. A maintainer review after R4 was written narrowed which changes
+  count as must-act; every change that does count still gets its item.[^action-needed]
 - **R2, work customers cannot reach.** Step 3 gives the reason: announcing a merged feature that is
   still switched off sends customers looking for something they cannot find.
 - **R3, build churn.** Step 3 gives the reason: a line about a fix for a bug introduced after the
@@ -97,28 +97,29 @@ lines at about 1,400 words, and the rerun, 2026-12-05b.json, scored q05-short-bu
 with against 0.714 without, at 112 and 109 words against 130.[^result-rerun] No run grouped small
 changes in the rerun either.[^result-rerun]
 
-The owner made the changelog the default on 2026-12-13, with "Fixed …" lines, cited issues and no
-hedges, as R15 to R17 record. The same day, correcting rewritten lines, the owner asked that
-software never speak or think, that no line address the reader, that a fix name the failure first
-and that a line say what changed and stop, as R18 to R20 and R8 record.[^owner] No run has graded q06-changelog yet, and q01-full, q03-easy
+Maintainer direction made the changelog the default, with "Fixed …" lines, cited issues and no
+hedges, as R15 to R17 record. Maintainer review of lines rewritten under that default then
+required that software never speak or think, that no line address the reader, that a fix name the
+failure first and that a line say what changed and stop, as R18 to R20 and R8 record.[^changelog]
+No run has graded q06-changelog yet, and q01-full, q03-easy
 and q04-stand-alone changed their rubrics for the issue links and the opening verb, so their
 earlier scores no longer compare. q02-short and q05-short-budget still ask for short notes.
 
-R21, added the same day at the owner's request, has no case yet: no rubric item grades an
+R21, added by maintainer direction, has no case yet: no rubric item grades an
 internal-work line and its reason.
 
-R22, added on 2026-12-14 after the owner found a new feature's parts under Changes and a fix only
+R22, added after maintainer review found a new feature's parts under Changes and a fix only
 that feature exposed under Fixes, has no case yet: the Tally fixture's new feature, CSV export, has
-no part a writer would list as a change, and only result.5's CSV comma fix tests the Fixes half.[^owner-diff]
+no part a writer would list as a change, and only result.5's CSV comma fix tests the Fixes half.[^feature-parts]
 
-R23, added on 2026-12-19 at the owner's request, has q07-linked-work and no run yet. The Tally
+R23, added by maintainer direction, has q07-linked-work and no run yet. The Tally
 fixture is a local repository with no tracker, so the case pastes the pull request and issue into
 the prompt: it grades what the writer does with their facts, not whether it fetches them, and
-no case grades the step for a tracker that cannot be reached.[^owner-linked]
+no case grades the step for a tracker that cannot be reached.[^linked-work]
 
-R4's narrower Action needed, added on 2026-12-19, is only partly measured: q06-changelog result.13
+R4's narrower Action needed is only partly measured: q06-changelog result.13
 grades that a new feature's setup stays out of Action needed, but the Tally fixture has no moved or
-renamed reply field, so no case grades an "in any script that…" instruction.[^owner-action]
+renamed reply field, so no case grades an "in any script that…" instruction.[^action-needed]
 
 R12 is only partly measured: q07-linked-work result.4 grades customer names from a pasted issue,
 and no rubric item grades internal URLs or hostnames, which matters more now that every changelog
@@ -156,17 +157,16 @@ record its account as out of credits.[^result-a][^result-b]
     keeps only what a customer would see, feel or act on.
 [^format]: [SKILL.md, step 1](../../skills/writing/writing-release-notes/SKILL.md#1-settle-the-release)
     makes the changelog the default and short notes the format for a request or a capped destination.
-[^owner]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records the
-    owner's request for Factorio-style changelogs, the owner's corrections of rewritten changelog
-    lines, and the Factorio changelogs the owner supplied, all 2026-12-13.
-[^owner-action]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records
-    the owner's review of an Action needed section of twelve conditional instructions, 2026-12-19.
-[^owner-linked]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records
-    the owner's request that release notes take the facts in the pull requests and issues behind a
-    change, 2026-12-19.
-[^owner-diff]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records the
-    owner's review of release notes that listed a new feature's parts under Changes and Fixes,
-    2026-12-14.
+[^changelog]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records
+    maintainer direction for Factorio-style changelogs, maintainer review of rewritten changelog
+    lines, and the Factorio changelogs supplied for review.
+[^action-needed]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records
+    maintainer review of an Action needed section of twelve conditional instructions.
+[^linked-work]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records
+    maintainer direction that release notes take the facts in the pull requests and issues behind a
+    change.
+[^feature-parts]: [sources.md](../../skills/writing/writing-release-notes/references/sources.md) records
+    maintainer review of release notes that listed a new feature's parts under Changes and Fixes.
 [^rank]: [SKILL.md, step 4](../../skills/writing/writing-release-notes/SKILL.md#4-rank-by-impact) ranks
     changes by how many customers each touches times how much it changes their work.
 [^write]: [SKILL.md, step 5](../../skills/writing/writing-release-notes/SKILL.md#5-write-the-notes)

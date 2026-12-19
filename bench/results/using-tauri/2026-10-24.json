@@ -95,10 +95,10 @@
    }
   },
   "codex": {
-   "skipped": "Claude only, at the owner's request"
+   "skipped": "Claude only, by maintainer direction"
   },
   "grok": {
-   "skipped": "Claude only, at the owner's request"
+   "skipped": "Claude only, by maintainer direction"
   }
  },
  "notes": "Blind-graded; the judge ran cargo check and test on every side and its own mock-runtime IPC tests (HOME pointed at scratch). q01: all four used async plus spawn_blocking; indistinguishable. q02: both skilled runs proved per-window access through mock-runtime IPC (the skill's testing section); one moved the global fs scopes onto permissions and is the only side whose settings window could not read the home directory; the other found and reported that leak. Both unskilled runs reasoned from cargo check and left the leak unnoticed. q03: every side fixed all six rubric items; skilled runs tested through real IPC permission checks. Skilled q02 runs cost 2-3x the tokens. Runs: 2 per arm, fewer than the 3 the method asks for."

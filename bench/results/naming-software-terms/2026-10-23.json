@@ -95,7 +95,7 @@
    "quality": "not run: focused benchmark, routing only"
   },
   "grok": {
-   "skipped": "installed, not run: focused benchmark scoped to claude and codex by the owner"
+   "skipped": "installed, not run: focused benchmark scoped to claude and codex by maintainer direction"
   }
  },
  "score": 0.67,

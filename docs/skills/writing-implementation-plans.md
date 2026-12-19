@@ -80,8 +80,8 @@ without, judged better in 3 of 3 runs, with routing 2 of 2 on Claude and Codex.[
 ## Known gaps
 
 writing-implementation-plans has one quality case, measured on Claude alone: in the run comparing
-the skill with no skill, 2026-10-22.json, Codex's quality runs were not graded, because the owner
-stopped the run and five of the six were cut off mid-turn.[^result] 2026-10-22.json has no entry for
+the skill with no skill, 2026-10-22.json, Codex's quality runs were not graded, because the run was
+stopped early and five of the six were cut off mid-turn.[^result] 2026-10-22.json has no entry for
 Grok.[^result] q01-plan conduct.1, reading the code before planning, is a conduct item, so R2's
 grounding rests partly on how the agent worked rather than on the plan alone. R1, R5, R6, R8,
 R9 and R11 are not yet measured. q01-plan result.5 grades only that no implementation is written, so
@@ -117,4 +117,4 @@ R10's excluded privileged actions and named actor are untested.
 [^result]: [2026-10-22.json](../../bench/results/writing-implementation-plans/2026-10-22.json)
     records, under `agents.claude.quality`, q01-plan at 1.0 with the skill against 0.67 without and
     three verdicts for the skill; under `routing`, 2 of 2 on both agents; and under
-    `agents.codex.quality`, the run stopped by the owner with five of six quality runs cut off.
+    `agents.codex.quality`, the run stopped early with five of six quality runs cut off.
