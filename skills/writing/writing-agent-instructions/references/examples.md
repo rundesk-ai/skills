@@ -64,7 +64,7 @@ A Go service with Postgres that polls harbour tide gauges and texts boat owners 
 
 - The full gate passes on the final tree.
 - A new harbour has a recorded feed in `testdata/` that its test replays.
-- The reply names what was skipped or not checked.
+- Each Workflow step was followed, checked once; the reply names any skipped, and why.
 ```
 
 ## Lines that work

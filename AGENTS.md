@@ -70,4 +70,4 @@ that Rundesk installs into developers' projects.
 - `./scripts/check.sh` and `./tests/run.sh` pass on the final tree.
 - A changed skill's manifest entry, sources, bench cases, docs page and README match it.
 - A change to a skill's rules ran with and without it, both read; a wording fix says so instead.
-- The reply names what was skipped or not checked.
+- Each Workflow step was followed, checked once; the reply names any skipped, and why.

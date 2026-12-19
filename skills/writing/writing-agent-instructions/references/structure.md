@@ -50,7 +50,7 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
 
 - The full gate passes on the final tree.
 - <A finish step only this project has: a docs page, a migration check, a benchmark.>
-- The reply names what was skipped or not checked.
+- Each Workflow step was followed, checked once; the reply names any skipped, and why.
 ```
 
 - **Brief:** one sentence: what the project is and its stack at a high level, with its audience in a
@@ -71,7 +71,7 @@ bullets or numbered steps. Adapt every line to the project and keep it true of i
 - **Rules:** five to twelve lines plus the git rules, each one line of 100 characters at most.
   A fact the layout already states is not repeated here. See
   [Conventions](conventions.md). Link `CONVENTIONS.md` in one line only when it exists.
-- **Done when:** three to six lines, each a check an agent can see pass. The full gate first, as
-  the stop condition, then only the finish steps this project adds, and last the reply line. A
-  check that cannot always run says what to report instead.
+- **Done when:** three to six lines, each a check an agent can see pass. The full gate first, as the
+  stop condition, then only the finish steps this project adds, and last the line that each Workflow
+  step was followed, checked once. A check that cannot always run says what to report instead.
 - A test that pins other headings wins: keep them, and put these sections' lines under them.
