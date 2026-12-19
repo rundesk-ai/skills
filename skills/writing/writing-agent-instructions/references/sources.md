@@ -284,12 +284,12 @@ line 3 covered both, no arm built the Production rule, and the order stays six l
 
 Sources for the Workflow, Done when and Rules sections, set 2026-12-19:
 
-- The owner's direction: agents under the six-section file with Conventions, Skills and Subagents
-  kept checking and reworking instead of finishing, because the finish line was one gate line in
-  Commands while the steps that also had to happen sat among a dozen Conventions bullets. The
-  owner asked for the earlier file's ordered workflow and definition of done back, kept short.
-- The working order keeps its six measured lines and adds four the owner asked for: load every
-  skill that fits the work, build only what is needed with no abstraction or option the change does
-  not need, one review by a subagent, and the full gate once at the end. Skills and subagents are
-  named inside the step that uses them instead of in their own sections, so a list of names is not
-  read and skipped. These are operational conclusions, not yet measured by a follower run.
+- Maintainer review of agents working under the earlier six-section file: with the finish line a
+  single gate line in Commands and the other finish steps spread among a dozen Conventions bullets,
+  agents kept checking and reworking instead of finishing. The earlier, longer files had an ordered
+  workflow and a definition of done; these sections bring both back in short form.
+- The working order keeps its six measured lines and adds four: load every skill that fits the
+  work, build only what is needed with no abstraction or option the change does not need, one
+  review by a subagent, and the full gate once at the end. Skills and subagents are named inside
+  the step that uses them instead of in their own sections, so a list of names is not read and
+  skipped. These are operational conclusions, not yet measured by a follower run.
