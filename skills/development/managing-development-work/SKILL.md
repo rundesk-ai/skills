@@ -139,11 +139,26 @@ few-step change yourself: writing the handoff and checking what returns cost mor
   file overwrite or half-merge each other's work.
 - The delegate knows the repository and your handoff, and nothing of this conversation. Write the
   handoff from the slice's contract with the template in [Coordination](references/coordination.md).
-- What returns is a claim. Read the diff and rerun its proof, then the repository's gate on the
-  integrated result, before anything builds on it; update the brief when a handoff goes out or
-  comes back.
+- What returns is a claim. Read the diff and rerun its focused proof on the integrated result
+  before anything builds on it. Update the brief when a handoff
+  goes out or comes back.
 
 ## 7. Build, coordinate and hold the line
+
+Take each slice through the same order, because a defect costs least in the step that makes it:
+
+1. **Plan:** the files the slice touches, the test that proves it, and its steps, before the first
+   edit. Direct work keeps this to its outcome and proof lines.
+2. **Load every skill that covers the slice's stack and work,** and build to it the first time; a
+   practice met only in review costs a second pass.
+3. **Build** the slice and its test.
+4. **Review** the slice's diff with a review subagent when one is available, given the diff and
+   the contract, not your conclusion, since an agent reading its own work approves it. Fix findings
+   inside the scope and report the rest, with no second round. Direct work skips this for the
+   self-read in step 8.
+5. **Test** the final code with the slice's own tests only.
+
+While you build:
 
 - Finish everything the change breaks: callers, tests and fixtures. New logic with a branch, a loop,
   a parser, money or security leaves one small test; trivial changes need none.
@@ -169,8 +184,10 @@ few-step change yourself: writing the handoff and checking what returns cost mor
   background, chained into one command when there are several, and do the docs, the README or the
   report while it runs, editing nothing it compiles. Never poll it or sit waiting, because
   waiting does no work.
-- Run the full gate once, when the slice is complete. Report a run that takes far longer than the
-  project says, because contention or setup is usually the cause and the next agent pays it too.
+- Run the full gate (whole suite, build, end-to-end) once, when the slices you deliver now are
+  done and before the report, never per slice or per delegated part: a full run after each
+  repeats work the final run does again. Report a run that takes far longer than the project says, because
+  contention or setup is usually the cause and the next agent pays it too.
 - A deliberate shortcut gets a comment naming its limit and when to upgrade, so "later" is findable.
 - New scope that surfaces becomes a `~` or a later slice, never part of the slice in progress. When a
   slice runs past double its expected size, stop and re-slice.
