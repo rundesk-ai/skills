@@ -5,7 +5,7 @@ every line must be true of the project it lands in.
 
 ## A whole file
 
-A tide-alert service, in the six sections. 49 lines.
+A tide-alert service, in the six sections.
 
 ```markdown
 # AGENTS

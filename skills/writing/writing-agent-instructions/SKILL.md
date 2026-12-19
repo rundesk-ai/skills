@@ -61,20 +61,21 @@ bullets or numbered steps.
    slow ones "run it in the background": an agent that waits on a long run spends the owner's time
    and money doing nothing. Run each check on the untouched tree first: one that already fails is
    written "no new failures in the lines you change".
-4. **Workflow.** The working order of step 4, numbered, with this project's guards, reviewer and
-   checks filled in. A step its filled-in names make long may wrap onto a second line.
+4. **Workflow.** The working order in section 4 below, numbered, with this project's guards,
+   reviewer and checks filled in. A step its filled-in names make long may wrap onto a second line.
 5. **Done when.** Three to six lines an agent checks before it reports, so it stops when they hold
    and not before: the full gate passes on the final tree; each finish step only this project has,
    such as a docs page, a migration check or a benchmark; and last, "The reply names what was
-   skipped or not checked." A line here names this project's own finish steps, never a Workflow
-   step's general words.
+   skipped or not checked." The gate line is the stop condition; no other line restates a
+   Workflow step.
 6. **Rules.** The core ones, costliest first, each one line of 100 characters at most, reason
    included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the git rules:
    - the project's own standards: the docs for the installed version, where new code goes, the
      shape it takes, the shape of a test, and how money or errors are handled;
    - the never-rules and ask-first gates, each with its reason;
    - the doc to read before a job only some runs do, such as releasing;
-   - git as this project does it, where it differs from defaults; the two files are identical;
+   - git as this project does it, where it differs from defaults;
+   - the two files are identical;
    - the gate: "Fix a wrong path or command here; change the rest only when the owner asks, not
      for a session."
 
@@ -105,13 +106,13 @@ finishing. Write Workflow as this order, word for word but for the angle bracket
 > 9. Have <the review subagent> review the diff once, and fix what is in scope.
 > 10. Run <the fast check> while working and <the full gate> once, at the end.
 
-Leave out step 9 when no review subagent is installed; where one reviews code and another prose,
-name each with its kind of change. In step 2 name at most about three skills. Name the project's own
-guards: validation at its trust boundary, its data-loss checks, security and accessibility checks,
-and anything the owner asked for. Code moved or merged keeps its own. The smallest change still
-includes its test and every place it makes false: never trade them for size. Copy the order whole:
-its lines were measured together, apart from step 5, so the reason rule and the merge test below
-leave it as it is.
+Leave out step 9 when no review subagent is installed, and renumber; where one reviews code and
+another prose, name each with its kind of change. In step 2 name at most about three skills. Name
+the project's own guards: validation at its trust boundary, its data-loss checks, security and
+accessibility checks, and anything the owner asked for. Code moved or merged keeps its own. The
+smallest change still includes its test and every place it makes false: never trade them for size.
+Copy the order whole. It is exempt from section 5's reason rule and section 7's merge test: steps 1,
+3, 4, 6, 7 and 8 were measured together, and steps 2, 5, 9 and 10 were added after.
 
 ## 5. Write each line so an agent follows it
 
