@@ -1,7 +1,6 @@
 # Duplication and dead code
 
-Each pattern below was written in good faith, one reasonable edit at a time, and each took a later
-review round to find. Every bad version compiles, passes its tests and reads fine in its own file; the
+Every bad version below compiles, passes its tests and reads fine in its own file; the
 cost shows up when the rule changes and only one copy is updated.
 
 ## One formula, written where its inputs live

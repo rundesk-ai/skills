@@ -3,8 +3,8 @@
 Read this when the story is kept as files in a writing app or a project folder, a file per chapter
 or scene, rather than as one document. Apps differ and change, so the app's own guidance is the
 authority on how it orders, titles and lays out a story: read it when it's available, and use what
-follows where it says nothing. A story in Rundesk's Pages is in no file: read [Rundesk](rundesk.md)
-instead.
+follows where it does not cover a case. A story in Rundesk's Pages is in no file: read
+[Rundesk](rundesk.md) instead.
 
 ## Read the writer's structure first
 

@@ -149,7 +149,7 @@ sections cite nothing at all.
 
 **The citations can be followed and checked.** Each footnote links the file relative to the page, names
 the function in the link text, and says what the code does that proves the sentence. `#L42` is wrong
-after the next edit, and a bare path says nothing about what it proves. Even the reason behind expiry is
+after the next edit, and a bare path does not show what it proves. Even the reason behind expiry is
 cited, to the comment that gives it, because a reason the writer supplied is an invention.
 
 **The title is not repeated.** The good version's title is in the front matter, so its body has no `# `

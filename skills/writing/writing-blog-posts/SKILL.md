@@ -47,7 +47,7 @@ What you may not add, even when it would make the piece "better":
 
 When the owner asks you to cut or shorten, cut whole sentences, clauses or phrases and leave every word you keep exactly as they wrote it: rewording what survives is rewriting, and the reworded phrase is often the one they chose.
 
-Models asked only to fix grammar still drift the meaning and neutralize the author's stance, and they tend to rewrite for fluency when a minimal edit was asked for (see [sources](references/sources.md)). So edit at the lowest level that fixes the problem, and keep the owner's distinctive phrasing word for word unless it's actually broken.
+When asked to fix grammar, edit at the lowest level that fixes the problem: a rewrite for fluency drifts the meaning and neutralizes the author's stance ([sources](references/sources.md)). Keep the owner's distinctive phrasing word for word unless it's actually broken.
 
 ## The post has to sound like a person wrote it
 

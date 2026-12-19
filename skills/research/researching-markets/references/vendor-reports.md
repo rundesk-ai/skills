@@ -28,7 +28,7 @@ different vendor. Both originators later cut their own numbers materially. Conte
 widely for the same year. The original figure continued to be cited anyway, long after the people who
 made it up had walked it back.
 
-**A figure's survival in the literature says nothing about its accuracy.** Trace it to the first
+**A figure's survival in the literature is no evidence of its accuracy.** Trace it to the first
 person who said it, then check whether they still believe it.
 
 ## Provenance can end in nothing

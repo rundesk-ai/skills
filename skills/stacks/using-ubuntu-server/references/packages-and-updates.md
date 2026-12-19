@@ -36,7 +36,7 @@ Components: main
 Signed-By: /etc/apt/keyrings/example.gpg
 ```
 
-Three consequences an agent misses:
+Check these three consequences before relying on unattended upgrades:
 
 - **Unattended upgrades install only security updates from Ubuntu** by default. Packages from a PPA
   or a vendor repo (PHP from a PPA, Docker, Node) get no automatic updates unless their origin is

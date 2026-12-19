@@ -213,7 +213,7 @@ Mueller have both said Google does not support it and has no plan to.
 ## What the one controlled experiment shows
 
 Everything above is correlational or observational. One study manipulated the content and measured
-the result, and it is the only evidence here that can speak to cause.
+the result, and it is the only evidence here that can show cause.
 
 **Experimental.** *GEO: Generative Engine Optimization* (Aggarwal, Murahari, Rajpurohit, Kalyan,
 Narasimhan and Deshpande; KDD '24, August 2024). The authors built GEO-bench — 10,000 queries drawn

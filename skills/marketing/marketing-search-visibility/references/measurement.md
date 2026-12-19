@@ -118,7 +118,7 @@ custom channel group and a source breakdown will not agree, because they classif
 no referrer header and land in Direct, so measured AI referral traffic is a floor, not a total.
 Published estimates of the undercount vary widely and none is authoritative — report the shape of the
 error, not a fabricated correction factor. Note also what this measures: a session that arrived from
-an assistant. It says nothing about answers where the brand was named and nobody clicked, which the
+an assistant. It does not count answers where the brand was named and nobody clicked, which the
 citation studies suggest is the larger population.
 
 ## Server logs

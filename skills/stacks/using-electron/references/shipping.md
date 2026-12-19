@@ -61,8 +61,8 @@ NODE_MODULE_VERSION 141. This version of Node.js requires NODE_MODULE_VERSION 15
 ## Upgrading Electron
 
 Each major is a Chromium and Node upgrade with breaking changes: read the breaking-changes page for
-every major crossed, rebuild native modules, and re-run the security checks above. Changes most often
-recalled wrongly:
+every major crossed, rebuild native modules, and re-run the security checks above. Changes that most
+often break code written for an older major:
 
 | Change | Since |
 |---|---|

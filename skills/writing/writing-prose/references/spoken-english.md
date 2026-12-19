@@ -1,7 +1,7 @@
 # Spoken English
 
 Text reads like a person when each sentence is one an American would say to a colleague across a
-desk. Model text fails this in small ways that add up: a word dropped to save space, a tense that
+desk. Small slips add up: a word dropped to save space, a tense that
 claims a habit where the writer meant an ability, "do not" where anyone would say "don't". None of
 them is wrong enough to stop a reader, so nobody fixes them, and the whole page reads as a spec.
 Read this before writing short forms (tickets, bullets, roadmaps, release notes, interface text)

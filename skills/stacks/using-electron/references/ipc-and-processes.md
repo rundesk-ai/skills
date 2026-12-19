@@ -65,5 +65,5 @@ import statement outside a module"): keep preloads CommonJS, or bundle them.
   `window.api` from the page and assert on the reply, and on the refusal from an untrusted page.
   It cannot attach to a build with the `EnableNodeCliInspectArguments` fuse off; run it against the
   development app, and smoke-test the packaged build by launching it.
-- A crashed renderer leaves a blank window and says nothing: listen for `render-process-gone` on
+- A crashed renderer leaves a blank window and shows no error: listen for `render-process-gone` on
   each `webContents`, log the reason, and reload or recreate the window.

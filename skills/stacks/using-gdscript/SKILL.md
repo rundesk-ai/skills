@@ -18,7 +18,8 @@ grep -E "config/features|gdscript/warnings" project.godot
 ls addons/ 2>/dev/null                          # gut, gdUnit4, and what else ships
 ```
 
-Your recall mixes Godot 3, early Godot 4 and Python; gate newer features on `config/features`:
+Godot 3, early Godot 4 and Python spell several of these differently; gate newer features on
+`config/features`:
 
 | Since | Feature |
 |---|---|
@@ -104,8 +105,8 @@ save format or anything seeded.
 
 ## Write code once, for a reader that exists
 
-Duplication and dead code arrive one reasonable edit at a time, often from different agents each
-revising code they did not write, and every copy is a place the next fix misses:
+Duplicated rules and dead code each come from an edit that looks reasonable alone, and every copy
+is a place the next fix misses:
 
 - **Before writing a formula, threshold, tolerance, lookup or list of cases, search for it by its
   inputs**, not by the name you would give it: a copy someone else wrote has another name or none.

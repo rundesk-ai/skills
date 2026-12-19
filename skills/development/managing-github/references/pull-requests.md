@@ -244,9 +244,9 @@ long-lived branches and any cleanup withheld because a guard failed.
 
 ## Leave the workspace clean
 
-Finish every task by cleaning up after it, not only after the main pull request. Agents leave
-behind reconciliation, release-prep, retry, and scratch branches and linked worktrees, and every
-later agent then has to work out whether each one still matters.
+Finish every task by cleaning up after it, not only after the main pull request. Delete the
+reconciliation, release-prep, retry, and scratch branches and linked worktrees the task made: each
+one left behind makes the next person or agent work out whether it still matters.
 
 1. List every branch and worktree the task created, locally and on the remote. Apply the cleanup
    above to each one whose pull request merged. A branch that ended up unused, with no pull request

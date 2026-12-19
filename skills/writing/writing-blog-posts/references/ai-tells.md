@@ -28,7 +28,7 @@ the trace check matters more than this list.
   a closing paragraph that restates every section.
 - **Punchline closers.** Ending section after section on a short one-line paragraph that sums up what was
   just said ("It doesn't write like people think." then "AI doesn't name things for what they are."). The
-  same shape twice reads as a template, and a closer that repeats the heading says nothing new. Fold the
+  same shape twice reads as a template, and a closer that repeats the heading adds nothing. Fold the
   line into the paragraph above it, or cut it.
 - **Elegant variation.** Swapping synonyms to avoid repeating a word. Repeat the owner's term.
 - **Formatting tells.** Bolded phrases mid-sentence, bullet lists with bold inline headers where prose

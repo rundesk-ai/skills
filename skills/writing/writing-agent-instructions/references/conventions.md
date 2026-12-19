@@ -19,7 +19,7 @@ The code is the evidence; the owner is the authority.
 Look for these five in every project; write a line only for each the project has:
 
 - **The docs for the installed version,** and the near-miss to not guess from: a similar framework
-  or an older version. Agents write code for the wrong API when the file is silent.
+  or an older version. Without that line, the agent writes code for the wrong API.
 - **Where new code goes:** which folder, and what lives together.
 - **The shape new code takes:** the pattern a handler, component or job follows, and where code
   that does not fit goes instead.
@@ -36,7 +36,7 @@ Look for these five in every project; write a line only for each the project has
 - **Name the symbol that does it right.** It is what an agent copies.
 - **Costliest first.**
 - **Five to twelve lines,** plus the git rules every commit needs. Keep the
-  ones an agent would get wrong without being told.
+  lines whose absence leads to a mistake nothing else in the project catches.
 
 Move them to `CONVENTIONS.md`, with one pointer line, only when they need what a line cannot hold:
 a bad-and-good example, or more than about twelve standards. There, group them by area and keep the

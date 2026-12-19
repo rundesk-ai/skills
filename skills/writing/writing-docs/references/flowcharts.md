@@ -78,7 +78,7 @@ When a flow passes between parts (services, teams, stages), put each part's step
 hand-off.
 
 - **Group only a flow that passes between parts and runs past about six boxes.** A shorter flow, or one
-  that stays inside one part, gets no groups: a box around everything says nothing.
+  that stays inside one part, gets no groups: a box around everything separates nothing.
 - **Each group is a part the page names**, as a noun phrase in the page's words ("Support", "Billing
   service", "Review"), never a position or catch-all label such as "Step 1" or "Other".
 - **Every step sits in one group or in none**; a start or an end may sit outside. Groups do not nest,

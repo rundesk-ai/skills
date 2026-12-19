@@ -17,8 +17,8 @@ Two sentences, sometimes three:
 
 ## Failure modes
 
-**Never fires.** The most common failure, and the quietest: the agent works from habit, the output
-looks reasonable, and nothing reports that a skill existed. Usually the description lists
+**Never fires.** The most common failure, and the hardest to see: the agent works from habit, the
+output looks reasonable, and nothing reports that a skill existed. Usually the description lists
 implementation rather than intent, or covers one phrasing of a request when people use five.
 
 Fix by naming the intents, not the words. "Use when preparing release notes" catches "write up

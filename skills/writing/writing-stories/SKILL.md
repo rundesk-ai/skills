@@ -60,8 +60,8 @@ Editing changes how something is said, never what happens.
   backstory, thought, simile or ending, even one that would make the passage better.
 - You may add only what carries no new meaning: punctuation, a paragraph break, a joining word, a
   proofread's fixes.
-- Models asked only to fix grammar still shift meaning and flatten style (see
-  [sources](references/sources.md)).
+- A grammar fix can shift meaning and flatten style ([sources](references/sources.md)); stop at the
+  fix and compare with the original.
 
 **Asked to write** ("write the next chapter", "add a fight here", "give her a backstory"):
 
@@ -119,8 +119,8 @@ material.
   smoother stranger wrote it is wrong.
 - **No manufactured portent.** An edit never leaves an ominous line the writer didn't write
   ("Something was wrong."), a sentence a cut made vaguer, a new one-line dramatic paragraph, or a
-  run of fragments the story doesn't use. A model reaches for these when asked for tension, so
-  compare with the original and undo any edit that added one.
+  run of fragments the story doesn't use. Compare with the original and undo any edit that added
+  one: an edit asked for tension tends to add one of these.
 - **The writer's own portent is their choice.** Leave it, and raise it once as a query with where
   it recurs.
 

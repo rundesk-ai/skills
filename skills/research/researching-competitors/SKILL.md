@@ -40,7 +40,7 @@ Ranked by how hard it is to lie in:
 3. **Statutory notices** — a securities exemption notice states the amount raised. It does **not**
    state a valuation, whatever the press release said.
 4. **Their own publications** — pricing pages, docs, changelogs, job postings, engineering blogs.
-   Truthful about intent, silent about outcome.
+   Reliable for intent, no evidence of outcome.
 5. **The press and their own announcements** — a claim about the future by an interested party.
 
 `references/filings-and-registries.md` gives the routes, what each disclosure item actually requires,

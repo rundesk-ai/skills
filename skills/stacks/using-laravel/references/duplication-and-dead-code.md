@@ -1,8 +1,7 @@
 # Duplication and Dead Code
 
-Each pattern below is written one reasonable change at a time, often by a different agent each time,
-and each one compiles, passes its tests and reads fine in its own file. The cost arrives when the
-rule changes and only one copy is updated, or when the next agent extends code nothing uses.
+Each pattern below compiles, passes its tests and reads fine in its own file. The cost arrives when
+the rule changes and only one copy is updated, or when later code extends something nothing uses.
 
 ## Find the existing home by convention, not by name
 

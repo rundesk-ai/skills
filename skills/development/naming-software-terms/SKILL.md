@@ -100,7 +100,7 @@ When the database says `cust_flg`, the model says `isCustomer`, the API says `cu
 
 ## Look up terms before inventing them
 
-Agents **look terms up before proposing them.** Consistency is unreachable through better writing
+**Look terms up before proposing them.** Consistency is unreachable through better writing
 alone, because every file and screen written independently can invent a fresh synonym for the same
 concept. Search how the codebase already names the concept — its schema, models, API, interface
 strings and docs — and reuse that term. When the project already keeps a glossary, follow it and

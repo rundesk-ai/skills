@@ -229,9 +229,9 @@ converted, not organized.
 
 ## Docs people organized
 
-**Read these before deciding a structure.** An agent's default tree mirrors what it read last (the code's
-modules, a tool list, the old documents) and gives every part the same depth. These trees were organized
-by people, for readers:
+**Read these before deciding a structure.** Organize by what the reader needs to find, not by the
+code's modules, a tool list or the old documents, and give the main parts more depth than the rest.
+These trees were organized by people, for readers:
 
 | Docs | Top level | What it shows |
 |---|---|---|

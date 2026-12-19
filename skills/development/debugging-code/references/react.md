@@ -112,7 +112,8 @@ Suppressing it to make the warning stop hides a real divergence that will render
 
 An error thrown during render no longer propagates to a global handler by default in React 19.
 Uncaught errors go to `window.reportError` and errors caught by an error boundary go to
-`console.error`. Reporting that hooked the global `error` event will simply stay quiet.
+`console.error`. Reporting that hooked the global `error` event receives neither, and raises no
+error.
 
 When errors are disappearing, check whether the root registers `onUncaughtError` and `onCaughtError`;
 if it does not, an error boundary somewhere may be swallowing the failure into a fallback with no

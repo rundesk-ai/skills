@@ -104,8 +104,8 @@ one pointer line. Add nothing else unless the owner asks.
 
 ## 4. Keep the smallest complete change
 
-Agents over-build and under-finish, and without an order they check and recheck instead of
-finishing. Write Workflow as this order, word for word but for the angle brackets:
+Write Workflow as this order, word for word but for the angle brackets. Without a fixed order, work
+is over-built, checked and rechecked, and never finished:
 
 > 1. Does the change need to exist, or does code here already do that? Match the files beside it.
 > 2. Load every skill that fits the work before editing: the skills below, then check every other

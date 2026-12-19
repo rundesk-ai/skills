@@ -313,8 +313,8 @@ document to supply the reason, and never drop a true rule because its reason can
 
 **One page serves every reader**, never one per reader: plain words carry the sentence and the exact
 name follows, as code ("A session ends thirty minutes after its last request, set by
-`session.timeout`."). A page for customers speaks to "you" and names no function or field in its prose;
-its footnotes still cite the code.
+`session.timeout`."). A page for customers uses "you" for the reader and names no function or field
+in its prose; its footnotes still cite the code.
 
 **Write from where the reader sits.** They arrive with a task and the interface's words, never the
 writer's working names, shorthand or file layout.
@@ -322,7 +322,7 @@ writer's working names, shorthand or file layout.
 - **One point of view a page, chosen by its kind**: a page that gives the reader steps (install,
   quick start, a how-to) calls them "you" throughout, as its commands already do; a page that describes
   the system names the reader as the project's other pages do (the person, the account owner). Never
-  both on one page, except in a runbook: its steps speak to "you", its descriptions stay in the third
+  both on one page, except in a runbook: its steps use "you", its descriptions stay in the third
   person, and the person its work is done for is "the person you work for".
 - **Known first, new last**: a sentence opens on what the reader already has, the subject or the term
   from the sentence before, and ends on the new fact, where the weight falls.

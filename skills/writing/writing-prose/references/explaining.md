@@ -9,7 +9,7 @@ rules in the skill come first.
 
 A person explaining something has looked at it, and the explanation shows it: they stand
 somewhere, start where the reader will start, say which part matters and which is plumbing, mention
-the odd thing they noticed, and say how sure they are. Model text explains from nowhere. Every part
+the odd thing they noticed, and say how sure they are. An explanation from nowhere fails: every part
 of the subject sits at the same distance, with the same weight and the same confidence, and the
 specifics that would show someone looked are smoothed into statements true of any system ("a
 robust queue-based architecture that ensures reliable delivery"). Each sentence is true, and the
