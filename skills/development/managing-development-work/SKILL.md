@@ -146,7 +146,9 @@ few-step change yourself: writing the handoff and checking what returns cost mor
   - put each rule (a calculation, parse, validation, decision or format) in a small function that
     takes values and returns a result, with no query, request, file or clock inside it;
   - keep the query, request or file access at the edge, thin enough that one wiring test proves it;
-  - pass in time, randomness and configuration instead of reading them inside the rule.
+  - pass in time, randomness and configuration instead of reading them inside the rule;
+  - pass the facts the rule decides on (a date, an amount), not a yes or no a query already
+    decided, which would leave part of the rule in the query.
   The rule's unit test then needs no database, server or mock of the project's own code.
 - **Time is money:** the owner pays for your time and the machine's. While building, run the
   narrowest check that covers the edit, because a full suite after each edit repeats work.

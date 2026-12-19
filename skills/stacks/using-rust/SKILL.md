@@ -54,7 +54,9 @@ sleeping or standing up the world, so its edge cases go untested.
   domain inside: [Laravel for Rust](references/laravel-for-rust.md)). Parsing, deciding, storing and presenting are separate functions:
   decide in pure functions with one job each, tested beside them, and do I/O at the edges. The
   database stores state and never holds the rule: an `async fn` loads rows, passes them to a plain
-  `fn` that decides, then writes, and one database test proves that wiring.
+  `fn` that decides, then writes, and one database test proves that wiring. Pass the facts, not a
+  verdict: `last_failed_payment: Option<DateTime<Utc>>`, not `had_recent_failure: bool`, because
+  the boolean moves the rule's window into the SQL, where only a database test reaches it.
 - **Make invalid states impossible to build:** an enum whose variants carry only their own data
   instead of flags that exclude each other (a lone, independent yes or no stays a `bool`); outside
   data parsed once into a type (`Email`, `Cents`) that inner code takes; typestate when steps must

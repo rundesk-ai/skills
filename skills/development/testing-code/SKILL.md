@@ -66,7 +66,9 @@ the database is slow to run and has its edges untested, because each edge costs 
    and output shaping get unit cases beside the code, covering every edge: they run in
    milliseconds and fail on the line that broke.
 2. **Extract a rule that sits inside a query method.** Move it into a small function that takes
-   plain values and returns a result, with callers unchanged, then unit-test it. Never mock the
+   plain values and returns a result, with callers unchanged, then unit-test it. Pass it the
+   facts (a date, an amount), not a yes or no the query decided, or part of the rule stays in
+   the query. Never mock the
    project's own code to reach it: a mock of your own query tests the mock.
 3. **Then add database cases for the business requirement:** one per route, command or job path
    to prove the wiring, plus SQL, constraints, transactions, locks, races and query plans.

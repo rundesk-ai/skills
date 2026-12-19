@@ -65,6 +65,26 @@ and the shared crate holds no HTTP types.
 - **Queue mail and notifications** (`mail::to(&user).queue(..)`) rather than sending inside the
   request, and use `laravel::task` instead of `tokio::spawn`.
 
+## Check each API name in the shipped docs
+
+Models write framework code from Laravel's PHP names or plain axum, and it fails to compile. Search
+the locked version's `docs/` for every attribute, method and assertion before using it. The 0.4
+forms agents most often get wrong:
+
+| Wrong | 0.4 |
+|---|---|
+| `#[derive(Validate)]`, `Validated<T>`, `Json<T>` for input | `#[laravel::input]` struct, `Valid<T>` argument |
+| `#[authorize(..)]`, `length(max = 500)` | `#[validate(authorize(OrderPolicy::refund, route("order")))]`, `max_length(500)` |
+| `Path<i64>` then a load | the model as an argument: `order: Order` (route binding) |
+| `.where_eq(..)`, `Order::where_x(..)` | `Order::query().filter(Order::user_id.eq(id)).get().await?` |
+| `.sum(col, tx)` returning `i64` | `db::table("refunds").filter(col("order_id").eq(id)).sum("amount_cents").await?`, an `Option<Decimal>` |
+| `.dispatch(tx)` | `.dispatch().await?` |
+| `.for_user(&u)`, `create!(Order { .. })` from a factory | `.for_(Order::user, &u)`, `create!(Order::factory() { .. })` |
+| `mail.assert_queued::<M>(&to)` | `mail.assert_queued_to::<M>(to)` |
+| `#[tokio::test]`, `app.refresh_database()` | `#[laravel::test] async fn x(app: Application)`; `refresh_database()` is set in `src/testing.rs` |
+
+Every database and HTTP assertion is async: one without `.await` never runs and the test passes.
+
 ## Test it the framework's way
 
 - **A rule:** a plain `#[test]` with values, no app. A sync `#[laravel::test]` with no argument
