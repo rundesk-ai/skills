@@ -86,6 +86,7 @@ record.
 | [using-postgres](#using-postgres) | No result recorded | None | None | No benchmark result recorded |
 | [using-python](#using-python) | No result recorded | None | None | No benchmark result recorded |
 | [using-reactjs](#using-reactjs) | [2026-10-24](../../bench/results/using-reactjs/2026-10-24.json) | Claude | with vs without | Score 0.33; q03-complex 0.965 with against 0.36 without |
+| [using-redis](#using-redis) | No result recorded | None | None | No benchmark result recorded |
 | [using-rust](#using-rust) | [2026-10-24](../../bench/results/using-rust/2026-10-24.json) | Claude | with vs without | Score 0.25; better on q01-easy only |
 | [using-sqlite](#using-sqlite) | No result recorded | None | None | No benchmark result recorded |
 | [using-tailwindcss](#using-tailwindcss) | No result recorded | None | None | No benchmark result recorded |
@@ -445,6 +446,11 @@ using-reactjs' requirements are on [using-reactjs](../skills/using-reactjs.md).
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
 | 2026-10-24 | with vs without the skill (skill hash `33c911c34d302256`), cases version 1, on q01-easy, q02-medium, q03-complex and three routing cases | Claude Code 2.1.310, claude-opus-5-5, 2 runs per arm; Codex and Grok not run | Score 0.33; routing 2/3; better 1, same 2, worse 0. q01-easy 0.75 with, 0.75 without (the skill did not load in either skilled run); q02-medium 0.895, 0.86; q03-complex 0.965, 0.36 | [2026-10-24.json](../../bench/results/using-reactjs/2026-10-24.json) |
+
+### using-redis
+
+using-redis has no recorded benchmark result; its requirements are on
+[using-redis](../skills/using-redis.md).
 
 ### using-rust
 
