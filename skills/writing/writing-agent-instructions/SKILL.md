@@ -64,11 +64,11 @@ bullets or numbered steps.
 4. **Workflow.** The working order in section 4 below, numbered, with this project's guards,
    reviewer and checks filled in. A step its filled-in names make long may wrap onto a second line.
 5. **Done when.** Three to six lines an agent checks before it reports, so it stops when they hold
-   and not before: the full gate passes on the final tree; each finish step only this project has,
-   such as a docs page, a migration check or a benchmark; and last, "The reply names what was
-   skipped or not checked." The gate line is the stop condition; no other line restates a
-   Workflow step. Each line is one the agent can finish in this run; a check it cannot always run
-   says what to report instead, so the list can always be met.
+   and not before: the full gate passes on the final tree, or each gate when there are several; each
+   finish step only this project has, such as a docs page, a migration check or a benchmark; and
+   last, "The reply names what was skipped or not checked." The gate line is the stop condition; no
+   other line restates a Workflow step. Each line is one the agent can finish in this run; a check
+   it cannot always run says what to report instead, so the list can always be met.
 6. **Rules.** The core ones, costliest first, each one line of 100 characters at most, reason
    included: the rule, its reason, the symbol to copy. Five to twelve lines, plus the git rules:
    - the project's own standards: the docs for the installed version, where new code goes, the
@@ -92,7 +92,8 @@ to use them:
   the project does regularly: tests, docs, releases, interface design. One for any text a person
   reads gets a line as broad as that work. A skill the project never uses gets no line.
 - **The review step lists every subagent the work should use:** one sub-bullet each, as the moment
-  and the job (`code-reviewer`: a code diff, before you commit).
+  and the job (`code-reviewer`: a code diff, before you commit), with any policy the project has for
+  it, such as which diffs always get it.
 - **Each list ends by sending the agent past it:** check every other skill, or subagent, you have
   and use each one that relates. A list read as complete hides the rest.
 
@@ -147,7 +148,8 @@ reason rule and section 7's merge test: steps 1, 3, 4, 6, 7 and 8 were measured 
 
 ## 7. Prove the file works
 
-1. **Count it:** about 40 to 80 lines; the skill and subagent lists are most of the growth.
+1. **Count it:** about 40 to 80 lines. The skill and subagent lists may take it past that: cut
+   Rules and Commands first, never a core skill.
 2. **Test each line:** would removing it cause a mistake here; which code change would make it
    false?
 3. **Verify every path, command and symbol,** and search the code for every rule. One file that
