@@ -197,11 +197,11 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 ### Languages and stacks
 
 <details>
-<summary><strong>Stacks · 23 skills</strong> — Guidance for the languages, frameworks, databases, servers, and tools you use.</summary>
+<summary><strong>Stacks · 24 skills</strong> — Guidance for the languages, frameworks, databases, servers, and tools you use.</summary>
 
 - **Languages:** [C++](skills/stacks/using-cpp/) · [C#](skills/stacks/using-csharp/) · [GDScript](skills/stacks/using-gdscript/) · [JavaScript and TypeScript](skills/stacks/using-javascript/) · [PHP](skills/stacks/using-php/) · [Python](skills/stacks/using-python/) · [Rust](skills/stacks/using-rust/)
 - **Web:** [Django](skills/stacks/using-django/) · [Inertia](skills/stacks/using-inertia/) · [Laravel](skills/stacks/using-laravel/) · [React](skills/stacks/using-reactjs/) · [Tailwind CSS](skills/stacks/using-tailwindcss/) · [Vue and Nuxt](skills/stacks/using-vuejs/)
-- **Databases:** [MySQL](skills/stacks/using-mysql/) · [PostgreSQL](skills/stacks/using-postgres/) · [SQLite](skills/stacks/using-sqlite/)
+- **Databases:** [MySQL](skills/stacks/using-mysql/) · [PostgreSQL](skills/stacks/using-postgres/) · [Redis and Valkey](skills/stacks/using-redis/) · [SQLite](skills/stacks/using-sqlite/)
 - **Servers:** [Ubuntu Server](skills/stacks/using-ubuntu-server/)
 - **Desktop:** [Electron](skills/stacks/using-electron/) · [Tauri](skills/stacks/using-tauri/)
 - **Games and 3D:** [Axmol](skills/stacks/using-axmol/) · [Blender](skills/stacks/using-blender/) · [Godot](skills/stacks/using-godot/) · [Unreal Engine](skills/stacks/using-unreal-engine/)

@@ -66,6 +66,7 @@ job that skill must keep doing.[^docs-block]
 | [using-postgres](using-postgres.md) | PostgreSQL schemas, indexes, row-level security, privileges, pooling, locking and the plans that prove a change[^using-postgres] |
 | [using-python](using-python.md) | Python code within the repository's declared runtime and conventions, its error and resource boundaries, security traps and measured performance[^using-python] |
 | [using-reactjs](using-reactjs.md) | React 19 components and hooks, derived state, effects and their cleanups, external stores, hydration, security and measured rendering work[^using-reactjs] |
+| [using-redis](using-redis.md) | Redis and Valkey as a cache, queue, lock or counter, key and type choice, TTLs and eviction, commands that block the server, and safe work on a live instance[^using-redis] |
 | [using-rust](using-rust.md) | Rust code against the project's toolchain and floor, its error, async and unsafe defaults, the checks that cover it, and measured performance[^using-rust] |
 | [using-sqlite](using-sqlite.md) | SQLite as a file-backed, dynamically typed, single-writer engine, its connection settings, live backups, migrations and query plans[^using-sqlite] |
 | [using-tailwindcss](using-tailwindcss.md) | CSS and Tailwind CSS v4 styling, class detection, conflicts, focus and dark mode, stacking, and the emitted CSS that proves a style rendered[^using-tailwindcss] |
@@ -213,6 +214,8 @@ job that skill must keep doing.[^docs-block]
     the work to using-python and the rules the page records.
 [^using-reactjs]: [using-reactjs' SKILL.md](../../skills/stacks/using-reactjs/SKILL.md) holds the description that routes
     the work to using-reactjs and the rules the page records.
+[^using-redis]: [using-redis' SKILL.md](../../skills/stacks/using-redis/SKILL.md) holds the description that routes
+    the work to using-redis and the rules the page records.
 [^using-rust]: [using-rust's SKILL.md](../../skills/stacks/using-rust/SKILL.md) holds the description that routes
     the work to using-rust and the rules the page records.
 [^using-sqlite]: [using-sqlite's SKILL.md](../../skills/stacks/using-sqlite/SKILL.md) holds the description that routes
