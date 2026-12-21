@@ -1,6 +1,6 @@
 ---
 name: writing-release-notes
-description: Use when writing or reviewing customer release notes, a changelog, a what's-new post or in-app update notes, including turning commits, pull requests or the changes between two tags into notes customers read, or cutting long notes down. It supplies a workflow that finds what actually changed for customers, leaves out what never shipped, ranks by impact, and writes a changelog of one plain line per change, or short notes when asked. Do not use for tagging or publishing the release, or for a pull-request description.
+description: Use when writing or reviewing customer release notes, a changelog, a what's-new post or in-app update notes, including turning commits, pull requests or the changes between two tags into notes customers read, or cutting long notes down. It supplies a workflow that finds what actually changed for customers, leaves out what never shipped, ranks by impact, and writes a changelog of one plain line per noticeable change, or short notes when asked. Do not use for tagging or publishing the release, or for a pull-request description.
 ---
 
 # Writing release notes
@@ -8,8 +8,8 @@ description: Use when writing or reviewing customer release notes, a changelog, 
 Customers read release notes to answer one question: what is different for me? Notes built from
 commit messages answer another, what did the team do, so they list refactors, announce features
 that are still switched off, and bury the change that matters. Write only what a customer will
-see, feel or have to act on, one plain line per change, so the list itself shows customers the
-product moving forward.
+see, feel or have to act on, one plain line per change they would notice, so the list itself shows
+customers the product moving forward.
 
 ## 1. Settle the release
 
@@ -92,8 +92,8 @@ Internal work with an effect gets the effect, not the work:
   commit that did the work, and never invent one. A reason customers do not feel ("easier to
   maintain", "a cleaner architecture") or a feature not yet released ("to prepare for sync") gets
   no line. Read the examples under "Internal work, with its reason".
-- Never write "bug fixes and performance improvements". It hides whether a customer's bug was
-  fixed. A grouped line in short notes is different: it names what it covers.
+- Never write "bug fixes and performance improvements" or a bare "Minor fixes." They hide whether
+  a customer's bug was fixed. A grouped line is different: it names the area it covers.
 
 **Keep everything customers must act on, at any length, and put only that under Action needed.**
 Customers must act when they have to do something themselves to keep the product working as
@@ -133,6 +133,7 @@ section, and a long one buries the item that matters.
 ## Fixes
 - Fixed <what went wrong> when <the exact condition>. ([#48](<issue link>))
 - Fixed a crash when <the exact condition>.
+- Improved <reliability or accuracy> of <the area several rare fixes touched>.
 
 ## Action needed
 - <What to do>.
@@ -155,9 +156,9 @@ Use the project's own section names when it has them, and omit an empty section.
   never "should fix", "may improve" or "attempts to": a hedge reads as doubt about the product.
   A change you cannot confirm gets no line; name it to the requester. A fact that limits the
   scope, such as "in some cases" or "on Windows", is precision, not a hedge: keep it when true.
-- **One sentence per line, never grouped, however small.** "Fixed the color of red buttons in
-  Settings" gets its own line: a long run of exact fixes is what shows customers the product
-  moving, and a customer looking for their bug searches for its own line.
+- **One sentence per line, and one line for each change customers would notice.** "Fixed the color
+  of red buttons in Settings" gets its own line: a long run of exact fixes is what shows customers
+  the product moving, and a customer looking for their bug searches for its own line.
 - **Cite the issue the line closes** as a link at the end, or the pull request when no issue
   exists, even in a private repository: the citation shows the line traces to tracked work, and
   readers with access can follow it. Use the tracker's own address, such as github.com, never an
@@ -195,6 +196,13 @@ Use the project's own section names when it has them, and omit an empty section.
   leaves out headings and list and bold marks, and exits 1 over 150 words; a second argument sets
   another limit. Over the limit, cut or group. Only a required action may take the notes past it.
 
+In both formats, **fold rare or minor fixes into one short line per product area.** These are fixes for
+a case almost no customer will hit, or too slight to notice: an edge case, a race between two
+requests at the same instant, an internal correctness tweak. Name the area and stop: "Improved
+reliability of album sync.", "Improved accuracy of photo counts." One such fix alone gets the same
+short line. Never describe the case or its condition, because it leaves customers asking "really,
+that's what you fixed?" A fix step 3 leaves out stays out.
+
 In both formats, **Action needed is its own section,** never cut and never folded into another
 item. Every line:
 
@@ -211,14 +219,14 @@ item. Every line:
   albums closing after the sidebar switched to Places", not "Fixed your albums closing when you
   switched to Places". People appear in the third person only when the failure depends on them:
   "when two people edited the same album".
-- **Holds one change.** Never join two with ";", ":" or "and a": "Fixed a ⌘-click on a deleted file
+- **Holds one change,** or one area's rare fixes. Never join two with ";", ":" or "and a": "Fixed a ⌘-click on a deleted file
   doing nothing; the error bar now shows why" is two lines, a Fixed and a Changed. Keep one term
   per thing.
 - **Leaves the mechanism out.** Parsers, hooks, address checks, caches and refactors stay out of
   the line; name only what a customer saw. A security fix names the failure customers could meet,
   never how an attack works. A change with no visible effect gets no line unless step 3 gives it a
   reason customers feel.
-- **Names the failure, for a fix, in the past tense:** "Fixed a crash when an album was renamed
+- **Names the failure, for a fix with its own line, in the past tense:** "Fixed a crash when an album was renamed
   during a sync", "Fixed that thumbnails didn't refresh after a photo was edited in another app".
   Use the failure's plain name where one fits: a crash, an error message, a freeze, a lost
   setting, a wrong value. Never "Fixed <thing> being able to <fail>", and never only the corrected
@@ -226,8 +234,8 @@ item. Every line:
   action, screen or setting that triggered it, because that is how customers recognize their bug;
   short notes may drop it when the failure alone is recognizable. A condition that needs chained
   passives or a gerund inside a gerund gets rewritten around the triggering action: "Fixed an error
-  when an album was dragged right after another was deleted", not "Fixed an error, and a lost
-  order, when an album was dragged within five seconds of deleting another".
+  when an album was dragged out of search results", not "Fixed an error, and a lost order, when an
+  album was being dragged after being found by searching".
 - **Gives the product only operational verbs:** shows, opens, saves, sends, runs, stops, refuses.
   Software never tells, asks, knows, decides, notices, remembers or tries: "Changed the
   instructions given to agents to allow a project change only on request", not "Changed what the
@@ -261,9 +269,11 @@ Then confirm:
 - Every change stated as done is one the diff or a test shows working.
 - No line but Action needed says "you" or "your", and no line has software telling, asking,
   knowing, deciding, noticing, remembering or trying.
-- Every fix names the failure in the past tense, with "when" and its condition; no line carries a
-  tail after a comma ("so…", "which…", or a participle).
-- Every line holds one change, with no internal mechanism in it.
+- Every fix with its own line is one customers would notice, and names the failure in the past
+  tense, with "when" and its condition. Rare or minor fixes appear only as one short line per area,
+  with no case described.
+- No line carries a tail after a comma ("so…", "which…", or a participle).
+- Every line holds one change or one area's rare fixes, with no internal mechanism in it.
 - Every cited issue or pull request exists and is the one the line describes.
 - Every pull request and issue behind a line was read, or is named to the requester as unread.
 - Short notes are 150 words or fewer.

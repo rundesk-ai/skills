@@ -1,0 +1,25 @@
+From 6f064027ec7ba21239b0a1e56712a16ccfc3592e Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Mon, 21 Dec 2026 17:04:05 -0500
+Subject: [PATCH 16/17] fix: reminder for an invoice deleted mid-run (#62)
+
+An invoice deleted in the milliseconds between the query and the mailer call still got a reminder. Never reported.
+---
+ tally/jobs.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/tally/jobs.py b/tally/jobs.py
+index 4334296..e57bc39 100644
+--- a/tally/jobs.py
++++ b/tally/jobs.py
+@@ -4,5 +4,7 @@ from . import invoices
+ def queue_reminders(db, mailer):
+     for account in db.query("SELECT * FROM accounts WHERE reminders = 1"):
+         for inv in db.query("SELECT * FROM invoices WHERE account = ? AND paid = 0", account["id"]):
++            if db.get("invoices", inv["id"]) is None:
++                continue  # deleted while the job was running
+             mailer.schedule(to=inv["client_email"], template="reminder", invoice=inv, key=f"reminder-{inv['id']}",
+                             at=invoices.reminder_send_time(inv, account))
+-- 
+2.54.0 (Apple Git-157)
+
