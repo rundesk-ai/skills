@@ -1,0 +1,24 @@
+From bf59ba95d69051f3afc9550c91f0a8aa63adaa0f Mon Sep 17 00:00:00 2001
+From: bench <bench@example.com>
+Date: Mon, 21 Dec 2026 17:04:05 -0500
+Subject: [PATCH 15/17] fix: duplicate reminder when two job runs overlap (#61)
+
+If two scheduler runs picked up the same invoice in the same instant, both queued its reminder. Never reported; found reading the code. The mailer drops a second message with the same key.
+---
+ tally/jobs.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tally/jobs.py b/tally/jobs.py
+index af72a93..4334296 100644
+--- a/tally/jobs.py
++++ b/tally/jobs.py
+@@ -4,5 +4,5 @@ from . import invoices
+ def queue_reminders(db, mailer):
+     for account in db.query("SELECT * FROM accounts WHERE reminders = 1"):
+         for inv in db.query("SELECT * FROM invoices WHERE account = ? AND paid = 0", account["id"]):
+-            mailer.schedule(to=inv["client_email"], template="reminder", invoice=inv,
++            mailer.schedule(to=inv["client_email"], template="reminder", invoice=inv, key=f"reminder-{inv['id']}",
+                             at=invoices.reminder_send_time(inv, account))
+-- 
+2.54.0 (Apple Git-157)
+

@@ -112,7 +112,7 @@ ending on the issue it closes.
 The HEIC fix cites issue #198, the customers' report; the other lines cite their pull requests,
 because no issue exists for them. The sync rebuild has no line: customers see no change from it.
 
-## One fix per line in the changelog
+## One noticeable fix per line in the changelog
 
 **Draft**, from a later release:
 
@@ -130,6 +130,26 @@ Each line now names what customers saw and where, so a customer who hit the bug 
 "Should fix" became a change stated as done once the diff showed the wider scrollbar; had nothing
 confirmed it, the line would go and the requester would hear why.
 
+## Rare fixes, folded into their area
+
+**Draft**, from a release whose diff also holds four fixes almost no customer could hit:
+
+> - Fixed the date missing from printed contact sheets.
+> - Fixed a photo uploading twice when two syncs started in the same instant.
+> - Fixed a sync error when an album was deleted while its last photo was uploading.
+> - Fixed a photo count off by one when two people deleted the same photo at the same moment.
+> - Fixed a photo count not updating when an import was canceled on its last photo.
+
+**Rewrite:**
+
+> - Fixed the date missing from printed contact sheets.
+> - Improved reliability of album sync.
+> - Improved accuracy of photo counts.
+
+Everyone who prints a contact sheet saw the missing date, so its fix keeps its own line. The other
+four describe cases that leave a customer asking "really, that's what you fixed?", so each area gets
+one short line and no condition. "Minor fixes." would be too broad: it names no area.
+
 ## Internal work, with its reason
 
 A rebuild customers cannot see gets a line only with a reason they feel, taken from the work's
@@ -141,11 +161,12 @@ pull request or issue.
 | Refactored the sync engine for a cleaner architecture. | Rebuilt the sync engine to cut a full sync of 50,000 photos from twenty minutes to four. | "Cleaner architecture" is a reason only the team feels |
 | Rebuilt the import pipeline to make the code easier to maintain. | No line. | No reason a customer feels; tell the requester it was left out |
 | Rebuilt the photo database to prepare for syncing between devices. | No line, until syncing between devices ships. | Announces a feature customers cannot use |
-| Improved stability with a rewritten thumbnail cache. | Rebuilt the thumbnail cache to stop blank tiles after a library moved to another drive. | "Improved stability" is vague and the mechanism leads |
+| Improved stability with a rewritten thumbnail cache. | Rebuilt the thumbnail cache to stop blank tiles after a library moved to another drive. | "Improved stability" names no area and the mechanism leads |
 
 ## Real changelog lines
 
-Read these before writing a changelog: they show the line rules at a real changelog's length.
+Read these before writing a changelog: they show the line rules at a real changelog's length. They
+show wording only: a fix almost nobody would hit folds into its area's line instead.
 
 **Good lines, quoted from Factorio's published changelogs:**
 
@@ -153,7 +174,6 @@ Read these before writing a changelog: they show the line rules at a real change
 |---|---|
 | Fixed a crash when closing the game while Technology GUI and Factoriopedia were both open. | A crash, then the one exact action that triggered it |
 | Fixed that pipette didn't use the quality of things marked for upgrade. | "Fixed that X didn't Y": the failure in the past tense |
-| Fixed game freeze when game speed was set above 16666666. | The failure's plain name, and a precise condition |
 | Fixed texture seams in space platform background planet shader which were visible on some graphics driver configurations. | A true scope fact, kept |
 | Fixed styling of red buttons in Factoriopedia. | A small fix on its own line |
 | Added search to the 'Select planet to drop to' GUI. | What was added and where, then stop; the label quoted |
@@ -165,14 +185,15 @@ Read these before writing a changelog: they show the line rules at a real change
 | Changed what Rundesk tells agents, so an agent creates or changes a project, workspace or page in Pages only when you asked. | Changed the instructions given to Rundesk agents to allow a project, workspace or Pages change only on request. | Software as a speaker, a "so" tail, and "you" |
 | Fixed a reply from an integration you connected being able to crash Rundesk. | Fixed a crash when a connected integration sent a deeply nested reply. | The failure buried in "being able to", and "you" |
 | Fixed an agent you asked to put something in its notes writing it in your Pages instead of the note beside the agent. | Fixed an agent writing to Pages instead of its own note when asked to update its notes. | The reader as the actor |
-| Fixed an error, "the sessions changed meanwhile; try again", and a lost order when an agent or terminal was dragged within five seconds of archiving another. | Fixed a "the sessions changed meanwhile; try again" error when an agent was dragged right after another was archived. | Two failures and a tangled condition in one line |
+| Fixed an error, "the sessions changed meanwhile; try again", and a lost order when an agent or terminal was dragged within five seconds of archiving another. | Improved reliability of reordering agents and terminals. | A case almost nobody hits, described in full |
 | Fixed a freeze when a connected integration sent a reply built to slip past the parser's nesting limit. | Fixed a freeze when a connected integration sent a malformed reply. | The mechanism, and a reply given an intent |
 | Added a question before quitting Rundesk or archiving a working agent, naming what is still at work; turn it off with **Confirm before stopping work in progress** in Settings › General. | Added a "Quit Rundesk?" confirmation that lists the agents, terminals and commands still running. / Added **Confirm before stopping work in progress** to Settings › General. | Two changes in one line, a dialog not named by its title, and an instruction to the reader |
 
 ## Lines that say what changed, and stop
 
 Each draft repeats a mistake found in published notes, moved to Lumen; each rewrite follows the
-line rules in step 5.
+line rules in step 5. They show wording only: a fix almost nobody would hit folds into its area's
+line instead.
 
 | Draft | Rewrite | What was wrong |
 |---|---|---|
