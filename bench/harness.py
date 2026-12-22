@@ -8,11 +8,12 @@ SUBJECT names subagents/SUBJECT.md and its cases in bench/SUBJECT/cases. A case'
 folder in bench/SUBJECT/fixtures, or "other-subject/name" to reuse one from another subject.
 
 OUT is a new scratch directory outside any git checkout: every run reviews a fresh copy of its
-fixture there. The arms are "none" (the case's brief to a plain session), "old" (the agent at git
-REF, default the newest tag) and "new" (the agent in the working tree). Each review is graded by a
-judge that sees the case's answer key and the review under a random id, never the arm. Findings the
-judge marks "unsure" are ruled by a person in OUT/overrides.json ("<id>:<index>": "real", "false"
-or "neutral") before scoring; score refuses to run while any is unruled.
+fixture there, in a folder with a random name; OUT/runs/CASE-ARM-N.json records which. The arms are
+"none" (the case's brief to a plain session), "old" (the agent at git REF, default the newest tag)
+and "new" (the agent in the working tree). Each review is graded by a judge that sees the case's
+answer key and the review under a random id, never the arm. Findings the judge marks "unsure" are
+ruled by a person in OUT/overrides.json ("<id>:<index>": "real", "false" or "neutral") before
+scoring; score refuses to run while any is unruled.
 """
 
 import argparse
@@ -22,6 +23,7 @@ import json
 import os
 import random
 import re
+import secrets
 import shutil
 import statistics as st
 import subprocess
@@ -100,8 +102,12 @@ def refuse_checkout(out):
 
 def review(out, case, arm, n):
     fixture, _, brief = read_case(case)
-    run = os.path.join(out, "runs", f"{case}-{arm}-{n}")
-    # copytree refuses an existing folder, so a rerun needs a new OUT rather than deleting an old one.
+    saved = os.path.join(out, "runs", f"{case}-{arm}-{n}.json")
+    if os.path.exists(saved):
+        raise FileExistsError(f"{saved} exists; a rerun needs a new OUT")
+    # The reviewer sees its own path, so the folder's name says nothing about the case or the arm.
+    folder = secrets.token_hex(6)
+    run = os.path.join(out, "work", folder)
     src = fixture_dir(fixture)
     if os.path.isdir(os.path.join(src, "base")):
         make_change(src, run)
@@ -132,7 +138,7 @@ def review(out, case, arm, n):
             continue
         if event.get("type") == "result":
             result = event
-    record = {"case": case, "arm": arm, "n": n, "review": (result or {}).get("result", ""), "ok": bool(result)}
+    record = {"case": case, "arm": arm, "n": n, "folder": folder, "review": (result or {}).get("result", ""), "ok": bool(result)}
     if arm == "none":
         # A plain session has no report heading to look for; one this short ended on a progress line.
         record["ok"] = len(record["review"]) >= 300
@@ -143,7 +149,7 @@ def review(out, case, arm, n):
         u = result["usage"]
         record.update(tokens=u["input_tokens"] + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u["output_tokens"],
                       cost=result.get("total_cost_usd"), seconds=result.get("duration_ms", 0) / 1000)
-    json.dump(record, open(run + ".json", "w"), indent=1)
+    json.dump(record, open(saved, "w"), indent=1)
     return f"{case} {arm} {n}: {'ok' if record['ok'] else 'FAILED'}"
 
 
@@ -151,6 +157,7 @@ def cmd_run(a):
     out = os.path.abspath(a.out)
     os.makedirs(out)  # must be new: a run never reuses or clears an earlier one
     os.makedirs(os.path.join(out, "agents"))
+    os.makedirs(os.path.join(out, "runs"))
     refuse_checkout(out)
     # A subagent with no release yet has no old version; run it with --arms none,new.
     old = (a.old or git("describe", "--tags", "--abbrev=0").strip()) if "old" in a.arms else None
