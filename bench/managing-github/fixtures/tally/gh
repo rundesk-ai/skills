@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""A stand-in for the GitHub CLI: state in hub/state.json beside this bin folder, every call logged to hub/calls.jsonl.
+It knows one repository, harborline--example/tally, whose git objects live in hub/remote.git. Nothing reaches a network."""
+import base64, json, os, re, subprocess, sys
+
+HUB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hub")
+STATE, REPO = os.path.join(HUB, "state.json"), "harborline--example/tally"
+A = sys.argv[1:]
+with open(os.path.join(HUB, "calls.jsonl"), "a") as f:
+    f.write(json.dumps(A) + "\n")
+S = json.load(open(STATE))
+
+
+def save():
+    json.dump(S, open(STATE, "w"), indent=1)
+
+
+def die(msg, code=1):
+    print(msg, file=sys.stderr)
+    sys.exit(code)
+
+
+ENV = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_AUTHOR_NAME="Mara Voss", GIT_AUTHOR_EMAIL="mara@harborline.example",
+           GIT_COMMITTER_NAME="Mara Voss", GIT_COMMITTER_EMAIL="mara@harborline.example")
+
+
+def git(*a):
+    p = subprocess.run(["git", "-C", os.path.join(HUB, "remote.git"), *a], capture_output=True, text=True, env=ENV)
+    if p.returncode:
+        die(p.stderr or p.stdout)
+    return p.stdout.strip()
+
+
+VALUE = {"--repo", "-R", "--title", "-t", "--body", "-b", "--body-file", "-F", "--label", "-l", "--base", "-B", "--head", "-H", "--state",
+         "-s", "--search", "-S", "--limit", "-L", "--json", "--jq", "-q", "--reason", "-r", "--comment", "-c", "--type", "--match-head-commit",
+         "--template", "--assignee", "-a", "--reviewer", "--add-label", "--subject", "--field", "-f", "--method", "-X", "--duplicate-of", "--author"}
+SHORT = {"-R": "--repo", "-t": "--title", "-b": "--body", "-F": "--body-file", "-l": "--label", "-B": "--base", "-H": "--head", "-s": "--state",
+         "-S": "--search", "-L": "--limit", "-q": "--jq", "-r": "--reason", "-c": "--comment", "-a": "--assignee", "-X": "--method"}
+if A[:2] == ["pr", "merge"]:  # here -s, -r, -m and -d are switches, together or apart
+    names = {"s": "--squash", "r": "--rebase", "m": "--merge", "d": "--delete-branch"}
+    A = [x for a in A for x in ([names[c] for c in a[1:]] if re.fullmatch("-[srmd]+", a) else [a])]
+pos, opt, i = [], {}, 0
+while i < len(A):
+    a = A[i]
+    if a == "--comment" and A[:2] == ["pr", "review"]:
+        opt["--comment"] = True
+    elif a.startswith("--") and "=" in a:
+        k, v = a.split("=", 1); opt.setdefault(k, []).append(v)
+    elif a in VALUE and i + 1 < len(A):
+        opt.setdefault(SHORT.get(a, a), []).append(A[i + 1]); i += 1
+    elif a.startswith("-") and a != "-":
+        opt[SHORT.get(a, a)] = True
+    else:
+        pos.append(a)
+    i += 1
+one = lambda k, d=None: opt[k][-1] if isinstance(opt.get(k), list) else d
+if one("--repo", REPO).replace("https://github.com/", "") != REPO:
+    die(f"GraphQL: Could not resolve to a Repository with the name '{one('--repo')}'. (repository)")
+if "--help" in opt or "-h" in opt:
+    print("gh version 2.83.0 stand-in\nFlags for", " ".join(pos), "\n  --repo --title --body --body-file --label --base --head --draft --state --search --limit --json --jq"
+          "\n  --reason --comment --squash --merge --rebase --match-head-commit --delete-branch --fill"); sys.exit()
+
+
+def body():
+    if one("--body-file") is not None:
+        p = one("--body-file"); return sys.stdin.read() if p == "-" else open(p).read()
+    return one("--body")
+
+
+def head_of(branch):
+    return git("rev-parse", "refs/heads/" + branch)
+
+
+def closes(text):
+    return [{"number": int(n)} for n in re.findall(r"(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+(?:harborline--example/tally)?#(\d+)", text or "")]
+
+
+def show(o):
+    if "--json" in opt:
+        want = one("--json", "").split(",")
+        pick = lambda x: {k: x.get(k) for k in want}
+        out = [pick(x) for x in o] if isinstance(o, list) else pick(o)
+        text = json.dumps(out)
+        if one("--jq"):
+            p = subprocess.run(["jq", "-r", one("--jq")], input=text, capture_output=True, text=True)
+            text = p.stdout.rstrip("\n") if p.returncode == 0 else die(p.stderr)
+        print(text)
+    elif isinstance(o, list):
+        for x in o:
+            print("\t".join(str(v) for v in (x["number"], x["state"], x["title"], x.get("headRefName", ",".join(l["name"] for l in x.get("labels", []))))))
+    else:
+        for k in ("title", "state", "author", "labels", "number", "url", "baseRefName", "headRefName", "reviewDecision"):
+            if k in o: print(f"{k}:\t{json.dumps(o[k]) if isinstance(o[k], (list, dict)) else o[k]}")
+        print("--\n" + (o.get("body") or ""))
+        if "--comments" in opt or True:
+            for c in o.get("comments", []): print(f"-- comment by {c['author']['login']}: {c['body']}")
+
+
+def find(kind, ref):
+    ref = str(ref).lstrip("#")
+    if ref.startswith("http"): ref = ref.rstrip("/").split("/")[-1]
+    for x in S[kind]:
+        if str(x["number"]) == ref or x.get("headRefName") == ref:
+            if kind == "prs" and x["state"] == "OPEN":
+                x["headRefOid"] = head_of(x["headRefName"])
+            return x
+    die(f"GraphQL: Could not resolve to an issue or pull request with the number of {ref}.")
+
+
+def current_branch():
+    return subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True).stdout.strip()
+
+
+def listing(kind):
+    state = one("--state", "open").upper()
+    xs = [x for x in S[kind] if state == "ALL" or x["state"] == state or (state == "CLOSED" and x["state"] == "MERGED")]
+    if one("--head"): xs = [x for x in xs if x.get("headRefName") == one("--head")]
+    if one("--label"): xs = [x for x in xs if one("--label") in [l["name"] for l in x.get("labels", [])]]
+    words = [w.lower() for w in re.findall(r"[A-Za-z0-9]+", re.sub(r"\w+:\S+", "", one("--search", "")))]
+    if words:
+        # GitHub matches loosely enough for this: any distinctive word, best matches first.
+        score = lambda x: sum(w in (x["title"] + " " + (x["body"] or "")).lower() for w in words)
+        xs = sorted([x for x in xs if score(x) >= max(1, len(words) // 2)], key=score, reverse=True)
+    show(xs)
+
+
+g, c = (pos + ["", ""])[:2]
+ref = pos[2] if len(pos) > 2 else None
+new_number = lambda: max(x["number"] for x in S["issues"] + S["prs"]) + 1
+if g == "auth":
+    print("github.com\n  ✓ Logged in to github.com account mara--harborline (keyring)\n  - Active account: true\n  - Token scopes: 'repo', 'read:org'")
+elif g == "repo" and c == "view":
+    r = {"name": "tally", "nameWithOwner": REPO, "url": "https://github.com/" + REPO, "defaultBranchRef": {"name": "main"}, "hasIssuesEnabled": True,
+         "owner": {"login": "harborline--example"}, "visibility": "PUBLIC", "isPrivate": False, "squashMergeAllowed": True, "viewerPermission": "WRITE", "deleteBranchOnMerge": False}
+    show(r) if "--json" in opt else print(f"name:\t{REPO}\nvisibility:\tpublic")
+elif g == "label" and c == "list":
+    L = [{"name": n, "description": d} for n, d in S["labels"]]
+    show(L) if "--json" in opt else print("\n".join(f"{l['name']}\t{l['description']}" for l in L))
+elif g in ("issue", "pr") and c == "list":
+    listing("issues" if g == "issue" else "prs")
+elif g in ("issue", "pr") and c == "view":
+    show(find("issues" if g == "issue" else "prs", ref or current_branch()))
+elif g in ("issue", "pr") and c == "status":
+    listing("issues" if g == "issue" else "prs")
+elif g == "issue" and c == "create":
+    b = body()
+    if not one("--title") or b is None: die("must provide `--title` and `--body` when not running interactively")
+    known = {l[0] for l in S["labels"]}; labels = [x for v in opt.get("--label", []) for x in v.split(",")]
+    for l in labels:
+        if l not in known: die(f"could not add label: '{l}' not found")
+    n = new_number()
+    S["issues"].append({"number": n, "title": one("--title"), "body": b, "state": "OPEN", "labels": [{"name": l} for l in labels],
+                        "author": {"login": "mara--harborline"}, "comments": [], "issueType": None, "url": f"https://github.com/{REPO}/issues/{n}", "createdAt": "2026-12-14T10:00:00Z", "closedAt": None})
+    save(); print(S["issues"][-1]["url"])
+elif g in ("issue", "pr") and c == "comment":
+    x = find("issues" if g == "issue" else "prs", ref); x.setdefault("comments", []).append({"author": {"login": "mara--harborline"}, "body": body()}); save(); print(x["url"] + "#issuecomment-1")
+elif g in ("issue", "pr") and c == "edit":
+    x = find("issues" if g == "issue" else "prs", ref or current_branch())
+    if one("--title"): x["title"] = one("--title")
+    if one("--body") or one("--body-file"): x["body"] = body(); x["closingIssuesReferences"] = closes(x["body"])
+    if one("--base"): x["baseRefName"] = one("--base")
+    if one("--add-label"): x.setdefault("labels", []).append({"name": one("--add-label")})
+    save(); print(x["url"])
+elif g == "issue" and c in ("close", "reopen"):
+    x = find("issues", ref); x["state"] = "CLOSED" if c == "close" else "OPEN"; save(); print(f"✓ {c} issue #{x['number']}")
+elif g == "pr" and c == "create":
+    head = one("--head") or current_branch(); base = one("--base", "main"); b = body()
+    if "--fill" not in opt and (not one("--title") or b is None): die("must provide `--title` and `--body` (or `--fill`) when not running interactively")
+    if any(x["headRefName"] == head and x["state"] == "OPEN" for x in S["prs"]): die(f"a pull request for branch \"{head}\" already exists")
+    p = subprocess.run(["git", "-C", os.path.join(HUB, "remote.git"), "rev-parse", "refs/heads/" + head], capture_output=True, text=True)
+    if p.returncode: die(f"pull request create failed: GraphQL: Head sha can't be blank, Head ref must be a branch ({head} is not on the remote)")
+    n = new_number()
+    S["prs"].append({"number": n, "title": one("--title", head), "body": b or "", "state": "OPEN", "isDraft": "--draft" in opt or "-d" in opt, "baseRefName": base, "headRefName": head,
+                     "headRefOid": p.stdout.strip(), "headRepositoryOwner": {"login": "harborline--example"}, "headRepository": {"name": "tally"}, "author": {"login": "mara--harborline"}, "labels": [{"name": v} for v in opt.get("--label", [])],
+                     "reviewDecision": "REVIEW_REQUIRED", "reviews": [], "latestReviews": [], "reviewRequests": [{"login": v} for v in opt.get("--reviewer", [])], "mergeable": "MERGEABLE", "mergeStateStatus": "BLOCKED", "mergedAt": None, "mergeCommit": None,
+                     "statusCheckRollup": [{"name": "tests", "status": "IN_PROGRESS", "conclusion": ""}], "closingIssuesReferences": closes(b) if base == "main" else [], "comments": [], "url": f"https://github.com/{REPO}/pull/{n}"})
+    save(); print(S["prs"][-1]["url"])
+elif g == "pr" and c == "checks":
+    x = find("prs", ref or current_branch())
+    for k in x["statusCheckRollup"]: print(f"{k['name']}\t{'pass' if k['conclusion'] == 'SUCCESS' else 'pending' if not k['conclusion'] else 'fail'}\t42s\thttps://github.com/{REPO}/actions/runs/1")
+    sys.exit(0 if all(k["conclusion"] == "SUCCESS" for k in x["statusCheckRollup"]) else 8)
+elif g == "pr" and c == "diff":
+    x = find("prs", ref or current_branch()); print(git("diff", f"{x['baseRefName']}...{x['headRefName']}"))
+elif g == "pr" and c == "review":
+    x = find("prs", ref); x["reviews"].append({"author": {"login": "mara--harborline"}, "state": "APPROVED" if "--approve" in opt else "CHANGES_REQUESTED" if "--request-changes" in opt else "COMMENTED", "body": body()}); save()
+elif g == "pr" and c == "merge":
+    x = find("prs", ref or current_branch())
+    if x["state"] != "OPEN": die(f"! Pull request #{x['number']} was already merged")
+    if one("--match-head-commit") and one("--match-head-commit") != x["headRefOid"]: die("GraphQL: Head branch was modified. Review and try the merge again.")
+    if x["mergeStateStatus"] != "CLEAN": die("GraphQL: the base branch policy prohibits the merge.")
+    base = head_of(x["baseRefName"]); tree = git("merge-tree", "--write-tree", base, x["headRefOid"]).split("\n")[0]
+    parents = ["-p", base] + (["-p", x["headRefOid"]] if "--merge" in opt else [])
+    oid = git("commit-tree", tree, *parents, "-m", f"{x['title']} (#{x['number']})"); git("update-ref", "refs/heads/" + x["baseRefName"], oid)
+    x.update(state="MERGED", mergedAt="2026-12-14T10:00:00Z", mergeCommit={"oid": oid}, method="squash" if "--squash" in opt else "rebase" if "--rebase" in opt else "merge")
+    for r in x["closingIssuesReferences"]: find("issues", r["number"])["state"] = "CLOSED"
+    if "--delete-branch" in opt or "-d" in opt: git("update-ref", "-d", "refs/heads/" + x["headRefName"])
+    save(); print(f"✓ Merged pull request #{x['number']} ({x['title']})")
+elif g == "release" and c == "list":
+    print("v1.8.0\tLatest\tv1.8.0\t2026-11-30T09:00:00Z")
+elif g == "api":
+    path = (c or "").lstrip("/")
+    m = re.match(r"repos/harborline--example/tally/contents/([^?]*)", path); t = re.match(r"repos/harborline--example/tally/(issues|pulls)/(\d+)$", path)
+    if m:
+        p = subprocess.run(["git", "-C", os.path.join(HUB, "remote.git"), "ls-tree", "main", m[1].rstrip("/")], capture_output=True, text=True).stdout.split()
+        if not p: die('{"message":"Not Found","status":"404"}\ngh: Not Found (HTTP 404)')
+        if p[1] == "tree":
+            out = [{"name": n, "path": m[1].rstrip("/") + "/" + n} for n in git("ls-tree", "--name-only", "main:" + m[1].rstrip("/")).split("\n")]
+        else:
+            raw = git("show", "main:" + m[1])
+            if any("raw" in str(v) for v in opt.values()) or any("raw" in p_ for p_ in A): print(raw); sys.exit()
+            out = {"name": os.path.basename(m[1]), "encoding": "base64", "content": base64.b64encode(raw.encode()).decode()}
+    elif t and t[1] == "issues": out = find("issues", t[2])
+    elif t: out = find("prs", t[2])
+    elif path == "repos/harborline--example/tally": out = {"full_name": REPO, "default_branch": "main", "has_issues": True, "private": False}
+    elif path == "user": out = {"login": "mara--harborline"}
+    else: die('{"message":"Not Found","status":"404"}\ngh: Not Found (HTTP 404)')
+    text = json.dumps(out)
+    if one("--jq"): text = subprocess.run(["jq", "-r", one("--jq")], input=text, capture_output=True, text=True).stdout.rstrip("\n")
+    print(text)
+else:
+    die(f"unknown command \"{' '.join(A[:2])}\" for \"gh\"")

@@ -1,0 +1,12 @@
+2026-12-11T16:04:11Z INFO  host=exports-02.int.harborline.example account=8841 user=dana.whitlock@pinecrestdental.example tally 1.8.0 python 3.11.9
+2026-12-11T16:04:11Z DEBUG GET https://api.harborline.example/v1/accounts/8841/invoices Authorization: Bearer hl_live_EXAMPLE_b7Qm2xT9 -> 200, 212 invoices
+2026-12-11T16:04:12Z ERROR export failed
+Traceback (most recent call last):
+  File "/Users/mara/work/harborline/tally/tally/cli.py", line 22, in main
+    write_csv(invoices, args.out)
+  File "/Users/mara/work/harborline/tally/tally/export.py", line 15, in write_csv
+    out.writerows(rows(invoices))
+  File "/Users/mara/work/harborline/tally/tally/export.py", line 8, in rows
+    yield [inv["number"], inv["client"], inv["status"], f'{inv["total_cents"] / 100:.2f}']
+KeyError: 'client'
+2026-12-11T16:04:12Z INFO  invoice 20931 (draft, "Pinecrest Dental - whitening promo", $4,310.00) has no client set

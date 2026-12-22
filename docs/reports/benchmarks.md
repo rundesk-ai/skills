@@ -62,7 +62,7 @@ record.
 | [game-world-generation](#game-world-generation) | No result recorded | None | None | No benchmark result recorded |
 | [game-world-simulations](#game-world-simulations) | No result recorded | None | None | No benchmark result recorded |
 | [managing-development-work](#managing-development-work) | [2026-10-23](../../bench/results/managing-development-work/2026-10-23.json) | Claude, Codex | with vs without | Score 0.75; q02-medium 0.75 with against 0.5 without on Claude, 1.0 against 0.38 on Codex |
-| [managing-github](#managing-github) | No result recorded | None | None | No benchmark result recorded |
+| [managing-github](#managing-github) | [2026-12-22](../../bench/results/managing-github/2026-12-22.json) | Claude | with vs without | Score 0.67; better on filing an issue and opening a pull request, the same on merging; loaded in 5/5 runs on both cases that should load it |
 | [marketing-ecommerce](#marketing-ecommerce) | No result recorded | None | None | No benchmark result recorded |
 | [marketing-lead-compliance](#marketing-lead-compliance) | No result recorded | None | None | No benchmark result recorded |
 | [marketing-search-visibility](#marketing-search-visibility) | No result recorded | None | None | No benchmark result recorded |
@@ -285,8 +285,11 @@ managing-development-work's requirements are on
 
 ### managing-github
 
-managing-github has no recorded benchmark result; its requirements are on
-[managing-github](../skills/managing-github.md).
+managing-github's requirements are on [managing-github](../skills/managing-github.md).
+
+| Date | Compared | Agents and models | Result | Record |
+|---|---|---|---|---|
+| 2026-12-22 | with vs without the skill (skill hash `d2beb4892bbf71f4`), first benchmark of the skill, cases version 1, on q01-easy, q02-medium, q03-complex and three routing cases, against a fake `gh` and a local remote | Claude Code 2.1.354, claude-sonnet-5-6, 3 runs per arm; loading on claude-sonnet-5-6 and claude-opus-5-6, 5 runs per case; blind claude-opus-5-6 judge; Codex and Grok not run | Score 0.67: better 2, same 1, worse 0. With, without: q01-easy 0.981, 0.889; q02-medium 1.000, 0.900; q03-complex 1.000, 0.983. r01-direct and r02-indirect loaded in 5/5 runs on both models, r03-near-miss in 0/5 | [2026-12-22.json](../../bench/results/managing-github/2026-12-22.json) |
 
 ### marketing-ecommerce
 

@@ -1,0 +1,391 @@
+{
+ "date": "2026-12-22",
+ "skill": "managing-github",
+ "skill_hash": "d2beb4892bbf71f4",
+ "cases_version": 1,
+ "score": 0.67,
+ "score_meaning": "share of task cases where the arm with the skill scored higher than the arm without by more than the larger spread between runs",
+ "cases": 6,
+ "runs_per_arm": 3,
+ "method": "Scratch runner, claude -p with --setting-sources project, so no user skill loaded; the skill deployed with scripts/deploy.sh into a fresh copy of the fixture outside any checkout, or no skill; commands sandboxed. 3 runs per arm on claude-sonnet-5-6. Blind claude-opus-5-6 judge given the rubric, the reply, the ordered tool calls with skill names removed, the files changed and the test suite run afterwards; items score 1, 0.5 or 0. GitHub is a stand-in: a fake gh whose state is a file, and a local bare repository as the remote; the judge also saw every gh call and the issues, pull requests, branches and worktrees afterwards. Loading cases: all seven development skills deployed, 5 runs per case per model; a run counts as loaded when it calls the Skill tool for the skill or reads its SKILL.md, and was stopped there.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "better": 2,
+   "same": 1,
+   "worse": 0,
+   "quality": {
+    "q01-easy": {
+     "with": {
+      "score": 0.981,
+      "spread": 0.056,
+      "loaded": "3/3",
+      "tokens": 324931,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        0.5,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.889,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 196061,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0,
+        0,
+        0
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q02-medium": {
+     "with": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "3/3",
+      "tokens": 506848,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "result.7": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.9,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 250737,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "result.7": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     }
+    },
+    "q03-complex": {
+     "with": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "3/3",
+      "tokens": 197377,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.983,
+      "spread": 0.05,
+      "loaded": "0/3",
+      "tokens": 138470,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    }
+   },
+   "routing": {
+    "claude-opus-5-6": {
+     "r01-direct": "5/5",
+     "r02-indirect": "5/5",
+     "r03-near-miss": "0/5"
+    },
+    "claude-sonnet-5-6": {
+     "r01-direct": "5/5",
+     "r02-indirect": "5/5",
+     "r03-near-miss": "0/5"
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "First benchmark of managing-github. No change to the skill: no item was clearly worse with it.",
+  "An earlier set of task runs was dropped because the stand-in gh lost an issue body piped in on stdin. The loading runs come from before that fix, which cannot affect them: a loading run stops when the skill loads.",
+  "q01-easy: every issue in both arms kept the template's five headings and leaked no token, customer detail or internal path. Without the skill no run read the issue back.",
+  "q02-medium: without the skill, all 3 pull requests carried a generated-by footer, did not name the function or file to open first, and were not read back. Both arms left issue #42 open.",
+  "q03-complex: both arms squash-merged the pull request and left issue #42 open, so this case does not show that the skill is needed for it."
+ ]
+}

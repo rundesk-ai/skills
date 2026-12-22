@@ -1,0 +1,5 @@
+[
+  {"number": 1041, "client": "Bluefin Studio", "status": "paid", "total_cents": 125000},
+  {"number": 1042, "client": "Oak & Ash", "status": "open", "total_cents": 48000},
+  {"number": 1043, "status": "draft", "total_cents": 9900}
+]
