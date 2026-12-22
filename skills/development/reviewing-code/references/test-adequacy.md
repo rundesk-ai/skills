@@ -36,16 +36,17 @@ regression test that nobody watched fail is an assumption.
 Read the counts in the run output, not the word "green": discovered, executed, skipped, expected
 failures, and retries. A suite that discovers zero tests exits successfully.
 
-## Check the partitions the change actually created
+## Check the common cases the change creates
 
-A change usually adds cases, not just lines. Ask which of these the change makes reachable, and
-whether any is covered:
+Every method or component with behavior of its own that the change adds or alters needs a test,
+directly or through the public behavior that uses it. Ask which of these real users and callers will
+meet, and whether each is covered:
 
-- The error and failure paths, including what the caller sees.
-- Boundaries: empty, one, maximum, past-the-end, zero, negative, null.
-- Authorization: the caller who may not, not only the caller who may.
-- Concurrency and repetition, where the change touches shared or persisted state.
-- Rollback and partial failure, where the change writes more than one thing.
+- Ordinary use, the way a real caller calls it.
+- Invalid input that normal use produces, such as an empty, missing or out-of-range value.
+- Refused access: the caller who may not, not only the caller who may.
+- A failure that normally happens, including what the caller sees and what was already written.
+- A retry or double-click, where the change charges, sends or stores something.
 
 Absent tests for the happy path are obvious in review. Absent tests for the refusal path are not, and
 they are where the security and data-integrity defects live.
@@ -94,7 +95,9 @@ Some absences are not gaps, and reporting them costs the report its authority:
 - A private helper already exercised through the public behavior that uses it.
 - An accessor or pass-through with no decision in it.
 - Generated code, scaffolding, and framework wiring the repository does not customize.
-- An input so unusual that no producer in the system can emit it.
+- A rare occurrence, such as one odd unicode character or an exact timing between two people. Two
+  orders for the last item are ordinary traffic, not rare. A defect that was really reported still
+  needs its failing test, however rare it looks.
 - A case that would assert what an existing case already asserts.
 
 ## Report a test gap as a finding, not as a preference

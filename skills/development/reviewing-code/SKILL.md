@@ -74,7 +74,7 @@ brackets below are placeholders, not fabricated defects.
 | Inspect changed lines only. | Trace contracts through unchanged callers and consumers. |
 | `Green means correct.` | Show the check exercises the change and fails when it breaks. |
 | `This might break` or `This looks unsafe.` | Show `<trigger> -> <behavior> -> <impact>` and the missing or bypassed safeguard. |
-| Inflate uncertain concerns. | Rank reachable impact; mark uncertainty unverified. |
+| Inflate uncertain concerns. | Rank by harm times how often it happens; mark uncertainty unverified. |
 | Promote preference or analyzer output. | Require policy or a reachable failure. |
 | Report each symptom. | Report one root cause and its affected paths. |
 | Wave through a name that poses a question or names nothing. | Flag it where it hides what a value holds or breaks a rule, and give the value it should name. |
@@ -85,11 +85,27 @@ brackets below are placeholders, not fabricated defects.
 
 ## Prove and rank findings
 
-Require **location -> trigger -> behavior -> impact -> missing safeguard**. Confirm callers and tests
-do not resolve it and it was introduced by or blocks the change. Ask, mark unverified, or omit when
-proof is incomplete. Keep unrelated pre-existing problems out of change findings.
+Report a bug only when both hold:
 
-Assign severity from impact:
+- Normal use, a routine failure (a retry, a double-click, bad input) or an attacker triggers it.
+- It then causes wrong behavior, bad data, exposed access or an outage.
+
+Leave out entirely, as a finding, a question, an unverified concern or an Optional note, whatever
+needs exact timing between people or a chain of unlikely events, such as one person deleting a
+record at the moment another edits it: real users do not meet it, so a fix buys them nothing. Two
+kinds still count:
+
+- Timing that ordinary traffic causes and that does lasting damage: a double-click that charges
+  twice, two orders that sell the last item.
+- A security hole an attacker can reach, however rare it is in normal use.
+
+Require **location -> trigger -> behavior -> impact -> missing safeguard**, reproduced or shown by the
+exact code path. Confirm callers and tests do not resolve it and it was introduced by or blocks the
+change. When a concern would meet the bar and its proof is incomplete, ask, mark it unverified, or
+omit it. Keep unrelated pre-existing problems out of change findings.
+
+Assign severity from harm times how often it happens: a wrong total on every invoice comes before a
+rare crash. Rank a hole an attacker can reach by its harm, however rarely normal use meets it.
 
 - **Blocking:** likely compromise, data loss, outage, or fundamental correctness failure; prevents
   readiness.
