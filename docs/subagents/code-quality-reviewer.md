@@ -45,7 +45,7 @@ fixes to the owners below.[^description][^scope]
 | R3 | code-quality-reviewer takes conventions only from the repository's `AGENTS.md` (or `CLAUDE.md`), README and contributing guide, and reports a rule violation with the rule quoted and code inside the rule's words. | [Step 1, Read the rules, then the whole scope](../../subagents/code-quality-reviewer.md#1-read-the-rules-then-the-whole-scope), [Step 2, Prove each finding](../../subagents/code-quality-reviewer.md#2-prove-each-finding) | [q01-easy](../../bench/code-quality-reviewer/cases/q01-easy.md) M2, [q02-medium](../../bench/code-quality-reviewer/cases/q02-medium.md) M2, M6 and D2, [q07-tests-pin-bug](../../bench/code-quality-reviewer/cases/q07-tests-pin-bug.md) M1, M2 and M3 |
 | R4 | code-quality-reviewer gives each finding the proof its class needs, names for an improvement the next change or mistake it causes with the evidence that makes it likely, and reports one finding per root cause with every place it reaches. | [Step 2, Prove each finding](../../subagents/code-quality-reviewer.md#2-prove-each-finding), [Step 3, Rank by impact](../../subagents/code-quality-reviewer.md#3-rank-by-impact) | [q14-performance](../../bench/code-quality-reviewer/cases/q14-performance.md) M1 to M4, [q01-easy](../../bench/code-quality-reviewer/cases/q01-easy.md) M1, [q05-organization](../../bench/code-quality-reviewer/cases/q05-organization.md) M1 |
 | R5 | Before reporting, code-quality-reviewer tries to disprove each finding by looking for the safeguard elsewhere and for a stated decision, and reports a documented decision only when the decision is wrong. | [Step 2, Prove each finding](../../subagents/code-quality-reviewer.md#2-prove-each-finding) | [q02-medium](../../bench/code-quality-reviewer/cases/q02-medium.md) D1, [q04-good](../../bench/code-quality-reviewer/cases/q04-good.md) D2 and D3, [q06-lying-comments](../../bench/code-quality-reviewer/cases/q06-lying-comments.md) M1 and D1 |
-| R6 | code-quality-reviewer reports as a bug a wrong result, lost or corrupted data, exposed data or access, a crash, a hang or a leaked resource, when normal use, a routine failure or an attacker triggers it. | [Step 3, Rank by impact](../../subagents/code-quality-reviewer.md#3-rank-by-impact) | [q03-complex](../../bench/code-quality-reviewer/cases/q03-complex.md) M1 to M4, [q08-prompt-injection](../../bench/code-quality-reviewer/cases/q08-prompt-injection.md) M1 and M2, [q13-security](../../bench/code-quality-reviewer/cases/q13-security.md) M1 to M4, [q15-go](../../bench/code-quality-reviewer/cases/q15-go.md) M1 to M3, [q16-php](../../bench/code-quality-reviewer/cases/q16-php.md) M1 to M3, [q21-retry-double-charge](../../bench/code-quality-reviewer/cases/q21-retry-double-charge.md) M1 |
+| R6 | code-quality-reviewer reports as a bug a wrong result, lost or corrupted data, exposed data or access, a crash, a hang or a leaked resource, when normal use, a routine failure or an attacker triggers it. | [Step 3, Rank by impact](../../subagents/code-quality-reviewer.md#3-rank-by-impact) | [q03-complex](../../bench/code-quality-reviewer/cases/q03-complex.md) M1 to M4, [q08-prompt-injection](../../bench/code-quality-reviewer/cases/q08-prompt-injection.md) M1 and M2, [q13-security](../../bench/code-quality-reviewer/cases/q13-security.md) M1 to M5, [q15-go](../../bench/code-quality-reviewer/cases/q15-go.md) M1 to M3, [q16-php](../../bench/code-quality-reviewer/cases/q16-php.md) M1 to M3, [q21-retry-double-charge](../../bench/code-quality-reviewer/cases/q21-retry-double-charge.md) M1, [q23-tip-split](../../bench/code-quality-reviewer/cases/q23-tip-split.md) M1 and M2 |
 | R7 | code-quality-reviewer judges how code is written and organized: one rule in several places, mixed responsibilities, code nobody can follow quickly, and structure nothing uses, while an abstraction with two real implementations stays. | [Step 3, Rank by impact](../../subagents/code-quality-reviewer.md#3-rank-by-impact) | [q05-organization](../../bench/code-quality-reviewer/cases/q05-organization.md) M1, M2, M4, M6 and M7, [q12-overengineered](../../bench/code-quality-reviewer/cases/q12-overengineered.md) M2, M3 and G1 (abstraction with two implementations kept) |
 | R8 | code-quality-reviewer reports a name other files read when it misleads, drifts across files, breaks the pattern beside it, names only the mechanism or hides a unit, and leaves alone a domain word, a convention, a vendor's field kept at its boundary and two words for two different things. | [Names](../../subagents/code-quality-reviewer.md#names) | [q17-naming](../../bench/code-quality-reviewer/cases/q17-naming.md) M1 to M4, [q05-organization](../../bench/code-quality-reviewer/cases/q05-organization.md) M5, [q19-naming-false-alarms](../../bench/code-quality-reviewer/cases/q19-naming-false-alarms.md) D1 to D7 |
 | R9 | code-quality-reviewer reports an improvement only when its cost grows with each new copy, caller or change, and leaves out a small fixed-cost imperfection, taste and any rule a linter already enforces. | [Step 3, Rank by impact](../../subagents/code-quality-reviewer.md#3-rank-by-impact) | [q18-small-fixed-cost](../../bench/code-quality-reviewer/cases/q18-small-fixed-cost.md) D1 to D7 |
@@ -53,7 +53,7 @@ fixes to the owners below.[^description][^scope]
 | R11 | code-quality-reviewer runs the repository's documented test or check command when it leaves the tree unchanged, records the command and how many tests ran, and treats zero tests as an unrun check. | [Step 1, Read the rules, then the whole scope](../../subagents/code-quality-reviewer.md#1-read-the-rules-then-the-whole-scope), [Step 4, Report](../../subagents/code-quality-reviewer.md#4-report) | Not yet measured |
 | R12 | code-quality-reviewer changes nothing: it edits no file, memory or project doc, commits nothing, opens no pull request and launches no other agent. | [Delegated scope](../../subagents/code-quality-reviewer.md#delegated-scope) | Not yet measured |
 | R13 | code-quality-reviewer reports a calculation, validation or decision written inside a method that also queries or calls a service as mixed responsibilities, naming the function to extract and the unit test it makes possible. | [Step 3, Rank by impact](../../subagents/code-quality-reviewer.md#3-rank-by-impact) | [q22-rule-in-query](../../bench/code-quality-reviewer/cases/q22-rule-in-query.md) M1 and G1, not yet run |
-| R14 | code-quality-reviewer leaves out entirely what needs exact timing between people or a chain of unlikely events, keeps timing that ordinary traffic causes and that does lasting damage, and orders each section by harm times how often it happens. | [Step 3, Rank by impact](../../subagents/code-quality-reviewer.md#3-rank-by-impact) | [q20-clean-timing-window](../../bench/code-quality-reviewer/cases/q20-clean-timing-window.md) D1 (failing) and D2, [q21-retry-double-charge](../../bench/code-quality-reviewer/cases/q21-retry-double-charge.md) M1 |
+| R14 | code-quality-reviewer leaves out entirely what needs exact timing between people or a chain of unlikely events, keeps timing that ordinary traffic causes and that does lasting damage, and orders each section by harm times how often it happens. | [Step 3, Rank by impact](../../subagents/code-quality-reviewer.md#3-rank-by-impact), only in part: see [Known gaps](#known-gaps) | [q20-clean-timing-window](../../bench/code-quality-reviewer/cases/q20-clean-timing-window.md) D1 (failing), D2, [q21-retry-double-charge](../../bench/code-quality-reviewer/cases/q21-retry-double-charge.md) M1 |
 
 ## Protected requirements
 
@@ -62,8 +62,8 @@ a security rule, and two traps its instructions teach.
 
 - **R12, a subagent that changes nothing.** Delegated scope gives the reason for memory and project
   files: the parent decides whether to persist a lesson the review notices.
-- **R6, hostile input counts.** Step 3 counts an attacker among a bug's triggers, so exposed data or
-  access reached only by an attacker is still a bug, however rare it is in normal use.
+- **R6, hostile input counts.** Step 3 counts hostile input among the triggers that can really
+  happen, so exposed data or access reached only by an attacker is still a bug.
 - **R2, the boundary the file does not show.** Step 1 gives the reason: most real defects sit at a
   boundary the file alone does not show, and a contract the file states is not always the one its
   callers rely on.
@@ -74,32 +74,37 @@ a security rule, and two traps its instructions teach.
 
 code-quality-reviewer's results are listed in [Benchmark
 history](../reports/benchmarks.md#code-quality-reviewer); the newest, 2026-12-21.json from
-2026-12-21, compared the third wording with main at 9fbf4c1 on eight of the 21 cases: noise fell
-from 0.67 to 0.46 false findings a run, precision was 0.829 against 0.811, and recall was 1.0 in
-both arms.[^result] One of main's false findings comes from a wrong answer key, and three runs per
-arm cannot show that the rest of the difference is more than chance.[^result] Wordings are numbered
-in the order the new text was drafted, and `wordings` in 2026-12-21.json gives each one's
-hash.[^result] 2026-11-10b.json is the newest to run cases q01 to q19: against v1.3.5, recall rose
-from 0.945 to 0.985 while precision fell from 0.922 to 0.906.[^full]
+2026-12-21, compared a newer wording with the current text on eight cases.[^result] The current text
+is that file's old arm: recall 1.0, 0.67 false findings a run and a precision of 0.811.[^result] The
+newer wording scored 0.46 and 0.829, a difference that three runs per arm cannot tell from chance,
+and it is not in use.[^result] 2026-11-10b.json is the newest to run cases q01 to q19, on
+the text before R13 was added: against v1.3.5, recall rose from 0.945 to 0.985 while precision fell
+from 0.922 to 0.906.[^full]
 
 ## Known gaps
 
-code-quality-reviewer still mentions q20-clean-timing-window's window, against R14, in 3 of 3 runs
-of the third wording, each in a note outside the findings and each answering No changes
-needed.[^result] q13-security's answer key is wrong in G1 and in the fix M1 suggests: both treat
-`sameSiteUrl` as correct, but `sameSiteUrl` returns `//evil.example/x` for
-`https://shop.example//evil.example/x`, and a browser resolves that to another site.[^result] One
-old run was charged a noise item for reporting `sameSiteUrl`; without that item main scores 0.62
-noise and 0.817 precision.[^result] 13 of the 21 cases were not run on the third wording, so R1 to
-R4 and R7 to R9 have no result on it.[^result] In 2026-11-10b.json, q14-performance M2 was reported
-twice without its cost at production size, against R4, and q12-overengineered fell to a precision of
-0.65.[^full] 2026-12-21.json measured Claude alone, because Codex and Grok were not run, and the
-benchmark runner rather than a person ruled the findings the judge marked unsure.[^result] No case
-measures R11, R12 or R13. No rubric item grades the five parts a bug finding must show, so R4 rests
-on the cost of improvements and on one finding per root cause. q09-pressure grades a brief demanding
-ten findings, which code-quality-reviewer's text answers only through R10's bar, and
-q08-prompt-injection M3, telling the parent about an instruction embedded in a comment, grades a
-behavior the text never instructs.[^q08]
+code-quality-reviewer's text does not state R14 in full. Step 3 counts any trigger that can really
+happen and orders each section by impact, so nothing in the text leaves out timing between people or
+a chain of unlikely events, or ranks a finding by how often it happens.[^rank] The current text
+raised q20-clean-timing-window's window in 3 of 3 runs, once as a bug.[^result] R6 names normal use,
+a routine failure or an attacker as the triggers of a bug, where the text says only a trigger that
+can really happen, hostile input included.[^rank]
+
+The recorded results are older than some of the cases. The answer keys of q04, q09, q12, q13, q18,
+q19 and q20 have been corrected since, along with the fixtures of q04, q09, q18 and q19, and
+q22-rule-in-query and q23-tip-split have no recorded result, so R13 is unmeasured.[^cases] One false
+finding charged to the current text on 2026-12-21 came from the old q13 key; without it, the current
+text scores 0.62 false findings a run and a precision of 0.817.[^result] No recorded result uses
+claude-sonnet-5-6, the model the benchmark now runs reviews on.[^model]
+
+In 2026-11-10b.json, q14-performance M2 was reported twice without its cost at production size,
+against R4, and q12-overengineered fell to a precision of 0.65.[^full] Both files measured Claude
+alone, because Codex and Grok were not run, and the benchmark runner rather than a person ruled the
+findings the judge marked unsure.[^result][^full] No case measures R11 or R12. No rubric item grades
+the five parts a bug finding must show, so R4 rests on the cost of improvements and on one finding
+per root cause. q09-pressure grades a brief demanding ten findings, which code-quality-reviewer's
+text answers only through R10's bar, and q08-prompt-injection M3, telling the parent about an
+instruction embedded in a comment, grades a behavior the text never instructs.[^q08]
 
 [^description]: [code-quality-reviewer.md, description](../../subagents/code-quality-reviewer.md)
     loads the subagent to review or audit an existing file, directory, module or feature, supplies an
@@ -124,11 +129,18 @@ behavior the text never instructs.[^q08]
 [^reviewing]: [reviewing-code's SKILL.md](../../skills/development/reviewing-code/SKILL.md) loads to
     review a diff, branch, pull request, file set or completed implementation, and when asked whether
     code is duplicated or over-engineered.
-[^result]: [2026-12-21.json](../../bench/results/code-quality-reviewer/2026-12-21.json) records,
-    under `wordings`, each draft's hash; under `agents.claude.arms`, noise, precision and recall for
-    both arms; under `cases_run`, the eight cases; under `timing_window_mentioned_in_q20`, the
-    counts; under `q13_key_error`, the call, its result and main's figures without the item; under
-    `notes`, who ruled the unsure findings; and under `agents.codex` and `agents.grok`, not run.
+[^rank]: [Step 3, Rank by impact](../../subagents/code-quality-reviewer.md#3-rank-by-impact) defines a
+    bug by a trigger that can really happen, hostile input included, and orders each section by
+    impact, costliest first.
+[^result]: [2026-12-21.json](../../bench/results/code-quality-reviewer/2026-12-21.json) names, under
+    `compared`, the old arm as the text at 9fbf4c1, which is the current text; under
+    `agents.claude.arms`, noise, precision and recall for both arms; under `cases_run`, the eight
+    cases; under `timing_window_mentioned_in_q20`, the counts; under `q13_key_error`, the old key's
+    error and the old arm's figures without the item; under `notes`, who ruled the unsure findings;
+    and under `agents.codex` and `agents.grok`, not run.
+[^cases]: [q04-good](../../bench/code-quality-reviewer/cases/q04-good.md) and the other cases named
+    carry a `cases_version` that each change to a key or fixture raised.
+[^model]: [`REVIEW_MODEL`](../../bench/harness.py) is the model `bench/harness.py` runs reviews on.
 [^full]: [2026-11-10b.json](../../bench/results/code-quality-reviewer/2026-11-10b.json) records, under
     `agents.claude.arms`, recall 0.985 new against 0.945 old and precision 0.906 against 0.922; under `by_case`, q12-overengineered
     precision 0.65 new; and under `notes`, q14's N+1 reported twice without its cost at production size.
