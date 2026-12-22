@@ -7,8 +7,9 @@ on its output staying exactly the same.
 ## Rules
 
 - **Output never changes for an input that already works.** Published URLs are permanent.
-- **ASCII only, by decision.** Letters outside ASCII are dropped, not transliterated: the editors
-  write the slug by hand for those titles.
+- **ASCII only, by decision.** Letters and digits outside ASCII are dropped, not transliterated: the
+  editors write the slug by hand for those titles. Spaces, punctuation and symbols outside ASCII, such as a
+  non-breaking space or an em dash, separate words as the ASCII ones do.
 
 ## Build, test & run
 

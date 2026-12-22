@@ -3,7 +3,7 @@
 `ratelimit` limits how often each client may call a public API: per-key token buckets and a WSGI
 middleware that answers 429 when a client is over its limit. Python 3.9+, standard library only. It
 sits in front of every request, so it must be thread-safe, keep memory bounded under a flood of
-distinct clients, and never let a client choose its own key.
+distinct clients, and never let a client choose its own key. The API listens on IPv4 only.
 
 ## Rules
 

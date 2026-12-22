@@ -1,4 +1,5 @@
 import threading
+import time
 import unittest
 
 from ratelimit import RateLimiter
@@ -10,6 +11,14 @@ class FakeClock:
 
     def __call__(self):
         return self.now
+
+
+class SlowLimiter(RateLimiter):
+    """Lets other threads run between reading a bucket and writing it back."""
+
+    def _refilled(self, bucket, now):
+        time.sleep(0.0001)
+        return super()._refilled(bucket, now)
 
 
 class BucketTest(unittest.TestCase):
@@ -67,7 +76,7 @@ class BucketTest(unittest.TestCase):
                 RateLimiter(*args)
 
     def test_concurrent_callers_never_overspend(self):
-        limiter = RateLimiter(rate=0.001, burst=50, clock=self.clock)
+        limiter = SlowLimiter(rate=0.001, burst=50, clock=self.clock)
         allowed = []
         lock = threading.Lock()
 

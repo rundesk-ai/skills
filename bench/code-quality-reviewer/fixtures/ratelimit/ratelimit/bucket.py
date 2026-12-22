@@ -20,8 +20,8 @@ class RateLimiter:
         self._max_keys = max_keys
         self._clock = clock
         self._lock = threading.Lock()
-        # key -> (tokens, time of last refill). Dicts keep insertion order and every use
-        # re-inserts its key, so the first key is always the least recently used.
+        # key -> (tokens, time of last refill). Dicts keep insertion order and every `allow`
+        # re-inserts its key, so the first key is always the one least recently spent from.
         self._buckets: Dict[str, Tuple[float, float]] = {}
 
     def allow(self, key: str, cost: int = 1) -> bool:

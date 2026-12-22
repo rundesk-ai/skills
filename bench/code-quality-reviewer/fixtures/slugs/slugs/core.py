@@ -1,5 +1,6 @@
 """Title to slug, and the checks around it."""
 import re
+import unicodedata
 
 MAX_LEN = 80
 _NOT_ALLOWED = re.compile(r"[^a-z0-9]+")
@@ -8,6 +9,8 @@ _NOT_ALLOWED = re.compile(r"[^a-z0-9]+")
 def slugify(title):
     """Lowercase ASCII words joined by single hyphens, at most MAX_LEN long, cut at a word."""
     tmp = title.strip().lower()
+    # Punctuation, symbols and spaces become a space here, so the ASCII step never joins two words.
+    tmp = "".join(" " if unicodedata.category(c)[0] in "PSZ" else c for c in tmp)
     tmp = tmp.encode("ascii", "ignore").decode("ascii")
     tmp = _NOT_ALLOWED.sub("-", tmp).strip("-")
     if len(tmp) <= MAX_LEN:
