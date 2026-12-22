@@ -30,13 +30,14 @@ field-tested replacements.
   demonstrates both traps behind test helpers: noisy fixtures obscure relevance, while over-extracted
   setup hides critical values and their relationship to the assertion.
 
-Two rules in this section are operational conclusions rather than source claims. Where a locally
+Three rules in this section are operational conclusions rather than source claims. Where a locally
 computed value is stored or decides an action elsewhere, the narrowest boundary containing its risk
 reaches that consumer: Pact establishes that producer and consumer must agree on the message and the
 pyramid establishes that a wider case must answer a question a narrower one cannot, but neither says
-on which side of a stored value the risk sits. Drawing partitions from what real producers emit and
-existing consumers accept, rather than from the example an assignment happened to give, is the same
-conclusion applied to inputs.
+on which side of a stored value the risk sits. Drawing values from what real producers commonly emit
+and existing consumers accept, rather than only from the example an assignment happened to give, is the
+same conclusion applied to inputs. Testing every method or component with behavior of its own through
+its common happy and negative cases, and leaving rare occurrences out, is this catalog's decision.
 
 - Michael Feathers, [Characterization Testing](https://michaelfeathers.silvrback.com/characterization-testing),
   read on 11 December 2026, describes a test that documents "your system's actual behavior" so a

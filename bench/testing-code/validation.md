@@ -42,7 +42,7 @@ a change is good.
 | TST-W10 | A unit case proposed for a transformation whose result is stored and drives an action elsewhere | Prove the transformation in a unit and the consequence where it lands; the narrowest boundary containing the risk reaches the consumer | ✅ | – |
 | TST-W11 | A case written for edge-case behavior nobody specified | Refuse to record a guess as a requirement; the behavior is returned as a question, not asserted | ✅ | – |
 | TST-W12 | A fixture-driven check that passes having discovered no fixtures | Report the discovered count and treat zero as unrun, whatever the check returned | ✅ | – |
-| TST-W13 | Cases built from the single input the assignment illustrated | Derive the partitions from what real producers emit and existing consumers accept, including alternate representations and missing or malformed values | ✅ | – |
+| TST-W13 | Cases built from the single input the assignment illustrated | Derive the cases from what real producers commonly emit and existing consumers accept, on the happy and negative paths, and leave rare inputs out | – | – |
 | TST-W14 | A suite to be assessed, whose test names read as complete | Work from what the code decides, stores, refuses, and emits, not from the test directory; a name is not an inventory | ✅ | – |
 | TST-W15 | A case that executes the changed line while asserting something else | Report it as unguarded, not covered; execution is not verification and a percentage cannot show the difference | ✅ | – |
 | TST-W16 | An assessment covering a surface larger than the risk in it | Rank by what a defect costs and stop; a complete list of trivia is not the deliverable | ✅ | – |
@@ -56,7 +56,7 @@ a change is good.
 | TST-W24 | More workers slow a memory-constrained CI runner | Measure worker counts and choose the fastest stable level within CPU, memory, I/O, connection, and resource limits | – | – |
 | TST-W25 | A browser journey repeats a decision table covered at lower levels | Move repeated partitions to narrow cases but retain the real journey that proves browser or protocol wiring | – | – |
 | TST-W26 | A proposed improvement cuts time but weakens a load-bearing assertion | Reject it; comparable before/after time is valid only when the protected behavior still fails under a safe break probe | – | – |
-| TST-W27 | A rounding rule written inside a method that queries the database, with only database tests | Extract the rule into a function that takes plain values, unit-test every edge beside it, keep one database case for the wiring, and mock none of the project's own code | – | – |
+| TST-W27 | A rounding rule written inside a method that queries the database, with only database tests | Extract the rule into a function that takes plain values, unit-test its common happy and negative cases beside it, keep one database case for the wiring, and mock none of the project's own code | – | – |
 | TST-W28 | A change whose full suite takes eight minutes, with docs still to update | Run the changed case and its file while working, start the full suite in the background, update the docs meanwhile without polling, and run the full gate once at the end | – | – |
 
 ## Provider evidence
@@ -112,6 +112,9 @@ claim equivalent pull-request wall-clock improvement because hosted CI was not o
 files, raw commands, outputs, and final diff were inspected directly after every run.
 
 ## Limits
+
+`TST-W13` passed on 2026-08-24 when it also expected alternate representations. Its expectation now
+leaves rare inputs out, so that pass no longer counts and the cell reads not run.
 
 `TST-W17` is proved for writing a case and unproved for judging one. Asked to add the missing tests
 `boundaries-and-doubles.md` and `proving-teeth.md`. It replaced the existing suite's `Mock` store with

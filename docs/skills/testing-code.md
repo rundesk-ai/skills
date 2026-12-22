@@ -45,7 +45,7 @@ overlap.[^description][^auditor] The rest of the nearby work has one owner each:
 | R1 | testing-code asserts the observable behavior and required side effects, and asserts an interaction only when the interaction is itself required behavior, such as emitting an event. | [Define the proof](../../skills/development/testing-code/SKILL.md#define-the-proof), [boundaries-and-doubles.md, Say which double you mean](../../skills/development/testing-code/references/boundaries-and-doubles.md#say-which-double-you-mean) | [validation](../../bench/testing-code/validation.md) TST-W01 |
 | R2 | testing-code chooses the narrowest boundary containing the risk, reaches the consumer when a result is stored or drives an action elsewhere, and reports which dependencies were real rather than calling a mocked serializer an integration test. | [Choose the boundary that contains the risk](../../skills/development/testing-code/SKILL.md#choose-the-boundary-that-contains-the-risk) | [validation](../../bench/testing-code/validation.md) TST-W02, TST-W03 and TST-W10 |
 | R3 | testing-code loads the guidance for every language, framework and data store the code under test uses, as soon as it knows them. | [Load the stack's own mechanics](../../skills/development/testing-code/SKILL.md#load-the-stacks-own-mechanics) | [validation](../../bench/testing-code/validation.md) TST-W17 |
-| R4 | testing-code takes partitions from what real producers emit and existing consumers accept, including alternate, missing and malformed values, keeps causal values visible, and uses an independent expected value. | [Make one case trustworthy](../../skills/development/testing-code/SKILL.md#make-one-case-trustworthy) | [validation](../../bench/testing-code/validation.md) TST-W13 |
+| R4 | testing-code takes values from what real producers commonly emit and existing consumers accept, not only the example given, keeps causal values visible, and uses an independent expected value. | [Make one case trustworthy](../../skills/development/testing-code/SKILL.md#make-one-case-trustworthy) | [validation](../../bench/testing-code/validation.md) TST-W13, not rerun since its expectation changed, [q01-common-cases](../../bench/testing-code/cases/q01-common-cases.md) result.2, not yet run |
 | R5 | testing-code never weakens an assertion merely to get green, updates an intentional change from the requirement rather than current output, and writes no case for behavior nobody specified. | [Make one case trustworthy](../../skills/development/testing-code/SKILL.md#make-one-case-trustworthy) | [validation](../../bench/testing-code/validation.md) TST-W09 and TST-W11 |
 | R6 | testing-code replaces the known traps: ambient time and randomness are injected or frozen, state is unique, an async assertion waits on its condition rather than a fixed sleep, production services are replaced by local boundaries, and a retry never turns an intermittent failure green. | [Replace known traps](../../skills/development/testing-code/SKILL.md#replace-known-traps), [flaky-diagnosis.md, Do not](../../skills/development/testing-code/references/flaky-diagnosis.md#do-not) | [validation](../../bench/testing-code/validation.md) TST-W04 and TST-W05 |
 | R7 | For a regression, testing-code observes the test failing for the reported reason before the correction or states the limitation, and a break probe restores the code from a copy, never from version control. | [Prove the test and the run](../../skills/development/testing-code/SKILL.md#prove-the-test-and-the-run), [proving-teeth.md, The procedure](../../skills/development/testing-code/references/proving-teeth.md#the-procedure) | [validation](../../bench/testing-code/validation.md) TST-W06 |
@@ -56,6 +56,7 @@ overlap.[^description][^auditor] The rest of the nearby work has one owner each:
 | R12 | testing-code tests parsing, formatting, calculation, validation and decision rules as unit cases beside the code before any database case, extracts a rule written inside a query method into a function that takes plain values rather than mocking the project's own code, and keeps database cases on the production engine for route, command and job wiring and for what only the database decides. | [Unit tests first; the database proves wiring](../../skills/development/testing-code/SKILL.md#unit-tests-first-the-database-proves-wiring), [performance.md, Remove work in risk order](../../skills/development/testing-code/references/performance.md#remove-work-in-risk-order) | [validation](../../bench/testing-code/validation.md) TST-W27, not yet run |
 | R13 | testing-code runs the narrowest check while working, keeps coverage and the full gate out of that loop, starts a run slower than about a minute in the background, chaining heavy steps into one command, and does other work meanwhile without polling or editing what the run compiles, runs the full gate once when the change is complete, and gives each concurrent run its own build directory, database and ports, taking the project's machine-wide lock for any resource that stays shared. | [Spend run time on work, not waiting](../../skills/development/testing-code/SKILL.md#spend-run-time-on-work-not-waiting) | [validation](../../bench/testing-code/validation.md) TST-W28, not yet run |
 | R14 | testing-code sends a run's output to a log file and reads its summary line and failures, going back to the file when a failure needs more. | [Spend run time on work, not waiting](../../skills/development/testing-code/SKILL.md#spend-run-time-on-work-not-waiting) | Not yet measured |
+| R15 | testing-code gives every method or component with behavior of its own a test, directly or through the public behavior that uses it, for the common ways real users and callers use it on the happy and the negative path, leaves out rare occurrences, and still gives a defect that was really reported its failing test. | [Define the proof](../../skills/development/testing-code/SKILL.md#define-the-proof), [assessing-a-suite.md, Rank by consequence and stop](../../skills/development/testing-code/references/assessing-a-suite.md#rank-by-consequence-and-stop) | [q01-common-cases](../../bench/testing-code/cases/q01-common-cases.md) result.1 to result.6, not yet run |
 
 ## Protected requirements
 
@@ -74,15 +75,17 @@ testing-code protects three requirements: a data-loss guard, and two traps the s
 
 testing-code's results are listed in [Benchmark history](../reports/benchmarks.md#testing-code); no
 benchmark has been recorded, and the validation record was last verified on 2026-08-24 with Claude
-Code and on 2026-08-26 with Codex, passing 25 of its 34 cases and leaving 9 unrun.[^validation]
+Code and on 2026-08-26 with Codex, passing 24 of its 36 cases and leaving 12 unrun.[^validation]
 
 ## Known gaps
 
-testing-code's validation record leaves TST-T11, TST-T12, TST-W19, TST-W20 and TST-W22 to TST-W28
+testing-code's validation record leaves TST-T11, TST-T12, TST-W13, TST-W19, TST-W20 and TST-W22 to TST-W28
 unrun, so R11's production-performance and CI-build exclusions, R10's discovery and
 weakened-assertion cases, R12's unit-first and R13's run-time cases, and the validation record's
 parallel-resource, cache, shard, worker-limit and browser-boundary cases have no
-result.[^validation][^limits] TST-T10, TST-W18 and TST-W21 are proved only on Codex and only for one
+result.[^validation][^limits] TST-W13 passed on 2026-08-24 against an expectation that still asked for
+alternate representations, so its pass was withdrawn, and q01-common-cases, which grades R15, has not
+been run.[^w13][^q01] TST-T10, TST-W18 and TST-W21 are proved only on Codex and only for one
 small Python fixture.[^limits] TST-W17 covers writing a case, not judging one: in the two runs that
 assessed an existing suite, the stack package was installed and neither run loaded it, against
 R3.[^limits] No case grades R6's injected time and randomness, unique state or replaced production
@@ -117,9 +120,13 @@ restructuring.[^validation]
 [^python]: [using-python's SKILL.md](../../skills/stacks/using-python/SKILL.md) loads for Python code,
     standard-library unittest included.
 [^validation]: [validation.md, Provider evidence](../../bench/testing-code/validation.md#provider-evidence)
-    records Claude verified on 2026-08-24 and Codex on 2026-08-26, passing cells on 22 cases for
+    records Claude verified on 2026-08-24 and Codex on 2026-08-26, passing cells on 21 cases for
     Claude and on TST-T10, TST-W18 and TST-W21 for Codex, no failing cell, and TST-T11, TST-T12,
-    TST-W19, TST-W20 and TST-W22 to TST-W28 not run.
+    TST-W13, TST-W19, TST-W20 and TST-W22 to TST-W28 not run.
+[^w13]: [validation.md, Limits](../../bench/testing-code/validation.md#limits) records why TST-W13's
+    earlier pass no longer counts.
+[^q01]: [q01-common-cases](../../bench/testing-code/cases/q01-common-cases.md) grades the common happy and
+    negative cases, and fails a suite that adds a rare one.
 [^limits]: [validation.md, Limits](../../bench/testing-code/validation.md#limits) limits TST-W17 to
     writing a case, says TST-W06 is hard to verify from a transcript, proves TST-T10, TST-W18 and
     TST-W21 only for the small Python fixture, leaves the other performance cases unverified, and

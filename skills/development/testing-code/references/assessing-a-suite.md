@@ -51,16 +51,18 @@ and a case skipped for an absent dependency counts as coverage in every report t
 
 ## Rank by consequence and stop
 
-Order the unmapped and mis-mapped behaviors by what a defect costs, and cut the list where the cost
-stops justifying the work. A ranked list of five gaps that matter is actionable; a complete list of
-sixty is a document nobody opens.
+Order the unmapped and mis-mapped behaviors by what a defect costs. Keep every method or component
+with behavior of its own that no case reaches, directly or through what uses it, and every common use
+left unchecked, on the happy path or the negative one. Stop there: a ranked list of the gaps real users
+would meet is actionable; one padded with rare cases is a document nobody opens.
 
 Leave these out — reporting them spends the credibility the real findings need:
 
 - A helper already exercised through the behavior that uses it.
 - Code with no decision in it.
 - Generated or framework-supplied code the repository does not customize.
-- An input no producer in the system can emit.
+- A rare occurrence, such as one odd unicode character or an input no producer in the system emits. A
+  defect that was really reported and has no regression case is still a gap.
 - A case that would repeat what an existing case already asserts.
 
 ## Report a work list, not a verdict on quantity

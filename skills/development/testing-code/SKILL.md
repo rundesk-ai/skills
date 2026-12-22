@@ -11,8 +11,15 @@ Prove the smallest meaningful contract, then prove the test can detect its viola
 
 1. Read repository rules, test commands, nearby tests, and the authoritative requirement.
 2. State the observable behavior, required side effects, and risk if it breaks.
-3. Search existing tests by behavior; add only missing proof.
-4. For a defect, isolate the smallest reproducing input and environment.
+3. List the cases: every method or component in the task's scope that has behavior of its own gets a
+   test, directly or through the public behavior that uses it, for the common ways real users and
+   callers use it. Cover the happy path and the negative one: invalid input, refused access, a failure
+   that normally happens.
+4. Leave out rare occurrences, such as one odd unicode character: each case costs upkeep and run time,
+   and real users never meet the failure it guards.
+5. Search existing tests by behavior; add only missing proof.
+6. For a defect that was really reported, isolate the smallest reproducing input and environment, and
+   give it a failing test however rare it looks.
 
 ```text
 Good: assert the public result and required state change.
@@ -42,7 +49,7 @@ guidance needs to be installed for the method here to work.
 | End to end | A few critical journeys or wiring decisions narrower tests cannot establish. |
 
 Prefer the narrowest boundary containing the risk. Add a wider case only when it answers another
-question; do not replay every edge case through the full system. Report what ran and which
+question; do not replay every case through the full system. Report what ran and which
 dependencies were real because labels vary.
 
 The risk is not always where the code changed. When a local result is stored, or decides an action
@@ -60,10 +67,10 @@ Bad:  mock the serializer and call the result an integration test.
 A database stores the application's state; the rules belong in code that takes data, so a rule is
 tested by passing it data. A database-backed case is a feature test: it costs a migrated database, a
 connection and often seconds, so it proves what only the database can. A rule tested only through
-the database is slow to run and has its edges untested, because each edge costs a full setup.
+the database is slow to run and leaves common cases untested, because each one costs a full setup.
 
 1. **Test rules as units first.** Parsing, formatting, calculation, validation, state transitions
-   and output shaping get unit cases beside the code, covering every edge: they run in
+   and output shaping get unit cases beside the code, on the happy and negative paths: they run in
    milliseconds and fail on the line that broke.
 2. **Extract a rule that sits inside a query method.** Move it into a small function that takes
    plain values and returns a result, with callers unchanged, then unit-test it. Pass it the
@@ -71,7 +78,8 @@ the database is slow to run and has its edges untested, because each edge costs 
    the query. Never mock the
    project's own code to reach it: a mock of your own query tests the mock.
 3. **Then add database cases for the business requirement:** one per route, command or job path
-   to prove the wiring, plus SQL, constraints, transactions, locks, races and query plans.
+   to prove the wiring, plus SQL, constraints, transactions, locks, races ordinary
+   traffic causes, and query plans.
 4. **Keep the production engine** for those. A lighter database runs different SQL, so a pass
    there proves nothing about the one in production.
 
@@ -83,10 +91,8 @@ Fake only services outside the project (payment, mail, a remote API).
 - Name the condition and behavior; make failures print useful expected and actual values. A case
   that starts a server or process prints that process's warnings and errors when it fails; CI
   otherwise shows the assertion and never the cause.
-- Cover only material partitions such as normal, empty, invalid, maximum, repeated, unauthorized,
-  partial, or concurrent behavior. Take the values from what real producers emit and existing
-  consumers accept — alternate representations, missing and malformed among them — not from the
-  one example the assignment happened to give.
+- Take the values from what real producers commonly emit and existing consumers accept, not only from
+  the one example the assignment happened to give.
 - Keep causal values visible. Helpers hide noise, not why the case passes.
 - Use an independent expected value or oracle. Duplicating production logic can make both wrong.
 
