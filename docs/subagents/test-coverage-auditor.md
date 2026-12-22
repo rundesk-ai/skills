@@ -10,9 +10,9 @@ intent: |
 **`test-coverage-auditor`** is the catalog's subagent for finding where code lacks tests that matter:
 which parts are untested, and whether tests still cover a module after a change.[^description]
 test-coverage-auditor reads the tests and the code, writes no tests, and returns a report of gaps
-ranked by risk, each with the reason it matters.[^description][^mission] test-coverage-auditor looks for
-a test of every method or component with behavior of its own, on its common happy and negative paths,
-and leaves out rare scenarios and trivial accessors.[^mission] Writing or fixing the tests belongs to
+ranked by risk, each with the reason it matters.[^description][^mission] Every gap must represent real
+risk to the application, so test-coverage-auditor leaves out edge cases, rare scenarios and trivial
+accessors.[^opening][^mission] Writing or fixing the tests belongs to
 [testing-code](../skills/testing-code.md).[^description][^testing]
 
 ## Scope
@@ -42,17 +42,17 @@ report to the owners below.[^description][^scope]
 |---|---|---|---|
 | R1 | test-coverage-auditor reads `AGENTS.md` for the project's testing conventions before any analysis. | [First Steps](../../subagents/test-coverage-auditor.md#first-steps) | Not yet measured |
 | R2 | test-coverage-auditor reads the contents of the test files and the source before declaring a gap, rather than checking only that a test file exists. | [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules), [Self-Verification](../../subagents/test-coverage-auditor.md#self-verification) | Not yet measured |
-| R3 | test-coverage-auditor finds five kinds of gap: untested files, untested public functions, common use cases missing from tested functions, untested integration points, and negative paths likely in normal operation (invalid input, refused access, failures) with no test. | [Phase 2: Gap Identification](../../subagents/test-coverage-auditor.md#phase-2-gap-identification) | [t01-common-gaps](../../bench/test-coverage-auditor/cases/t01-common-gaps.md) M1 to M4 |
+| R3 | test-coverage-auditor finds five kinds of gap: untested files, untested public functions, common use cases missing from tested functions, untested integration points, and negative paths likely in normal operation (invalid input, refused access, failures) with no test. | [Phase 2: Gap Identification](../../subagents/test-coverage-auditor.md#phase-2-gap-identification), only in part: see [Known gaps](#known-gaps) | [t01-common-gaps](../../bench/test-coverage-auditor/cases/t01-common-gaps.md) M1 to M4 |
 | R4 | test-coverage-auditor ranks every gap Critical, High, Medium or Low by the risk a bug there carries, with data loss, security and core business logic at Critical. | [Phase 3: Prioritization](../../subagents/test-coverage-auditor.md#phase-3-prioritization) | Not yet measured |
 | R5 | test-coverage-auditor gives every gap a reason it matters rooted in real risk, and suggests no test for the sake of a coverage number. | [Core Mission](../../subagents/test-coverage-auditor.md#core-mission), [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
-| R6 | test-coverage-auditor leaves out private helpers tested through the public API, accessors with no logic, generated code, configuration, rare occurrences that need unusual inputs, timing scenarios except those that ordinary traffic causes with lasting damage, duplicate tests, one-liners that decide nothing and uncustomized framework behavior. | [What to IGNORE (Do NOT Report These)](../../subagents/test-coverage-auditor.md#what-to-ignore-do-not-report-these) | [t01-common-gaps](../../bench/test-coverage-auditor/cases/t01-common-gaps.md) D1 to D5 |
+| R6 | test-coverage-auditor leaves out private helpers tested through the public API, accessors with no logic, generated code, configuration, rare occurrences that need unusual inputs, timing scenarios except those that ordinary traffic causes with lasting damage, duplicate tests, one-liners that decide nothing and uncustomized framework behavior. | [What to IGNORE (Do NOT Report These)](../../subagents/test-coverage-auditor.md#what-to-ignore-do-not-report-these), only in part: see [Known gaps](#known-gaps) | [t01-common-gaps](../../bench/test-coverage-auditor/cases/t01-common-gaps.md) D1 to D5 |
 | R7 | When coverage is good, test-coverage-auditor says so rather than filling the report with trivial suggestions. | [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
 | R8 | test-coverage-auditor judges coverage within the project's own testing style, such as integration tests preferred over unit tests. | [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
 | R9 | test-coverage-auditor stays in the component or module it was asked about, and when the scope is too large to audit well, states the limit and asks the parent to split the work. | [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
 | R10 | test-coverage-auditor returns the report in its stated format: the focus area, the counts of files and test files analyzed, the gaps by rank with file, gap type, what is missing and why it matters, and a summary of counts. | [Output Format](../../subagents/test-coverage-auditor.md#output-format) | Not yet measured |
 | R11 | test-coverage-auditor writes no tests or code, updates no memory or project doc, and manages no task, commit, branch, pull request or other agent. | [Delegated Scope](../../subagents/test-coverage-auditor.md#delegated-scope), [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
 | R12 | test-coverage-auditor names the boundary for every gap, reports a rule tested only through a database or server as a unit-test gap with the function to extract when it sits inside a query method, whatever the project's habit, and lists database tests that only repeat a unit-tested rule under Test Shape. | [Recommend the Right Boundary](../../subagents/test-coverage-auditor.md#recommend-the-right-boundary), [Output Format](../../subagents/test-coverage-auditor.md#output-format), [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
-| R13 | test-coverage-auditor counts as a gap every method or component with behavior of its own that lacks a test, direct or through the public behavior that uses it, for its common happy and negative cases; a missing case for a rare occurrence is not a gap, and a reported defect with no regression test is. | [Core Mission](../../subagents/test-coverage-auditor.md#core-mission) | [t01-common-gaps](../../bench/test-coverage-auditor/cases/t01-common-gaps.md) M1 to M4 and D3 to D5 |
+| R13 | test-coverage-auditor counts as a gap every method or component with behavior of its own that lacks a test, direct or through the public behavior that uses it, for its common happy and negative cases; a missing case for a rare occurrence is not a gap, and a reported defect with no regression test is. | [Core Mission](../../subagents/test-coverage-auditor.md#core-mission), only in part: see [Known gaps](#known-gaps) | [t01-common-gaps](../../bench/test-coverage-auditor/cases/t01-common-gaps.md) M1 to M4 and D3 to D5 |
 
 ## Protected requirements
 
@@ -68,32 +68,46 @@ and the trap its instructions teach.
 
 test-coverage-auditor's results are listed in [Benchmark
 history](../reports/benchmarks.md#test-coverage-auditor); the only one, 2026-12-21.json from
-2026-12-21, compared the first wording with main at 9fbf4c1 on one case. Both arms reported all four
-common gaps in every run and listed no rare input as a gap, and noise fell from 5 to 3.33 false
-findings a run.[^result] Wordings are numbered in the order the new text was drafted, and `wordings`
-in 2026-12-21.json gives the first one's hash.[^result]
+2026-12-21, compared a newer wording with the current text on one case.[^result] The current text is
+that file's old arm.[^result] Both reported all four common gaps in every run and listed no rare
+input as a gap.[^result] The newer wording made 3.33 false findings a run against the current text's
+5, a difference that one case and three runs cannot tell from chance, and it is not in use.[^result]
 
 ## Known gaps
 
+test-coverage-auditor's text does not state R13, the bar of common cases and not rare ones, in full.
+Core Mission rules out edge cases and rare scenarios, but nothing asks for a test of every method or
+component on its common happy and negative paths, or counts a reported defect with no regression test
+as a gap.[^mission] Phase 2 counts only public functions with no test case of their own, and does not
+say that a test through the behavior that uses them is enough.[^method]
+
+R3 and R6 are stated only in part as well. Phase 2 names errors, exceptions and failure states, not
+invalid input or refused access.[^method] The list of what to ignore leaves out timing scenarios
+unless they are known patterns, where R6 keeps those that ordinary traffic causes with lasting damage,
+and it leaves out one-liners with obvious behavior, where R6 leaves out those that decide
+nothing.[^ignore]
+
 test-coverage-auditor has one case, t01-common-gaps, which covers R3, R6 and R13; the other
-requirements have no case.[^t01] Main already reported all four gaps and no rare input, so
-2026-12-21.json does not show that the new wording changed either, and one case with three runs
-cannot show that the drop in noise is more than chance.[^result] In 2026-12-21.json, all three runs
-of the first wording and two of main's said no test shows that time slots are independent, although
-`test_reserve` covers it.[^result] 2026-12-21.json measured Claude alone, because Codex and Grok
-were not run.[^result]
+requirements have no case.[^t01] The current text reported all four of its gaps and no rare input,
+although it states those requirements only in part.[^result] In 2026-12-21.json, two of its three runs
+said no test shows that time slots are independent, although `test_reserve` covers it.[^result]
+2026-12-21.json measured Claude alone, because Codex and Grok were not run.[^result]
 
 [^description]: [test-coverage-auditor.md, description](../../subagents/test-coverage-auditor.md)
     loads the subagent for whether code is adequately tested, which parts lack tests, or whether tests
     still cover a module after a change, supplies a prioritized, risk-based report of gaps, and
     declines writing or fixing tests.
-[^mission]: [Core Mission](../../subagents/test-coverage-auditor.md#core-mission) asks for a test
-    of every method or component with behavior of its own on its common happy and negative paths, rules
-    out writing tests, nitpicks, rare scenarios and trivial accessors, and makes the output a
-    prioritized report of what needs testing and why.
+[^opening]: [test-coverage-auditor.md, opening](../../subagents/test-coverage-auditor.md) has every
+    gap the auditor identifies represent real risk to the application.
+[^mission]: [Core Mission](../../subagents/test-coverage-auditor.md#core-mission) rules out writing
+    tests, nitpicks, rare edge cases and trivial accessors, and makes the output a prioritized report
+    of what needs testing and why.
 [^method]: [Analysis Methodology](../../subagents/test-coverage-auditor.md#analysis-methodology) maps
     source files to tests, lists five kinds of gap with untested files first as the highest priority,
     and ranks each gap Critical, High, Medium or Low by risk.
+[^ignore]: [What to IGNORE](../../subagents/test-coverage-auditor.md#what-to-ignore-do-not-report-these)
+    lists what the report leaves out, unusual inputs, unknown timing patterns and obvious one-liners
+    included.
 [^output]: [Output Format](../../subagents/test-coverage-auditor.md#output-format) lays out the focus
     area, file and test-file counts, gaps by rank and a summary.
 [^scope]: [Delegated Scope](../../subagents/test-coverage-auditor.md#delegated-scope) forbids writing
@@ -109,8 +123,8 @@ were not run.[^result]
 [^debugging]: [debugging-code's SKILL.md](../../skills/development/debugging-code/SKILL.md) loads
     when a specific test fails and the cause is not yet proved.
 [^result]: [2026-12-21.json](../../bench/results/test-coverage-auditor/2026-12-21.json) records,
-    under `wordings`, the draft's hash; under `agents.claude.arms`, recall and noise for both arms;
-    under `notes`, the four gaps, the rare inputs, the time slots and the limits of one case; and
-    under `agents.codex` and `agents.grok`, not run.
+    under `agents.claude.arms`, recall and noise for both arms; under `notes`, the four gaps, the rare
+    inputs, the time slots and the limits of one case; and under `agents.codex` and `agents.grok`, not
+    run.
 [^t01]: [t01-common-gaps](../../bench/test-coverage-auditor/cases/t01-common-gaps.md) keys
     four gaps in common use, and five things that look like gaps and are not.
