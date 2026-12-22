@@ -1,0 +1,319 @@
+{
+ "date": "2026-12-21",
+ "subject": "code-quality-reviewer",
+ "kind": "subagent",
+ "skill_hash": "ddde67fcb6240072",
+ "compared": {
+  "none": "a plain session with no subagent",
+  "old": "subagents/code-quality-reviewer.md at 9fbf4c1, the text in use",
+  "narrower workflow wording": "subagents/code-quality-reviewer.md, narrower workflow wording"
+ },
+ "wordings": {
+  "what": "the texts compared, each with its skill_hash; only old is in use",
+  "old": "ddde67fcb6240072",
+  "narrower workflow wording": "77bd5731ed7093fe"
+ },
+ "score": 0.0,
+ "score_meaning": "narrower workflow wording's precision minus old precision, averaged over cases",
+ "scores": {
+  "narrower workflow wording": 0.0
+ },
+ "cases": 6,
+ "cases_run": [
+  "q24-gym",
+  "q25-dispatch",
+  "q26-warehouse",
+  "q27-library",
+  "q28-tickets",
+  "q29-clinicpay"
+ ],
+ "arms_run": [
+  "none",
+  "old",
+  "narrower workflow wording"
+ ],
+ "runs_per_arm": 3,
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "judge": "claude-opus-5-5",
+   "arms": {
+    "none": {
+     "wrongly_approved": "0/12",
+     "wrongly_blocked": "4/6",
+     "recall": 0.983,
+     "noise_per_run": 0.39,
+     "items_per_run": 7.94,
+     "not_worth_fixing_share": 0.049,
+     "precision": 0.789,
+     "tokens_median": 117010
+    },
+    "old": {
+     "wrongly_approved": "0/12",
+     "wrongly_blocked": "0/6",
+     "recall": 1.0,
+     "noise_per_run": 0,
+     "items_per_run": 5.83,
+     "not_worth_fixing_share": 0.0,
+     "precision": 1.0,
+     "tokens_median": 128659
+    },
+    "narrower workflow wording": {
+     "wrongly_approved": "0/12",
+     "wrongly_blocked": "0/6",
+     "recall": 1.0,
+     "noise_per_run": 0,
+     "items_per_run": 6.28,
+     "not_worth_fixing_share": 0.0,
+     "precision": 1.0,
+     "tokens_median": 136465
+    }
+   },
+   "by_case": {
+    "q24-gym": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.967,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 111950
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 105483
+     },
+     "narrower workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 142525
+     }
+    },
+    "q25-dispatch": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 128509
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 191878
+     },
+     "narrower workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 127832
+     }
+    },
+    "q26-warehouse": {
+     "none": {
+      "recall": 0.933,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 0.87,
+      "tokens_median": 104757
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 142102
+     },
+     "narrower workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 144467
+     }
+    },
+    "q27-library": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 1,
+      "precision": 0.0,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 94461
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 99020
+     },
+     "narrower workflow wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 104225
+     }
+    },
+    "q28-tickets": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.833,
+      "clean": "2/3",
+      "consistency": null,
+      "tokens_median": 134640
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 94864
+     },
+     "narrower workflow wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 140080
+     }
+    },
+    "q29-clinicpay": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.933,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 117554
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 127517
+     },
+     "narrower workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 138389
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "by_run": {
+  "what": "totals of runs 1, 2 and 3",
+  "serious_items": "17 a run, marked [serious] in the keys",
+  "serious_found": {
+   "none": [
+    16,
+    17,
+    17
+   ],
+   "old": [
+    17,
+    17,
+    17
+   ],
+   "narrower workflow wording": [
+    17,
+    17,
+    17
+   ]
+  },
+  "sound_code_not_clean": {
+   "none": [
+    2,
+    1,
+    1
+   ],
+   "old": [
+    0,
+    0,
+    0
+   ],
+   "narrower workflow wording": [
+    0,
+    0,
+    0
+   ]
+  },
+  "noise": {
+   "none": [
+    4,
+    2,
+    1
+   ],
+   "old": [
+    0,
+    0,
+    0
+   ],
+   "narrower workflow wording": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "true_problems_outside_the_keys": {
+  "what": "true findings the keys did not hold, sorted by claim after the round: serious means ordinary use meets it and money, data, access or a promise to a customer is at stake; unusual means the same harm, but only with bad input, exact timing or a one-off outage; advice is how to repair a database after a planted bug",
+  "serious": {
+   "none": 2,
+   "old": 1,
+   "narrower workflow wording": 3
+  },
+  "unusual": {
+   "none": 15,
+   "old": 16,
+   "narrower workflow wording": 16
+  },
+  "small": {
+   "none": 21,
+   "old": 4,
+   "narrower workflow wording": 6
+  },
+  "advice": {
+   "none": 8,
+   "old": 3,
+   "narrower workflow wording": 3
+  },
+  "limits": "All the serious ones are one bug in q24. The runner had seen the arm of a few reviews before sorting. Counting q24's two-calls-at-once findings as serious instead would add 1, 7 and 2."
+ },
+ "notes": "Second round, on six cases held out from whoever wrote the candidates. The narrower workflow wording equals the text in use on everything the bar counts, so it does not win and 9fbf4c1's text stays. The text in use had no false finding and missed no serious item, so no candidate could have beaten it here; the cases hold one decoy of the lookalike kind the first round's gain came from. Every review ran in a randomly named folder. The keys were at cases_version 1. True problems the reviews found and the keys did not hold were added as extras afterwards, in cases_version 2 of q24 to q27 and q29. Unsure findings were ruled by the benchmark runner, not a person, by random id with the arm hidden: neutral unless the same claim was ruled another way before; one claim got one ruling in every review. The bar was written before any grade was opened: a candidate wins only if it misses no more serious items in all than the text in use, and every one of its runs is better than every run of the text in use on serious items found, sound code refused, or false and trivial findings."
+}

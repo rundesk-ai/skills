@@ -68,11 +68,14 @@ reviews, a guard on data that leaves the program, and two traps its instructions
 
 ## Benchmark history
 
-dry-simplicity-reviewer's results are listed in
-[Benchmark history](../reports/benchmarks.md#dry-simplicity-reviewer); the newest, 2026-10-27.json from
-2026-10-27, raised pooled recall over d01 to d10 to 0.945, against 0.805 for dry-simplicity-reviewer at
-v1.2.2 and 0.851 for a plain session, with noise at 0.27 findings a run, against 0.44 for v1.2.2 and 1.96 for a plain
-session.[^result]
+dry-simplicity-reviewer's results are listed in [Benchmark
+history](../reports/benchmarks.md#dry-simplicity-reviewer). The newest, 2026-12-21.json from
+2026-12-21, compared a short and a workflow wording with the current text on 14 cases, and neither
+met the bar for replacing it.[^newest] The current text found 147 of 162 planted items, against 117
+for a plain session, and made 15 false or trivial findings against 22.[^newest] The run before it,
+2026-10-27.json from 2026-10-27, raised pooled recall over d01 to d10 to 0.945, against 0.805 for
+dry-simplicity-reviewer at v1.2.2 and 0.851 for a plain session, with noise at 0.27 findings a run,
+against 0.44 for v1.2.2 and 1.96 for a plain session.[^result]
 
 ## Known gaps
 
@@ -88,6 +91,11 @@ d13-harbor-port and 2 of 3 on d05-clean, and noise rose from 2.0 to 3.33 a run o
 R10.[^result] Codex and Grok have not been measured.[^result] No case measures R11, and no case
 demands a number of findings, so R10's held bar under that pressure is untested. No rubric item
 grades the cost if left and the consolidation each finding must name.
+
+In 2026-12-21.json the current text named d08-transit M4, a tolerance that differs between lookups,
+only in part in 3 of 3 runs, against R6, and told the reader to change sound code in 4 of 9 runs,
+against R10.[^newest] d15-florist, d16-studio, d17-ferries and d18-choir have no recorded
+result.[^unrun]
 
 [^description]: [dry-simplicity-reviewer.md, description](../../subagents/dry-simplicity-reviewer.md)
     loads the subagent to simplify, deduplicate or reduce complexity, or when logic seems repeated
@@ -110,6 +118,11 @@ grades the cost if left and the consolidation each finding must name.
 [^reviewing]: [reviewing-code's SKILL.md](../../skills/development/reviewing-code/SKILL.md) loads to
     review a diff, branch, pull request, file set or completed implementation, and when asked whether
     code is duplicated or over-engineered.
+[^newest]: [2026-12-21.json](../../bench/results/dry-simplicity-reviewer/2026-12-21.json) records, under
+    `by_run`, the planted items, noise and sound cases of each arm, and under `notes`, the outcome and
+    the three partial finds of d08 M4.
+[^unrun]: [d15-florist](../../bench/dry-simplicity-reviewer/cases/d15-florist.md) and the three cases
+    after it are not under `cases_run` in any file of the results folder.
 [^result]: [2026-10-27.json](../../bench/results/dry-simplicity-reviewer/2026-10-27.json) records,
     under `pooled`, recall 0.945, 0.805 and 0.851 and noise 0.27, 0.44 and 1.96 for the new, old and
     no-subagent arms; under `remaining_misses`, d08's mirrored splice at 0/3 in every arm, M9 and M14

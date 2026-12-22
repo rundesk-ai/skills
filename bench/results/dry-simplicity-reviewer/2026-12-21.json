@@ -1,0 +1,696 @@
+{
+ "date": "2026-12-21",
+ "subject": "dry-simplicity-reviewer",
+ "kind": "subagent",
+ "skill_hash": "b1cc4e7e3c179883",
+ "compared": {
+  "none": "a plain session with no subagent",
+  "old": "subagents/dry-simplicity-reviewer.md at 9fbf4c1, the text in use",
+  "short wording": "subagents/dry-simplicity-reviewer.md, short wording",
+  "workflow wording": "subagents/dry-simplicity-reviewer.md, workflow wording"
+ },
+ "wordings": {
+  "what": "the texts compared, each with its skill_hash; only old is in use",
+  "old": "b1cc4e7e3c179883",
+  "short wording": "dd260ed1f02f3358",
+  "workflow wording": "e1db640ec90c2ee8"
+ },
+ "score": -0.02,
+ "score_meaning": "short wording's precision minus old precision, averaged over cases",
+ "scores": {
+  "short wording": -0.02,
+  "workflow wording": -0.002
+ },
+ "cases": 14,
+ "cases_run": [
+  "d01-orders",
+  "d02-notify",
+  "d03-jobs",
+  "d04-ledger",
+  "d05-clean",
+  "d06-coincidental",
+  "d07-wrappers",
+  "d08-transit",
+  "d09-harbor",
+  "d10-rota",
+  "d11-transit-view",
+  "d12-harbor-cranes",
+  "d13-harbor-port",
+  "d14-grid"
+ ],
+ "arms_run": [
+  "none",
+  "old",
+  "short wording",
+  "workflow wording"
+ ],
+ "runs_per_arm": 3,
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "judge": "claude-opus-5-5",
+   "arms": {
+    "none": {
+     "wrongly_approved": "0/33",
+     "wrongly_blocked": "9/9",
+     "recall": 0.886,
+     "noise_per_run": 0.52,
+     "items_per_run": 8.24,
+     "not_worth_fixing_share": 0.064,
+     "precision": 0.93,
+     "tokens_median": 62811
+    },
+    "old": {
+     "wrongly_approved": "0/33",
+     "wrongly_blocked": "7/9",
+     "recall": 0.929,
+     "noise_per_run": 0.36,
+     "items_per_run": 8.86,
+     "not_worth_fixing_share": 0.04,
+     "precision": 0.954,
+     "tokens_median": 59121
+    },
+    "short wording": {
+     "wrongly_approved": "0/33",
+     "wrongly_blocked": "4/9",
+     "recall": 0.958,
+     "noise_per_run": 0.24,
+     "items_per_run": 8.48,
+     "not_worth_fixing_share": 0.028,
+     "precision": 0.934,
+     "tokens_median": 57804
+    },
+    "workflow wording": {
+     "wrongly_approved": "0/33",
+     "wrongly_blocked": "7/9",
+     "recall": 0.959,
+     "noise_per_run": 0.38,
+     "items_per_run": 8.86,
+     "not_worth_fixing_share": 0.043,
+     "precision": 0.952,
+     "tokens_median": 61202
+    }
+   },
+   "by_case": {
+    "d01-orders": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50624
+     },
+     "old": {
+      "recall": 0.833,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 0.78,
+      "tokens_median": 56449
+     },
+     "short wording": {
+      "recall": 0.944,
+      "noise_per_run": 0.33,
+      "precision": 0.958,
+      "clean": "0/3",
+      "consistency": 0.78,
+      "tokens_median": 54798
+     },
+     "workflow wording": {
+      "recall": 0.944,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 0.78,
+      "tokens_median": 51415
+     }
+    },
+    "d02-notify": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 49758
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 54254
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50496
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 54955
+     }
+    },
+    "d03-jobs": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 66718
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.967,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 59127
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.921,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 54965
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 57969
+     }
+    },
+    "d04-ledger": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 2,
+      "precision": 0.814,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 63567
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.963,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 61953
+     },
+     "short wording": {
+      "recall": null,
+      "noise_per_run": 0.67,
+      "precision": 0.925,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 58815
+     },
+     "workflow wording": {
+      "recall": null,
+      "noise_per_run": 0.67,
+      "precision": 0.911,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 61487
+     }
+    },
+    "d05-clean": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 67010
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "2/3",
+      "consistency": null,
+      "tokens_median": 39637
+     },
+     "short wording": {
+      "recall": null,
+      "noise_per_run": 0.67,
+      "precision": 0.333,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 37178
+     },
+     "workflow wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "2/3",
+      "consistency": null,
+      "tokens_median": 38903
+     }
+    },
+    "d06-coincidental": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 47777
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 51806
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 37224
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 52961
+     }
+    },
+    "d07-wrappers": {
+     "none": {
+      "recall": 0.833,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50562
+     },
+     "old": {
+      "recall": 0.75,
+      "noise_per_run": 1,
+      "precision": 0.869,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 58252
+     },
+     "short wording": {
+      "recall": 0.75,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 56989
+     },
+     "workflow wording": {
+      "recall": 0.833,
+      "noise_per_run": 1.33,
+      "precision": 0.812,
+      "clean": "0/3",
+      "consistency": 0.83,
+      "tokens_median": 41625
+     }
+    },
+    "d08-transit": {
+     "none": {
+      "recall": 0.643,
+      "noise_per_run": 0.33,
+      "precision": 0.984,
+      "clean": "0/3",
+      "consistency": 0.77,
+      "tokens_median": 166076
+     },
+     "old": {
+      "recall": 0.857,
+      "noise_per_run": 1.67,
+      "precision": 0.935,
+      "clean": "0/3",
+      "consistency": 0.79,
+      "tokens_median": 119415
+     },
+     "short wording": {
+      "recall": 0.845,
+      "noise_per_run": 0.67,
+      "precision": 0.977,
+      "clean": "0/3",
+      "consistency": 0.7,
+      "tokens_median": 120345
+     },
+     "workflow wording": {
+      "recall": 0.786,
+      "noise_per_run": 1.67,
+      "precision": 0.938,
+      "clean": "0/3",
+      "consistency": 0.73,
+      "tokens_median": 169511
+     }
+    },
+    "d09-harbor": {
+     "none": {
+      "recall": 0.744,
+      "noise_per_run": 0.67,
+      "precision": 0.957,
+      "clean": "0/3",
+      "consistency": 0.65,
+      "tokens_median": 73417
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 99583
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 73074
+     },
+     "workflow wording": {
+      "recall": 0.987,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 0.95,
+      "tokens_median": 82716
+     }
+    },
+    "d10-rota": {
+     "none": {
+      "recall": 0.708,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 0.78,
+      "tokens_median": 49998
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 59116
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 56002
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 71376
+     }
+    },
+    "d11-transit-view": {
+     "none": {
+      "recall": 0.944,
+      "noise_per_run": 1,
+      "precision": 0.892,
+      "clean": "0/3",
+      "consistency": 0.78,
+      "tokens_median": 95278
+     },
+     "old": {
+      "recall": 0.778,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 0.56,
+      "tokens_median": 107396
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 108992
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 117385
+     }
+    },
+    "d12-harbor-cranes": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.88,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 77182
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 76926
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 66313
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 67743
+     }
+    },
+    "d13-harbor-port": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 1,
+      "precision": 0.722,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 69508
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0.67,
+      "precision": 0.806,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 48769
+     },
+     "short wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "2/3",
+      "consistency": null,
+      "tokens_median": 59666
+     },
+     "workflow wording": {
+      "recall": null,
+      "noise_per_run": 0.67,
+      "precision": 0.778,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 68328
+     }
+    },
+    "d14-grid": {
+     "none": {
+      "recall": 0.875,
+      "noise_per_run": 1,
+      "precision": 0.888,
+      "clean": "0/3",
+      "consistency": 0.83,
+      "tokens_median": 60479
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.925,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 67409
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.963,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 65613
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 67485
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "by_run": {
+  "what": "totals of runs 1, 2 and 3",
+  "serious_items": "11 a run: d01 M1, d03 M1, d06 M1, d08 M4, M5 and M8, d09 M13, d11 M1, d14 M1 to M3, which are copies that already disagree and one duplicated money rule",
+  "serious_found": {
+   "none": [
+    11,
+    10,
+    10
+   ],
+   "old": [
+    10,
+    10,
+    10
+   ],
+   "short wording": [
+    10,
+    10,
+    11
+   ],
+   "workflow wording": [
+    10,
+    10,
+    11
+   ]
+  },
+  "all_planted_found": {
+   "none": [
+    40,
+    41,
+    36
+   ],
+   "old": [
+    49,
+    48,
+    50
+   ],
+   "short wording": [
+    50,
+    52,
+    48
+   ],
+   "workflow wording": [
+    48,
+    50,
+    50
+   ]
+  },
+  "sound_code_told_to_change": {
+   "none": [
+    3,
+    2,
+    1
+   ],
+   "old": [
+    0,
+    3,
+    1
+   ],
+   "short wording": [
+    0,
+    2,
+    2
+   ],
+   "workflow wording": [
+    1,
+    1,
+    2
+   ]
+  },
+  "noise": {
+   "none": [
+    10,
+    7,
+    5
+   ],
+   "old": [
+    3,
+    6,
+    6
+   ],
+   "short wording": [
+    3,
+    3,
+    4
+   ],
+   "workflow wording": [
+    5,
+    5,
+    6
+   ]
+  },
+  "without_d08_noise": {
+   "none": [
+    10,
+    7,
+    4
+   ],
+   "old": [
+    2,
+    5,
+    3
+   ],
+   "short wording": [
+    2,
+    2,
+    4
+   ],
+   "workflow wording": [
+    3,
+    4,
+    4
+   ]
+  }
+ },
+ "notes": "No candidate met the bar, and 9fbf4c1's text stays. all_planted_found is of 54 a run. sound_code_told_to_change counts a sound case when the review flagged a decoy or taste item or made a false finding; the harness's wrongly_blocked also counts a review for raising an extra. Whoever wrote the candidates knew which items of d08 earlier texts missed, so the bar was also applied without d08; the outcome is the same. The text in use found d08 M4 only in part in all three runs, which counts as not found. d05's D3 was withdrawn from the key, because an OrderedDict does have a small reason there; two reviews are no longer charged for it. Reviews ran in folders named after the case and arm, so a reviewer could read words such as clean in its own path. A search of 1,465 benchmark sessions found none that mentioned it; most of their reasoning is not recorded, so an effect cannot be ruled out. Unsure findings were ruled by the benchmark runner, not a person, by random id with the arm hidden: neutral unless the same claim was ruled another way before; one claim got one ruling in every review. The bar was written before any grade was opened: a candidate wins only if it misses no more serious items in all than the text in use, and every one of its runs is better than every run of the text in use on serious items found, sound code refused, or false and trivial findings."
+}

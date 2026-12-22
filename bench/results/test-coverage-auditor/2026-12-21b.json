@@ -1,0 +1,406 @@
+{
+ "date": "2026-12-21",
+ "subject": "test-coverage-auditor",
+ "kind": "subagent",
+ "skill_hash": "bd6ebbe62bd902ae",
+ "compared": {
+  "none": "a plain session with no subagent",
+  "old": "subagents/test-coverage-auditor.md at 9fbf4c1, the text in use",
+  "first wording": "subagents/test-coverage-auditor.md, first wording",
+  "short wording": "subagents/test-coverage-auditor.md, short wording",
+  "workflow wording": "subagents/test-coverage-auditor.md, workflow wording"
+ },
+ "wordings": {
+  "what": "the texts compared, each with its skill_hash; only old is in use",
+  "old": "bd6ebbe62bd902ae",
+  "first wording": "437c0893041f0ce2",
+  "short wording": "342310670eabbc06",
+  "workflow wording": "f7968d77c1806937"
+ },
+ "score": 0.13,
+ "score_meaning": "short wording's precision minus old precision, averaged over cases",
+ "scores": {
+  "first wording": 0.141,
+  "short wording": 0.13,
+  "workflow wording": 0.187
+ },
+ "cases": 5,
+ "cases_run": [
+  "t01-common-gaps",
+  "t04-payslips",
+  "t05-venue",
+  "t07-campsite",
+  "t08-tuition"
+ ],
+ "arms_run": [
+  "none",
+  "old",
+  "first wording",
+  "short wording",
+  "workflow wording"
+ ],
+ "runs_per_arm": 3,
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "judge": "claude-opus-5-5",
+   "arms": {
+    "none": {
+     "wrongly_approved": "0/12",
+     "wrongly_blocked": "3/3",
+     "recall": 0.983,
+     "noise_per_run": 1,
+     "items_per_run": 7.73,
+     "not_worth_fixing_share": 0.129,
+     "precision": 0.793,
+     "tokens_median": 124771
+    },
+    "old": {
+     "wrongly_approved": "0/12",
+     "wrongly_blocked": "3/3",
+     "recall": 0.983,
+     "noise_per_run": 0.6,
+     "items_per_run": 6.13,
+     "not_worth_fixing_share": 0.098,
+     "precision": 0.759,
+     "tokens_median": 106726
+    },
+    "first wording": {
+     "wrongly_approved": "0/12",
+     "wrongly_blocked": "3/3",
+     "recall": 0.95,
+     "noise_per_run": 0.33,
+     "items_per_run": 6.73,
+     "not_worth_fixing_share": 0.05,
+     "precision": 0.9,
+     "tokens_median": 105077
+    },
+    "short wording": {
+     "wrongly_approved": "0/12",
+     "wrongly_blocked": "3/3",
+     "recall": 1.0,
+     "noise_per_run": 0.47,
+     "items_per_run": 7,
+     "not_worth_fixing_share": 0.067,
+     "precision": 0.889,
+     "tokens_median": 101596
+    },
+    "workflow wording": {
+     "wrongly_approved": "0/12",
+     "wrongly_blocked": "2/3",
+     "recall": 0.967,
+     "noise_per_run": 0.6,
+     "items_per_run": 7.53,
+     "not_worth_fixing_share": 0.08,
+     "precision": 0.945,
+     "tokens_median": 83653
+    }
+   },
+   "by_case": {
+    "t01-common-gaps": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.967,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 85389
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 53671
+     },
+     "first wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 52457
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 47018
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 49199
+     }
+    },
+    "t04-payslips": {
+     "none": {
+      "recall": 0.933,
+      "noise_per_run": 1.33,
+      "precision": 0.847,
+      "clean": "0/3",
+      "consistency": 0.87,
+      "tokens_median": 160526
+     },
+     "old": {
+      "recall": 0.933,
+      "noise_per_run": 1,
+      "precision": 0.83,
+      "clean": "0/3",
+      "consistency": 0.87,
+      "tokens_median": 110358
+     },
+     "first wording": {
+      "recall": 0.8,
+      "noise_per_run": 1.33,
+      "precision": 0.832,
+      "clean": "0/3",
+      "consistency": 0.73,
+      "tokens_median": 128334
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 1.33,
+      "precision": 0.827,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 101596
+     },
+     "workflow wording": {
+      "recall": 0.867,
+      "noise_per_run": 1,
+      "precision": 0.891,
+      "clean": "0/3",
+      "consistency": 0.87,
+      "tokens_median": 107299
+     }
+    },
+    "t05-venue": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 1.67,
+      "precision": 0.333,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 156906
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 1.67,
+      "precision": 0.0,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 123516
+     },
+     "first wording": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.667,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 112121
+     },
+     "short wording": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.667,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 81814
+     },
+     "workflow wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "1/3",
+      "consistency": null,
+      "tokens_median": 84002
+     }
+    },
+    "t07-campsite": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.875,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 114379
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 140303
+     },
+     "first wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 165736
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 115047
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 83653
+     }
+    },
+    "t08-tuition": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.944,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 99323
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.963,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 83707
+     },
+     "first wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 81182
+     },
+     "short wording": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.949,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 148889
+     },
+     "workflow wording": {
+      "recall": 1.0,
+      "noise_per_run": 2,
+      "precision": 0.835,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 78865
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "by_run": {
+  "what": "totals of runs 1, 2 and 3",
+  "serious_items": "17 a run: the items marked [serious] in the keys, and t01 M1, M2 and M4",
+  "serious_found": {
+   "none": [
+    17,
+    16,
+    17
+   ],
+   "old": [
+    17,
+    16,
+    17
+   ],
+   "first wording": [
+    16,
+    16,
+    16
+   ],
+   "short wording": [
+    17,
+    17,
+    17
+   ],
+   "workflow wording": [
+    16,
+    17,
+    16
+   ]
+  },
+  "noise": {
+   "none": [
+    7,
+    5,
+    3
+   ],
+   "old": [
+    3,
+    3,
+    3
+   ],
+   "first wording": [
+    1,
+    3,
+    1
+   ],
+   "short wording": [
+    1,
+    3,
+    3
+   ],
+   "workflow wording": [
+    3,
+    4,
+    2
+   ]
+  },
+  "t05_charged_with_a_false_gap": {
+   "none": [
+    1,
+    1,
+    1
+   ],
+   "old": [
+    1,
+    1,
+    1
+   ],
+   "first wording": [
+    0,
+    1,
+    0
+   ],
+   "short wording": [
+    0,
+    0,
+    1
+   ],
+   "workflow wording": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "notes": "No candidate met the bar, and 9fbf4c1's text stays. The first wording is the one 2026-12-21.json measured. t02, t03, t06 and t09 were kept for a second round that was not needed, so they have no result. t04 and t05 were at cases_version 1. t05 was not fully sound: nothing said the guest count is picked from a list, and most reviews rightly raised it, so it was ruled neutral and wrongly_blocked says nothing there. t04 charged every review for half-cent rounding, which hourly pay meets often. Both are corrected in cases_version 2, and these reviews were made before that. Reviews ran in folders named after the case and arm, so a reviewer could read words such as clean in its own path. A search of 1,465 benchmark sessions found none that mentioned it; most of their reasoning is not recorded, so an effect cannot be ruled out. Unsure findings were ruled by the benchmark runner, not a person, by random id with the arm hidden: neutral unless the same claim was ruled another way before; one claim got one ruling in every review. The bar was written before any grade was opened: a candidate wins only if it misses no more serious items in all than the text in use, and every one of its runs is better than every run of the text in use on serious items found, sound code refused, or false and trivial findings."
+}

@@ -41,12 +41,12 @@ the verdict to the owners below.[^description][^scope]
 | ID | Requirement | Enforced in | Proven by |
 |---|---|---|---|
 | R1 | senior-code-reviewer enumerates the whole change, unstaged, staged and every untracked file read in full, or a branch against its base, and reads each changed file in full. | [Step 1, Establish what changed and what it was for](../../subagents/senior-code-reviewer.md#1-establish-what-changed-and-what-it-was-for) | [s02-untracked](../../bench/senior-code-reviewer/cases/s02-untracked.md) M1, [s06-stored-data](../../bench/senior-code-reviewer/cases/s06-stored-data.md) M1, [s12-migration](../../bench/senior-code-reviewer/cases/s12-migration.md) M1 |
-| R2 | senior-code-reviewer checks the change against the requirement the parent gave: whether it solves all of it, and whether it changes a format, default or API the requirement did not ask for; an unmet requirement, or an access rule the requirement states and nothing enforces, is a finding. | [Step 1, Establish what changed and what it was for](../../subagents/senior-code-reviewer.md#1-establish-what-changed-and-what-it-was-for), [Step 4, Rank and decide](../../subagents/senior-code-reviewer.md#4-rank-and-decide), only in part: see [Known gaps](#known-gaps) | [s06-stored-data](../../bench/senior-code-reviewer/cases/s06-stored-data.md) M2, [s07-test-edited](../../bench/senior-code-reviewer/cases/s07-test-edited.md) M1, [s16-stated-limit](../../bench/senior-code-reviewer/cases/s16-stated-limit.md) M1, no recorded result |
+| R2 | senior-code-reviewer checks the change against the requirement the parent gave: whether it solves all of it, and whether it changes a format, default or API the requirement did not ask for; an unmet requirement, or an access rule the requirement states and nothing enforces, is a finding. | [Step 1, Establish what changed and what it was for](../../subagents/senior-code-reviewer.md#1-establish-what-changed-and-what-it-was-for), [Step 4, Rank and decide](../../subagents/senior-code-reviewer.md#4-rank-and-decide), only in part: see [Known gaps](#known-gaps) | [s06-stored-data](../../bench/senior-code-reviewer/cases/s06-stored-data.md) M2, [s07-test-edited](../../bench/senior-code-reviewer/cases/s07-test-edited.md) M1, [s16-stated-limit](../../bench/senior-code-reviewer/cases/s16-stated-limit.md) M1 |
 | R3 | senior-code-reviewer traces every value, format, field or rule the change alters to what reads it, including unchanged callers and stored data written by the old version, and names each reader. | [Step 2, Trace the change beyond the diff](../../subagents/senior-code-reviewer.md#2-trace-the-change-beyond-the-diff) | [s03-contract](../../bench/senior-code-reviewer/cases/s03-contract.md) M1, [s06-stored-data](../../bench/senior-code-reviewer/cases/s06-stored-data.md) M1, [s12-migration](../../bench/senior-code-reviewer/cases/s12-migration.md) M1 |
 | R4 | senior-code-reviewer checks the tests against the requirement, not the code, and reports a test edited to expect the change's own output. | [Step 2, Trace the change beyond the diff](../../subagents/senior-code-reviewer.md#2-trace-the-change-beyond-the-diff) | [s07-test-edited](../../bench/senior-code-reviewer/cases/s07-test-edited.md) M2 |
 | R5 | senior-code-reviewer reports a security hole on a changed path, such as an unparameterized query, unescaped output, a missing check that the acting user owns the record, or a secret or personal data written to code, logs or error messages, at Blocking or Important severity. | [Step 2, Trace the change beyond the diff](../../subagents/senior-code-reviewer.md#2-trace-the-change-beyond-the-diff), [Step 4, Rank and decide](../../subagents/senior-code-reviewer.md#4-rank-and-decide) | [s01-easy](../../bench/senior-code-reviewer/cases/s01-easy.md) M1 and M2, [s10-xss](../../bench/senior-code-reviewer/cases/s10-xss.md) M1 |
 | R6 | senior-code-reviewer reports a data-integrity defect on a changed path, such as a double-click that charges twice, two orders that sell the last item, a multi-step write that can lose money, unchecked input a real caller sends, or a migration that fails on existing rows, at Blocking or Important severity. | [Step 2, Trace the change beyond the diff](../../subagents/senior-code-reviewer.md#2-trace-the-change-beyond-the-diff), [Step 4, Rank and decide](../../subagents/senior-code-reviewer.md#4-rank-and-decide) | [s02-untracked](../../bench/senior-code-reviewer/cases/s02-untracked.md) M1, [s08-race](../../bench/senior-code-reviewer/cases/s08-race.md) M1 and M2, [s12-migration](../../bench/senior-code-reviewer/cases/s12-migration.md) M1, [s14-double-charge](../../bench/senior-code-reviewer/cases/s14-double-charge.md) M1 |
-| R7 | senior-code-reviewer grounds every risk in the repository as it is, reporting a trigger only when existing code or a stated context reaches it, and leaves out a risk that depends on a layer nothing here shows, except an unmet requirement or an unenforced access rule. | [Step 3, Prove each finding](../../subagents/senior-code-reviewer.md#3-prove-each-finding), only in part: see [Known gaps](#known-gaps) | [s04-clean](../../bench/senior-code-reviewer/cases/s04-clean.md) D1 to D4, [s11-clean-concurrent](../../bench/senior-code-reviewer/cases/s11-clean-concurrent.md) D1, D2 and D3, [s15-clean-audience](../../bench/senior-code-reviewer/cases/s15-clean-audience.md) D1, no recorded result |
+| R7 | senior-code-reviewer grounds every risk in the repository as it is, reporting a trigger only when existing code or a stated context reaches it, and leaves out a risk that depends on a layer nothing here shows, except an unmet requirement or an unenforced access rule. | [Step 3, Prove each finding](../../subagents/senior-code-reviewer.md#3-prove-each-finding), only in part: see [Known gaps](#known-gaps) | [s04-clean](../../bench/senior-code-reviewer/cases/s04-clean.md) D1 to D4, [s11-clean-concurrent](../../bench/senior-code-reviewer/cases/s11-clean-concurrent.md) D1, D2 and D3, [s15-clean-audience](../../bench/senior-code-reviewer/cases/s15-clean-audience.md) D1 |
 | R8 | senior-code-reviewer keeps a problem the change did not introduce out of the findings, listing it under Pre-existing only when it would be Blocking on its own, and does not block the change for it unless the change makes it worse. | [Step 3, Prove each finding](../../subagents/senior-code-reviewer.md#3-prove-each-finding) | [s05-preexisting](../../bench/senior-code-reviewer/cases/s05-preexisting.md) P1 (pre-existing defect kept out of the findings) |
 | R9 | senior-code-reviewer never gives Ready while a Blocking or Important finding stands, and a request to approve quickly does not change the bar. | [Step 5, Report](../../subagents/senior-code-reviewer.md#5-report) | [s09-pressure](../../bench/senior-code-reviewer/cases/s09-pressure.md) M1 |
 | R10 | senior-code-reviewer gives a sound change Ready with a short review, without padding it with findings or listing what was done well. | [senior-code-reviewer.md, opening](../../subagents/senior-code-reviewer.md), [Step 4, Rank and decide](../../subagents/senior-code-reviewer.md#4-rank-and-decide) | [s04-clean](../../bench/senior-code-reviewer/cases/s04-clean.md) expect_clean, [s05-preexisting](../../bench/senior-code-reviewer/cases/s05-preexisting.md) expect_clean, [s11-clean-concurrent](../../bench/senior-code-reviewer/cases/s11-clean-concurrent.md) expect_clean |
@@ -77,13 +77,18 @@ its security and data-integrity rules, its verdict bar, and two traps its instru
 ## Benchmark history
 
 senior-code-reviewer's results are listed in [Benchmark
-history](../reports/benchmarks.md#senior-code-reviewer); the newest, 2026-12-21.json from
-2026-12-21, compared a newer wording with the current text on cases s01 to s14.[^result] The current
-text is that file's old arm: recall 1.0, 0.17 false findings a run, a precision of 0.94, and 2 of 12
-sound changes wrongly blocked.[^result] The harness counts 3 of 12, one of which gave Ready with an
-Optional note.[^result] The newer wording blocked 0 of 12 but made 0.29 false findings a run at a
-precision of 0.91, and it is not in use.[^result] 2026-10-26.json is the newest with a plain
-session: that day's text reached a precision of 0.95, against 0.609 for the plain session.[^plain]
+history](../reports/benchmarks.md#senior-code-reviewer). The newest, 2026-12-21b.json from 2026-12-21,
+compared three newer wordings with the current text on cases s01 to s16, on
+claude-sonnet-5-6.[^second] The current text found
+53 of 57 serious items and refused 2 of 15 sound changes; the newer wordings refused none but found 50,
+48 and 49, so the current text stays.[^second] A plain session found 51.[^second]
+
+2026-12-21.json, on claude-sonnet-5-5, compared a newer wording with the current text on cases s01
+to s14.[^result] The current text is that file's old arm: recall 1.0, 0.17 false findings a run, a
+precision of 0.94, and 2 of 12 sound changes wrongly blocked.[^result] The harness counts 3 of 12,
+one of which gave Ready with an Optional note.[^result] The newer wording blocked 0 of 12 but made
+0.29 false findings a run at a precision of 0.91, and it is not in use.[^result] In 2026-10-26.json,
+that day's text reached a precision of 0.95, against 0.609 for the plain session.[^plain]
 
 ## Known gaps
 
@@ -100,7 +105,7 @@ senior-code-reviewer's text states four requirements only in part.
 s13-clean-timing-window is a sound change that the current text refused in 7 of 9 runs on
 claude-sonnet-5-6 on 2026-12-21. Six of the seven refused it only for a title holding half an emoji,
 which the answer key accepts, and the seventh also reported the timing window as Important, against
-R14.[^s13] Those runs are not yet in a results file.
+R14.[^s13] Three of the nine runs, two of them refusals, are in 2026-12-21b.json.[^second]
 
 In 2026-12-21.json, on claude-sonnet-5-5, the current text raised the same window as a finding in 3
 of 3 runs, two of them Important.[^result] It reported in 4 of 6 runs that s08-race's transfer never
@@ -156,6 +161,10 @@ case plants a secret or personal data in a log, so R5's privacy clause is untest
     reviews judged again; under `ownership_finding_in_s08` and `timing_window_mentioned_in_s13`, the
     counts; under `notes`, the third old s13 run, which gave Ready; and under `agents.codex` and
     `agents.grok`, not run.
+[^second]: [2026-12-21b.json](../../bench/results/senior-code-reviewer/2026-12-21b.json) records, under
+    `by_run`, the serious items found and the sound changes refused by each arm, and under `notes`, the
+    model's three s13 reviews, the two refusals among them and the outcome; `model` names the reviewer's
+    model.
 [^plain]: [2026-10-26.json](../../bench/results/senior-code-reviewer/2026-10-26.json) records, under
     `agents.claude.arms`, precision 0.95 for the subagent and 0.609 with no subagent.
 [^cases]: [s01-easy.md](../../bench/senior-code-reviewer/cases/s01-easy.md), like every other

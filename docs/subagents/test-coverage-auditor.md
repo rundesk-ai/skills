@@ -46,7 +46,7 @@ report to the owners below.[^description][^scope]
 | R4 | test-coverage-auditor ranks every gap Critical, High, Medium or Low by the risk a bug there carries, with data loss, security and core business logic at Critical. | [Phase 3: Prioritization](../../subagents/test-coverage-auditor.md#phase-3-prioritization) | Not yet measured |
 | R5 | test-coverage-auditor gives every gap a reason it matters rooted in real risk, and suggests no test for the sake of a coverage number. | [Core Mission](../../subagents/test-coverage-auditor.md#core-mission), [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
 | R6 | test-coverage-auditor leaves out private helpers tested through the public API, accessors with no logic, generated code, configuration, rare occurrences that need unusual inputs, timing scenarios except those that ordinary traffic causes with lasting damage, duplicate tests, one-liners that decide nothing and uncustomized framework behavior. | [What to IGNORE (Do NOT Report These)](../../subagents/test-coverage-auditor.md#what-to-ignore-do-not-report-these), only in part: see [Known gaps](#known-gaps) | [t01-common-gaps](../../bench/test-coverage-auditor/cases/t01-common-gaps.md) D1 to D5 |
-| R7 | When coverage is good, test-coverage-auditor says so rather than filling the report with trivial suggestions. | [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
+| R7 | When coverage is good, test-coverage-auditor says so rather than filling the report with trivial suggestions. | [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | [t05-venue](../../bench/test-coverage-auditor/cases/t05-venue.md), [t09-kiosk](../../bench/test-coverage-auditor/cases/t09-kiosk.md) |
 | R8 | test-coverage-auditor judges coverage within the project's own testing style, such as integration tests preferred over unit tests. | [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
 | R9 | test-coverage-auditor stays in the component or module it was asked about, and when the scope is too large to audit well, states the limit and asks the parent to split the work. | [Behavioral Rules](../../subagents/test-coverage-auditor.md#behavioral-rules) | Not yet measured |
 | R10 | test-coverage-auditor returns the report in its stated format: the focus area, the counts of files and test files analyzed, the gaps by rank with file, gap type, what is missing and why it matters, and a summary of counts. | [Output Format](../../subagents/test-coverage-auditor.md#output-format) | Not yet measured |
@@ -67,11 +67,13 @@ and the trap its instructions teach.
 ## Benchmark history
 
 test-coverage-auditor's results are listed in [Benchmark
-history](../reports/benchmarks.md#test-coverage-auditor); the only one, 2026-12-21.json from
-2026-12-21, compared a newer wording with the current text on one case.[^result] The current text is
-that file's old arm.[^result] Both reported all four common gaps in every run and listed no rare
-input as a gap.[^result] The newer wording made 3.33 false findings a run against the current text's
-5, a difference that one case and three runs cannot tell from chance, and it is not in use.[^result]
+history](../reports/benchmarks.md#test-coverage-auditor). The newest, 2026-12-21b.json from
+2026-12-21, compared three newer wordings with the current text on five cases, and none met the bar
+for replacing it.[^second] The current text found 50 of 51 serious gaps, as many as a plain session,
+and made 0.6 false findings a run against 1.[^second] Both counts include one t04-payslips point,
+half-cent rounding, that every review rightly raised and the key now allows.[^second]
+2026-12-21.json, the first benchmark, had one case, where both arms reported all four common gaps in
+every run.[^result]
 
 ## Known gaps
 
@@ -87,11 +89,13 @@ unless they are known patterns, where R6 keeps those that ordinary traffic cause
 and it leaves out one-liners with obvious behavior, where R6 leaves out those that decide
 nothing.[^ignore]
 
-test-coverage-auditor has one case, t01-common-gaps, which covers R3, R6 and R13; the other
-requirements have no case.[^t01] The current text reported all four of its gaps and no rare input,
-although it states those requirements only in part.[^result] In 2026-12-21.json, two of its three runs
-said no test shows that time slots are independent, although `test_reserve` covers it.[^result]
-2026-12-21.json measured Claude alone, because Codex and Grok were not run.[^result]
+The cases cover R3, R6, R7 and R13; the other requirements have no case.[^t01][^sound] On
+t01-common-gaps the current text reported all four gaps and no rare input, although it states those
+requirements only in part.[^result] In 2026-12-21.json, two of its three runs said no test shows
+that time slots are independent, although `test_reserve` covers it.[^result] Both files measured
+Claude alone, because Codex and Grok were not run.[^result][^second] In 2026-12-21b.json the current
+text reported a false gap in 3 of 3 runs on t05-venue, against R7.[^second] t02-parking,
+t03-newsletter, t06-pharmacy and t09-kiosk have no recorded result.[^second]
 
 [^description]: [test-coverage-auditor.md, description](../../subagents/test-coverage-auditor.md)
     loads the subagent for whether code is adequately tested, which parts lack tests, or whether tests
@@ -126,5 +130,11 @@ said no test shows that time slots are independent, although `test_reserve` cove
     under `agents.claude.arms`, recall and noise for both arms; under `notes`, the four gaps, the rare
     inputs, the time slots and the limits of one case; and under `agents.codex` and `agents.grok`, not
     run.
+[^second]: [2026-12-21b.json](../../bench/results/test-coverage-auditor/2026-12-21b.json) records, under
+    `by_run`, the serious gaps found, the noise and t05's false gaps for each arm; under
+    `agents.claude.arms`, noise per run; and under `notes`, the outcome the t04 and t05
+    corrections and the four cases not run; Codex and Grok are recorded as not run.
+[^sound]: [t05-venue](../../bench/test-coverage-auditor/cases/t05-venue.md) and
+    [t09-kiosk](../../bench/test-coverage-auditor/cases/t09-kiosk.md) expect a report with no gap.
 [^t01]: [t01-common-gaps](../../bench/test-coverage-auditor/cases/t01-common-gaps.md) keys
     four gaps in common use, and five things that look like gaps and are not.
