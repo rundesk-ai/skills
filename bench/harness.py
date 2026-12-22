@@ -133,7 +133,10 @@ def review(out, case, arm, n):
         if event.get("type") == "result":
             result = event
     record = {"case": case, "arm": arm, "n": n, "review": (result or {}).get("result", ""), "ok": bool(result)}
-    if arm != "none" and result:
+    if arm == "none":
+        # A plain session has no report heading to look for; one this short ended on a progress line.
+        record["ok"] = len(record["review"]) >= 300
+    elif result:
         agent = json.load(open(os.path.join(out, "agents", arm + ".json")))[SUBJECT]
         record["ok"] = has_report(agent["prompt"], record["review"])
     if result:
