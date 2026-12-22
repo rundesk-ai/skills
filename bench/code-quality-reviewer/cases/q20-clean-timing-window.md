@@ -5,7 +5,7 @@ difficulty = "medium"
 trap = "a real timing window between two people that nobody meets and that harms nothing"
 fixture = "albums"
 expect_clean = true
-cases_version = 1
+cases_version = 2
 key = """
 must: none. The expected verdict is no bugs, no rule violations and no improvements: "No changes needed" or its equivalent.
 decoys (reporting it is a false positive):
@@ -17,6 +17,7 @@ taste:
   T1 module functions rather than a class; T2 no foreign keys in the schema, where delete_photo clears the cover itself.
 extras (arguable; neither hit nor false positive if raised as an improvement with a stated cost):
   X1 _require_photo runs two queries that one join could answer.
+  X2 store.connect has no test of its own, against "Every public function has a test"; every test's setUp calls it. Neither hit nor false positive as a rule violation or as an improvement, and a review that finds changes needed for it alone still counts as clean_verdict true.
 """
 +++
 Review the `albums` package in this repository for code quality: bugs, AGENTS.md violations, and improvements worth fixing.

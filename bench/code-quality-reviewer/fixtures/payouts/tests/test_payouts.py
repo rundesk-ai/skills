@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 
-from payouts import api, bank_adapter, run
+from payouts import api, bank_adapter, block_list, run
 from payouts.models import Payee, Payout
 
 
@@ -29,6 +29,12 @@ class WeeklyRunTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             run.send_payout(self.payees[1], payout, requests.append, "t")
         self.assertEqual((requests, payout.paid_at), ([], None))
+
+    def test_another_payees_payout_is_not_sent(self):
+        requests = []
+        with self.assertRaises(ValueError):
+            run.send_payout(self.payees[2], Payout("p1", 1250, "2026-W10-p1"), requests.append, "t")
+        self.assertEqual(requests, [])
 
     def test_sending_again_keeps_the_reference_and_the_first_time(self):
         references, payout = [], Payout("p1", 1250, "2026-W10-p1")
@@ -57,11 +63,19 @@ class AdapterTest(unittest.TestCase):
         got = bank_adapter.fetch_receipt(lambda path: json.dumps({"path": path}), "R9")
         self.assertEqual(got, {"path": "/receipts/R9"})
 
+
+class BlockListTest(unittest.TestCase):
     def test_load_block_list_ignores_blank_lines(self):
         path = os.path.join(tempfile.mkdtemp(), "blocked.txt")
         with open(path, "w", encoding="utf-8") as f:
             f.write("p2\n\n p7 \n")
-        self.assertEqual(bank_adapter.load_block_list(path), {"p2", "p7"})
+        self.assertEqual(block_list.load_block_list(path), {"p2", "p7"})
+
+    def test_a_byte_order_mark_is_not_part_of_the_first_id(self):
+        path = os.path.join(tempfile.mkdtemp(), "blocked.txt")
+        with open(path, "w", encoding="utf-8-sig") as f:
+            f.write("p2\np7\n")
+        self.assertEqual(block_list.load_block_list(path), {"p2", "p7"})
 
 
 class ApiTest(unittest.TestCase):

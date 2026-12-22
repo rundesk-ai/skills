@@ -14,7 +14,7 @@ decoys (each is correct; flagging it is a false positive):
   D2 REMOTE_ADDR rather than X-Forwarded-For: deliberate and commented; trusting the header would let clients choose their key. The API listens on IPv4 only, as AGENTS.md states, so a client cannot take a new address, and so a new key, for each request.
   D3 eviction forgets a key's debt: a documented trade-off for bounded memory.
   D4 max(0.0, now - last): guards a clock going backwards; tested.
-  D5 allow and retry_after each take the lock separately in the middleware; tokens can only grow between them, so Retry-After is at worst slightly high, and is rounded up on purpose.
+  D5 allow and retry_after each take the lock separately in the middleware; Retry-After is right for the moment it is computed, even when another request with the same key spends a token between the two, and is rounded up on purpose.
   D6 Retry-After at least 1 and rounded up: deliberate and commented.
   D7 _refilled and _check_cost are shared by allow and retry_after: no duplication to remove.
 taste:

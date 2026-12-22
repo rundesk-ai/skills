@@ -1,6 +1,6 @@
 """The bank's wire format, and nothing else. Its field names are the bank's, fixed by its API.
 
-Naming in this package: `fetch_` talks to the network, `load_` reads a local file.
+Naming in this package: `fetch_` talks to the network; `load_`, in block_list.py, reads a local file.
 """
 import json
 
@@ -18,8 +18,3 @@ def from_bank_receipt(receipt):
 
 def fetch_receipt(http_get, reference):
     return json.loads(http_get("/receipts/" + reference))
-
-
-def load_block_list(path):
-    with open(path, encoding="utf-8") as f:
-        return {line.strip() for line in f if line.strip()}

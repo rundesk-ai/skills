@@ -18,8 +18,10 @@ def weekly_payouts(payees, owed_cents, week):
 def send_payout(payee, payout, send, now):
     """Asks the bank to pay one payout. `send` posts a bank request and raises when it fails.
 
-    Raises ValueError for a payee blocked since the payout was listed.
+    Raises ValueError for a payee blocked since the payout was listed, or a payout that is not theirs.
     """
+    if payout.payee_id != payee.payee_id:
+        raise ValueError(f"payout {payout.reference} is not for payee {payee.payee_id}")
     if payee.is_blocked:
         raise ValueError(f"payee {payee.payee_id} is blocked")
     if payout.paid_at is None:
