@@ -31,7 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BENCH = os.path.join(ROOT, "bench")
 SUBJECT = HERE = AGENT = ""  # set by main() from the command line
 ARMS = ("none", "old", "new")
-REVIEW_MODEL = "claude-sonnet-5-5"  # the model the agent's claude settings name
+REVIEW_MODEL = "claude-sonnet-5-6"  # the model the agent's claude settings name
 JUDGE_MODEL = "claude-opus-5-5"
 REVIEW_TIMEOUT, JUDGE_TIMEOUT = 1500, 900
 
