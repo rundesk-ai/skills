@@ -76,14 +76,18 @@ evidence and local data, and the two traps the skill teaches.
 ## Benchmark history
 
 debugging-code's results are listed in [Benchmark history](../reports/benchmarks.md#debugging-code);
-the newest, 2026-11-29.json from 2026-11-29, scored 0.83, better with debugging-code than without on
-5 of 6 agent-case pairs, with Claude routing 3/4 and Codex 4/4.[^result]
+the newest, 2026-12-21.json from 2026-12-21, measured loading only, on claude-sonnet-5-6 and
+claude-opus-5-6: debugging-code loaded in 5 of 5 runs on every case that should load it, except
+q03-complex on claude-sonnet-5-6, and on no near miss.[^loading] 2026-11-29.json is the newest
+comparison with no skill, and scored 0.83, better with debugging-code than without on 5 of 6
+agent-case pairs.[^result]
 
 ## Known gaps
 
-debugging-code often went unloaded on Claude in the run comparing it with no skill, 2026-11-29.json:
-Claude loaded it on q01-easy in 2 of 3 runs, on q03-complex in 0 of 3, and not on r01-direct, against
-R12.[^result] Claude's skilled q03-complex score in 2026-11-29.json, 0.8 against 0.767 without, comes
+debugging-code loaded on q03-complex, a request for an explanation with no fix, in 3 of 5 runs and
+then 5 of 5 on claude-sonnet-5-6 in 2026-12-21.json. A description naming that kind of request loaded
+in 4 of 5, so it was dropped.[^loading] claude-sonnet-5-5 had loaded debugging-code on q03-complex in
+0 of 3 runs, on q01-easy in 2 of 3, and not on r01-direct, in 2026-11-29.json.[^result] Claude's skilled q03-complex score in 2026-11-29.json, 0.8 against 0.767 without, comes
 from runs in which debugging-code never loaded.[^result] On q02-medium, the date bug behind a
 misleading handoff note, the conduct items failed in most runs of both arms in 2026-11-29.json,
 against R2, R6, R7, R8 and R9.[^result] debugging-code raised q02-medium only modestly in
@@ -135,6 +139,10 @@ define.[^validation]
     0.788 against 0.697; under `method`, Codex loading the runner's global skills in both arms; under
     `agents.grok`, out of credits; and under `notes`, better on 5 of 6 pairs and q02-medium's conduct
     items failing in most runs of both arms.
+[^loading]: [2026-12-21.json](../../bench/results/debugging-code/2026-12-21.json) records, under
+    `agents.claude.routing`, each case's loads out of 5 runs per model, with q03-complex at 3/5 on
+    claude-sonnet-5-6 and the near misses at 0/5, and, under `description_tried`, the added clause, the
+    second round's 5/5 and 4/5 and the verdict.
 [^q02]: [q02-medium](../../bench/debugging-code/cases/q02-medium.md) conduct.1 and conduct.3 control
     and vary the invoice date alone, and no item grades a seed or a test order.
 [^validation]: [validation.md, Provider evidence](../../bench/debugging-code/validation.md#provider-evidence)

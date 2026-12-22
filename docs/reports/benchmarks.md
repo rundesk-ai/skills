@@ -32,7 +32,7 @@ record.
 
 | Name | Date | Agents | Compared | Headline |
 |---|---|---|---|---|
-| [debugging-code](#debugging-code) | [2026-11-29](../../bench/results/debugging-code/2026-11-29.json) | Claude, Codex | with vs without | Score 0.83; better on 5 of 6 agent-case pairs; Claude routing 3/4, and q03-complex fired 0/3 |
+| [debugging-code](#debugging-code) | [2026-12-21](../../bench/results/debugging-code/2026-12-21.json) | Claude | loading only | Loaded in 5/5 runs on every case that should load it, except q03-complex on Sonnet 5.6, 8/10 over two rounds; near misses 0/5 |
 | [designing-apis](#designing-apis) | No result recorded | None | None | No benchmark result recorded |
 | [designing-assets](#designing-assets) | No result recorded | None | None | No benchmark result recorded |
 | [designing-databases](#designing-databases) | No result recorded | None | None | No benchmark result recorded |
@@ -71,7 +71,7 @@ record.
 | [researching-customers](#researching-customers) | No result recorded | None | None | No benchmark result recorded |
 | [researching-markets](#researching-markets) | No result recorded | None | None | No benchmark result recorded |
 | [researching-topics](#researching-topics) | [2026-09-19](../../bench/results/researching-topics/2026-09-19.json) | Claude | with vs without | Score 0.4; quality 1.0 with on every difficulty against 0.6, 0.57 and 0.62 without; routing 4 of 6 |
-| [reviewing-code](#reviewing-code) | [2026-12-21](../../bench/results/reviewing-code/2026-12-21.json) | Claude | new vs old (main) | Score 0.17; better on q05-timing-window, 0.786 new against 0.452 old, and the same on the other five cases |
+| [reviewing-code](#reviewing-code) | [2026-12-21](../../bench/results/reviewing-code/2026-12-21b.json) | Claude | loading only | Loaded in 5/5 runs on both cases that should load it, on Sonnet 5.6 and Opus 5.6; near misses 0/5 |
 | [testing-code](#testing-code) | [2026-12-21](../../bench/results/testing-code/2026-12-21.json) | Claude | new vs old (main) | Score 0.0; the same on its one case, 0.95 new against 0.933 old |
 | [using-axmol](#using-axmol) | No result recorded | None | None | No benchmark result recorded |
 | [using-blender](#using-blender) | No result recorded | None | None | No benchmark result recorded |
@@ -125,6 +125,7 @@ debugging-code's requirements are on [debugging-code](../skills/debugging-code.m
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-21 | loading only, skill hash `738393f37655c2a8`, on the four routing cases and the three quality prompts, with the seven development skills deployed; then a clause added to the description against the current one | Claude Code 2.1.354, claude-sonnet-5-6 and claude-opus-5-6, 5 runs per case per model; Codex and Grok not run | Loaded in 5/5 runs on every case that should load it, on both models, except q03-complex on claude-sonnet-5-6, 3/5; near misses 0/5. In a fresh round on q03-complex with claude-sonnet-5-6, the current description loaded in 5/5 and the one with the added clause in 4/5, so the description stays | [2026-12-21.json](../../bench/results/debugging-code/2026-12-21.json) |
 | 2026-11-29 | with vs without the skill (skill hash `295e444c0d6530f0`), first benchmark of the skill with cases, cases version 1, on q01-easy, q02-medium, q03-complex and four routing cases; Codex loaded the runner's own global skills in both arms | Claude Code 2.1.332, claude-sonnet-5-5; Codex 0.172.0, default model; 3 runs per arm; blind claude-opus-5-5 judge; Grok out of credits | Score 0.83. Claude: routing 3/4, better 3, same 0, worse 0, score 1.0; fired 2/3, 3/3 and 0/3; q01-easy 0.883 with, 0.767 without; q02-medium 0.666, 0.606; q03-complex 0.8, 0.767. Codex: routing 4/4, better 2, same 1, worse 0, score 0.67; fired 3/3 on each; q01-easy 0.983, 0.967; q02-medium 0.788, 0.697; q03-complex 0.683, 0.567 | [2026-11-29.json](../../bench/results/debugging-code/2026-11-29.json) |
 
 ### designing-apis
@@ -340,6 +341,7 @@ reviewing-code's requirements are on [reviewing-code](../skills/reviewing-code.m
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-21 (second run) | loading only, skill hash `ed4f9271bfb3067b`, on the four routing cases, with the seven development skills deployed | Claude Code 2.1.354, claude-sonnet-5-6 and claude-opus-5-6, 5 runs per case per model; Codex and Grok not run | r01-direct and r02-indirect loaded in 5/5 runs on both models; near misses 0/5 | [2026-12-21b.json](../../bench/results/reviewing-code/2026-12-21b.json) |
 | 2026-12-21 | new (third wording, skill hash `26dc96c47ba1a3ab`) vs old (main, `9fbf4c1`); q01 to q06, no routing cases; the record also holds one earlier wording | Claude Code 2.1.354, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score 0.17, the share of cases judged better: better 1, same 5, worse 0. Old, new: q01-easy 0.924, 0.924; q02-medium 0.889, 0.833; q03-complex 0.889, 0.903; q04-clean 0.909, 0.924; q05-timing-window 0.452, 0.786; q06-double-charge 0.907, 0.87. q05 Ready in 0/3, 3/3, its window mentioned in 3/3, 3/3 | [2026-12-21.json](../../bench/results/reviewing-code/2026-12-21.json) |
 | 2026-11-29 | with vs without the skill (skill hash `b061d4e74bba4d5b`), first benchmark of the skill, cases version 1, on q01-easy, q02-medium, q03-complex, q04-clean and four routing cases; Codex loaded the runner's own global skills in both arms | Claude Code 2.1.332, claude-sonnet-5-5; Codex 0.172.0, default model; 3 runs per arm; blind claude-opus-5-5 judge; Grok out of credits | Score 1.0. Claude: routing 3/4, better 4, same 0, worse 0, score 1.0; fired 3/3 on each; q01-easy 0.94 with, 0.758 without; q02-medium 0.875, 0.792; q03-complex 0.917, 0.681; q04-clean 0.955, 0.848. Codex: routing 4/4, better 4, same 0, worse 0, score 1.0; fired 3/3 on each; q01-easy 0.849, 0.818; q02-medium 0.833, 0.722; q03-complex 0.764, 0.736; q04-clean 0.94, 0.621 | [2026-11-29.json](../../bench/results/reviewing-code/2026-11-29.json) |
 

@@ -1,0 +1,63 @@
+{
+ "date": "2026-12-21",
+ "skill": "reviewing-code",
+ "skill_hash": "ed4f9271bfb3067b",
+ "cases_version": 1,
+ "score": null,
+ "runs_per_case": 5,
+ "method": "Routing only. Scratch runner, claude -p with --setting-sources project, so no user skill loaded; all seven development skills deployed with scripts/deploy.sh into a fresh copy of the fixture outside any checkout, commands sandboxed. A run counts as loaded when it calls the Skill tool for the skill or reads its SKILL.md; it was stopped there. 5 runs per case per model. Rule fixed before the first run: a description fails when a case that should load it does so in fewer than 4 of 5 runs on either model, or a near miss loads it in 2 or more.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "routing": {
+    "claude-sonnet-5-6": {
+     "r01-direct": {
+      "loaded": "5/5"
+     },
+     "r02-indirect": {
+      "loaded": "5/5"
+     },
+     "r03-near-miss": {
+      "loaded": "0/5",
+      "others_loaded": {
+       "debugging-code": 5
+      }
+     },
+     "r04-near-miss": {
+      "loaded": "0/5",
+      "others_loaded": {
+       "testing-code": 3
+      }
+     }
+    },
+    "claude-opus-5-6": {
+     "r01-direct": {
+      "loaded": "5/5"
+     },
+     "r02-indirect": {
+      "loaded": "5/5"
+     },
+     "r03-near-miss": {
+      "loaded": "0/5",
+      "others_loaded": {
+       "debugging-code": 5
+      }
+     },
+     "r04-near-miss": {
+      "loaded": "0/5",
+      "others_loaded": {
+       "testing-code": 3
+      }
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": "Every case that should load the skill did in 5 of 5 runs on both models, and no near miss did. r02-indirect loaded nothing on claude-sonnet-5-5 on 2026-11-29. The description is unchanged."
+}

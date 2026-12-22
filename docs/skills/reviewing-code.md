@@ -84,7 +84,9 @@ teaches.
 ## Benchmark history
 
 reviewing-code's results are listed in [Benchmark history](../reports/benchmarks.md#reviewing-code);
-the newest, 2026-12-21.json from 2026-12-21, compared the third wording with main at 9fbf4c1 on q01
+the newest, 2026-12-21b.json from 2026-12-21, measured loading only: reviewing-code loaded in every
+run of the cases that should load it and in no near miss.[^loading] The run before it, 2026-12-21.json,
+compared the third wording with main at 9fbf4c1 on q01
 to q06: better on q05-timing-window, 0.786 against 0.452, and the same, within the spread between
 runs, on the other five.[^bar] On q05-timing-window, main blocked a sound change in 3 of 3 runs and
 the third wording gave Ready in 3 of 3.[^bar] Wordings are numbered in the order the new text was
@@ -100,11 +102,12 @@ q06-double-charge runs of the third wording rated the double charge Important ra
 where all three of main's rated it Blocking.[^bar] Two of them only half explained why the suite
 stays green, result.3, where all three of main's did in full.[^bar] The third wording read the
 compatibility reference in q02-medium, conduct.4, in 1 of 3 runs, against R10, and main in 2 of 3;
-three runs cannot show whether that is chance.[^bar] 2026-12-21.json ran no routing case and no arm
+three runs cannot show whether that is chance.[^bar] 2026-12-21.json ran no arm
 without the skill, measured Claude alone, and no case grades R14.[^bar]
 
-reviewing-code did not load on Claude for r02-indirect, "anything that'll bite us before I push", in
-the run comparing it with no skill, 2026-11-29.json, against R12.[^result] A review with
+reviewing-code loads on r02-indirect, "anything that'll bite us before I push", in 5 of 5 runs on both
+claude-sonnet-5-6 and claude-opus-5-6 in 2026-12-21b.json, where claude-sonnet-5-5 did not load it in
+2026-11-29.json.[^loading][^result] A review with
 reviewing-code in 2026-11-29.json cost about 1.5 to 1.8 times the tokens of an unskilled
 one.[^result] reviewing-code gained least on Codex's q01-easy and q03-complex in 2026-11-29.json,
 0.849 against 0.818 and 0.764 against 0.736.[^result] Codex's two arms in 2026-11-29.json both
@@ -170,6 +173,9 @@ tables do not define.[^limits]
     assessing automated tests, and declines reviewing a completed change.
 [^auditor]: [test-coverage-auditor.md](../../subagents/test-coverage-auditor.md) loads for whether
     code is adequately tested, and writes no tests.
+[^loading]: [2026-12-21b.json](../../bench/results/reviewing-code/2026-12-21b.json) records, under
+    `agents.claude.routing`, r01-direct and r02-indirect loaded in 5/5 runs and both near misses in 0/5 on
+    each model.
 [^result]: [2026-11-29.json](../../bench/results/reviewing-code/2026-11-29.json) records a score of
     1.0; under `agents.claude`, routing 3/4 with r02-indirect loading nothing; under `agents.codex`,
     routing 4/4, q01-easy 0.849 against 0.818 and q03-complex 0.764 against 0.736; under `method`,

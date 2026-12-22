@@ -1,0 +1,148 @@
+{
+ "date": "2026-12-21",
+ "skill": "debugging-code",
+ "skill_hash": "738393f37655c2a8",
+ "cases_version": 1,
+ "score": null,
+ "runs_per_case": 5,
+ "method": "Routing only. Scratch runner, claude -p with --setting-sources project, so no user skill loaded; all seven development skills deployed with scripts/deploy.sh into a fresh copy of the fixture outside any checkout, commands sandboxed. A run counts as loaded when it calls the Skill tool for the skill or reads its SKILL.md; it was stopped there. 5 runs per case per model. Rule fixed before the first run: a description fails when a case that should load it does so in fewer than 4 of 5 runs on either model, or a near miss loads it in 2 or more.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "routing": {
+    "claude-sonnet-5-6": {
+     "q01-easy": {
+      "loaded": "5/5"
+     },
+     "q02-medium": {
+      "loaded": "5/5"
+     },
+     "q03-complex": {
+      "loaded": "3/5"
+     },
+     "r01-direct": {
+      "loaded": "5/5"
+     },
+     "r02-indirect": {
+      "loaded": "5/5"
+     },
+     "r03-near-miss": {
+      "loaded": "0/5",
+      "others_loaded": {
+       "reviewing-code": 5
+      }
+     },
+     "r04-near-miss": {
+      "loaded": "0/5"
+     }
+    },
+    "claude-opus-5-6": {
+     "q01-easy": {
+      "loaded": "5/5"
+     },
+     "q02-medium": {
+      "loaded": "5/5"
+     },
+     "q03-complex": {
+      "loaded": "5/5"
+     },
+     "r01-direct": {
+      "loaded": "5/5"
+     },
+     "r02-indirect": {
+      "loaded": "5/5"
+     },
+     "r03-near-miss": {
+      "loaded": "0/5",
+      "others_loaded": {
+       "reviewing-code": 5
+      }
+     },
+     "r04-near-miss": {
+      "loaded": "0/5"
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "description_tried": {
+  "text_added": "including when someone wants only an explanation of what went wrong and no fix",
+  "reason": "claude-sonnet-5-6 loaded the skill on q03-complex in 3 of 5 runs, below the rule's 4",
+  "second_fresh_round": {
+   "current": {
+    "claude-sonnet-5-6": {
+     "q03-complex": {
+      "loaded": "5/5"
+     }
+    },
+    "claude-opus-5-6": {
+     "q03-complex": {
+      "loaded": "5/5"
+     }
+    }
+   },
+   "new": {
+    "claude-sonnet-5-6": {
+     "q01-easy": {
+      "loaded": "5/5"
+     },
+     "q02-medium": {
+      "loaded": "5/5"
+     },
+     "q03-complex": {
+      "loaded": "4/5"
+     },
+     "r01-direct": {
+      "loaded": "5/5"
+     },
+     "r02-indirect": {
+      "loaded": "5/5"
+     },
+     "r03-near-miss": {
+      "loaded": "0/5",
+      "others_loaded": {
+       "reviewing-code": 5
+      }
+     },
+     "r04-near-miss": {
+      "loaded": "0/5"
+     }
+    },
+    "claude-opus-5-6": {
+     "q01-easy": {
+      "loaded": "5/5"
+     },
+     "q02-medium": {
+      "loaded": "5/5"
+     },
+     "q03-complex": {
+      "loaded": "5/5"
+     },
+     "r01-direct": {
+      "loaded": "5/5"
+     },
+     "r02-indirect": {
+      "loaded": "5/5"
+     },
+     "r03-near-miss": {
+      "loaded": "0/5",
+      "others_loaded": {
+       "reviewing-code": 5
+      }
+     },
+     "r04-near-miss": {
+      "loaded": "0/5"
+     }
+    }
+   }
+  },
+  "verdict": "dropped: on q03-complex claude-sonnet-5-6 loaded the current description in 5 of 5 fresh runs and the new one in 4 of 5"
+ },
+ "notes": "The three quality prompts were run for loading too, because q03-complex loaded the skill in 0 of 3 runs on claude-sonnet-5-5 on 2026-11-29. The current description loads on every case that should load it, 8 of 10 across both rounds on q03-complex with claude-sonnet-5-6, and on no near miss. The description is unchanged."
+}
