@@ -74,11 +74,12 @@ testing-code protects three requirements: a data-loss guard, and two traps the s
 ## Benchmark history
 
 testing-code's results are listed in [Benchmark history](../reports/benchmarks.md#testing-code); the
-newest, 2026-12-22.json from 2026-12-22, compared main with v2.3.6 and with no skill on three cases and
-showed no difference: 0.921, 0.938 and 0.933, with a spread of 0.03 between runs.[^three] On q01-common-cases main scored 0.900 against 0.950, all from
-one item, reading AGENTS.md first, which was graded unevenly: no run of either version shows that
-file's text.[^three] The one
-before it, 2026-12-21.json, compared the first wording with main at 9fbf4c1 on
+newest, 2026-12-22.json from 2026-12-22, compared the common-cases wording with v2.3.6 and with no
+skill. As means over three cases they scored 0.921, 0.938 and 0.933, with a spread of 0.03 between
+runs, which shows no difference, so main has v2.3.6's text again.[^three] On q01-common-cases the
+common-cases wording scored 0.900 against 0.950, all from one item, reading AGENTS.md first, which was
+graded unevenly: no run of either version shows that file's text.[^three] The one before it,
+2026-12-21.json, compared the first draft of the common-cases wording with main at 9fbf4c1 on
 q01-common-cases and found them the same, 0.95 against 0.933, with every result item met in 3 of 3
 runs of both.[^result] Wordings are numbered in the order the new text was drafted, and `wordings`
 in 2026-12-21.json gives the first one's hash.[^result] The validation record was last verified on
@@ -97,8 +98,8 @@ looks.[^proof] R4 is stated in part too: the text
 takes values from what real producers emit, alternate representations included, and does not limit them
 to what is common.[^partitions]
 
-The wording that stated both was 2026-12-21.json's new arm and is not in use; the current text is that
-file's old arm.[^result] q01-common-cases, and TST-W13 and TST-W27 in the validation record, still
+The common-cases wording, the new arm of both result files, stated both and is not in use; the current
+text is their old arm.[^result][^three] q01-common-cases, q02-import, q03-reported, and TST-W13 and TST-W27 in the validation record, still
 expect the common-cases bar, so they grade the current text against a rule it states only in
 part.[^q01][^cases]
 
@@ -108,10 +109,10 @@ weakened-assertion cases, R12's unit-first and R13's run-time cases, and the val
 parallel-resource, cache, shard, worker-limit and browser-boundary cases have no
 result.[^validation][^limits] TST-W13 passed on 2026-08-24 against an expectation that still asked
 for alternate representations, so its pass was withdrawn.[^w13] q01-common-cases grades R15, and
-main already met all seven of its result items, so 2026-12-21.json does not show that the new
-wording changed anything.[^q01][^result] q02-import and q03-reported grade R15 too, and runs
-without the skill left rare inputs out in 8 of 9 runs, so no case yet shows that testing-code changes
-what gets tested.[^three] Both results measured Claude alone, with no routing case.[^result][^three] TST-T10, TST-W18 and TST-W21 are proved only on Codex and
+the old arm already met all seven of its result items, so 2026-12-21.json does not show that the new
+wording changed anything.[^q01][^result] q02-import and q03-reported grade R15 too.
+v2.3.6 left rare inputs out in 9 of 9 runs and no skill in 8 of 9, so no case yet shows that
+testing-code changes what gets tested.[^three] Both results measured Claude alone, with no routing case.[^result][^three] TST-T10, TST-W18 and TST-W21 are proved only on Codex and
 only for one small Python fixture.[^limits] TST-W17 covers writing a case, not judging one: in the
 two runs that assessed an existing suite, the stack package was installed and neither run loaded it,
 against R3.[^limits] q03-reported grades fixed dates only, and no case grades R6's

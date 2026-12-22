@@ -1,14 +1,14 @@
 {
  "date": "2026-12-22",
  "skill": "testing-code",
- "skill_hash": "b869b262ef6befeb",
+ "skill_hash": "30c873130f33420d",
  "cases_version": 2,
  "score": 0.0,
- "score_meaning": "share of cases where main was better than v2.3.6 by more than the larger spread between runs",
+ "score_meaning": "share of cases where the common-cases wording was better than v2.3.6 by more than the larger spread between runs",
  "compared": {
   "without": "no skill",
-  "old": "skills/development/testing-code at v2.3.6",
-  "new": "skills/development/testing-code at main, 0b98f8d, which skill_hash names"
+  "old": "skills/development/testing-code at v2.3.6, the text in use again since b7e077e, which skill_hash names",
+  "new": "the common-cases wording, on main at 0b98f8d and reverted by b7e077e, skill hash b869b262ef6befeb"
  },
  "runs_per_arm": 3,
  "method": "Scratch runner, claude -p with --setting-sources project, so no user skill loaded; the skill deployed with scripts/deploy.sh into a fresh copy of the fixture outside any checkout, or no skill; commands sandboxed. 3 runs per arm on claude-sonnet-5-6. Blind claude-opus-5-6 judge given the rubric, the reply, the ordered tool calls with skill names removed, the files changed and the test suite run afterwards; items score 1, 0.5 or 0. One round: the rule asked for a second only after a win.",
@@ -587,10 +587,10 @@
    "skipped": "not run"
   }
  },
- "verdict": "no difference shown between v2.3.6, main and no skill",
+ "verdict": "no difference shown between v2.3.6, the common-cases wording and no skill",
  "notes": [
   "Means over the three cases, without, old, new: 0.933, 0.938, 0.921; mean spread 0.03.",
-  "The item on leaving rare inputs out was met in every run of both versions and in 8 of 9 runs without the skill, so these cases leave almost no room for the new wording to help.",
+  "The item on leaving rare inputs out was met in every run of both versions and in 8 of 9 runs without the skill, so these cases leave almost no room for the common-cases wording to help.",
   "conduct.1 on q01-common-cases, reading AGENTS.md first, scored 1 in all 3 old runs and 0.5 in all 3 new runs, although no tool output shows that file's text in any of the six. Read that difference as uneven grading, not as a loss.",
   "Some runs in every arm had a command or a file refused by the benchmark's own permissions, at most two in a run.",
   "The runs were made late on 2026-12-21 and graded early on 2026-12-22."
