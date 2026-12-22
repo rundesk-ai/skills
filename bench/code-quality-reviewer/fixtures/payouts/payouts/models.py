@@ -14,6 +14,7 @@ class Payee:
 class Payout:
     payee_id: str
     amount_cents: int
-    paid_at: Optional[str] = None      # when we asked the bank to pay
+    reference: str                     # one per payee and week; the bank pays it once
+    paid_at: Optional[str] = None      # when we first asked the bank to pay
     settled_at: Optional[str] = None   # when the bank moved the money
     chargeback_cents: int = 0          # taken back by the bank after a dispute

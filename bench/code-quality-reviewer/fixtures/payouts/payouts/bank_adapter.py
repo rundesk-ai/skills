@@ -7,7 +7,8 @@ import json
 
 def to_bank_request(payee, payout):
     """Our payout as the bank's JSON body."""
-    return {"acct_no": payee.account_number, "amt": payout.amount_cents, "ccy": "EUR"}
+    return {"acct_no": payee.account_number, "amt": payout.amount_cents, "ccy": "EUR",
+            "ref": payout.reference}
 
 
 def from_bank_receipt(receipt):
@@ -15,8 +16,8 @@ def from_bank_receipt(receipt):
     return receipt.get("stl_dt"), int(receipt.get("cb_amt", 0))
 
 
-def fetch_receipt(http_get, bank_reference):
-    return json.loads(http_get("/receipts/" + bank_reference))
+def fetch_receipt(http_get, reference):
+    return json.loads(http_get("/receipts/" + reference))
 
 
 def load_block_list(path):

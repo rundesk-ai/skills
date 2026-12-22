@@ -1,20 +1,30 @@
-"""One weekly run: pay every payee who is owed something and is not blocked."""
+"""The steps of one weekly run: list the payouts, send each one, copy each receipt."""
 from payouts import bank_adapter
 from payouts.models import Payout
 
 
-def weekly_run(payees, owed_cents, send, now):
-    """Returns the payouts that were sent. `send` posts a bank request; `now` is the run's time."""
-    sent = []
-    for p in payees:
-        amount = owed_cents.get(p.payee_id, 0)
-        if amount <= 0 or p.is_blocked:
-            continue
-        payout = Payout(payee_id=p.payee_id, amount_cents=amount)
-        send(bank_adapter.to_bank_request(p, payout))
+def weekly_payouts(payees, owed_cents, week):
+    """A payout for every payee who is owed something and is not blocked. Sends nothing.
+
+    `week` is the week paid for, such as "2026-W10".
+    """
+    return [
+        Payout(payee_id=p.payee_id, amount_cents=owed_cents[p.payee_id], reference=f"{week}-{p.payee_id}")
+        for p in payees
+        if owed_cents.get(p.payee_id, 0) > 0 and not p.is_blocked
+    ]
+
+
+def send_payout(payee, payout, send, now):
+    """Asks the bank to pay one payout. `send` posts a bank request and raises when it fails.
+
+    Raises ValueError for a payee blocked since the payout was listed.
+    """
+    if payee.is_blocked:
+        raise ValueError(f"payee {payee.payee_id} is blocked")
+    if payout.paid_at is None:
         payout.paid_at = now
-        sent.append(payout)
-    return sent
+    send(bank_adapter.to_bank_request(payee, payout))
 
 
 def record_receipt(payout, receipt):
