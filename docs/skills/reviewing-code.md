@@ -100,7 +100,8 @@ agent-case pairs, with Claude routing 3/4 and Codex 4/4.[^result]
 
 ## Known gaps
 
-reviewing-code gave Ready on q05-timing-window in 4 of 6 runs of main in 2026-12-22.json; the other two
+q05-timing-window was read while main's wording was being written, so its win in 2026-12-22.json does
+not prove by itself that the wording helps on timing defects it has not seen.[^proven] reviewing-code gave Ready on q05-timing-window in 4 of 6 runs of main in 2026-12-22.json; the other two
 asked for changes over a title holding half a surrogate pair, which the case allows.[^proven] One
 v2.3.6 run described a way the window could overwrite another board's task, through a reused task id,
 and the case's key does not weigh that.[^proven] On an older model, the third wording mentioned the
