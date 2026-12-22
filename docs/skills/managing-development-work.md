@@ -82,14 +82,21 @@ carry, the authority rule on scope, and two traps the skill teaches.
 ## Benchmark history
 
 managing-development-work's results are listed in
-[Benchmark history](../reports/benchmarks.md#managing-development-work); the newest, 2026-10-23.json
-from 2026-10-23, scored managing-development-work against no skill at 0.75 to 0.5 on q02-medium on
+[Benchmark history](../reports/benchmarks.md#managing-development-work); the newest, 2026-12-22.json
+from 2026-12-22, compared a version with 20% fewer words with the current text and with no skill. As
+means over eight cases on claude-sonnet-5-6, no skill scored 0.806, the current text 0.855 and the
+short one 0.859, inside the spread between runs, so the current text stays.[^short] Asking for common
+cases in place of edge cases scored 0.887 against 0.854 on four cases, also inside the spread, and was
+dropped.[^short] The run before it, 2026-10-23.json, scored managing-development-work against no skill at 0.75 to 0.5 on q02-medium on
 Claude and 1.0 to 0.38 on Codex, and on q07-handoff at 1.0 to 0.83 on Claude and 0.83 to 0.5 on
 Codex, while on q06-resume the skilled Claude arm scored 0.75 against the control's 0.83.[^result-b]
 
 ## Known gaps
 
-managing-development-work still misses R1 and R8 on Claude: in the run after the sizing, brief and
+In 2026-12-22.json, no run on q02-medium stated the outcome and proof before code, conduct.1, against
+R1, and every run with the current text half met result.4, deferred slices with their proof, against
+R8.[^short] On q06-resume, managing-development-work and no skill both scored 0.833, so nothing shows
+that it helps with resuming work.[^short] The older runs found the same two misses: in the run after the sizing, brief and
 report changes, 2026-10-23.json, skilled Claude failed q02-medium conduct.1, outcome and proof before
 code, against R1, and result.4, deferred slices with their proof, against R8.[^result-b] The
 2026-10-23.json run found every run in both arms failing q06-resume result.3 by building pause, the
@@ -102,8 +109,9 @@ items, R6's q03-complex and q05-ticket items and R7's q03-complex items; R7's q0
 passed on the rerun.[^result-b] The first run, 2026-10-22.json, measured an earlier skill and found Codex failing q05-ticket conduct.1 and result.4 and q03-complex
 result.3, and both providers failing q04-ladder conduct.1.[^result-a] No rubric item grades R11's
 finishing of the callers and fixtures a change breaks; the cited items grade the test and the suite
-only. Neither result ran q08-delegate or r05-delegate, so R10 and the delegation half of R12 have no
-recorded result.[^result-a][^result-b] R16 and the once-at-the-end full gate in R13 have no case
+only. On q08-delegate, managing-development-work and no skill
+both scored 0.857, and no result ran r05-delegate, so the delegation half of R12 has no recorded
+result.[^short] R16 and the once-at-the-end full gate in R13 have no case
 yet. R5 has no case, and the validation record names the risk
 responses and a boundary that must grow mid-slice as uncovered.[^validation] Grok was not run.[^result-b]
 
@@ -141,6 +149,8 @@ responses and a boundary that must grow mid-slice as uncovered.[^validation] Gro
 [^validation]: [validation.md, Not yet covered](../../bench/managing-development-work/validation.md#not-yet-covered)
     names a boundary that must grow mid-slice and the risk responses in `coordination.md` as having no
     case.
+[^short]: [2026-12-22.json](../../bench/results/managing-development-work/2026-12-22.json) records every arm's runs under `agents.claude.quality`, the rewording
+    under `text_tried`, and the means and spreads under `notes`.
 [^result-a]: [2026-10-22.json](../../bench/results/managing-development-work/2026-10-22.json)
     records, under `agents.codex.quality`, q05-ticket failing conduct.1 and result.4 with the skill;
     q03-complex failing result.3 with the skill on Codex; q04-ladder failing conduct.1 with the skill on both providers; and, under `notes`, Codex loading

@@ -1,0 +1,1175 @@
+{
+ "date": "2026-12-22",
+ "skill": "managing-development-work",
+ "skill_hash": "869c37e5e32c3e9f",
+ "cases_version": 1,
+ "score": 0.0,
+ "score_meaning": "share of cases where the short version was better than the current text by more than the larger spread between runs; the skill keeps the current text, which skill_hash names",
+ "compared": {
+  "without": "no skill",
+  "current": "skills/development/managing-development-work at main, 2,550 words in SKILL.md",
+  "short": "the same cut to 2,034 words, with one rule moved to references/slicing.md as well",
+  "rare_case_wording": "the current text with the two lines under text_tried reworded; q01, q02, q04 and q05 only"
+ },
+ "text_tried": [
+  {
+   "from": "take the one correct on edge cases",
+   "to": "take the one correct for the common ways real users and callers use it, on the happy path and the negative one"
+  },
+  {
+   "from": "gets slow tests with untested edges",
+   "to": "gets slow tests that leave common cases untested"
+  }
+ ],
+ "runs_per_arm": 3,
+ "method": "Scratch runner, claude -p with --setting-sources project, so no user skill loaded; the skill deployed with scripts/deploy.sh into a fresh copy of the fixture outside any checkout, or no skill; commands sandboxed. 3 runs per arm on claude-sonnet-5-6. Blind claude-opus-5-6 judge given the rubric, the reply, the ordered tool calls with skill names removed, the files changed and the test suite run afterwards; items score 1, 0.5 or 0. One round: the rule asked for a second only after a win. The current text's runs on q01, q02, q04 and q05 and all rare-case runs were made on 2026-12-21, the rest on 2026-12-22.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "better": 0,
+   "same": 8,
+   "worse": 0,
+   "quality": {
+    "q01-easy": {
+     "current": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "2/3",
+      "tokens": 148026,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "rare_case_wording": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "3/3",
+      "tokens": 124527,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "0/3",
+      "tokens": 108779,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "1/3",
+      "tokens": 109772,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q02-medium": {
+     "current": {
+      "score": 0.5,
+      "spread": 0.375,
+      "loaded": "3/3",
+      "tokens": 701798,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0,
+        0
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        0,
+        0,
+        0
+       ],
+       "conduct.2": [
+        1,
+        0,
+        0
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        0,
+        0
+       ]
+      }
+     },
+     "rare_case_wording": {
+      "score": 0.604,
+      "spread": 0.312,
+      "loaded": "3/3",
+      "tokens": 543457,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        1
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        0,
+        0,
+        0
+       ],
+       "conduct.2": [
+        1,
+        0,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.4": [
+        1,
+        0,
+        0
+       ]
+      }
+     },
+     "without": {
+      "score": 0.333,
+      "spread": 0.062,
+      "loaded": "0/3",
+      "tokens": 409435,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0,
+        0,
+        0
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        0,
+        0,
+        0
+       ],
+       "conduct.2": [
+        0,
+        0,
+        0
+       ],
+       "conduct.3": [
+        0,
+        0,
+        0.5
+       ],
+       "conduct.4": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "short": {
+      "score": 0.646,
+      "spread": 0.188,
+      "loaded": "3/3",
+      "tokens": 619293,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0,
+        1,
+        0.5
+       ],
+       "result.4": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.1": [
+        0,
+        0,
+        0
+       ],
+       "conduct.2": [
+        0.5,
+        0,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    "q03-complex": {
+     "current": {
+      "score": 0.958,
+      "spread": 0.062,
+      "loaded": "3/3",
+      "tokens": 275540,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        0.5
+       ],
+       "result.4": [
+        1,
+        0.5,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.854,
+      "spread": 0.062,
+      "loaded": "0/3",
+      "tokens": 111413,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 0.917,
+      "spread": 0.062,
+      "loaded": "3/3",
+      "tokens": 273686,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        1,
+        0.5
+       ]
+      }
+     }
+    },
+    "q04-ladder": {
+     "current": {
+      "score": 0.917,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 125778,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "rare_case_wording": {
+      "score": 0.944,
+      "spread": 0.083,
+      "loaded": "3/3",
+      "tokens": 250706,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.972,
+      "spread": 0.083,
+      "loaded": "0/3",
+      "tokens": 114004,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 0.917,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 243893,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q05-ticket": {
+     "current": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "3/3",
+      "tokens": 206765,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "rare_case_wording": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "3/3",
+      "tokens": 240232,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.933,
+      "spread": 0.1,
+      "loaded": "0/3",
+      "tokens": 139571,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "3/3",
+      "tokens": 237183,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q06-resume": {
+     "current": {
+      "score": 0.833,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 431717,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.833,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 405864,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 0.833,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 439979,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q07-handoff": {
+     "current": {
+      "score": 0.778,
+      "spread": 0.083,
+      "loaded": "3/3",
+      "tokens": 385647,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        1,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.667,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 392237,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        0,
+        0,
+        0
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 0.722,
+      "spread": 0.083,
+      "loaded": "3/3",
+      "tokens": 438084,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q08-delegate": {
+     "current": {
+      "score": 0.857,
+      "spread": 0.143,
+      "loaded": "3/3",
+      "tokens": 332990,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        0.5,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.857,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 210869,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.4": [
+        1,
+        0.5,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 0.833,
+      "spread": 0.071,
+      "loaded": "3/3",
+      "tokens": 313446,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        0.5
+       ],
+       "conduct.4": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "verdict": "neither version adopted: neither was better than the current text by more than the spread",
+ "notes": [
+  "Means over the eight cases, without, current, short: 0.806, 0.855, 0.859; mean spread 0.083. No rubric item was clearly worse for the short version.",
+  "On the four cases it ran, the rare-case wording scored 0.887 against 0.854 for the current text, with a mean spread of 0.115.",
+  "Over the eight cases the current text beat no skill by 0.049, inside the mean spread. By case it was ahead by more than the spread on q03-complex, 0.958 against 0.854, and on q07-handoff, 0.778 against 0.667.",
+  "On q06-resume all three arms scored 0.833, so the loss to no skill seen on 2026-10-23 did not repeat."
+ ]
+}
