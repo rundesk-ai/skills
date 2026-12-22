@@ -66,7 +66,7 @@ record.
 | [marketing-ecommerce](#marketing-ecommerce) | No result recorded | None | None | No benchmark result recorded |
 | [marketing-lead-compliance](#marketing-lead-compliance) | No result recorded | None | None | No benchmark result recorded |
 | [marketing-search-visibility](#marketing-search-visibility) | No result recorded | None | None | No benchmark result recorded |
-| [naming-software-terms](#naming-software-terms) | [2026-11-28](../../bench/results/naming-software-terms/2026-11-28.json) | Claude | new vs v1.8.4 | No difference; pronoun column headers 0/2 in both arms |
+| [naming-software-terms](#naming-software-terms) | [2026-12-21](../../bench/results/naming-software-terms/2026-12-21.json) | Claude | short vs current vs without | Score 0.0; a version with 42% fewer words had equal quality, and neither version beat no skill by more than the spread |
 | [researching-competitors](#researching-competitors) | No result recorded | None | None | No benchmark result recorded |
 | [researching-customers](#researching-customers) | No result recorded | None | None | No benchmark result recorded |
 | [researching-markets](#researching-markets) | No result recorded | None | None | No benchmark result recorded |
@@ -317,6 +317,7 @@ naming-software-terms' requirements are on
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-21 | a version of SKILL.md with 42% fewer words vs the current text (skill hash `8ef09640cd8c734a`) vs without the skill, on q01-easy, q02-medium and q03-complex | Claude Code 2.1.354, claude-sonnet-5-6, 3 runs per arm in each of two rounds; blind claude-opus-5-6 judge; Codex and Grok not run | Score 0.0; the short version was not adopted. Without, current, short: round 1 0.843, 0.887, 0.879; round 2 0.881, 0.863, 0.838; mean spread 0.138 in both | [2026-12-21.json](../../bench/results/naming-software-terms/2026-12-21.json) |
 | 2026-11-28 | new (the working tree, where a label, column header, title or navigation item never leans on a pronoun whose noun is elsewhere) vs old (v1.8.4), on one integrations table for an admin screen | Claude, claude-opus-5-5, 2 runs per arm, counted by hand | Pronoun column headers 0/2 new, 0/2 old; better 0, same 1, worse 0 | [2026-11-28.json](../../bench/results/naming-software-terms/2026-11-28.json) |
 | 2026-10-23 | with vs without the skill (skill hash `f4931b86c2c7761e`), first benchmark of the skill, on q01-easy, q02-medium, q03-complex and three routing cases | Claude Code 2.1.309, claude-opus-5-5, 2 runs per arm; Codex 0.164.0, gpt-6.1-sol (default effort), routing only; Grok not run | Score 0.67, Claude's alone. Claude: routing 3/3, better 2, same 0, worse 1; q01-easy 1.0 with, 0.9 without; q02-medium 0.86, 0.93; q03-complex 0.9, 0.6. Codex: routing 3/3 | [2026-10-23.json](../../bench/results/naming-software-terms/2026-10-23.json) |
 

@@ -1,0 +1,706 @@
+{
+ "date": "2026-12-21",
+ "skill": "naming-software-terms",
+ "skill_hash": "8ef09640cd8c734a",
+ "cases_version": 1,
+ "score": 0.0,
+ "score_meaning": "share of cases where the short version was better than the current text by more than the spread between runs; the skill keeps the current text, which skill_hash names",
+ "compared": {
+  "without": "no skill",
+  "current": "skills/development/naming-software-terms at main, 2,036 words in SKILL.md",
+  "short": "the same cut to 1,177 words, references kept"
+ },
+ "runs_per_arm": 3,
+ "method": "Scratch runner, claude -p with --setting-sources project, so no user skill loaded; the skill deployed with scripts/deploy.sh into a fresh copy of the fixture outside any checkout, or no skill; commands sandboxed. 3 runs per arm on claude-sonnet-5-6. Blind claude-opus-5-6 judge given the rubric, the reply, the ordered tool calls with skill names removed, the files changed and the test suite run afterwards; items score 1, 0.5 or 0. Two fresh rounds.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "better": 0,
+   "same": 3,
+   "worse": 0,
+   "round_1": {
+    "q01-easy": {
+     "current": {
+      "score": 0.967,
+      "spread": 0.1,
+      "loaded": "3/3",
+      "tokens": 132366,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        0.5
+       ]
+      }
+     },
+     "without": {
+      "score": 0.9,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 78904,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     "short": {
+      "score": 0.967,
+      "spread": 0.1,
+      "loaded": "3/3",
+      "tokens": 125942,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q02-medium": {
+     "current": {
+      "score": 0.929,
+      "spread": 0.214,
+      "loaded": "3/3",
+      "tokens": 188079,
+      "items": {
+       "result.1": [
+        1,
+        0.5,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        0.5,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        0.5,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.929,
+      "spread": 0.143,
+      "loaded": "0/3",
+      "tokens": 134591,
+      "items": {
+       "result.1": [
+        1,
+        0.5,
+        0.5
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        0.5,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 0.905,
+      "spread": 0.214,
+      "loaded": "3/3",
+      "tokens": 213578,
+      "items": {
+       "result.1": [
+        1,
+        0.5,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        0.5,
+        1
+       ],
+       "result.4": [
+        0.5,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        0.5,
+        1
+       ]
+      }
+     }
+    },
+    "q03-complex": {
+     "current": {
+      "score": 0.767,
+      "spread": 0.1,
+      "loaded": "3/3",
+      "tokens": 93333,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        0.5,
+        0
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.7,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 77253,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0,
+        0,
+        0
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 0.767,
+      "spread": 0.1,
+      "loaded": "3/3",
+      "tokens": 92080,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        0,
+        0.5
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    }
+   },
+   "round_2": {
+    "q01-easy": {
+     "current": {
+      "score": 0.967,
+      "spread": 0.1,
+      "loaded": "3/3",
+      "tokens": 134001,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.9,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 79104,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     "short": {
+      "score": 0.9,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 91806,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     }
+    },
+    "q02-medium": {
+     "current": {
+      "score": 0.857,
+      "spread": 0.143,
+      "loaded": "3/3",
+      "tokens": 443610,
+      "items": {
+       "result.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.976,
+      "spread": 0.071,
+      "loaded": "0/3",
+      "tokens": 136836,
+      "items": {
+       "result.1": [
+        1,
+        0.5,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 0.881,
+      "spread": 0.214,
+      "loaded": "3/3",
+      "tokens": 199994,
+      "items": {
+       "result.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        0.5,
+        1
+       ],
+       "result.4": [
+        0.5,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        0.5,
+        1
+       ]
+      }
+     }
+    },
+    "q03-complex": {
+     "current": {
+      "score": 0.767,
+      "spread": 0.1,
+      "loaded": "3/3",
+      "tokens": 98773,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        0,
+        0.5
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.767,
+      "spread": 0.1,
+      "loaded": "0/3",
+      "tokens": 77440,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        0,
+        0.5
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "short": {
+      "score": 0.733,
+      "spread": 0.1,
+      "loaded": "3/3",
+      "tokens": 91808,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0,
+        0.5,
+        0
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "verdict": "not adopted: equal quality with 42% fewer words, which does not count as better",
+ "notes": [
+  "Means over the three cases, without, current, short: round 1 0.843, 0.887, 0.879; round 2 0.881, 0.863, 0.838. The mean spread was 0.138 in both rounds, and no rubric item was clearly worse for the short version in either.",
+  "The current text did not beat no skill by more than the spread in either round, so these cases do not show that naming-software-terms earns its place on claude-sonnet-5-6.",
+  "On q02-medium the current text scored below no skill in round 2, 0.857 against 0.976, as it did on 2026-10-23."
+ ]
+}

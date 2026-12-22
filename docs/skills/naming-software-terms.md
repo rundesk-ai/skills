@@ -88,14 +88,18 @@ copy.
 ## Benchmark history
 
 naming-software-terms' results are listed in
-[Benchmark history](../reports/benchmarks.md#naming-software-terms); the newest, 2026-11-28.json from
-2026-11-28, compared v1.8.4 with the working tree that adds the pronoun rule for labels and found no
+[Benchmark history](../reports/benchmarks.md#naming-software-terms); the newest, 2026-12-21.json from
+2026-12-21, compared a version with 42% fewer words with the current text and with no skill, on
+claude-sonnet-5-6: without, current and short scored 0.843, 0.887 and 0.879, then 0.881, 0.863 and
+0.838, all within the spread between runs, so the current text stays.[^short] The run before it,
+2026-11-28.json, compared v1.8.4 with the working tree that adds the pronoun rule for labels and found no
 difference on Claude: both versions wrote 0 of 2 pronoun column headers on an integrations table,
 because v1.8.4 already named columns by their value.[^result-b]
 
 ## Known gaps
 
-naming-software-terms' R7 rests on no case file: the run comparing the pronoun rule for labels with
+naming-software-terms did not beat no skill by more than the spread between runs in either round of
+2026-12-21.json, so its cases do not show that it helps claude-sonnet-5-6.[^short] naming-software-terms' R7 rests on no case file: the run comparing the pronoun rule for labels with
 v1.8.4, 2026-11-28.json, used a one-off integrations-table brief counted by hand, and the older arm
 already named every column by its value.[^result-b] The first benchmark, 2026-10-23.json, measured
 quality on Claude only and found the skilled arm worse on q02-medium, 0.86 against 0.93: one skilled
@@ -155,3 +159,6 @@ shown.[^forward]
     `agents.claude.pronoun_column_headers`, 0 of 2 in both arms, under `cases_run` the integrations
     table brief, under `method` a hand count, and under `notes` no difference because v1.8.4 already
     named columns by their value.
+[^short]: [2026-12-21.json](../../bench/results/naming-software-terms/2026-12-21.json) records, under `notes`, the three
+    arms' means and the spread in both rounds, and, under `verdict`, why the short version was not
+    adopted.
