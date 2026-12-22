@@ -90,8 +90,8 @@ copy.
 naming-software-terms' results are listed in
 [Benchmark history](../reports/benchmarks.md#naming-software-terms); the newest, 2026-12-21.json from
 2026-12-21, compared a version with 42% fewer words with the current text and with no skill, on
-claude-sonnet-5-6: without, current and short scored 0.843, 0.887 and 0.879, then 0.881, 0.863 and
-0.838, all within the spread between runs, so the current text stays.[^short] The run before it,
+claude-sonnet-5-6. As means over three cases, without, current and short scored 0.843, 0.887 and
+0.879 in round 1 and 0.881, 0.863 and 0.838 in round 2, all within the spread between runs, so the current text stays.[^short] The run before it,
 2026-11-28.json, compared v1.8.4 with the working tree that adds the pronoun rule for labels and found no
 difference on Claude: both versions wrote 0 of 2 pronoun column headers on an integrations table,
 because v1.8.4 already named columns by their value.[^result-b]

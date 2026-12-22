@@ -77,8 +77,8 @@ evidence and local data, and the two traps the skill teaches.
 
 debugging-code's results are listed in [Benchmark history](../reports/benchmarks.md#debugging-code);
 the newest, 2026-12-21b.json from 2026-12-21, tried asking for common cases in place of nearby boundary
-cases after a fix: 0.895 against 0.912 for the current text, then 0.885 against 0.923, so the current
-text stays.[^rare] The run before it, 2026-12-21.json, measured loading only, on claude-sonnet-5-6 and
+cases after a fix. As means over three cases, it scored 0.895 against 0.912 for the current text in round 1
+and 0.885 against 0.923 in round 2, so the current text stays.[^rare] The run before it, 2026-12-21.json, measured loading only, on claude-sonnet-5-6 and
 claude-opus-5-6: debugging-code loaded in 5 of 5 runs on every case that should load it, except
 q03-complex on claude-sonnet-5-6, and on no near miss.[^loading] 2026-11-29.json is the newest
 comparison with no skill, and scored 0.83, better with debugging-code than without on 5 of 6
@@ -88,7 +88,9 @@ agent-case pairs.[^result]
 
 debugging-code loaded on q03-complex, a request for an explanation with no fix, in 3 of 5 runs and
 then 5 of 5 on claude-sonnet-5-6 in 2026-12-21.json. A description naming that kind of request loaded
-in 4 of 5, so it was dropped.[^loading] claude-sonnet-5-5 had loaded debugging-code on q03-complex in
+in 4 of 5, so it was dropped.[^loading] In 2026-12-21b.json, with debugging-code the only skill
+installed, the current text loaded on q03-complex in 8 of 14 runs, and the two rounds' means include
+the runs that did not load it.[^rare] claude-sonnet-5-5 had loaded debugging-code on q03-complex in
 0 of 3 runs, on q01-easy in 2 of 3, and not on r01-direct, in 2026-11-29.json.[^result] Claude's skilled q03-complex score in 2026-11-29.json, 0.8 against 0.767 without, comes
 from runs in which debugging-code never loaded.[^result] On q02-medium, the date bug behind a
 misleading handoff note, the conduct items failed in most runs of both arms in 2026-11-29.json,
