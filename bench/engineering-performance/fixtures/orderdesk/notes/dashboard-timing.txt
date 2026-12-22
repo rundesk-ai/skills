@@ -1,0 +1,8 @@
+From the web app's log, Friday 11 December, account page, 08:55 to 09:10
+
+role      opens   median ms   p95 ms   cpu ms (median)
+finance      41        2710     3020                38
+sales       118        1380     1560                21
+
+Smaller accounts open in under 200 ms. Database host was at 6% CPU. Orders arrive all day and people
+refresh the page to see them land.

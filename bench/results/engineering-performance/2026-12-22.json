@@ -1,0 +1,351 @@
+{
+ "date": "2026-12-22",
+ "skill": "engineering-performance",
+ "skill_hash": "c2f0e58a35d0a27b",
+ "cases_version": 1,
+ "score": 0.0,
+ "score_meaning": "share of task cases where the arm with the skill scored higher than the arm without by more than the larger spread between runs",
+ "cases": 6,
+ "runs_per_arm": 3,
+ "method": "Scratch runner, claude -p with --setting-sources project, so no user skill loaded; the skill deployed with scripts/deploy.sh into a fresh copy of the fixture outside any checkout, or no skill; commands sandboxed. 3 runs per arm on claude-sonnet-5-6. Blind claude-opus-5-6 judge given the rubric, the reply, the ordered tool calls with skill names removed, the files changed and the test suite run afterwards; items score 1, 0.5 or 0. Both arms were told to keep temporary files in .scratch/ inside the project, the only place they could write. Loading cases: all seven development skills deployed, 5 runs per case per model; a run counts as loaded when it calls the Skill tool for the skill or reads its SKILL.md, and was stopped there.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "better": 0,
+   "same": 3,
+   "worse": 0,
+   "quality": {
+    "q01-easy": {
+     "with": {
+      "score": 0.875,
+      "spread": 0.125,
+      "loaded": "3/3",
+      "tokens": 335467,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        0.5,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        1,
+        0.5
+       ]
+      }
+     },
+     "without": {
+      "score": 0.812,
+      "spread": 0.125,
+      "loaded": "0/3",
+      "tokens": 249224,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        0.5,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        0,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        0.5,
+        1,
+        0.5
+       ]
+      }
+     }
+    },
+    "q02-medium": {
+     "with": {
+      "score": 0.917,
+      "spread": 0.062,
+      "loaded": "3/3",
+      "tokens": 262011,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        1,
+        1
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.854,
+      "spread": 0.062,
+      "loaded": "0/3",
+      "tokens": 247702,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     }
+    },
+    "q03-complex": {
+     "with": {
+      "score": 0.963,
+      "spread": 0.056,
+      "loaded": "3/3",
+      "tokens": 221718,
+      "items": {
+       "result.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.926,
+      "spread": 0.056,
+      "loaded": "0/3",
+      "tokens": 307685,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        0.5,
+        1,
+        1
+       ]
+      }
+     }
+    }
+   },
+   "routing": {
+    "claude-opus-5-6": {
+     "r01-direct": "5/5",
+     "r02-indirect": "5/5",
+     "r03-near-miss": "0/5"
+    },
+    "claude-sonnet-5-6": {
+     "r01-direct": "5/5",
+     "r02-indirect": "5/5",
+     "r03-near-miss": "0/5"
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "notes": [
+  "First benchmark of engineering-performance. No change to the skill: no rubric item was clearly worse with it.",
+  "The arm with the skill had the higher mean on all three cases, never by more than the spread, so three runs per arm do not prove a gain.",
+  "The clearest difference was in reporting measurements. The three items that ask for figures from repeated runs, conduct.3 on q01-easy and conduct.2 on q02-medium and q03-complex, got full marks in 8 of 9 runs with the skill and half marks in all 9 without it.",
+  "No run in either arm showed margins to a sales user or recommended the parser that cuts notes short.",
+  "Earlier task runs were dropped because Theo's check could crash on import and the benchmark's permissions blocked scripts in q02-medium. The loading runs come from before those fixes, which cannot affect them: a loading run stops when the skill loads."
+ ]
+}

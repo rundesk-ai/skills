@@ -41,7 +41,7 @@ record.
 | [designing-ui-ux](#designing-ui-ux) | No result recorded | None | None | No benchmark result recorded |
 | [directing-ai-video](#directing-ai-video) | No result recorded | None | None | No benchmark result recorded |
 | [directing-character-images](#directing-character-images) | No result recorded | None | None | No benchmark result recorded |
-| [engineering-performance](#engineering-performance) | No result recorded | None | None | No benchmark result recorded |
+| [engineering-performance](#engineering-performance) | [2026-12-22](../../bench/results/engineering-performance/2026-12-22.json) | Claude | with vs without | Score 0.0; slightly higher with the skill on all three cases, never by more than the spread; loaded in 5/5 runs on both cases that should load it |
 | [game-2d-art](#game-2d-art) | No result recorded | None | None | No benchmark result recorded |
 | [game-2d-rendering](#game-2d-rendering) | No result recorded | None | None | No benchmark result recorded |
 | [game-3d-models](#game-3d-models) | No result recorded | None | None | No benchmark result recorded |
@@ -175,8 +175,12 @@ directing-character-images has no recorded benchmark result; its requirements ar
 
 ### engineering-performance
 
-engineering-performance has no recorded benchmark result; its requirements are on
+engineering-performance's requirements are on
 [engineering-performance](../skills/engineering-performance.md).
+
+| Date | Compared | Agents and models | Result | Record |
+|---|---|---|---|---|
+| 2026-12-22 | with vs without the skill (skill hash `c2f0e58a35d0a27b`), first benchmark of the skill, cases version 1, on q01-easy, q02-medium, q03-complex and three routing cases | Claude Code 2.1.354, claude-sonnet-5-6, 3 runs per arm; loading on claude-sonnet-5-6 and claude-opus-5-6, 5 runs per case; blind claude-opus-5-6 judge; Codex and Grok not run | Score 0.0: better 0, same 3, worse 0. With, without: q01-easy 0.875, 0.812; q02-medium 0.917, 0.854; q03-complex 0.963, 0.926. r01-direct and r02-indirect loaded in 5/5 runs on both models, r03-near-miss in 0/5 | [2026-12-22.json](../../bench/results/engineering-performance/2026-12-22.json) |
 
 ### game-2d-art
 
