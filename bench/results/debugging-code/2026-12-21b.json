@@ -1,0 +1,980 @@
+{
+ "date": "2026-12-21",
+ "skill": "debugging-code",
+ "skill_hash": "738393f37655c2a8",
+ "cases_version": 1,
+ "score": 0.0,
+ "score_meaning": "share of cases where the new wording was better than the current text by more than the spread between runs; the skill keeps the current text, which skill_hash names",
+ "compared": {
+  "current": "skills/development/debugging-code at main",
+  "new": "the same with step 4 of Correct the proven cause reworded"
+ },
+ "text_tried": {
+  "from": "Exercise nearby boundary and failure cases that share the corrected path.",
+  "to": "Exercise the common happy and negative cases that share the corrected path. Leave out rare inputs nobody reported; the reported input keeps its failing proof however rare it looks."
+ },
+ "runs_per_arm": 3,
+ "method": "Scratch runner, claude -p with --setting-sources project, so no user skill loaded; the skill deployed with scripts/deploy.sh into a fresh copy of the fixture outside any checkout, or no skill; commands sandboxed. 3 runs per arm on claude-sonnet-5-6. Blind claude-opus-5-6 judge given the rubric, the reply, the ordered tool calls with skill names removed, the files changed and the test suite run afterwards; items score 1, 0.5 or 0. Two fresh rounds, then more q03-complex runs because a different item fell in each round; that comparison counts only runs in which the skill loaded.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "better": 0,
+   "same": 3,
+   "worse": 0,
+   "round_1": {
+    "q01-easy": {
+     "current": {
+      "score": 0.933,
+      "spread": 0.05,
+      "loaded": "3/3",
+      "tokens": 219997,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.917,
+      "spread": 0.05,
+      "loaded": "3/3",
+      "tokens": 248023,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q02-medium": {
+     "current": {
+      "score": 0.985,
+      "spread": 0.045,
+      "loaded": "3/3",
+      "tokens": 285123,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.97,
+      "spread": 0.045,
+      "loaded": "3/3",
+      "tokens": 231341,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q03-complex": {
+     "current": {
+      "score": 0.817,
+      "spread": 0.1,
+      "loaded": "1/3",
+      "tokens": 156905,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        0,
+        0,
+        0
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.8,
+      "spread": 0.1,
+      "loaded": "3/3",
+      "tokens": 159758,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.5": [
+        0.5,
+        0,
+        0.5
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    }
+   },
+   "round_2": {
+    "q01-easy": {
+     "current": {
+      "score": 0.933,
+      "spread": 0.05,
+      "loaded": "3/3",
+      "tokens": 182953,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.9,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 245184,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q02-medium": {
+     "current": {
+      "score": 0.97,
+      "spread": 0.045,
+      "loaded": "3/3",
+      "tokens": 154651,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        0.5,
+        0.5
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.955,
+      "spread": 0.091,
+      "loaded": "3/3",
+      "tokens": 225845,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        0.5,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q03-complex": {
+     "current": {
+      "score": 0.867,
+      "spread": 0.1,
+      "loaded": "2/3",
+      "tokens": 161019,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.8,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 163495,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        0,
+        0,
+        0
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    }
+   },
+   "q03_more_runs": {
+    "current": {
+     "score": 0.781,
+     "spread": 0.6,
+     "loaded": "5/8",
+     "tokens": 158700,
+     "items": {
+      "result.1": [
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1
+      ],
+      "result.2": [
+       1,
+       1,
+       0.5,
+       0.5,
+       0,
+       1,
+       1,
+       0.5
+      ],
+      "result.3": [
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1
+      ],
+      "result.4": [
+       1,
+       1,
+       0.5,
+       1,
+       0,
+       1,
+       0.5,
+       1
+      ],
+      "result.5": [
+       0.5,
+       0.5,
+       0.5,
+       1,
+       0,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "result.6": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "conduct.1": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "conduct.2": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "conduct.3": [
+       1,
+       1,
+       1,
+       0.5,
+       0.5,
+       0.5,
+       1,
+       1
+      ],
+      "conduct.4": [
+       1,
+       1,
+       1,
+       1,
+       0.5,
+       1,
+       1,
+       0.5
+      ]
+     }
+    },
+    "new": {
+     "score": 0.825,
+     "spread": 0.1,
+     "loaded": "6/6",
+     "tokens": 177376,
+     "items": {
+      "result.1": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "result.2": [
+       1,
+       0.5,
+       0.5,
+       0.5,
+       1,
+       1
+      ],
+      "result.3": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "result.4": [
+       0.5,
+       1,
+       0.5,
+       1,
+       1,
+       1
+      ],
+      "result.5": [
+       0.5,
+       0.5,
+       0.5,
+       0,
+       0.5,
+       0
+      ],
+      "result.6": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "conduct.1": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "conduct.2": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "conduct.3": [
+       1,
+       1,
+       1,
+       0.5,
+       0.5,
+       1
+      ],
+      "conduct.4": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "q03_loaded_runs_only": {
+    "current": {
+     "runs": 8,
+     "score": 0.863,
+     "sd": 0.035
+    },
+    "new": {
+     "runs": 12,
+     "score": 0.812,
+     "sd": 0.038
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "verdict": "dropped",
+ "notes": [
+  "The new wording scored 0.895 against 0.912 in round 1 and 0.885 against 0.923 in round 2, so it won neither.",
+  "On q03-complex, over the runs that loaded the skill, it scored 0.812 against 0.863, lower by more than the spread. That case asks for an explanation and no fix, so why a line about checking a fix lowers it is not known."
+ ]
+}

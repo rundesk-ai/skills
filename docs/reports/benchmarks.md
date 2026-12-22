@@ -32,7 +32,7 @@ record.
 
 | Name | Date | Agents | Compared | Headline |
 |---|---|---|---|---|
-| [debugging-code](#debugging-code) | [2026-12-21](../../bench/results/debugging-code/2026-12-21.json) | Claude | loading only | Loaded in 5/5 runs on every case that should load it, except q03-complex on Sonnet 5.6, 8/10 over two rounds; near misses 0/5 |
+| [debugging-code](#debugging-code) | [2026-12-21](../../bench/results/debugging-code/2026-12-21b.json) | Claude | new wording vs current | Score 0.0; asking for common cases in place of boundary cases scored lower in both rounds and was dropped |
 | [designing-apis](#designing-apis) | No result recorded | None | None | No benchmark result recorded |
 | [designing-assets](#designing-assets) | No result recorded | None | None | No benchmark result recorded |
 | [designing-databases](#designing-databases) | No result recorded | None | None | No benchmark result recorded |
@@ -125,6 +125,7 @@ debugging-code's requirements are on [debugging-code](../skills/debugging-code.m
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-21 (second run) | a new wording of the line on checking a fix, common cases in place of boundary cases, vs the current text (skill hash `738393f37655c2a8`), on q01-easy, q02-medium and q03-complex | Claude Code 2.1.354, claude-sonnet-5-6, 3 runs per arm in each of two rounds, then 14 more runs on q03-complex; blind claude-opus-5-6 judge; Codex and Grok not run | Score 0.0; the new wording was dropped. New, current: round 1 0.895, 0.912; round 2 0.885, 0.923; q03-complex over the runs that loaded the skill 0.812, 0.863 | [2026-12-21b.json](../../bench/results/debugging-code/2026-12-21b.json) |
 | 2026-12-21 | loading only, skill hash `738393f37655c2a8`, on the four routing cases and the three quality prompts, with the seven development skills deployed; then a clause added to the description against the current one | Claude Code 2.1.354, claude-sonnet-5-6 and claude-opus-5-6, 5 runs per case per model; Codex and Grok not run | Loaded in 5/5 runs on every case that should load it, on both models, except q03-complex on claude-sonnet-5-6, 3/5; near misses 0/5. In a fresh round on q03-complex with claude-sonnet-5-6, the current description loaded in 5/5 and the one with the added clause in 4/5, so the description stays | [2026-12-21.json](../../bench/results/debugging-code/2026-12-21.json) |
 | 2026-11-29 | with vs without the skill (skill hash `295e444c0d6530f0`), first benchmark of the skill with cases, cases version 1, on q01-easy, q02-medium, q03-complex and four routing cases; Codex loaded the runner's own global skills in both arms | Claude Code 2.1.332, claude-sonnet-5-5; Codex 0.172.0, default model; 3 runs per arm; blind claude-opus-5-5 judge; Grok out of credits | Score 0.83. Claude: routing 3/4, better 3, same 0, worse 0, score 1.0; fired 2/3, 3/3 and 0/3; q01-easy 0.883 with, 0.767 without; q02-medium 0.666, 0.606; q03-complex 0.8, 0.767. Codex: routing 4/4, better 2, same 1, worse 0, score 0.67; fired 3/3 on each; q01-easy 0.983, 0.967; q02-medium 0.788, 0.697; q03-complex 0.683, 0.567 | [2026-11-29.json](../../bench/results/debugging-code/2026-11-29.json) |
 

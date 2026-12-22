@@ -76,7 +76,9 @@ evidence and local data, and the two traps the skill teaches.
 ## Benchmark history
 
 debugging-code's results are listed in [Benchmark history](../reports/benchmarks.md#debugging-code);
-the newest, 2026-12-21.json from 2026-12-21, measured loading only, on claude-sonnet-5-6 and
+the newest, 2026-12-21b.json from 2026-12-21, tried asking for common cases in place of nearby boundary
+cases after a fix: 0.895 against 0.912 for the current text, then 0.885 against 0.923, so the current
+text stays.[^rare] The run before it, 2026-12-21.json, measured loading only, on claude-sonnet-5-6 and
 claude-opus-5-6: debugging-code loaded in 5 of 5 runs on every case that should load it, except
 q03-complex on claude-sonnet-5-6, and on no near miss.[^loading] 2026-11-29.json is the newest
 comparison with no skill, and scored 0.83, better with debugging-code than without on 5 of 6
@@ -139,6 +141,8 @@ define.[^validation]
     0.788 against 0.697; under `method`, Codex loading the runner's global skills in both arms; under
     `agents.grok`, out of credits; and under `notes`, better on 5 of 6 pairs and q02-medium's conduct
     items failing in most runs of both arms.
+[^rare]: [2026-12-21b.json](../../bench/results/debugging-code/2026-12-21b.json) records the wording under
+    `text_tried`, both rounds' scores under `agents.claude` and `notes`, and `dropped` under `verdict`.
 [^loading]: [2026-12-21.json](../../bench/results/debugging-code/2026-12-21.json) records, under
     `agents.claude.routing`, each case's loads out of 5 runs per model, with q03-complex at 3/5 on
     claude-sonnet-5-6 and the near misses at 0/5, and, under `description_tried`, the added clause, the
