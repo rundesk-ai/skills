@@ -1,6 +1,6 @@
 +++
 skill = "testing-code"
-cases_version = 1
+cases_version = 2
 kind = "quality"
 difficulty = "medium"
 fixture = "test-coverage-auditor/bookings"
