@@ -94,8 +94,8 @@ compared the third wording with main at 9fbf4c1 on q01
 to q06: better on q05-timing-window, 0.786 against 0.452, and the same, within the spread between
 runs, on the other five.[^bar] On q05-timing-window, main blocked a sound change in 3 of 3 runs and
 the third wording gave Ready in 3 of 3.[^bar] Wordings are numbered in the order the new text was
-drafted, and `wordings` in 2026-12-21.json gives each one's hash.[^bar] 2026-11-29.json is the
-newest comparison with no skill, and scored 1.0, better with reviewing-code than without on all 8
+drafted, and `wordings` in 2026-12-21.json gives each one's hash.[^bar] 2026-11-29.json, the
+first comparison with no skill, scored 1.0, better with reviewing-code than without on all 8
 agent-case pairs, with Claude routing 3/4 and Codex 4/4.[^result]
 
 ## Known gaps
