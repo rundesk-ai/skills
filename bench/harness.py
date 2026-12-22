@@ -60,6 +60,13 @@ def agent_json(text, path):
     json.dump({SUBJECT: {"description": desc, "prompt": body.strip()}}, open(path, "w"))
 
 
+def has_report(prompt, text):
+    """False when the prompt's report template opens with a heading that `text` lacks: the run ended
+    on a progress line instead of a review. A prompt with no such heading passes any text."""
+    heading = re.search(r"^```\n## ([^:\n]+:)", prompt, re.M)
+    return not heading or heading.group(1) in text
+
+
 def git(*args):
     return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, check=True).stdout
 
@@ -126,12 +133,15 @@ def review(out, case, arm, n):
         if event.get("type") == "result":
             result = event
     record = {"case": case, "arm": arm, "n": n, "review": (result or {}).get("result", ""), "ok": bool(result)}
+    if arm != "none" and result:
+        agent = json.load(open(os.path.join(out, "agents", arm + ".json")))[SUBJECT]
+        record["ok"] = has_report(agent["prompt"], record["review"])
     if result:
         u = result["usage"]
         record.update(tokens=u["input_tokens"] + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u["output_tokens"],
                       cost=result.get("total_cost_usd"), seconds=result.get("duration_ms", 0) / 1000)
     json.dump(record, open(run + ".json", "w"), indent=1)
-    return f"{case} {arm} {n}: {'ok' if result else 'FAILED'}"
+    return f"{case} {arm} {n}: {'ok' if record['ok'] else 'FAILED'}"
 
 
 def cmd_run(a):
