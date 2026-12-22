@@ -1,0 +1,5 @@
+Booking {booking.id}, {booking.name}
+{sailing.origin} to {sailing.destination}, {sailing.departs:%A %d %B, %H:%M}, on the {sailing.ship}
+{passengers}
+Paid: {paid}
+Check-in closes at {closes:%H:%M}.

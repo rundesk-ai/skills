@@ -1,0 +1,5 @@
+ORDER {order.id}  {order.day:%a %d %b}  {order.slot}
+{items}
+Ribbon: {order.ribbon}
+Card:
+{order.card_message}

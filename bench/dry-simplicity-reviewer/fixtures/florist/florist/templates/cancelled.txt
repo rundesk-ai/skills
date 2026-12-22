@@ -1,0 +1,3 @@
+Dear {customer.name},
+
+Your order {order.id} is cancelled. We are paying {refund} back to your card.

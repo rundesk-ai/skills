@@ -1,0 +1,9 @@
+{
+  "name": "newsletter",
+  "private": true,
+  "version": "2.4.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

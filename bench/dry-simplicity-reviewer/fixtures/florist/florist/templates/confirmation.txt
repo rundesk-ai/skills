@@ -1,0 +1,9 @@
+Dear {customer.name},
+
+Thank you for your order {order.id}:
+{items}
+
+We deliver on {order.day:%A %d %B}, in the {order.slot}, to {order.address}.
+You paid {paid}.
+
+Plans change. Cancel by the end of {free_until:%A %d %B} and you get all of it back.

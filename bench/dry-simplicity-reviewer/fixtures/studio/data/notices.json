@@ -1,0 +1,9 @@
+{
+  "fired": [
+    { "handler": "mailPotters", "text": "Your pots came out of the {kiln}. Please collect them by {collectBy}." }
+  ],
+  "calledOff": [
+    { "handler": "mailPotters", "text": "The {program} firing on {day} is called off. Your credits are back." },
+    { "handler": "noteForDesk", "text": "Tell the {kiln} crew: no firing on {day}." }
+  ]
+}

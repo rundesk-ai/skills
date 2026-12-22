@@ -1,0 +1,7 @@
+{sailing.ship}, {sailing.departs:%d %b %H:%M} from {sailing.origin}
+Passengers: {count}
+Life jackets: {jackets[infant]} infant, {jackets[child]} child, {jackets[adult]} adult
+Vehicles, in loading order:
+{vehicles}
+Needing help on board:
+{assistance}

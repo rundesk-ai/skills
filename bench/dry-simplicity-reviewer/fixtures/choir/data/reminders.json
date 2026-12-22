@@ -1,0 +1,4 @@
+[
+  { "check": "duesOpen", "text": "Dear {name}, {open} of your dues for this season is still open." },
+  { "check": "missedTwo", "text": "Dear {name}, we missed you on {days}. Will we see you next week?" }
+]

@@ -1,0 +1,3 @@
+Dear {customer.name},
+
+{occasion.label} is on {falls_on:%A %d %B}. Shall we bring flowers?

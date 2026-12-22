@@ -1,0 +1,5 @@
+{
+  "gale": ["cancel_sailing"],
+  "swell": ["hold", "tell_passengers"],
+  "all clear": ["release"]
+}
