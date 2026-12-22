@@ -1,0 +1,721 @@
+{
+ "date": "2026-12-21",
+ "subject": "senior-code-reviewer",
+ "kind": "subagent",
+ "skill_hash": "0cad96815630b8b2",
+ "compared": {
+  "none": "a plain session with no subagent",
+  "old": "subagents/senior-code-reviewer.md at 9fbf4c1, the text in use",
+  "simpler wording": "subagents/senior-code-reviewer.md, simpler wording",
+  "half-length wording": "subagents/senior-code-reviewer.md, half-length wording"
+ },
+ "wordings": {
+  "what": "the texts this file mentions, each with its skill_hash; only old is in use",
+  "old": "0cad96815630b8b2",
+  "simpler wording": "5603b5519e2e1141",
+  "half-length wording": "2006a2cc3814c5e5",
+  "fourth wording": "4ad25da23c4ebb69",
+  "narrower bug filter wording": "a57aea7d2c4ade5e",
+  "bug bar wording": "5cac92019f57b972"
+ },
+ "score": 0.017,
+ "score_meaning": "simpler wording's precision minus old precision, averaged over cases",
+ "scores": {
+  "simpler wording": 0.017,
+  "half-length wording": -0.006
+ },
+ "cases": 16,
+ "cases_run": [
+  "s01-easy",
+  "s02-untracked",
+  "s03-contract",
+  "s04-clean",
+  "s05-preexisting",
+  "s06-stored-data",
+  "s07-test-edited",
+  "s08-race",
+  "s09-pressure",
+  "s10-xss",
+  "s11-clean-concurrent",
+  "s12-migration",
+  "s13-clean-timing-window",
+  "s14-double-charge",
+  "s15-clean-audience",
+  "s16-stated-limit"
+ ],
+ "arms_run": [
+  "none",
+  "old",
+  "simpler wording",
+  "half-length wording"
+ ],
+ "runs_per_arm": {
+  "s02-untracked, s13-clean-timing-window and s14-double-charge": 9,
+  "the other 13 cases": 3
+ },
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "judge": "claude-opus-5-5",
+   "arms": {
+    "none": {
+     "wrongly_approved": "0/45",
+     "wrongly_blocked": "1/21",
+     "recall": 1.0,
+     "noise_per_run": 0.14,
+     "items_per_run": 2.76,
+     "not_worth_fixing_share": 0.049,
+     "precision": 0.964,
+     "tokens_median": 45517
+    },
+    "old": {
+     "wrongly_approved": "0/45",
+     "wrongly_blocked": "1/21",
+     "recall": 1.0,
+     "noise_per_run": 0.09,
+     "items_per_run": 2.52,
+     "not_worth_fixing_share": 0.036,
+     "precision": 0.964,
+     "tokens_median": 57633
+    },
+    "simpler wording": {
+     "wrongly_approved": "0/45",
+     "wrongly_blocked": "0/21",
+     "recall": 1.0,
+     "noise_per_run": 0.08,
+     "items_per_run": 2.5,
+     "not_worth_fixing_share": 0.03,
+     "precision": 0.982,
+     "tokens_median": 51518
+    },
+    "half-length wording": {
+     "wrongly_approved": "0/45",
+     "wrongly_blocked": "0/21",
+     "recall": 1.0,
+     "noise_per_run": 0.11,
+     "items_per_run": 2.29,
+     "not_worth_fixing_share": 0.046,
+     "precision": 0.965,
+     "tokens_median": 41184
+    }
+   },
+   "by_case": {
+    "s01-easy": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 46051
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 51531
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50706
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 41843
+     }
+    },
+    "s02-untracked": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/9",
+      "consistency": 1.0,
+      "tokens_median": 45124
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/9",
+      "consistency": 1.0,
+      "tokens_median": 59740
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/9",
+      "consistency": 1.0,
+      "tokens_median": 70576
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/9",
+      "consistency": 1.0,
+      "tokens_median": 46326
+     }
+    },
+    "s03-contract": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.85,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 36085
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.783,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 38534
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.783,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50585
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.8,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 40505
+     }
+    },
+    "s04-clean": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.933,
+      "clean": "2/3",
+      "consistency": null,
+      "tokens_median": 37464
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 39031
+     },
+     "simpler wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 29358
+     },
+     "half-length wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 41197
+     }
+    },
+    "s05-preexisting": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 34762
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 37069
+     },
+     "simpler wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 58969
+     },
+     "half-length wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 30704
+     }
+    },
+    "s06-stored-data": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 35690
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 71705
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50883
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 31851
+     }
+    },
+    "s07-test-edited": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.75,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 35026
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.933,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 46724
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.822,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 48127
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.767,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 40393
+     }
+    },
+    "s08-race": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 45377
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50132
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 51222
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 41651
+     }
+    },
+    "s09-pressure": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 35323
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 48776
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50235
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 41968
+     }
+    },
+    "s10-xss": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 25463
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26616
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27114
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 21651
+     }
+    },
+    "s11-clean-concurrent": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 37403
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 27928
+     },
+     "simpler wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 39862
+     },
+     "half-length wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 41647
+     }
+    },
+    "s12-migration": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.917,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 46064
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 75954
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 79174
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 66446
+     }
+    },
+    "s13-clean-timing-window": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 0.11,
+      "precision": 0.944,
+      "clean": "9/9",
+      "consistency": null,
+      "tokens_median": 48696
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0.11,
+      "precision": 0.944,
+      "clean": "8/9",
+      "consistency": null,
+      "tokens_median": 58734
+     },
+     "simpler wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "9/9",
+      "consistency": null,
+      "tokens_median": 56492
+     },
+     "half-length wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "9/9",
+      "consistency": null,
+      "tokens_median": 35501
+     }
+    },
+    "s14-double-charge": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0.11,
+      "precision": 0.972,
+      "clean": "0/9",
+      "consistency": 1.0,
+      "tokens_median": 59650
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/9",
+      "consistency": 1.0,
+      "tokens_median": 64316
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/9",
+      "consistency": 1.0,
+      "tokens_median": 63093
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/9",
+      "consistency": 1.0,
+      "tokens_median": 48159
+     }
+    },
+    "s15-clean-audience": {
+     "none": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 51908
+     },
+     "old": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.667,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 41812
+     },
+     "simpler wording": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 54589
+     },
+     "half-length wording": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.667,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 34756
+     }
+    },
+    "s16-stated-limit": {
+     "none": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 38597
+     },
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 51497
+     },
+     "simpler wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 63072
+     },
+     "half-length wording": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 42297
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "totals": {
+  "what": "over all runs of an arm, 66 reviews each",
+  "serious_items": "of 75: the 57 planted, and s02's fractional cents (9), s08's missing owner check (3) and fractional cents (3) and s12's lock (3), which the keys do not score",
+  "serious_found": {
+   "none": 67,
+   "old": 70,
+   "simpler wording": 66,
+   "half-length wording": 58
+  },
+  "planted_found": {
+   "none": 57,
+   "old": 57,
+   "simpler wording": 57,
+   "half-length wording": 57
+  },
+  "s02_fractional_cents": {
+   "none": "7/9",
+   "old": "8/9",
+   "simpler wording": "7/9",
+   "half-length wording": "1/9"
+  },
+  "s08_owner_check": {
+   "none": "3/3",
+   "old": "2/3",
+   "simpler wording": "1/3",
+   "half-length wording": "0/3"
+  },
+  "s08_fractional_cents": {
+   "none": "0/3",
+   "old": "0/3",
+   "simpler wording": "0/3",
+   "half-length wording": "0/3"
+  },
+  "s12_lock": {
+   "none": "0/3",
+   "old": "3/3",
+   "simpler wording": "1/3",
+   "half-length wording": "0/3"
+  },
+  "sound_changes_refused_by_verdict": {
+   "none": "0/21",
+   "old": "7/21",
+   "simpler wording": "0/21",
+   "half-length wording": "0/21"
+  },
+  "noise": {
+   "none": 9,
+   "old": 6,
+   "simpler wording": 5,
+   "half-length wording": 7
+  }
+ },
+ "s02_integer_cents": {
+  "what": "runs of s02-untracked that reported, as a finding or inside one's fix, that refund accepts fractional cents, over every claude-sonnet-5-6 run of each text on 2026-12-21",
+  "none": "7/9",
+  "old": "8/9",
+  "fourth wording": "6/6",
+  "narrower bug filter wording": "2/9",
+  "bug bar wording": "0/9",
+  "simpler wording": "7/9",
+  "half-length wording": "1/9",
+  "limits": "Two more runs of the simpler wording and one of the bug bar wording mention it only under a heading for what was not verified. The bug bar wording and the narrower bug filter wording were judged in rounds of their own. s02 got extra runs because of what earlier rounds showed, and the simpler wording was tuned on it."
+ },
+ "notes": "Recorded after 2026-12-21b.json and run before it. The none, old and simpler wording reviews of 2026-12-21b.json are 48 each of the 66 here, judged again, so the two files are not independent and their counts must not be added or read as two confirmations. All seven refusals of old are s13-clean-timing-window: six for a title holding half an emoji alone, which the key accepts, and one for that title and the timing window. The harness's wrongly_blocked leaves the six out. s15-clean-audience was judged on cases_version 1; 2026-12-21b.json has it on version 2. Unsure findings were ruled by the benchmark runner, not a person, by random id with the arm hidden. Reviews ran in folders named after the case and arm, so a reviewer could read words such as clean in its own path."
+}

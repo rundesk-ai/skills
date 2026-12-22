@@ -105,7 +105,8 @@ senior-code-reviewer's text states four requirements only in part.
 s13-clean-timing-window is a sound change that the current text refused in 7 of 9 runs on
 claude-sonnet-5-6 on 2026-12-21. Six of the seven refused it only for a title holding half an emoji,
 which the answer key accepts, and the seventh also reported the timing window as Important, against
-R14.[^s13] Three of the nine runs, two of them refusals, are in 2026-12-21b.json.[^second]
+R14.[^s13] All nine runs are in
+2026-12-21c.json.[^nine]
 
 In 2026-12-21.json, on claude-sonnet-5-5, the current text raised the same window as a finding in 3
 of 3 runs, two of them Important.[^result] It reported in 4 of 6 runs that s08-race's transfer never
@@ -165,6 +166,8 @@ case plants a secret or personal data in a log, so R5's privacy clause is untest
     `by_run`, the serious items found and the sound changes refused by each arm, and under `notes`, the
     model's three s13 reviews, the two refusals among them and the outcome; `model` names the reviewer's
     model.
+[^nine]: [2026-12-21c.json](../../bench/results/senior-code-reviewer/2026-12-21c.json) records, under
+    `totals` and `notes`, the seven refusals, all on s13, and what each was for.
 [^plain]: [2026-10-26.json](../../bench/results/senior-code-reviewer/2026-10-26.json) records, under
     `agents.claude.arms`, precision 0.95 for the subagent and 0.609 with no subagent.
 [^cases]: [s01-easy.md](../../bench/senior-code-reviewer/cases/s01-easy.md), like every other
