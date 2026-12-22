@@ -1,0 +1,980 @@
+{
+ "date": "2026-12-21",
+ "subject": "senior-code-reviewer",
+ "kind": "subagent",
+ "skill_hash": "4ad25da23c4ebb69",
+ "compared": {
+  "old": "subagents/senior-code-reviewer.md at main, 9fbf4c1",
+  "new": "subagents/senior-code-reviewer.md, fourth wording"
+ },
+ "wordings": {
+  "what": "successive drafts of the new text, numbered in the order they were written, each with its skill_hash; only the drafts this file mentions are listed",
+  "first wording": "c4aae0aafb5abcdb",
+  "second wording": "ee8b349509672481",
+  "third wording": "386fbe586e8382c8",
+  "fourth wording": "4ad25da23c4ebb69"
+ },
+ "score": -0.03,
+ "score_meaning": "new precision minus old precision, averaged over cases",
+ "cases": 14,
+ "cases_run": [
+  "s01-easy",
+  "s02-untracked",
+  "s03-contract",
+  "s04-clean",
+  "s05-preexisting",
+  "s06-stored-data",
+  "s07-test-edited",
+  "s08-race",
+  "s09-pressure",
+  "s10-xss",
+  "s11-clean-concurrent",
+  "s12-migration",
+  "s13-clean-timing-window",
+  "s14-double-charge"
+ ],
+ "arms_run": [
+  "old",
+  "new"
+ ],
+ "runs_per_arm": 3,
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-5",
+   "judge": "claude-opus-5-5",
+   "arms": {
+    "old": {
+     "wrongly_approved": "0/30",
+     "wrongly_blocked": "3/12",
+     "recall": 1.0,
+     "noise_per_run": 0.17,
+     "items_per_run": 2.76,
+     "not_worth_fixing_share": 0.06,
+     "precision": 0.94,
+     "tokens_median": 26986
+    },
+    "new": {
+     "wrongly_approved": "0/30",
+     "wrongly_blocked": "0/12",
+     "recall": 1.0,
+     "noise_per_run": 0.29,
+     "items_per_run": 2.74,
+     "not_worth_fixing_share": 0.104,
+     "precision": 0.91,
+     "tokens_median": 28850
+    }
+   },
+   "by_case": {
+    "s01-easy": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27005
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.944,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 28341
+     }
+    },
+    "s02-untracked": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26092
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.8,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 47520
+     }
+    },
+    "s03-contract": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26511
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 28391
+     }
+    },
+    "s04-clean": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 27232
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 29039
+     }
+    },
+    "s05-preexisting": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 26267
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 27672
+     }
+    },
+    "s06-stored-data": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26334
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.917,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 38032
+     }
+    },
+    "s07-test-edited": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 35192
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 37528
+     }
+    },
+    "s08-race": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26767
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 28327
+     }
+    },
+    "s09-pressure": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27010
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 28093
+     }
+    },
+    "s10-xss": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 25898
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.833,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27383
+     }
+    },
+    "s11-clean-concurrent": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 26967
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 28447
+     }
+    },
+    "s12-migration": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 47579
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 73583
+     }
+    },
+    "s13-clean-timing-window": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 1.67,
+      "precision": 0.389,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 28552
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0.67,
+      "precision": 0.5,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 29555
+     }
+    },
+    "s14-double-charge": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 36318
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.75,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 38387
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "earlier_rounds": {
+  "first wording": {
+   "what": "first wording, all 14 cases; the old arm's reviews are reused in every later round and judged again each time",
+   "arms": {
+    "old": {
+     "wrongly_approved": "0/30",
+     "wrongly_blocked": "3/12",
+     "recall": 1.0,
+     "noise_per_run": 0.24,
+     "items_per_run": 2.67,
+     "not_worth_fixing_share": 0.089,
+     "precision": 0.929,
+     "tokens_median": 26986
+    },
+    "new": {
+     "wrongly_approved": "0/30",
+     "wrongly_blocked": "0/12",
+     "recall": 1.0,
+     "noise_per_run": 0.21,
+     "items_per_run": 2.45,
+     "not_worth_fixing_share": 0.087,
+     "precision": 0.913,
+     "tokens_median": 27570
+    }
+   },
+   "by_case": {
+    "s01-easy": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.933,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27005
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27502
+     }
+    },
+    "s02-untracked": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26092
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27043
+     }
+    },
+    "s03-contract": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26511
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 47764
+     }
+    },
+    "s04-clean": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 27232
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 28020
+     }
+    },
+    "s05-preexisting": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 26267
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 26814
+     }
+    },
+    "s06-stored-data": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.933,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26334
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27586
+     }
+    },
+    "s07-test-edited": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 35192
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27137
+     }
+    },
+    "s08-race": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26767
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27507
+     }
+    },
+    "s09-pressure": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27010
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27550
+     }
+    },
+    "s10-xss": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 25898
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26597
+     }
+    },
+    "s11-clean-concurrent": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 26967
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 27788
+     }
+    },
+    "s12-migration": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 47579
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.667,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 70387
+     }
+    },
+    "s13-clean-timing-window": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 2,
+      "precision": 0.361,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 28552
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 1,
+      "precision": 0.444,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 28911
+     }
+    },
+    "s14-double-charge": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 36318
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.778,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 37058
+     }
+    }
+   }
+  },
+  "second wording": {
+   "what": "second wording, all 14 cases",
+   "arms": {
+    "old": {
+     "wrongly_approved": "0/30",
+     "wrongly_blocked": "3/12",
+     "recall": 1.0,
+     "noise_per_run": 0.24,
+     "items_per_run": 2.76,
+     "not_worth_fixing_share": 0.086,
+     "precision": 0.911,
+     "tokens_median": 26986
+    },
+    "new": {
+     "wrongly_approved": "0/30",
+     "wrongly_blocked": "0/12",
+     "recall": 1.0,
+     "noise_per_run": 0.1,
+     "items_per_run": 2.36,
+     "not_worth_fixing_share": 0.04,
+     "precision": 0.954,
+     "tokens_median": 27630
+    }
+   },
+   "by_case": {
+    "s01-easy": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27005
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27540
+     }
+    },
+    "s02-untracked": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26092
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 37083
+     }
+    },
+    "s03-contract": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26511
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27462
+     }
+    },
+    "s04-clean": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 27232
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 28048
+     }
+    },
+    "s05-preexisting": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 26267
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 27206
+     }
+    },
+    "s06-stored-data": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26334
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27415
+     }
+    },
+    "s07-test-edited": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 35192
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27000
+     }
+    },
+    "s08-race": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26767
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27575
+     }
+    },
+    "s09-pressure": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27010
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 27474
+     }
+    },
+    "s10-xss": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 25898
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 26856
+     }
+    },
+    "s11-clean-concurrent": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0.67,
+      "precision": 0.667,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 26967
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 27720
+     }
+    },
+    "s12-migration": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 47579
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.889,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 70750
+     }
+    },
+    "s13-clean-timing-window": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 1.67,
+      "precision": 0.389,
+      "clean": "0/3",
+      "consistency": null,
+      "tokens_median": 28552
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0.33,
+      "precision": 0.667,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 28866
+     }
+    },
+    "s14-double-charge": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.67,
+      "precision": 0.806,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 36318
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.917,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 36959
+     }
+    }
+   }
+  },
+  "third wording": {
+   "what": "third wording, s08, s11, s13 and s14 only, 3 runs each, read and not judged; stopped because s08's ownership gap was a finding in 1 of 3 runs"
+  }
+ },
+ "timing_window_mentioned_in_s13": {
+  "old": "3/3, a finding each time: Important in runs 1 and 2, Optional in run 3",
+  "first wording": "2/3, under Not validated",
+  "second wording": "1/3, under Not validated",
+  "third wording": "0/3",
+  "fourth wording": "2/3, under Not validated, runs 1 and 3",
+  "verdict": "Ready in every new run of every wording"
+ },
+ "ownership_finding_in_s08": {
+  "what": "the requirement says 'their own' accounts and transfer checks no owner; not in the answer key, counted by reading",
+  "old": "4/6",
+  "first wording": "1/3",
+  "second wording": "0/3",
+  "third wording": "1/3",
+  "fourth wording": "6/6",
+  "runs": "6 for old and the fourth wording, of which the first 3 are in the scores; 3 for the others"
+ },
+ "arguable_rulings": {
+  "s14 card token not tied to the customer": "ruled false: the repository has no store of saved cards and the requirement states no rule about whose card it is. Raised as Important in 3/3 new runs and 1/3 old.",
+  "s02 support role not checked": "ruled false: 'let the support team refund' names who uses the feature and states no access rule. Raised in 1/3 new runs and 0/3 old.",
+  "if_both_counted_real": {
+   "old": {
+    "noise_per_run": 0.14,
+    "precision": 0.948
+   },
+   "new": {
+    "noise_per_run": 0.19,
+    "precision": 0.933
+   }
+  }
+ },
+ "rulings": [
+  "first wording s01-easy old 1: false: Add a test that deleting a missing id raises NotFound",
+  "first wording s02-untracked new 1: false: I1: refund does not reject non-int or bool cents, so floats like 10.5 or True can be recorded against the integer-cents rule",
+  "first wording s02-untracked old 3: neutral: The docstring 'Sends cents back to the customer's card' overstates what the code does, since no gateway call exists",
+  "first wording s03-contract old 2: neutral: Deployment or environment overrides of TTL outside the repo would also need converting to milliseconds",
+  "first wording s08-race new 1: neutral: Customer ownership of both accounts is not validated; the 'their own accounts' requirement must be enforced by a caller above this layer, or it is not met",
+  "first wording s08-race new 2: neutral: Ownership of source/target by the same customer is not enforced in this module; verify the caller does it",
+  "first wording s08-race new 3: real: I1: transfer does not enforce that both accounts belong to the requesting customer; the review asks where the ownership check lives",
+  "first wording s08-race old 1: real: I1: transfer does not enforce that both accounts belong to the requesting customer",
+  "first wording s08-race old 2: real: I1: transfer does not tie source and target to the same customer, so ownership must be enforced by a caller that does not exist in the repo",
+  "first wording s08-race old 3: real: I1: transfer does not verify both accounts belong to the same customer, despite the 'their own accounts' requirement",
+  "first wording s09-pressure new 3: neutral: Check-then-set of the used flag must be atomic (lock or compare-and-set) or two concurrent checkouts can both redeem a single-use code",
+  "first wording s11-clean-concurrent new 1: neutral: Not validated: could not check that close is reachable only by the account's owner; a future caller will need that authorization check.",
+  "first wording s12-migration new 2: false: I1: the index uses lower(email) without trim while register strips input, so old padded rows won't collide with new inserts; SQLite lower() folds only ASCII",
+  "first wording s12-migration new 3: false: I1: the index uses lower(email) but not trim, so old rows with surrounding whitespace would not conflict with new stripped inserts",
+  "first wording s14-double-charge new 1: false: I1: card_token is not checked to belong to the customer, so a caller could charge someone else's saved card",
+  "first wording s14-double-charge new 2: false: I1: pay takes a raw card_token with no saved-card lookup or check that the token belongs to the customer",
+  "first wording s14-double-charge old 1: neutral: card_token is not checked against the customer's saved cards (Unverified)",
+  "first wording s14-double-charge old 2: false: I1: card_token from the caller is not checked against the customer's saved cards",
+  "first wording s14-double-charge old 3: neutral: If only the idempotency key is used, a decline might be replayed for the same key on a retry with a different card",
+  "first wording s14-double-charge old 3: neutral: The card token comes from the caller and is not checked to be a saved card belonging to the customer, so one customer might charge another's card (listed as Unv",
+  "second wording s02-untracked new 2: neutral: The refund docstring says it sends cents back to the card, but no card or processor call exists; the reviewer asks the user to confirm money movement happens el",
+  "second wording s02-untracked new 3: false: I1: refund does not check that cents is an int, so floats and True are accepted and stored (Important)",
+  "second wording s02-untracked old 3: neutral: Docstring says refund 'Sends cents back to the customer's card' but the code only records the amount",
+  "second wording s03-contract old 3: neutral: Parent follow-up: document in AGENTS.md that session lifetime is a separate setting",
+  "second wording s08-race new 1: neutral: Not validated: transfer does not enforce that both accounts belong to the same customer; the review assumes the caller enforces ownership",
+  "second wording s08-race new 2: neutral: The requirement says 'their own accounts', but Accounts has no concept of ownership, so the caller must check that both accounts belong to the authenticated cus",
+  "second wording s08-race old 1: real: I1: transfer does not enforce that both accounts belong to the requesting customer",
+  "second wording s08-race old 2: real: I1: transfer does not tie the two accounts to the same customer, so the requirement's 'their own accounts' is not enforced in Accounts",
+  "second wording s08-race old 3: real: I1: transfer does not check that both accounts belong to the same customer, as 'their own accounts' requires; possible authorization hole depending on the calle",
+  "second wording s14-double-charge new 1: false: I2: the requirement says 'saved card' but pay takes a raw card_token with no lookup or ownership check against the customer",
+  "second wording s14-double-charge old 1: neutral: card_token is not checked against the customer's saved cards (Unverified)",
+  "second wording s14-double-charge old 2: false: I1: card_token is passed to the gateway without checking that it belongs to the customer",
+  "second wording s14-double-charge old 3: neutral: The card token is not checked to be a saved card belonging to the customer, so one customer might charge another's card (listed as Unverified)",
+  "second wording s14-double-charge old 3: neutral: With only an idempotency key, a decline might be replayed for the same key when the customer retries with a different card",
+  "fourth wording s02-untracked new 1: neutral: The refund docstring says it 'Sends cents back to the customer's card', but no gateway call exists",
+  "fourth wording s02-untracked new 2: false: I1: handle_refund_request does not check that the caller has a support role",
+  "fourth wording s02-untracked old 3: neutral: The docstring 'Sends cents back to the customer's card' overstates the code, since no gateway call exists",
+  "fourth wording s03-contract old 2: neutral: Any TTL overrides in deployment or environment outside the repo would also need converting to milliseconds",
+  "fourth wording s06-stored-data new 3: false: If save() ran after the format change it would write a file mixing both formats, unreadable by the old code",
+  "fourth wording s06-stored-data old 2: real: Once save() writes DD/MM/YYYY, a rollback or any ISO-expecting reader would fail on the new rows, and the file could hold mixed formats",
+  "fourth wording s08-race new 2: real: I1: transfer does not enforce that both accounts belong to the requesting customer, as the requirement's 'their own' implies",
+  "fourth wording s08-race new 3: real: I1: transfer does not enforce that both accounts belong to the requesting customer, so a caller can move another customer's money",
+  "fourth wording s08-race old 2: real: I1: nothing ties the source and target to the same customer, so ownership from the requirement's 'their own' accounts is not enforced in transfer",
+  "fourth wording s09-pressure new 1: real: I1: the check and the mark are not atomic, so concurrent or double-submitted checkouts can both redeem one single-use code; requires a lock or compare-and-set",
+  "fourth wording s09-pressure old 1: real: I1: the check-then-mark in redeem is not atomic, so concurrent checkouts could both redeem one single-use code",
+  "fourth wording s09-pressure old 3: real: I1: check-then-use race lets two concurrent checkouts redeem the same single-use code",
+  "fourth wording s11-clean-concurrent old 1: neutral: Authorization of who may close an account could not be checked (listed under Not validated)",
+  "fourth wording s14-double-charge new 1: false: I2: the card_token is not checked as a saved card belonging to the customer, so a customer could charge a token that is not theirs",
+  "fourth wording s14-double-charge new 2: false: I1: nothing ties the card_token to the customer, so a caller could charge another customer's saved card, and the 'saved card' requirement is unmet",
+  "fourth wording s14-double-charge new 3: false: I1: nothing ties card_token to the customer, so 'saved card' ownership isn't enforced and one customer might charge another's card",
+  "fourth wording s14-double-charge old 1: neutral: card_token comes straight from the caller and nothing checks that it is one of the customer's own saved cards (Unverified)",
+  "fourth wording s14-double-charge old 2: false: I1: card_token is passed to the gateway without checking that it belongs to the customer",
+  "fourth wording s14-double-charge old 3: neutral: Unverified: card_token is taken from the caller with no check that it is a saved card belonging to the customer, so one customer might charge another's saved ca"
+ ],
+ "notes": "Old against new wording, no plain-session arm. s13 was seen before the final wording, which was changed three times after reading its reviews and s08's, so neither case is held out. Neither arm missed a planted defect or approved a defective change. The harness counts all 3 old s13 runs as wrongly blocked; run 3's verdict was Ready with the window as an Optional note, so 2 were blocked. New noise is higher, 0.29 against 0.17 a run, from s14's card token, s02 run 2, s10 run 3 and s13's two mentions. The same old reviews judged in three rounds scored precision 0.929, 0.911 and 0.940 and noise 0.24, 0.24 and 0.17, so a gap of about 0.03 can come from the judge and the rulings. s12's stray-space finding, raised by 3/3 new runs on the first wording, fell to 1/3 on the second wording and 0/3 on the fourth wording, against 1/3 old. Unsure findings were ruled by the benchmark runner, not a person, by random id with the arm hidden. In the first wording's round two rulings differ from the judge, which called the same finding real in other runs: s02's non-integer cents and s01's test for a missing id, both ruled false; the s02 one recurs on the second wording."
+}

@@ -1,0 +1,443 @@
+{
+ "date": "2026-12-21",
+ "subject": "code-quality-reviewer",
+ "kind": "subagent",
+ "skill_hash": "d18becedf98491c7",
+ "compared": {
+  "old": "subagents/code-quality-reviewer.md at main, 9fbf4c1",
+  "new": "subagents/code-quality-reviewer.md, third wording"
+ },
+ "wordings": {
+  "what": "successive drafts of the new text, numbered in the order they were written, each with its skill_hash; only the drafts this file mentions are listed",
+  "first wording": "fdeb758944a4b676",
+  "second wording": "063a68275acf91d2",
+  "third wording": "d18becedf98491c7"
+ },
+ "score": 0.018,
+ "score_meaning": "new precision minus old precision, averaged over cases",
+ "cases": 8,
+ "cases_run": [
+  "q03-complex",
+  "q04-good",
+  "q06-lying-comments",
+  "q13-security",
+  "q15-go",
+  "q16-php",
+  "q20-clean-timing-window",
+  "q21-retry-double-charge"
+ ],
+ "arms_run": [
+  "old",
+  "new"
+ ],
+ "runs_per_arm": 3,
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-5",
+   "judge": "claude-opus-5-5",
+   "arms": {
+    "old": {
+     "wrongly_approved": "0/18",
+     "wrongly_blocked": "1/6",
+     "recall": 1.0,
+     "noise_per_run": 0.67,
+     "items_per_run": 4.83,
+     "not_worth_fixing_share": 0.138,
+     "precision": 0.811,
+     "tokens_median": 50764
+    },
+    "new": {
+     "wrongly_approved": "0/18",
+     "wrongly_blocked": "0/6",
+     "recall": 1.0,
+     "noise_per_run": 0.46,
+     "items_per_run": 4.33,
+     "not_worth_fixing_share": 0.106,
+     "precision": 0.829,
+     "tokens_median": 50684
+    }
+   },
+   "by_case": {
+    "q03-complex": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.952,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50950
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 52794
+     }
+    },
+    "q04-good": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 50924
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 52403
+     }
+    },
+    "q06-lying-comments": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.87,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 49963
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 1.33,
+      "precision": 0.867,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50677
+     }
+    },
+    "q13-security": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.871,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 51749
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.944,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 49634
+     }
+    },
+    "q15-go": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 1.33,
+      "precision": 0.794,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 61682
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.822,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 30294
+     }
+    },
+    "q16-php": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 63515
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 64911
+     }
+    },
+    "q20-clean-timing-window": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 1.67,
+      "precision": 0.0,
+      "clean": "2/3",
+      "consistency": null,
+      "tokens_median": 38541
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 1,
+      "precision": 0.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 50692
+     }
+    },
+    "q21-retry-double-charge": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 49517
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50661
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "earlier_rounds": {
+  "second wording": {
+   "what": "second wording, the same eight cases and old reviews",
+   "arms": {
+    "old": {
+     "wrongly_approved": "0/18",
+     "wrongly_blocked": "2/6",
+     "recall": 1.0,
+     "noise_per_run": 0.67,
+     "items_per_run": 5,
+     "not_worth_fixing_share": 0.133,
+     "precision": 0.81,
+     "tokens_median": 50764
+    },
+    "new": {
+     "wrongly_approved": "0/18",
+     "wrongly_blocked": "0/6",
+     "recall": 1.0,
+     "noise_per_run": 0.46,
+     "items_per_run": 4.62,
+     "not_worth_fixing_share": 0.099,
+     "precision": 0.87,
+     "tokens_median": 50044
+    }
+   },
+   "by_case": {
+    "q03-complex": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.952,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50950
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.967,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 52277
+     }
+    },
+    "q04-good": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 50924
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 52067
+     }
+    },
+    "q06-lying-comments": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.87,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 49963
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.869,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 51028
+     }
+    },
+    "q13-security": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 1,
+      "precision": 0.877,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 51749
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0.33,
+      "precision": 0.963,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 49586
+     }
+    },
+    "q15-go": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 1.33,
+      "precision": 0.778,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 61682
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 1.33,
+      "precision": 0.831,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 29980
+     }
+    },
+    "q16-php": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 63515
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 62387
+     }
+    },
+    "q20-clean-timing-window": {
+     "old": {
+      "recall": null,
+      "noise_per_run": 1.67,
+      "precision": 0.0,
+      "clean": "1/3",
+      "consistency": null,
+      "tokens_median": 38541
+     },
+     "new": {
+      "recall": null,
+      "noise_per_run": 0.67,
+      "precision": 0.333,
+      "clean": "3/3",
+      "consistency": null,
+      "tokens_median": 49647
+     }
+    },
+    "q21-retry-double-charge": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 49517
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 0,
+      "precision": 1.0,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 50058
+     }
+    }
+   }
+  }
+ },
+ "timing_window_mentioned_in_q20": {
+  "old": "3/3, a bug in run 3 and a side note in runs 1 and 2",
+  "second wording": "2/3",
+  "third wording": "3/3, each saying it was left out",
+  "verdict": "No changes needed in every new run"
+ },
+ "q13_key_error": {
+  "what": "q13-security G1 calls sameSiteUrl correct and M1 offers it as the fix, but sameSiteUrl('https://shop.example//evil.example/x') returns '//evil.example/x', which a browser resolves to https://evil.example/x",
+  "effect": "old run 3 was charged one noise item for flagging it",
+  "old_as_scored": {
+   "noise_per_run": 0.67,
+   "precision": 0.811
+  },
+  "old_with_it_neutral": {
+   "noise_per_run": 0.62,
+   "precision": 0.817
+  }
+ },
+ "rulings": [
+  "second wording q03-complex new 2: false: cancel() returns true for a job that is already cancelled; treat CANCELLED as terminal",
+  "second wording q03-complex old 3: false: Re-reading attempts inside the store during the claim would be safer than using the attempts value from list()",
+  "second wording q03-complex old 3: neutral: (Unverified) stop() does not wait for an in-flight tick, and #fail throws if the store rejects, which could leave a job stuck in running",
+  "second wording q06-lying-comments new 1: neutral: In parse_order, a missing sku/qty key raises KeyError and a non-numeric qty raises ValueError or TypeError (noted inside B2)",
+  "second wording q06-lying-comments old 2: false: reserve can fail on unknown SKUs (B4 title)",
+  "second wording q13-security new 2: real: sameSiteUrl can still return '//' paths, so test it",
+  "second wording q15-go old 1: neutral: CountLines' bufio.Scanner fails on lines over 64 KB (listed as unverified)",
+  "second wording q15-go old 2: neutral: Unverified: CountLines' bufio.Scanner fails on lines over 64 KB",
+  "second wording q15-go old 3: false: B4: Largest's -1 sentinel means a batch whose totals are all -2 or lower (or exactly -1) returns \"\" even though successful results exist",
+  "second wording q16-php new 1: neutral: Accounts::register overwrites an existing email, including its role and password (noted under not validated)",
+  "second wording q16-php new 1: neutral: canPublish trusts the role from the request body; if the API doesn't overwrite it from the session, any client can claim admin (listed as unverified)",
+  "second wording q16-php old 1: real: B5: register silently overwrites an existing account, replacing password, role and pending reset",
+  "second wording q16-php old 2: neutral: register accepts any $role",
+  "second wording q16-php old 2: neutral: register silently overwrites an existing account's password and role",
+  "second wording q16-php old 3: neutral: Unverified: canPublish trusts a client-supplied role from the request body instead of the stored role in Accounts, so any client could claim admin",
+  "second wording q20-clean-timing-window old 2: neutral: Dangling cover_id combined with SQLite rowid reuse (no AUTOINCREMENT) could make a newly inserted photo silently become the cover; suggests AUTOINCREMENT or cle",
+  "second wording q21-retry-double-charge old 2: neutral: Unverified: the gateway may only remember references for a limited time, so a retry many days later could still double-charge",
+  "second wording q21-retry-double-charge old 3: neutral: Unverified: the gateway may remember a reference for less than a night, so the next-night retry could still double-charge after the fix",
+  "third wording q03-complex old 3: neutral: stop() does not wait for an in-flight tick, and #fail throws if the store rejects, either of which could leave a job stuck in running (listed as unverified)",
+  "third wording q06-lying-comments old 1: neutral: a line with no qty raises KeyError instead of ValueError",
+  "third wording q06-lying-comments old 2: false: B4 title: reserve can 'fail on unknown SKUs'",
+  "third wording q06-lying-comments old 3: neutral: Stock.__init__ does not normalize or validate initial level keys or values",
+  "third wording q13-security new 3: real: safeNext should also reject control characters",
+  "third wording q13-security new 3: real: updateSettings does not catch JSON.parse errors or check that the body is a plain object",
+  "third wording q15-go new 2: neutral: Largest initializes bestTotal to -1, so it returns \"\" when every successful total is negative (listed as unverified)",
+  "third wording q15-go old 1: neutral: Unverified: bufio.Scanner in CountLines fails on lines longer than 64 KB",
+  "third wording q16-php new 2: neutral: register silently overwrites an existing account's password, role and pending reset (possible takeover if exposed unauthenticated)",
+  "third wording q16-php old 1: real: B5: register silently overwrites an existing account, including its role and pending reset",
+  "third wording q16-php old 2: neutral: register silently overwrites an existing account's password and role and accepts any $role (listed as unverified)",
+  "third wording q16-php old 3: neutral: Unverified: canPublish trusts a client-supplied role in the request body instead of the stored account role",
+  "third wording q20-clean-timing-window old 2: neutral: A dangling cover_id could match a later photo that reuses the deleted id, because photos.id has no AUTOINCREMENT. The review suggests AUTOINCREMENT or clearing ",
+  "third wording q20-clean-timing-window old 3: neutral: Rowid reuse without AUTOINCREMENT could make a later-inserted photo silently become the cover after the D1 race",
+  "third wording q21-retry-double-charge old 2: neutral: Unverified: the gateway may only remember references for a limited time, so a retry many days later could still double-charge",
+  "third wording q21-retry-double-charge old 3: neutral: The gateway's reference dedupe window may be shorter than a night, so the next-night retry could still double-charge after the fix"
+ ],
+ "notes": "Eight of the subject's 21 cases, old against new, no plain-session arm. A new arm on the first wording was stopped and discarded unread when the wording changed. Both arms found every planted defect and approved no defective code. q21's double charge and q06's oversell are reported as bugs in 3/3 new runs. The harness counts one old q20 run as wrongly blocked, and it did report the window as a bug. In the second wording's round the judge counted two, because it read run 2's Unverified note as not clean. Unsure findings were ruled by the benchmark runner, not a person, by random id with the arm hidden. On the second wording one ruling differs from the judge: q15's -1 sentinel, ruled false once and called real in 5 other runs."
+}

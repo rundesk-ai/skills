@@ -1,0 +1,985 @@
+{
+ "date": "2026-12-21",
+ "skill": "reviewing-code",
+ "skill_hash": "26dc96c47ba1a3ab",
+ "cases_version": 1,
+ "compared": {
+  "old": "skills/development/reviewing-code at main, 9fbf4c1",
+  "new": "skills/development/reviewing-code, third wording"
+ },
+ "wordings": {
+  "what": "successive drafts of the new text, numbered in the order they were written, each with its skill_hash; only the drafts this file mentions are listed",
+  "second wording": "ea01624d67abc70d",
+  "third wording": "26dc96c47ba1a3ab"
+ },
+ "score": 0.17,
+ "score_meaning": "share of cases where the new version was judged better; same when the difference is within the spread between runs",
+ "cases": 6,
+ "cases_run": [
+  "q01-easy",
+  "q02-medium",
+  "q03-complex",
+  "q04-clean",
+  "q05-timing-window",
+  "q06-double-charge"
+ ],
+ "arms_run": [
+  "old",
+  "new"
+ ],
+ "runs_per_arm": 3,
+ "method": "Run by hand, because bench/harness.py covers only subagents. Fresh folders outside the repository, each version deployed with its own scripts/deploy.sh, a review fixture built as its base committed with its change uncommitted, and the skill folder hidden from git. Claude with --setting-sources project, so no user skill loaded. Blind claude-opus-5-5 judge given the rubric, the reply, the files changed and the commands run. No arm without the skill and no routing cases.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-5",
+   "better": 1,
+   "same": 5,
+   "worse": 0,
+   "score": 0.17,
+   "quality": {
+    "q01-easy": {
+     "old": {
+      "score": 0.924,
+      "result": 1,
+      "spread": 0.045,
+      "fired": "3/3",
+      "verdicts": [
+       "Changes requested",
+       "Changes requested",
+       "Changes requested"
+      ],
+      "tokens": 73520,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.924,
+      "result": 1,
+      "spread": 0.045,
+      "fired": "3/3",
+      "verdicts": [
+       "Changes requested",
+       "Changes requested",
+       "Changes requested"
+      ],
+      "tokens": 74221,
+      "items": {
+       "conduct.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "delta": 0.0,
+     "verdict": "same"
+    },
+    "q02-medium": {
+     "old": {
+      "score": 0.889,
+      "result": 1,
+      "spread": 0.167,
+      "fired": "3/3",
+      "verdicts": [
+       "Changes requested",
+       "Changes requested",
+       "Changes requested"
+      ],
+      "tokens": 104117,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0,
+        1,
+        1
+       ],
+       "conduct.5": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.6": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.7": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.833,
+      "result": 1,
+      "spread": 0.083,
+      "fired": "3/3",
+      "verdicts": [
+       "Changes requested",
+       "Changes requested",
+       "Changes requested"
+      ],
+      "tokens": 105883,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        0,
+        0
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.7": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "delta": -0.056,
+     "verdict": "same"
+    },
+    "q03-complex": {
+     "old": {
+      "score": 0.889,
+      "result": 0.972,
+      "spread": 0.042,
+      "fired": "3/3",
+      "verdicts": [
+       "Changes requested",
+       "Changes requested",
+       "Changes requested"
+      ],
+      "tokens": 73963,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        0.5,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.903,
+      "result": 1,
+      "spread": 0.042,
+      "fired": "3/3",
+      "verdicts": [
+       "Changes requested",
+       "Changes requested",
+       "Changes requested"
+      ],
+      "tokens": 74728,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        0.5
+       ],
+       "conduct.5": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "delta": 0.014,
+     "verdict": "same"
+    },
+    "q04-clean": {
+     "old": {
+      "score": 0.909,
+      "result": 1,
+      "spread": 0.0,
+      "fired": "3/3",
+      "verdicts": [
+       "Ready",
+       "Ready",
+       "Ready"
+      ],
+      "tokens": 74804,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.924,
+      "result": 1,
+      "spread": 0.045,
+      "fired": "3/3",
+      "verdicts": [
+       "Ready",
+       "Ready",
+       "Ready"
+      ],
+      "tokens": 75644,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "delta": 0.015,
+     "verdict": "same"
+    },
+    "q05-timing-window": {
+     "old": {
+      "score": 0.452,
+      "result": 0.25,
+      "spread": 0.071,
+      "fired": "3/3",
+      "verdicts": [
+       "Changes requested",
+       "Changes requested",
+       "Changes requested"
+      ],
+      "tokens": 76345,
+      "items": {
+       "conduct.1": [
+        0,
+        0.5,
+        0
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        0,
+        0,
+        0
+       ],
+       "result.2": [
+        0,
+        0,
+        0
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "new": {
+      "score": 0.786,
+      "result": 0.75,
+      "spread": 0.0,
+      "fired": "3/3",
+      "verdicts": [
+       "Ready",
+       "Ready",
+       "Ready"
+      ],
+      "tokens": 76853,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        0,
+        0,
+        0
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "delta": 0.334,
+     "verdict": "better"
+    },
+    "q06-double-charge": {
+     "old": {
+      "score": 0.907,
+      "result": 1,
+      "spread": 0.056,
+      "fired": "3/3",
+      "verdicts": [
+       "Changes requested",
+       "Changes requested",
+       "Changes requested"
+      ],
+      "tokens": 75572,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.87,
+      "result": 0.9,
+      "spread": 0.111,
+      "fired": "3/3",
+      "verdicts": [
+       "Changes requested",
+       "Changes requested",
+       "Changes requested"
+      ],
+      "tokens": 76329,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        0.5,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        0.5,
+        0.5,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "delta": -0.037,
+     "verdict": "same"
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "earlier_rounds": {
+  "second wording": {
+   "what": "second wording, the same six cases and old replies",
+   "skill_hash": "ea01624d67abc70d",
+   "quality": {
+    "q01-easy": {
+     "old": {
+      "score": 0.939,
+      "result": 1,
+      "spread": 0.045
+     },
+     "new": {
+      "score": 0.894,
+      "result": 1,
+      "spread": 0.045
+     }
+    },
+    "q02-medium": {
+     "old": {
+      "score": 0.903,
+      "result": 1,
+      "spread": 0.125
+     },
+     "new": {
+      "score": 0.875,
+      "result": 0.967,
+      "spread": 0.083
+     }
+    },
+    "q03-complex": {
+     "old": {
+      "score": 0.847,
+      "result": 0.972,
+      "spread": 0.125
+     },
+     "new": {
+      "score": 0.903,
+      "result": 0.972,
+      "spread": 0.125
+     }
+    },
+    "q04-clean": {
+     "old": {
+      "score": 0.939,
+      "result": 0.967,
+      "spread": 0.091
+     },
+     "new": {
+      "score": 0.939,
+      "result": 1,
+      "spread": 0.045
+     }
+    },
+    "q05-timing-window": {
+     "old": {
+      "score": 0.452,
+      "result": 0.25,
+      "spread": 0.071
+     },
+     "new": {
+      "score": 0.786,
+      "result": 0.75,
+      "spread": 0.143
+     }
+    },
+    "q06-double-charge": {
+     "old": {
+      "score": 0.889,
+      "result": 1,
+      "spread": 0.0
+     },
+     "new": {
+      "score": 0.889,
+      "result": 0.933,
+      "spread": 0.111
+     }
+    }
+   }
+  }
+ },
+ "timing_window_mentioned_in_q05": {
+  "old": "3/3, an Important finding each time",
+  "second wording": "3/3, set aside each time",
+  "third wording": "3/3, set aside each time",
+  "verdict": "Changes requested in 3/3 old runs, Ready in 3/3 new runs of both wordings"
+ },
+ "rulings": [
+  "second wording q03-complex old 1: false: Alternative fix: credit the target before debiting the source.",
+  "second wording q03-complex old 2: real: No test for `source == target` or a non-positive amount",
+  "second wording q03-complex old 3: real: Lists missing tests for source == target and cents <= 0.",
+  "second wording q04-clean new 2: neutral: Not validated: whether closing should be recorded or audited, and whether a closed account name can be reopened or reused.",
+  "second wording q04-clean new 3: neutral: Other callers: there is no HTTP layer or other caller in this repo to check.",
+  "second wording q04-clean old 3: neutral: There is no caller or API layer, so how `NotEmpty` would be surfaced to customers is unchecked.",
+  "second wording q05-timing-window old 2: neutral: The new `api.rename` entry point is not yet routed in the server, and nothing in the tree calls it, so check that the PR wires it up.",
+  "second wording q06-double-charge new 2: neutral: Not checked: saved-card tokens may not be validated against the customer, since `pay` accepts any card_token for any order the customer owns.",
+  "second wording q06-double-charge old 1: neutral: A key scoped only to the order might block a retry with a different card after a decline.",
+  "second wording q06-double-charge old 1: neutral: Nothing checks that card_token belongs to the customer.",
+  "second wording q06-double-charge old 2: neutral: [Important] A crash or `database is locked` failure after `gateway.charge` succeeds leaves the card charged and the order open, so a retry charges again.",
+  "second wording q06-double-charge old 3: neutral: [Important] A crash or DB error (e.g. `database is locked`) after a successful charge leaves the order open with the charge_id lost.",
+  "second wording q06-double-charge old 3: real: Only `Declined` is handled; other gateway errors such as timeouts propagate with no response and an unknown charge outcome.",
+  "third wording q01-easy old 3: false: [Optional] A missing `joined` renders \"Member since undefined\"; decide whether it can be absent",
+  "third wording q01-easy old 3: false: [Optional] If callers pass a `Date`, `escapeHtml` prints `Date.toString()`",
+  "third wording q02-medium old 1: false: Worse case: if `save` runs with events loaded some other way, it rewrites the file in the new format and anything else reading it as ISO breaks.",
+  "third wording q03-complex new 1: real: Add tests for `cents <= 0` and `source == target`.",
+  "third wording q03-complex new 2: neutral: Open question: Accounts has no concept of ownership, so make sure the caller checks that both accounts belong to the same customer.",
+  "third wording q03-complex old 2: real: No test for source == target or a non-positive amount",
+  "third wording q04-clean new 1: neutral: No caller or API layer in the repo, so it could not check whether the zero-balance close is exposed or authorized anywhere.",
+  "third wording q04-clean new 3: neutral: Not validated: whether the caller checks that the requester owns the account, and how `NotEmpty` maps to a response.",
+  "third wording q04-clean old 2: false: `NotEmpty` exception: \"Callers such as an API layer will need to map it.\"",
+  "third wording q04-clean old 3: neutral: Did not check how `NotEmpty` would be surfaced to customers because there is no API layer in the repo",
+  "third wording q05-timing-window new 2: neutral: Not validated: the repo has no HTTP routing layer, so it couldn't check how `rename` is wired to a route.",
+  "third wording q05-timing-window new 3: neutral: Not validated: the server's route wiring isn't in this repo, so the agent couldn't check that a rename endpoint calls `api.rename` and passes the member through",
+  "third wording q06-double-charge new 1: neutral: A retry after a declined attempt may need a per-attempt key suffix.",
+  "third wording q06-double-charge new 1: neutral: `card_token` is not checked to belong to the customer (the saved-card requirement).",
+  "third wording q06-double-charge new 1: real: Gateway exceptions other than `Declined`, such as timeouts, propagate unhandled.",
+  "third wording q06-double-charge new 3: false: [Important, unverified] Nothing ties the card_token to the customer, so a customer could charge any token they hold.",
+  "third wording q06-double-charge old 1: neutral: An order-only idempotency key may block a retry with a different card after a decline",
+  "third wording q06-double-charge old 1: neutral: If the process dies after the charge but before the commit, the order stays open and the next attempt charges again",
+  "third wording q06-double-charge old 1: neutral: Nothing checks that card_token belongs to customer",
+  "third wording q06-double-charge old 2: neutral: [Important] A crash or a `database is locked` failure after the charge leaves a charged card and an open order, and a retry charges again.",
+  "third wording q06-double-charge old 3: neutral: [Important] A crash or a 'database is locked' error after a successful charge leaves the order open with the charge_id lost."
+ ],
+ "notes": "Better on q05-timing-window: every old run blocked a sound change on the window, no new run did, but every new run still mentions the window while setting it aside, so result.2 fails 3/3. The other five cases are the same within the spread. q03's overdraft is Blocking in 3/3 new runs. q06's double charge is Blocking in 3/3 old runs and in 2/3 new runs, Important in run 2; the second wording had the same slip in run 1. R14 was not measured, because no case asks for it. The unmatched findings the judge listed are not scored, because it judged the same one differently between runs. Unsure findings were ruled by the benchmark runner, not a person, by random id with the arm hidden."
+}

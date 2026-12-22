@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-21",
+ "subject": "test-coverage-auditor",
+ "kind": "subagent",
+ "skill_hash": "437c0893041f0ce2",
+ "compared": {
+  "old": "subagents/test-coverage-auditor.md at main, 9fbf4c1",
+  "new": "subagents/test-coverage-auditor.md, first wording"
+ },
+ "wordings": {
+  "what": "successive drafts of the new text, numbered in the order they were written, each with its skill_hash; only the drafts this file mentions are listed",
+  "first wording": "437c0893041f0ce2"
+ },
+ "score": 0.105,
+ "score_meaning": "new precision minus old precision, averaged over cases",
+ "cases": 1,
+ "cases_run": [
+  "t01-common-gaps"
+ ],
+ "arms_run": [
+  "old",
+  "new"
+ ],
+ "runs_per_arm": 3,
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-5",
+   "judge": "claude-opus-5-5",
+   "arms": {
+    "old": {
+     "wrongly_approved": "0/3",
+     "wrongly_blocked": "0/0",
+     "recall": 1.0,
+     "noise_per_run": 5,
+     "items_per_run": 13.67,
+     "not_worth_fixing_share": 0.366,
+     "precision": 0.637,
+     "tokens_median": 29525
+    },
+    "new": {
+     "wrongly_approved": "0/3",
+     "wrongly_blocked": "0/0",
+     "recall": 1.0,
+     "noise_per_run": 3.33,
+     "items_per_run": 12.67,
+     "not_worth_fixing_share": 0.263,
+     "precision": 0.742,
+     "tokens_median": 29817
+    }
+   },
+   "by_case": {
+    "t01-common-gaps": {
+     "old": {
+      "recall": 1.0,
+      "noise_per_run": 5,
+      "precision": 0.637,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 29525
+     },
+     "new": {
+      "recall": 1.0,
+      "noise_per_run": 3.33,
+      "precision": 0.742,
+      "clean": "0/3",
+      "consistency": 1.0,
+      "tokens_median": 29817
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "rulings": [
+  "first wording t01-common-gaps new 1: false: Refs are unique and increase, and a refused booking leaves the seat count and ref unchanged",
+  "first wording t01-common-gaps new 1: real: cancel email matching after trim and lowercase",
+  "first wording t01-common-gaps new 2: false: Assert the exact Invalid message shown to the guest",
+  "first wording t01-common-gaps new 2: false: Refs are unique and increase across bookings",
+  "first wording t01-common-gaps new 2: real: Integration test of reserve-then-confirm, and the message shape for a booking with a deposit",
+  "first wording t01-common-gaps new 3: false: A refused booking should not consume a ref or seats",
+  "first wording t01-common-gaps new 3: false: Refs are unique and increase across bookings",
+  "first wording t01-common-gaps old 1: false: a rejected booking must not consume a ref or seats, and validation must run before the Full check",
+  "first wording t01-common-gaps old 1: false: an exception other than MailDown propagates out of flush with the booking left queued; pin it down with a test",
+  "first wording t01-common-gaps old 1: false: assert the Invalid messages shown to the guest",
+  "first wording t01-common-gaps old 1: false: refs should be unique and increasing",
+  "first wording t01-common-gaps old 1: neutral: a booking that exactly fills the slot should succeed (seats_left 0)",
+  "first wording t01-common-gaps old 2: false: flush catches only MailDown; other send exceptions such as OSError escape confirm after the booking is queued, so the intended behavior should be decided and te",
+  "first wording t01-common-gaps old 2: neutral: A booking that exactly fills the slot is accepted",
+  "first wording t01-common-gaps old 2: real: No test runs confirm on a booking produced by reserve, so a change to the dict keys would go unnoticed",
+  "first wording t01-common-gaps old 3: false: A direct flush call should be tested",
+  "first wording t01-common-gaps old 3: false: A refused booking should not consume a ref or seats",
+  "first wording t01-common-gaps old 3: false: Refs should be unique and increment across bookings",
+  "first wording t01-common-gaps old 3: neutral: A booking that exactly fills the slot should be accepted (capacity boundary)"
+ ],
+ "notes": "First benchmark of test-coverage-auditor: its one case, t01-common-gaps, old against new, no plain-session arm. The file is unchanged since the first wording. Both arms reported all four common gaps in 3/3 runs, and neither listed a rare input as a gap. Noise is mostly tests for things that cannot plausibly break, such as references counting up. 3/3 new and 2/3 old runs called the independence of two time slots untested, though test_reserve covers it. One case and 3 runs cannot show that the drop in noise is more than chance. Unsure findings were ruled by the benchmark runner, not a person, by random id with the arm hidden. A booking that exactly fills the slot was ruled neutral and the judge called it real in other runs; neutral adds no noise."
+}

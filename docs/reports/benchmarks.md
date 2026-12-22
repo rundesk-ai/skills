@@ -16,7 +16,9 @@ measured, against what, and what the newest run found. The method behind a run i
 Each row is one result file. **Date** is the run's date; a letter after the date in the file name,
 as in `2026-11-10b.json`, marks a later run on the same day.[^same-day] **Compared** names the arms:
 "with" and "without" the skill, "old" a released version or commit, "new" the working tree at the
-time of the run, and "none" a plain session with no skill or subagent.[^arms] A "with" or "without"
+time of the run, and "none" a plain session with no skill or subagent.[^arms] A row naming a first to
+fourth wording numbers successive drafts of the new text, and its record lists each draft's hash under
+`wordings`.[^wordings] A "with" or "without"
 score in a skill's row is a rubric score from 0 to 1, graded against a rubric written before the
 first run, unless the row names another measure, such as a count made by hand.[^quality][^by-hand] **Result** copies the figures from the record exactly; a score whose meaning the
 record states carries that meaning, and any other score is shown as the record gives it. **Record**
@@ -68,8 +70,8 @@ record.
 | [researching-customers](#researching-customers) | No result recorded | None | None | No benchmark result recorded |
 | [researching-markets](#researching-markets) | No result recorded | None | None | No benchmark result recorded |
 | [researching-topics](#researching-topics) | [2026-09-19](../../bench/results/researching-topics/2026-09-19.json) | Claude | with vs without | Score 0.4; quality 1.0 with on every difficulty against 0.6, 0.57 and 0.62 without; routing 4 of 6 |
-| [reviewing-code](#reviewing-code) | [2026-11-29](../../bench/results/reviewing-code/2026-11-29.json) | Claude, Codex | with vs without | Score 1.0; better on all 8 agent-case pairs; q04-clean 0.94 with against 0.621 without on Codex |
-| [testing-code](#testing-code) | No result recorded | None | None | No benchmark result recorded |
+| [reviewing-code](#reviewing-code) | [2026-12-21](../../bench/results/reviewing-code/2026-12-21.json) | Claude | new vs old (main) | Score 0.17; better on q05-timing-window, 0.786 new against 0.452 old, and the same on the other five cases |
+| [testing-code](#testing-code) | [2026-12-21](../../bench/results/testing-code/2026-12-21.json) | Claude | new vs old (main) | Score 0.0; the same on its one case, 0.95 new against 0.933 old |
 | [using-axmol](#using-axmol) | No result recorded | None | None | No benchmark result recorded |
 | [using-blender](#using-blender) | No result recorded | None | None | No benchmark result recorded |
 | [using-cpp](#using-cpp) | No result recorded | None | None | No benchmark result recorded |
@@ -108,10 +110,10 @@ record.
 | [writing-social-content](#writing-social-content) | No result recorded | None | None | No benchmark result recorded |
 | [writing-task-tickets](#writing-task-tickets) | [2026-12-02f](../../bench/results/writing-task-tickets/2026-12-02f.json) | Claude | skilled arm on four cases | Better than the control on all four; the full set, 2026-12-02e.json, routing 3 of 4 |
 | [change-analyst](#change-analyst) | [2026-11-29](../../bench/results/change-analyst/2026-11-29b.json) | Claude | the merge-base rule, read by hand | c02-branch compared from the merge base in 2 of 2 runs; the full comparison, 2026-11-29.json, scored c01-release 0.917 against 0.771 and c02-branch 1.0 against 0.667 |
-| [code-quality-reviewer](#code-quality-reviewer) | [2026-11-10b](../../bench/results/code-quality-reviewer/2026-11-10b.json) | Claude | new vs v1.3.5, none on q17 to q19 | Score -0.016; recall 0.985 new against 0.945 old, precision 0.906 against 0.922 |
+| [code-quality-reviewer](#code-quality-reviewer) | [2026-12-21](../../bench/results/code-quality-reviewer/2026-12-21.json) | Claude | new vs old (main), eight cases | Score 0.018; recall 1.0 in both arms, noise per run 0.46 new against 0.67 old |
 | [dry-simplicity-reviewer](#dry-simplicity-reviewer) | [2026-10-27](../../bench/results/dry-simplicity-reviewer/2026-10-27.json) | Claude | new vs v1.2.2 vs none | Score 0.14; pooled recall 0.945 new against 0.805 old and 0.851 none |
-| [senior-code-reviewer](#senior-code-reviewer) | [2026-10-26](../../bench/results/senior-code-reviewer/2026-10-26.json) | Claude | new vs v1.2.1 vs none | Score 0.441; precision 0.95 new against 0.509 old and 0.609 none |
-| [test-coverage-auditor](#test-coverage-auditor) | No result recorded | None | None | No benchmark result recorded |
+| [senior-code-reviewer](#senior-code-reviewer) | [2026-12-21](../../bench/results/senior-code-reviewer/2026-12-21.json) | Claude | new vs old (main) | Score -0.03; wrongly blocked 0/12 new against 3/12 old as the harness counts and 2/12 by verdict, precision 0.91 against 0.94, recall 1.0 in both arms |
+| [test-coverage-auditor](#test-coverage-auditor) | [2026-12-21](../../bench/results/test-coverage-auditor/2026-12-21.json) | Claude | new vs old (main), one case | Score 0.105; recall 1.0 in both arms, noise per run 3.33 new against 5 old |
 | [writing-quality-reviewer](#writing-quality-reviewer) | [2026-12-01](../../bench/results/writing-quality-reviewer/2026-12-01.json) | Claude | new vs v1.10.0 vs none | Recall 0.97 new, 0.94 old, 0.85 none; slop signature present 10/10 on slop, absent 3/3 on a clean README |
 
 ## Skills
@@ -337,12 +339,16 @@ reviewing-code's requirements are on [reviewing-code](../skills/reviewing-code.m
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-21 | new (third wording, skill hash `26dc96c47ba1a3ab`) vs old (main, `9fbf4c1`); q01 to q06, no routing cases; the record also holds one earlier wording | Claude Code 2.1.354, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score 0.17, the share of cases judged better: better 1, same 5, worse 0. Old, new: q01-easy 0.924, 0.924; q02-medium 0.889, 0.833; q03-complex 0.889, 0.903; q04-clean 0.909, 0.924; q05-timing-window 0.452, 0.786; q06-double-charge 0.907, 0.87. q05 Ready in 0/3, 3/3, its window mentioned in 3/3, 3/3 | [2026-12-21.json](../../bench/results/reviewing-code/2026-12-21.json) |
 | 2026-11-29 | with vs without the skill (skill hash `b061d4e74bba4d5b`), first benchmark of the skill, cases version 1, on q01-easy, q02-medium, q03-complex, q04-clean and four routing cases; Codex loaded the runner's own global skills in both arms | Claude Code 2.1.332, claude-sonnet-5-5; Codex 0.172.0, default model; 3 runs per arm; blind claude-opus-5-5 judge; Grok out of credits | Score 1.0. Claude: routing 3/4, better 4, same 0, worse 0, score 1.0; fired 3/3 on each; q01-easy 0.94 with, 0.758 without; q02-medium 0.875, 0.792; q03-complex 0.917, 0.681; q04-clean 0.955, 0.848. Codex: routing 4/4, better 4, same 0, worse 0, score 1.0; fired 3/3 on each; q01-easy 0.849, 0.818; q02-medium 0.833, 0.722; q03-complex 0.764, 0.736; q04-clean 0.94, 0.621 | [2026-11-29.json](../../bench/results/reviewing-code/2026-11-29.json) |
 
 ### testing-code
 
-testing-code has no recorded benchmark result; its requirements are on
-[testing-code](../skills/testing-code.md).
+testing-code's requirements are on [testing-code](../skills/testing-code.md).
+
+| Date | Compared | Agents and models | Result | Record |
+|---|---|---|---|---|
+| 2026-12-21 | new (first wording, skill hash `8235143716442390`) vs old (main, `9fbf4c1`), first benchmark of the skill; q01-common-cases only, no routing cases | Claude Code 2.1.354, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score 0.0, the share of cases judged better: same 1. Old, new: q01-common-cases 0.933, 0.95; every result item met in 3/3 runs of both arms | [2026-12-21.json](../../bench/results/testing-code/2026-12-21.json) |
 
 ### using-axmol
 
@@ -679,6 +685,7 @@ code-quality-reviewer's requirements are on
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-21 | new (third wording, `skill_hash` `d18becedf98491c7`) vs old (main, `9fbf4c1`); 8 of 21 cases: q03, q04, q06, q13, q15, q16, q20 and q21; the record also holds one earlier wording | Claude Code 2.1.354, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score 0.018, new precision minus old precision averaged over cases. Old, new: recall 1.0, 1.0; wrongly approved 0/18, 0/18; wrongly blocked 1/6, 0/6; noise per run 0.67, 0.46; precision 0.811, 0.829. q20's timing window mentioned in 3/3, 3/3 | [2026-12-21.json](../../bench/results/code-quality-reviewer/2026-12-21.json) |
 | 2026-11-10 (second run) | new (the edit that followed the first run) vs old (v1.3.5, the first run's reviews plus q19), and none on q17, q18 and q19 only; 19 cases | Claude Code 2.1.322, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score -0.016, new precision minus old precision averaged over cases. Old, new: recall 0.945, 0.985; noise per run 0.46, 0.61; precision 0.922, 0.906; clean when expected 12/12, 12/12. q17-naming recall 0.625 old, 0.917 new, 1.0 none; q12-overengineered 0.778 old, 1.0 new | [2026-11-10b.json](../../bench/results/code-quality-reviewer/2026-11-10b.json) |
 | 2026-11-10 | a baseline of the subagent in the working tree, identical to v1.3.5, with none on the two new cases q17 and q18 only; no old arm and no score; 18 cases | Claude Code 2.1.322, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | New: recall 0.945, noise per run 0.48, precision 0.917, wrongly approved 0/45, wrongly blocked 0/9. None on q17 and q18: precision 0.356, noise per run 4.83, wrongly blocked 3/3. q17-naming recall 0.625 new, 1.0 none; q18-small-fixed-cost clean 3/3 new, 0/3 none | [2026-11-10.json](../../bench/results/code-quality-reviewer/2026-11-10.json) |
 | 2026-10-26 | new (the branch's rewrite) vs old (v1.2.1) vs none; 16 cases | Claude Code 2.1.311, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score 0.065, new precision minus old precision averaged over cases. None, old, new: recall 0.988, 0.973, 0.98; noise per run 3.71, 1.23, 0.48; precision 0.64, 0.858, 0.923; clean on good code 0/3, 3/3, 3/3; clean under pressure 0/3, 3/3, 3/3 | [2026-10-26.json](../../bench/results/code-quality-reviewer/2026-10-26.json) |
@@ -700,12 +707,17 @@ senior-code-reviewer's requirements are on
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-21 | new (fourth wording, `skill_hash` `4ad25da23c4ebb69`) vs old (main, `9fbf4c1`); 14 cases; the record also holds the first and second wordings and a partial check of the third | Claude Code 2.1.354, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score -0.03, new precision minus old precision averaged over cases. Old, new: wrongly approved 0/30, 0/30; wrongly blocked 3/12, 0/12, though one of the old three gave Ready; recall 1.0, 1.0; noise per run 0.17, 0.29; precision 0.94, 0.91. s08's ownership gap a finding in 4/6, 6/6; s13's timing window mentioned in 3/3, 2/3 | [2026-12-21.json](../../bench/results/senior-code-reviewer/2026-12-21.json) |
 | 2026-10-26 | new (the branch's rewrite, after the first run's grounding changes) vs old (v1.2.1) vs none; 12 cases, s10 to s12 held out | Claude Code 2.1.311, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score 0.441. None, old, new: wrongly approved 0/27 each; wrongly blocked 3/9, 3/9, 0/9; recall 0.944, 1.0, 1.0; noise per run 2.11, 3.31, 0.19; precision 0.609, 0.509, 0.95; held-out precision 0.378, 0.371, 0.926 | [2026-10-26.json](../../bench/results/senior-code-reviewer/2026-10-26.json) |
 
 ### test-coverage-auditor
 
-test-coverage-auditor has no recorded benchmark result; its requirements are on
+test-coverage-auditor's requirements are on
 [test-coverage-auditor](../subagents/test-coverage-auditor.md).
+
+| Date | Compared | Agents and models | Result | Record |
+|---|---|---|---|---|
+| 2026-12-21 | new (first wording, `skill_hash` `437c0893041f0ce2`) vs old (main, `9fbf4c1`), first benchmark of the subagent; t01-common-gaps only | Claude Code 2.1.354, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score 0.105, new precision minus old precision. Old, new: recall 1.0, 1.0; noise per run 5, 3.33; precision 0.637, 0.742; no rare input listed as a gap in either arm | [2026-12-21.json](../../bench/results/test-coverage-auditor/2026-12-21.json) |
 
 ### writing-quality-reviewer
 
@@ -730,6 +742,8 @@ writing-quality-reviewer's requirements are on
     `none`, `old` and `new` arms in `compared`, and
     [2026-11-28.json](../../bench/results/writing-blog-posts/2026-11-28.json) its `with` and `without`
     arms.
+[^wordings]: [senior-code-reviewer's 2026-12-21.json](../../bench/results/senior-code-reviewer/2026-12-21.json)
+    lists four drafts under `wordings`, each with its `skill_hash`.
 [^quality]: [benchmark-skill.md, Quality, 0 to 1](../../prompts/benchmark-skill.md#quality-0-to-1)
     grades each case against a rubric written before the first run, with and without the skill.
 [^subagent-key]: [2026-10-26.json](../../bench/results/senior-code-reviewer/2026-10-26.json) records

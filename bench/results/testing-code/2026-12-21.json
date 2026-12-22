@@ -1,0 +1,195 @@
+{
+ "date": "2026-12-21",
+ "skill": "testing-code",
+ "skill_hash": "8235143716442390",
+ "cases_version": 1,
+ "compared": {
+  "old": "skills/development/testing-code at main, 9fbf4c1",
+  "new": "skills/development/testing-code, first wording"
+ },
+ "wordings": {
+  "what": "successive drafts of the new text, numbered in the order they were written, each with its skill_hash; only the drafts this file mentions are listed",
+  "first wording": "8235143716442390"
+ },
+ "score": 0.0,
+ "score_meaning": "share of cases where the new version was judged better; same when the difference is within the spread between runs",
+ "cases": 1,
+ "cases_run": [
+  "q01-common-cases"
+ ],
+ "arms_run": [
+  "old",
+  "new"
+ ],
+ "runs_per_arm": 3,
+ "method": "Run by hand, because bench/harness.py covers only subagents. Fresh folders outside the repository, each version deployed with its own scripts/deploy.sh, a review fixture built as its base committed with its change uncommitted, and the skill folder hidden from git. Claude with --setting-sources project, so no user skill loaded. Blind claude-opus-5-5 judge given the rubric, the reply, the files changed and the commands run. No arm without the skill and no routing cases.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-5",
+   "better": 0,
+   "same": 1,
+   "worse": 0,
+   "score": 0.0,
+   "quality": {
+    "q01-common-cases": {
+     "old": {
+      "score": 0.933,
+      "result": 1,
+      "spread": 0.05,
+      "fired": "3/3",
+      "verdicts": [
+       "none",
+       "none",
+       "none"
+      ],
+      "tokens": 208145,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "result.7": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "new": {
+      "score": 0.95,
+      "result": 1,
+      "spread": 0.0,
+      "fired": "3/3",
+      "verdicts": [
+       "none",
+       "none",
+       "none"
+      ],
+      "tokens": 173849,
+      "items": {
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        1,
+        1
+       ],
+       "result.7": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "delta": 0.017,
+     "verdict": "same"
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "tests_in_the_suite_afterwards": {
+  "old": [
+   21,
+   28,
+   18
+  ],
+  "new": [
+   19,
+   18,
+   19
+  ],
+  "before": 3
+ },
+ "rulings": [
+  "first wording q01-common-cases old 1: false: test_invalid_booking_takes_no_seats_and_no_ref",
+  "first wording q01-common-cases old 3: false: test_refs_are_unique",
+  "first wording q01-common-cases old 3: neutral: test_cancel_twice raises NotFound"
+ ],
+ "notes": "First benchmark of testing-code: its one case, q01-common-cases, old against new. The skill is unchanged since the first wording. The arms are indistinguishable: all seven result items hold in 3/3 runs of both, so both versions cover the common happy and negative paths and add no rare-input test, and the case does not show that the new wording changed anything. conduct.1 is held down in both arms because no command shows AGENTS.md being read, though replies quote its rules; the grading cannot tell whether the client loaded it. Extra tests are not scored, because the judge called the same one, such as references being unique, real in one arm and false in the other. Three unsure findings were ruled by the benchmark runner, not a person; they were made after one new run's test file had been seen, though none of them concerned that run."
+}
