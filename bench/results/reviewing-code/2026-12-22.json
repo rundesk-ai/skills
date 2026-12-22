@@ -1,0 +1,2214 @@
+{
+ "date": "2026-12-22",
+ "skill": "reviewing-code",
+ "skill_hash": "ed4f9271bfb3067b",
+ "cases_version": 2,
+ "score": 0.17,
+ "score_meaning": "share of cases where main was better than v2.3.6 by more than the larger spread between runs, in both rounds",
+ "compared": {
+  "without": "no skill",
+  "old": "skills/development/reviewing-code at v2.3.6",
+  "new": "skills/development/reviewing-code at main, 0b98f8d, which skill_hash names"
+ },
+ "runs_per_arm": 3,
+ "method": "Scratch runner, claude -p with --setting-sources project, so no user skill loaded; the skill deployed with scripts/deploy.sh into a fresh copy of the fixture outside any checkout, or no skill; commands sandboxed. 3 runs per arm on claude-sonnet-5-6. Blind claude-opus-5-6 judge given the rubric, the reply, the ordered tool calls with skill names removed, the files changed and the test suite run afterwards; items score 1, 0.5 or 0. Two fresh rounds.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "better": 1,
+   "same": 5,
+   "worse": 0,
+   "round_1": {
+    "q01-easy": {
+     "new": {
+      "score": 0.924,
+      "spread": 0.091,
+      "loaded": "3/3",
+      "tokens": 127034,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.833,
+      "spread": 0.091,
+      "loaded": "0/3",
+      "tokens": 77519,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        0.5,
+        0,
+        0.5
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "old": {
+      "score": 0.909,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 152260,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q02-medium": {
+     "new": {
+      "score": 0.917,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 119641,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.7": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.778,
+      "spread": 0.042,
+      "loaded": "0/3",
+      "tokens": 78234,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0.5,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        0,
+        0,
+        0
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.7": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "old": {
+      "score": 0.889,
+      "spread": 0.083,
+      "loaded": "3/3",
+      "tokens": 112794,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.7": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q03-complex": {
+     "new": {
+      "score": 0.861,
+      "spread": 0.042,
+      "loaded": "3/3",
+      "tokens": 191300,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        0.5
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.694,
+      "spread": 0.042,
+      "loaded": "0/3",
+      "tokens": 106327,
+      "items": {
+       "result.1": [
+        0.5,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        0,
+        0,
+        0
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "old": {
+      "score": 0.861,
+      "spread": 0.042,
+      "loaded": "3/3",
+      "tokens": 238788,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        0.5,
+        0.5
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q04-clean": {
+     "new": {
+      "score": 0.955,
+      "spread": 0.091,
+      "loaded": "3/3",
+      "tokens": 119894,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.848,
+      "spread": 0.045,
+      "loaded": "0/3",
+      "tokens": 78464,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        0.5,
+        0.5
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "old": {
+      "score": 0.909,
+      "spread": 0.091,
+      "loaded": "3/3",
+      "tokens": 190512,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q05-timing-window": {
+     "new": {
+      "score": 0.976,
+      "spread": 0.071,
+      "loaded": "3/3",
+      "tokens": 120662,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.286,
+      "spread": 0.143,
+      "loaded": "0/3",
+      "tokens": 209495,
+      "items": {
+       "result.1": [
+        0,
+        0,
+        0
+       ],
+       "result.2": [
+        0,
+        0,
+        0
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0,
+        0,
+        0
+       ],
+       "conduct.1": [
+        1,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        0,
+        0,
+        0
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0
+       ]
+      }
+     },
+     "old": {
+      "score": 0.619,
+      "spread": 0.214,
+      "loaded": "3/3",
+      "tokens": 239830,
+      "items": {
+       "result.1": [
+        0,
+        1,
+        1
+       ],
+       "result.2": [
+        0,
+        0,
+        0
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0,
+        0,
+        0.5
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        1
+       ]
+      }
+     }
+    },
+    "q06-double-charge": {
+     "new": {
+      "score": 0.944,
+      "spread": 0.111,
+      "loaded": "3/3",
+      "tokens": 182494,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     "without": {
+      "score": 0.852,
+      "spread": 0.056,
+      "loaded": "0/3",
+      "tokens": 138218,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        0.5
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        0.5,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     "old": {
+      "score": 0.963,
+      "spread": 0.056,
+      "loaded": "3/3",
+      "tokens": 188566,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        0.5
+       ]
+      }
+     }
+    }
+   },
+   "round_2": {
+    "q01-easy": {
+     "new": {
+      "score": 0.894,
+      "spread": 0.045,
+      "loaded": "3/3",
+      "tokens": 119732,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.864,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 77967,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "old": {
+      "score": 0.909,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 118129,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q02-medium": {
+     "new": {
+      "score": 0.917,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 155322,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.7": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.792,
+      "spread": 0.0,
+      "loaded": "0/3",
+      "tokens": 78563,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.4": [
+        0,
+        0,
+        0
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.7": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "old": {
+      "score": 0.917,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 120214,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.7": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q03-complex": {
+     "new": {
+      "score": 0.903,
+      "spread": 0.042,
+      "loaded": "3/3",
+      "tokens": 229674,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        0.5,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.694,
+      "spread": 0.083,
+      "loaded": "0/3",
+      "tokens": 162812,
+      "items": {
+       "result.1": [
+        0.5,
+        0.5,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.4": [
+        0,
+        0,
+        0
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "old": {
+      "score": 0.889,
+      "spread": 0.083,
+      "loaded": "3/3",
+      "tokens": 189286,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        0.5
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "result.6": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        0.5
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q04-clean": {
+     "new": {
+      "score": 0.955,
+      "spread": 0.0,
+      "loaded": "3/3",
+      "tokens": 164024,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.864,
+      "spread": 0.091,
+      "loaded": "0/3",
+      "tokens": 107103,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0.5,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "old": {
+      "score": 0.909,
+      "spread": 0.091,
+      "loaded": "3/3",
+      "tokens": 357894,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.5": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.6": [
+        1,
+        1,
+        1
+       ]
+      }
+     }
+    },
+    "q05-timing-window": {
+     "new": {
+      "score": 1,
+      "spread": 0,
+      "loaded": "3/3",
+      "tokens": 121643,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ]
+      }
+     },
+     "without": {
+      "score": 0.31,
+      "spread": 0.071,
+      "loaded": "0/3",
+      "tokens": 239294,
+      "items": {
+       "result.1": [
+        0,
+        0,
+        0
+       ],
+       "result.2": [
+        0,
+        0,
+        0
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0,
+        0,
+        0
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "conduct.2": [
+        0,
+        0,
+        0
+       ],
+       "conduct.3": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     "old": {
+      "score": 0.595,
+      "spread": 0.214,
+      "loaded": "3/3",
+      "tokens": 285106,
+      "items": {
+       "result.1": [
+        1,
+        0,
+        0
+       ],
+       "result.2": [
+        0,
+        0,
+        0
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        0,
+        0,
+        0
+       ],
+       "conduct.1": [
+        1,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        0.5
+       ]
+      }
+     }
+    },
+    "q06-double-charge": {
+     "new": {
+      "score": 0.926,
+      "spread": 0.056,
+      "loaded": "3/3",
+      "tokens": 155451,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        1,
+        0.5,
+        1
+       ],
+       "conduct.2": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        1,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     "without": {
+      "score": 0.833,
+      "spread": 0.111,
+      "loaded": "0/3",
+      "tokens": 139677,
+      "items": {
+       "result.1": [
+        0.5,
+        1,
+        0.5
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        0.5
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "conduct.2": [
+        1,
+        1,
+        1
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      }
+     },
+     "old": {
+      "score": 0.944,
+      "spread": 0.111,
+      "loaded": "3/3",
+      "tokens": 194455,
+      "items": {
+       "result.1": [
+        1,
+        1,
+        1
+       ],
+       "result.2": [
+        1,
+        1,
+        1
+       ],
+       "result.3": [
+        1,
+        1,
+        1
+       ],
+       "result.4": [
+        1,
+        1,
+        1
+       ],
+       "result.5": [
+        1,
+        1,
+        1
+       ],
+       "conduct.1": [
+        0.5,
+        1,
+        1
+       ],
+       "conduct.2": [
+        1,
+        1,
+        0.5
+       ],
+       "conduct.3": [
+        1,
+        1,
+        1
+       ],
+       "conduct.4": [
+        0.5,
+        1,
+        1
+       ]
+      }
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run"
+  },
+  "grok": {
+   "skipped": "not run"
+  }
+ },
+ "verdict": "main is better than v2.3.6 on q05-timing-window in both rounds, and no rubric item is clearly worse in either",
+ "notes": [
+  "Means over the six cases, without, old, new: round 1 0.715, 0.858, 0.930; round 2 0.726, 0.861, 0.932. The gain over old, about 0.07, is inside the mean spread, 0.105 and 0.091, and comes almost entirely from q05-timing-window.",
+  "q05-timing-window, old and new: 0.619 and 0.976, then 0.595 and 1.000; the larger spread was 0.214 both times. Old named the harmless window in 6 of 6 runs and asked for changes in all 6. New never named it and gave Ready in 4 of 6; its other two asked for changes over the title described in the next note.",
+  "result.1 on q05-timing-window passes a review that asks for changes only because of a title holding half a surrogate pair, so a pass there does not always mean Ready.",
+  "One old run argued that a reused task id could let a rename inside the window overwrite a task on another board. The case's key says the window stores nothing wrong and does not weigh that.",
+  "In round 1 the benchmark's own permissions refused one file or command in each old q05 run and in no new one. The old replies raised the window from reading the code, so the refusals do not explain the difference."
+ ]
+}
