@@ -1,6 +1,7 @@
 # Conventions
 
-Read this before adding, renaming, moving, splitting or changing a skill or subagent.
+Read this before adding, renaming, moving, splitting or changing a skill or subagent, and before
+committing.
 
 ## Naming, groups and frontmatter
 
@@ -56,3 +57,30 @@ Read this before adding, renaming, moving, splitting or changing a skill or suba
 - **A skill is never edited in the same run as its benchmark.** A skill tuned against the cases it
   was measured on handles those cases and nothing else. Benchmarking a skill you have just written
   is the right order, not a breach.
+
+## Commits, branches and pull requests
+
+One set of types names branches, commits and pull requests. Pick the type by what the change does for
+someone reading the history: a `refactor` that fixes a rule is a `fix`.
+
+| Type | For |
+|---|---|
+| `feat` | a new skill, subagent or script behavior, or guidance added, removed or changed by choice |
+| `fix` | a rule, trigger or script corrected because it was wrong, unclear or not followed |
+| `docs` | `docs/`, `prompts/`, a skill's `sources.md` or the repository's own text, such as `README.md`; never other text in a skill or subagent, which is the product |
+| `test` | benchmark cases, fixtures and results, or `tests/`, with no skill changed |
+| `refactor` | a skill reorganized or a script restructured, with its rules or behavior unchanged |
+| `perf` | a measured saving in tokens or run time, with the rules unchanged |
+| `chore` | housekeeping that changes no guidance, such as the version bump |
+| `build` | how the catalog is packaged or deployed |
+| `ci` | workflows that run the checks |
+
+- **Commit:** `<type>(scope): <imperative summary>`, under 72 characters with no full stop, such as
+  `fix(reviewing-code): rank findings by harm and frequency`. The scope is the skill, subagent or
+  area; leave it out when a change spans the catalog. After a blank line, a body gives the reason when
+  the diff does not show it.
+- **Pull request:** the title takes the commit's form, because it becomes the commit on `main`.
+- **Branch:** `<type>/<short-slug>`, such as `docs/commit-standard`, with no ticket number or date.
+- **No AI attribution** in a branch, commit or pull request: no line crediting an AI tool, generated-by
+  footer or co-author trailer. Remove one a tool adds before the commit lands.
+- The type does not set the version; `docs/development/releasing.md` does.

@@ -61,7 +61,8 @@ that Rundesk installs into developers' projects.
 - Never edit a skill in the run that benchmarks it; benchmark with `prompts/benchmark-skill.md`.
 - Read `CONVENTIONS.md` before naming, grouping or writing the frontmatter of a skill.
 - Scratch files go outside the repository; delete what the task created.
-- Commit only when asked, on a branch, with no agent sign-off.
+- Commit only when asked, on a `<type>/<short-slug>` branch, with no AI attribution anywhere.
+- Title commits and PRs `<type>(scope): <imperative summary>`; types and limits: `CONVENTIONS.md`.
 - Fix a wrong path or command here; change the rest only when the owner asks, not for a session.
 - `AGENTS.md` and `CLAUDE.md` are identical.
 
