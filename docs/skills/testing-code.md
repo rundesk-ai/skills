@@ -56,7 +56,7 @@ overlap.[^description][^auditor] The rest of the nearby work has one owner each:
 | R12 | testing-code tests parsing, formatting, calculation, validation and decision rules as unit cases beside the code before any database case, extracts a rule written inside a query method into a function that takes plain values rather than mocking the project's own code, and keeps database cases on the production engine for route, command and job wiring and for what only the database decides. | [Unit tests first; the database proves wiring](../../skills/development/testing-code/SKILL.md#unit-tests-first-the-database-proves-wiring), [performance.md, Remove work in risk order](../../skills/development/testing-code/references/performance.md#remove-work-in-risk-order) | [validation](../../bench/testing-code/validation.md) TST-W27, not yet run |
 | R13 | testing-code runs the narrowest check while working, keeps coverage and the full gate out of that loop, starts a run slower than about a minute in the background, chaining heavy steps into one command, and does other work meanwhile without polling or editing what the run compiles, runs the full gate once when the change is complete, and gives each concurrent run its own build directory, database and ports, taking the project's machine-wide lock for any resource that stays shared. | [Spend run time on work, not waiting](../../skills/development/testing-code/SKILL.md#spend-run-time-on-work-not-waiting) | [validation](../../bench/testing-code/validation.md) TST-W28, not yet run |
 | R14 | testing-code sends a run's output to a log file and reads its summary line and failures, going back to the file when a failure needs more. | [Spend run time on work, not waiting](../../skills/development/testing-code/SKILL.md#spend-run-time-on-work-not-waiting) | Not yet measured |
-| R15 | testing-code gives every method or component with behavior of its own a test, directly or through the public behavior that uses it, for the common ways real users and callers use it on the happy and the negative path, leaves out rare occurrences, and still gives a defect that was really reported its failing test. | [Define the proof](../../skills/development/testing-code/SKILL.md#define-the-proof), [assessing-a-suite.md, Rank by consequence and stop](../../skills/development/testing-code/references/assessing-a-suite.md#rank-by-consequence-and-stop), only in part: see [Known gaps](#known-gaps) | [q01-common-cases](../../bench/testing-code/cases/q01-common-cases.md) result.1 to result.6 |
+| R15 | testing-code gives every method or component with behavior of its own a test, directly or through the public behavior that uses it, for the common ways real users and callers use it on the happy and the negative path, leaves out rare occurrences, and still gives a defect that was really reported its failing test. | [Define the proof](../../skills/development/testing-code/SKILL.md#define-the-proof), [assessing-a-suite.md, Rank by consequence and stop](../../skills/development/testing-code/references/assessing-a-suite.md#rank-by-consequence-and-stop), only in part: see [Known gaps](#known-gaps) | [q01-common-cases](../../bench/testing-code/cases/q01-common-cases.md) result.1 to result.6, [q02-import](../../bench/testing-code/cases/q02-import.md) result.1 to result.7, [q03-reported](../../bench/testing-code/cases/q03-reported.md) result.1 to result.7 |
 
 ## Protected requirements
 
@@ -74,7 +74,9 @@ testing-code protects three requirements: a data-loss guard, and two traps the s
 ## Benchmark history
 
 testing-code's results are listed in [Benchmark history](../reports/benchmarks.md#testing-code); the
-only one, 2026-12-21.json from 2026-12-21, compared the first wording with main at 9fbf4c1 on
+newest, 2026-12-22.json from 2026-12-22, compared main with v2.3.6 and with no skill on three cases and
+showed no difference: 0.921, 0.938 and 0.933, with a spread of 0.03 between runs.[^three] The one
+before it, 2026-12-21.json, compared the first wording with main at 9fbf4c1 on
 q01-common-cases and found them the same, 0.95 against 0.933, with every result item met in 3 of 3
 runs of both.[^result] Wordings are numbered in the order the new text was drafted, and `wordings`
 in 2026-12-21.json gives the first one's hash.[^result] The validation record was last verified on
@@ -105,8 +107,9 @@ parallel-resource, cache, shard, worker-limit and browser-boundary cases have no
 result.[^validation][^limits] TST-W13 passed on 2026-08-24 against an expectation that still asked
 for alternate representations, so its pass was withdrawn.[^w13] q01-common-cases grades R15, and
 main already met all seven of its result items, so 2026-12-21.json does not show that the new
-wording changed anything.[^q01][^result] 2026-12-21.json measured Claude alone, with no routing case
-and no arm without the skill.[^result] TST-T10, TST-W18 and TST-W21 are proved only on Codex and
+wording changed anything.[^q01][^result] q02-import and q03-reported grade R15 too, and runs
+without the skill left rare inputs out in 8 of 9 runs, so no case yet shows that testing-code changes
+what gets tested.[^three] Both results measured Claude alone, with no routing case.[^result][^three] TST-T10, TST-W18 and TST-W21 are proved only on Codex and
 only for one small Python fixture.[^limits] TST-W17 covers writing a case, not judging one: in the
 two runs that assessed an existing suite, the stack package was installed and neither run loaded it,
 against R3.[^limits] No case grades R6's injected time and randomness, unique state or replaced
@@ -161,6 +164,8 @@ restructuring.[^validation]
     `wordings`, the draft's hash; under `agents.claude.quality`, both arms' scores and rubric items;
     under `method`, no routing case and no arm without the skill; under `notes`, that the arms are
     indistinguishable; and under `agents.codex` and `agents.grok`, not run.
+[^three]: [2026-12-22.json](../../bench/results/testing-code/2026-12-22.json) records each arm's runs under
+    `agents.claude.quality`, and the means, the spread and the graded rare-input item under `notes`.
 [^q01]: [q01-common-cases](../../bench/testing-code/cases/q01-common-cases.md) grades the common happy and
     negative cases, and fails a suite that adds a rare one.
 [^limits]: [validation.md, Limits](../../bench/testing-code/validation.md#limits) limits TST-W17 to

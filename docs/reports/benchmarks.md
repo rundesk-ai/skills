@@ -72,7 +72,7 @@ record.
 | [researching-markets](#researching-markets) | No result recorded | None | None | No benchmark result recorded |
 | [researching-topics](#researching-topics) | [2026-09-19](../../bench/results/researching-topics/2026-09-19.json) | Claude | with vs without | Score 0.4; quality 1.0 with on every difficulty against 0.6, 0.57 and 0.62 without; routing 4 of 6 |
 | [reviewing-code](#reviewing-code) | [2026-12-21](../../bench/results/reviewing-code/2026-12-21b.json) | Claude | loading only | Loaded in 5/5 runs on both cases that should load it, on Sonnet 5.6 and Opus 5.6; near misses 0/5 |
-| [testing-code](#testing-code) | [2026-12-21](../../bench/results/testing-code/2026-12-21.json) | Claude | new vs old (main) | Score 0.0; the same on its one case, 0.95 new against 0.933 old |
+| [testing-code](#testing-code) | [2026-12-22](../../bench/results/testing-code/2026-12-22.json) | Claude | main vs v2.3.6 vs without | Score 0.0; no difference shown on three cases, 0.921 against 0.938, and 0.933 without the skill |
 | [using-axmol](#using-axmol) | No result recorded | None | None | No benchmark result recorded |
 | [using-blender](#using-blender) | No result recorded | None | None | No benchmark result recorded |
 | [using-cpp](#using-cpp) | No result recorded | None | None | No benchmark result recorded |
@@ -355,6 +355,7 @@ testing-code's requirements are on [testing-code](../skills/testing-code.md).
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-22 | new (main, skill hash `b869b262ef6befeb`) vs old (v2.3.6) vs without the skill, on q01-common-cases and the new q02-import and q03-reported; no routing cases | Claude Code 2.1.354, claude-sonnet-5-6, 3 runs per arm; blind claude-opus-5-6 judge; Codex and Grok not run | Score 0.0: no difference shown. Without, old, new: q01-common-cases 0.950, 0.950, 0.900; q02-import 0.955, 0.939, 0.955; q03-reported 0.894, 0.924, 0.909 | [2026-12-22.json](../../bench/results/testing-code/2026-12-22.json) |
 | 2026-12-21 | new (first wording, skill hash `8235143716442390`) vs old (main, `9fbf4c1`), first benchmark of the skill; q01-common-cases only, no routing cases | Claude Code 2.1.354, claude-sonnet-5-5, judge claude-opus-5-5, 3 runs per arm; Codex and Grok not run | Score 0.0, the share of cases judged better: same 1. Old, new: q01-common-cases 0.933, 0.95; every result item met in 3/3 runs of both arms | [2026-12-21.json](../../bench/results/testing-code/2026-12-21.json) |
 
 ### using-axmol
