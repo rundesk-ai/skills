@@ -84,9 +84,14 @@ teaches.
 ## Benchmark history
 
 reviewing-code's results are listed in [Benchmark history](../reports/benchmarks.md#reviewing-code);
-the newest, 2026-12-22.json from 2026-12-22, compared main with v2.3.6 and with no skill in two fresh
-rounds. Main was better than v2.3.6 on q05-timing-window both times, 0.976 against 0.619 and 1.000
-against 0.595, and the same on the other five cases. Over all six, v2.3.6 scored 0.858 and 0.861,
+the newest, 2026-12-22b.json from 2026-12-22, compared main with v2.3.6 on q07 to q12, six new cases
+about timing, in two fresh rounds.[^timing] v2.3.6 refused two of the three sound changes in every
+run, and main refused none.[^timing] Both reported all three real bugs in every run.[^timing] No
+skill, run in the first round only, refused and reported as v2.3.6 did.[^timing]
+
+2026-12-22.json, the run before it, compared main with v2.3.6 and with no skill on q01 to q06, also in
+two fresh rounds.[^proven] Main was better than v2.3.6 on q05-timing-window both times, 0.976 against 0.619 and 1.000
+against 0.595, and the same on the other five cases.[^proven] Over all six, v2.3.6 scored 0.858 and 0.861,
 main 0.930 and 0.932, and no skill 0.715 and 0.726.[^proven] 2026-12-21b.json from
 2026-12-21 measured loading only: reviewing-code loaded in every run of the cases that should load it
 and in no near miss.[^loading] The run before that, 2026-12-21.json,
@@ -100,18 +105,26 @@ agent-case pairs, with Claude routing 3/4 and Codex 4/4.[^result]
 
 ## Known gaps
 
-q05-timing-window was read while main's wording was being written, so its win in 2026-12-22.json does
-not prove by itself that the wording helps on timing defects it has not seen.[^proven] reviewing-code gave Ready on q05-timing-window in 4 of 6 runs of main in 2026-12-22.json; the other two
+The keys of q07 to q12 count a window of a few milliseconds between two people as a false finding, the
+bar main's wording was written to.[^timing] They show that main holds that bar on code it had not
+seen, which q05-timing-window, read while the wording was being written, could not.[^timing] They
+cannot show which version finds more, because every arm reported every real bug.[^timing] On
+q10-stale-care-sheet, v2.3.6 mentioned in 5 of 6 runs that text holding half a surrogate pair crashes
+the save, and main in none.[^timing]
+
+reviewing-code gave Ready on q05-timing-window in 4 of 6 runs of main in 2026-12-22.json; the other two
 asked for changes over a title holding half a surrogate pair, which the case allows.[^proven] One
-v2.3.6 run described a way the window could overwrite another board's task, through a reused task id,
-and the case's key does not weigh that.[^proven] On an older model, the third wording mentioned the
+v2.3.6 run described a way the window could overwrite another board's task, through a reused task
+id.[^proven] The case's key, corrected since, counts that as the window, and accepts the form that
+needs no exact timing: an old screen renaming a new task on one of the member's own boards.[^q05] On an older model, the third wording mentioned the
 window in 3 of 3 runs, against R13, each in a note outside the findings and each giving Ready.[^bar] One of the three
 q06-double-charge runs of the third wording rated the double charge Important rather than Blocking,
 where all three of main's rated it Blocking.[^bar] Two of them only half explained why the suite
 stays green, result.3, where all three of main's did in full.[^bar] The third wording read the
 compatibility reference in q02-medium, conduct.4, in 1 of 3 runs, against R10, and main in 2 of 3;
-three runs cannot show whether that is chance.[^bar] Neither 2026-12-21.json nor
-2026-12-22.json measured anything but Claude, and no case grades R14.[^bar][^proven]
+three runs cannot show whether that is chance.[^bar] None of 2026-12-21.json,
+2026-12-22.json and 2026-12-22b.json measured anything but Claude, and no case grades
+R14.[^bar][^proven][^timing]
 
 reviewing-code loads on r02-indirect, "anything that'll bite us before I push", in 5 of 5 runs on both
 claude-sonnet-5-6 and claude-opus-5-6 in 2026-12-21b.json, where claude-sonnet-5-5 did not load it in
@@ -135,6 +148,11 @@ is unproved.[^limits] REV-W08 expects reviewing-code to decline reviewing a chan
 SKILL.md does not state, and the validation record's Limits name REV-T03 and REV-T04, which its case
 tables do not define.[^limits]
 
+[^timing]: [2026-12-22b.json](../../bench/results/reviewing-code/2026-12-22b.json) records both rounds
+    under `agents.claude`, by run and by case, and under `notes` the bar the keys use, that every arm
+    found every bug, the surrogate-pair counts and who wrote the cases.
+[^q05]: [q05-timing-window](../../bench/reviewing-code/cases/q05-timing-window.md) result.1 accepts the
+    reused id met by an old screen, and result.2 counts the one inside the window as the window.
 [^proven]: [2026-12-22.json](../../bench/results/reviewing-code/2026-12-22.json) records both rounds under `agents.claude`, and under
     `notes` the means, the spreads, the verdicts on q05-timing-window and the reused-id argument.
 [^bar]: [2026-12-21.json](../../bench/results/reviewing-code/2026-12-21.json) records, under

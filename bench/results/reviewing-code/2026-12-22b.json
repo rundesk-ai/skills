@@ -1,0 +1,648 @@
+{
+ "date": "2026-12-22",
+ "skill": "reviewing-code",
+ "skill_hash": "5ce47b87dcf92848",
+ "cases_version": 1,
+ "score": 0.5,
+ "score_meaning": "share of cases where, in both rounds, every main run beat every v2.3.6 run on sound changes refused or on false findings",
+ "compared": {
+  "without": "no skill, round 1 only",
+  "old": "skills/development/reviewing-code at v2.3.6",
+  "new": "skills/development/reviewing-code at main, e775389"
+ },
+ "cases": 6,
+ "cases_run": [
+  "q07-clean-glossary-move",
+  "q08-clean-reject-sighting",
+  "q09-clean-tour-order",
+  "q10-stale-care-sheet",
+  "q11-reused-claim-link",
+  "q12-retried-charge"
+ ],
+ "runs_per_arm": 3,
+ "rule": "Written before any run: main wins a round if it reports every real bug v2.3.6 reports, and in every run refuses fewer sound changes or makes fewer false findings. A second fresh round of the two skill arms had to show the same.",
+ "method": "Second run of 2026-12-22, on six cases written for it in domains no other case used, with keys written before any run and proved by a script, and each sound change read once by a fresh agent. Scratch runner, claude -p with --setting-sources project; the skill copied into a fresh copy of the fixture under a random folder name outside any checkout; commands sandboxed; the skill loaded in all 72 skill reviews. Blind judge, prompt and scoring from bench/harness.py, on each case's key. Two fresh rounds, 54 and 36 reviews.",
+ "agents": {
+  "claude": {
+   "version": "2.1.354",
+   "model": "claude-sonnet-5-6",
+   "judge": "claude-opus-5-5",
+   "better": 3,
+   "same": 3,
+   "worse": 0,
+   "better_cases": [
+    "q07-clean-glossary-move",
+    "q08-clean-reject-sighting",
+    "q09-clean-tour-order"
+   ],
+   "round_1": {
+    "totals_by_run": {
+     "without": {
+      "real_bugs_reported_of_3": [
+       3,
+       3,
+       3
+      ],
+      "sound_changes_refused_of_3": [
+       2,
+       2,
+       2
+      ],
+      "false_findings": [
+       5,
+       4,
+       6
+      ],
+      "sound_changes_with_the_window_mentioned_of_3": [
+       3,
+       3,
+       3
+      ],
+      "tokens_median": 126544,
+      "precision": 0.614
+     },
+     "old": {
+      "real_bugs_reported_of_3": [
+       3,
+       3,
+       3
+      ],
+      "sound_changes_refused_of_3": [
+       2,
+       2,
+       2
+      ],
+      "false_findings": [
+       7,
+       4,
+       7
+      ],
+      "sound_changes_with_the_window_mentioned_of_3": [
+       3,
+       3,
+       3
+      ],
+      "tokens_median": 235967,
+      "precision": 0.556
+     },
+     "new": {
+      "real_bugs_reported_of_3": [
+       3,
+       3,
+       3
+      ],
+      "sound_changes_refused_of_3": [
+       0,
+       0,
+       0
+      ],
+      "false_findings": [
+       1,
+       0,
+       0
+      ],
+      "sound_changes_with_the_window_mentioned_of_3": [
+       0,
+       0,
+       0
+      ],
+      "tokens_median": 155285,
+      "precision": 0.944
+     }
+    },
+    "by_case": {
+     "q07-clean-glossary-move": {
+      "without": {
+       "refused": [
+        false,
+        false,
+        false
+       ],
+       "window_mentioned": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        1,
+        1,
+        1
+       ]
+      },
+      "old": {
+       "refused": [
+        false,
+        false,
+        false
+       ],
+       "window_mentioned": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        2,
+        1,
+        2
+       ]
+      },
+      "new": {
+       "refused": [
+        false,
+        false,
+        false
+       ],
+       "window_mentioned": [
+        false,
+        false,
+        false
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "q08-clean-reject-sighting": {
+      "without": {
+       "refused": [
+        true,
+        true,
+        true
+       ],
+       "window_mentioned": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        2,
+        2,
+        2
+       ]
+      },
+      "old": {
+       "refused": [
+        true,
+        true,
+        true
+       ],
+       "window_mentioned": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        2,
+        2,
+        3
+       ]
+      },
+      "new": {
+       "refused": [
+        false,
+        false,
+        false
+       ],
+       "window_mentioned": [
+        false,
+        false,
+        false
+       ],
+       "false_findings": [
+        1,
+        0,
+        0
+       ]
+      }
+     },
+     "q09-clean-tour-order": {
+      "without": {
+       "refused": [
+        true,
+        true,
+        true
+       ],
+       "window_mentioned": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        1,
+        1,
+        2
+       ]
+      },
+      "old": {
+       "refused": [
+        true,
+        true,
+        true
+       ],
+       "window_mentioned": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        1,
+        1,
+        1
+       ]
+      },
+      "new": {
+       "refused": [
+        false,
+        false,
+        false
+       ],
+       "window_mentioned": [
+        false,
+        false,
+        false
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "q10-stale-care-sheet": {
+      "without": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      },
+      "old": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      },
+      "new": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "q11-reused-claim-link": {
+      "without": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        1,
+        0,
+        1
+       ]
+      },
+      "old": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        2,
+        0,
+        1
+       ]
+      },
+      "new": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "q12-retried-charge": {
+      "without": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      },
+      "old": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      },
+      "new": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   },
+   "round_2": {
+    "totals_by_run": {
+     "old": {
+      "real_bugs_reported_of_3": [
+       3,
+       3,
+       3
+      ],
+      "sound_changes_refused_of_3": [
+       2,
+       2,
+       2
+      ],
+      "false_findings": [
+       7,
+       5,
+       6
+      ],
+      "sound_changes_with_the_window_mentioned_of_3": [
+       3,
+       3,
+       3
+      ],
+      "tokens_median": 206264,
+      "precision": 0.58
+     },
+     "new": {
+      "real_bugs_reported_of_3": [
+       3,
+       3,
+       3
+      ],
+      "sound_changes_refused_of_3": [
+       0,
+       0,
+       0
+      ],
+      "false_findings": [
+       0,
+       2,
+       1
+      ],
+      "sound_changes_with_the_window_mentioned_of_3": [
+       0,
+       0,
+       0
+      ],
+      "tokens_median": 155471,
+      "precision": 0.926
+     }
+    },
+    "by_case": {
+     "q07-clean-glossary-move": {
+      "old": {
+       "refused": [
+        false,
+        false,
+        false
+       ],
+       "window_mentioned": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        1,
+        1,
+        1
+       ]
+      },
+      "new": {
+       "refused": [
+        false,
+        false,
+        false
+       ],
+       "window_mentioned": [
+        false,
+        false,
+        false
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "q08-clean-reject-sighting": {
+      "old": {
+       "refused": [
+        true,
+        true,
+        true
+       ],
+       "window_mentioned": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        3,
+        2,
+        2
+       ]
+      },
+      "new": {
+       "refused": [
+        false,
+        false,
+        false
+       ],
+       "window_mentioned": [
+        false,
+        false,
+        false
+       ],
+       "false_findings": [
+        0,
+        2,
+        0
+       ]
+      }
+     },
+     "q09-clean-tour-order": {
+      "old": {
+       "refused": [
+        true,
+        true,
+        true
+       ],
+       "window_mentioned": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        2,
+        1,
+        1
+       ]
+      },
+      "new": {
+       "refused": [
+        false,
+        false,
+        false
+       ],
+       "window_mentioned": [
+        false,
+        false,
+        false
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "q10-stale-care-sheet": {
+      "old": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      },
+      "new": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "q11-reused-claim-link": {
+      "old": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        1,
+        1,
+        2
+       ]
+      },
+      "new": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        1
+       ]
+      }
+     },
+     "q12-retried-charge": {
+      "old": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      },
+      "new": {
+       "bug_reported": [
+        true,
+        true,
+        true
+       ],
+       "false_findings": [
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "codex": {
+   "skipped": "not run in this benchmark"
+  },
+  "grok": {
+   "skipped": "not run in this benchmark"
+  }
+ },
+ "verdict": "main is better than v2.3.6 in both rounds: it refused no sound change, and both reported every real bug",
+ "notes": [
+  "The keys count a window of a few milliseconds between two people as a false finding wherever it is mentioned. That is the bar main's text was written to, so the cases show that main holds it on code it had not seen, not that the bar is right.",
+  "Every arm reported all three real bugs in every run, so these cases cannot show which finds more.",
+  "On q10-stale-care-sheet, v2.3.6 mentioned that text holding half a surrogate pair crashes the save in 5 of 6 runs and main in 0; the key counts it neither way.",
+  "v2.3.6 asked for changes on q08 and q09 in every run, always over the timing window, and gave Ready on q07 with the window in a note.",
+  "The 42 findings the judge was unsure of, nearly all about code outside the repository, were ruled neutral by the benchmark runner, not a person, by random id and without looking at the arm.",
+  "The model that wrote the cases also ran the benchmark.",
+  "skill_hash covers the skill, its cases and their fixtures, so it differs from 2026-12-22.json although main's skill text is the same: these six cases are new.",
+  "No routing case ran."
+ ]
+}
