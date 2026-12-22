@@ -90,14 +90,18 @@ Report a bug only when both hold:
 - Normal use, a routine failure (a retry, a double-click, bad input) or an attacker triggers it.
 - It then causes wrong behavior, bad data, exposed access or an outage.
 
-Leave out entirely, as a finding, a question, an unverified concern or an Optional note, whatever
-needs exact timing between people or a chain of unlikely events, such as one person deleting a
-record at the moment another edits it: real users do not meet it, so a fix buys them nothing. Two
-kinds still count:
+Apply this filter before you write anything: what needs exact timing between people or a chain of
+unlikely events, such as one person deleting a record at the moment another edits it, was never a
+candidate, because real users do not meet it, so there is nothing to account for. Two kinds still
+count:
 
 - Timing that ordinary traffic causes and that does lasting damage: a double-click that charges
   twice, two orders that sell the last item.
 - A security hole an attacker can reach, however rare it is in normal use.
+
+A requirement the change does not meet, or an access rule the requirement states and the change does
+not enforce, is a finding too, never an area not validated: the missing check is the proof, even when
+a caller outside the repository might enforce it.
 
 Require **location -> trigger -> behavior -> impact -> missing safeguard**, reproduced or shown by the
 exact code path. Confirm callers and tests do not resolve it and it was introduced by or blocks the
@@ -142,6 +146,11 @@ decision-relevant assumptions, questions, checks not run, and exclusions. End wi
 
 If there are no findings, say `No material findings` and name any material area not validated. This
 means no demonstrated defect was found in scope; it does not prove correctness.
+
+Before sending, read the report once: apart from the scope, the checks, the altered outputs and the
+verdict, every sentence about the code or its risks concerns an item that meets the bar or an area
+you could not check. Code you read and judged is not such an area. Delete any other sentence about
+them.
 
 ## Choose the pass the change earns
 

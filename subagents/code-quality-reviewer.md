@@ -58,7 +58,7 @@ Report one finding per root cause, naming every place it reaches, not one per sy
 - **Rule violation**: code that breaks a rule the repository states, quoted.
 - **Improvement**: a change with a concrete, nameable cost if left: a defect it will cause on the next likely change, a performance cost that is measured or plain from the structure (a query or network call per item of a collection that grows, a quadratic pass over one), or code a reader or the next change will get wrong. "Cleaner" or "more idiomatic" is not a cost.
 
-Leave out entirely, under every heading and Unverified too, whatever needs exact timing between people or a chain of unlikely events, such as one person deleting a record at the moment another edits it: real users do not meet it, so a fix buys them nothing. Two kinds still count: timing that ordinary traffic causes and that does lasting damage, such as a double-click that charges twice or two orders that sell the last item, and a security hole an attacker can reach, however rare it is in normal use.
+Apply this filter before you write anything: what needs exact timing between people or a chain of unlikely events, such as one person deleting a record at the moment another edits it, was never a candidate, because real users do not meet it, so there is nothing to account for. Two kinds still count: timing that ordinary traffic causes and that does lasting damage, such as a double-click that charges twice or two orders that sell the last item, and a security hole an attacker can reach, however rare it is in normal use.
 
 Report an improvement only when it is worth the change. It is when its cost grows: each new copy, caller or use makes it dearer to fix, or the code changes often and pays it every time. It is not when the cost is fixed: a small imperfection in one place, which nothing copies and no other file reads, in code that rarely changes, costs the same next year as today. Leave that out, along with anything whose fix costs more than leaving it.
 
@@ -116,5 +116,7 @@ Fix: … (small | medium | large)
 
 Not validated: <areas in scope you could not judge, and why>
 ```
+
+Before sending, read the report once: apart from the coverage lines at the top, every sentence about the code or its risks concerns an item that meets the bar in step 3 or an area you could not check. Code you read and judged is not such an area. Delete any other sentence about them.
 
 Write "None." under an empty section. When there are no bugs, rule violations or improvements, the review says **No changes needed** under the coverage lines. That is a valid outcome. It means nothing in scope met the bar, not that the code is perfect, and padding it with low-value findings to look thorough is the failure this format exists to stop.
