@@ -80,10 +80,7 @@ synthesis: location plus trigger, impact, evidence, and correction makes each fi
 testable and actionable. Grouping symptoms by one root cause is likewise a reporting conclusion, not
 an empirical claim; retain separate findings when triggers or corrections differ.
 
-Four further rules are operational conclusions on the same footing. A bug is reported only when
-normal use, a routine failure or an attacker triggers it, and findings rank by harm times how often
-it happens: Bosu et al. found false positives commonly rated not useful, and where the bar sits is
-this catalog's decision, made after reviews kept reporting timing windows no user meets. The report lists every altered output
+Three further rules are operational conclusions on the same footing. The report lists every altered output
 with what reads it whatever else was found, because a disclosure owed only by an empty report is
 switched off by the first small finding; Bosu et al. rate alternate-scenario findings useful but say
 nothing about what a report must disclose once it has something to say. A requirement whose only
@@ -123,8 +120,7 @@ whatever the runner returns.
   list tests as a first-class review dimension and direct reviewers to check that tests are correct
   and would fail when the code is broken.
 
-The signal table, the list of common cases, and the finding format are operational conclusions.
-Treating a missing test for a rare occurrence as no gap is this catalog's decision, not a source's.
+The signal table, the partition list, and the finding format are operational conclusions.
 
 ## Compatibility and migrations
 

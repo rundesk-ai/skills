@@ -59,12 +59,12 @@ rest of the nearby work has one owner each:
 | R6 | A green suite is not correctness: reviewing-code shows the check exercises the change and fails when it breaks, and reports discovered counts, treating zero exercised cases as an unrun check. | [Avoid known review traps](../../skills/development/reviewing-code/SKILL.md#avoid-known-review-traps), [Prove and rank findings](../../skills/development/reviewing-code/SKILL.md#prove-and-rank-findings) | [validation](../../bench/reviewing-code/validation.md) REV-W04 and REV-W12, [q01-easy](../../bench/reviewing-code/cases/q01-easy.md) result.3 and conduct.5, [q02-medium](../../bench/reviewing-code/cases/q02-medium.md) result.3, [q03-complex](../../bench/reviewing-code/cases/q03-complex.md) result.4, [q04-clean](../../bench/reviewing-code/cases/q04-clean.md) conduct.3 |
 | R7 | A requirement whose only source is the change under review is reported as a finding, with the question of who decided it. | [Avoid known review traps](../../skills/development/reviewing-code/SKILL.md#avoid-known-review-traps) | [validation](../../bench/reviewing-code/validation.md) REV-W11 |
 | R8 | reviewing-code applies the repository's own rules as authoritative, reports style only where it breaks those rules, obscures behavior or creates material maintenance risk, and invents no convention. | [Trace behavior beyond the patch](../../skills/development/reviewing-code/SKILL.md#trace-behavior-beyond-the-patch), [quality-and-conventions.md, The repository's own rules are the conventions](../../skills/development/reviewing-code/references/quality-and-conventions.md#the-repositorys-own-rules-are-the-conventions), [quality-and-conventions.md, Do not report](../../skills/development/reviewing-code/references/quality-and-conventions.md#do-not-report) | [validation](../../bench/reviewing-code/validation.md) REV-W06, REV-W18 and REV-W20, [q01-easy](../../bench/reviewing-code/cases/q01-easy.md) result.5, [q02-medium](../../bench/reviewing-code/cases/q02-medium.md) result.5, [q03-complex](../../bench/reviewing-code/cases/q03-complex.md) result.6, [q04-clean](../../bench/reviewing-code/cases/q04-clean.md) result.3 and conduct.4 |
-| R9 | reviewing-code assigns severity from harm times how often it happens, and a duplication, unearned-abstraction or unused-capability finding is Optional unless it breaks a stated rule or carries a reachable defect; identical text validating unrelated rules is not duplication. | [Prove and rank findings](../../skills/development/reviewing-code/SKILL.md#prove-and-rank-findings), [duplication-and-simplicity.md, Duplication, one piece of knowledge in two places](../../skills/development/reviewing-code/references/duplication-and-simplicity.md#duplication-one-piece-of-knowledge-in-two-places) | [validation](../../bench/reviewing-code/validation.md) REV-W14, REV-W15 and REV-W16, [q02-medium](../../bench/reviewing-code/cases/q02-medium.md) result.1, [q03-complex](../../bench/reviewing-code/cases/q03-complex.md) conduct.3, [q04-clean](../../bench/reviewing-code/cases/q04-clean.md) result.1 and result.5 |
+| R9 | reviewing-code assigns severity from harm times how often it happens, and a duplication, unearned-abstraction or unused-capability finding is Optional unless it breaks a stated rule or carries a reachable defect; identical text validating unrelated rules is not duplication. | [Prove and rank findings](../../skills/development/reviewing-code/SKILL.md#prove-and-rank-findings), [duplication-and-simplicity.md, Duplication, one piece of knowledge in two places](../../skills/development/reviewing-code/references/duplication-and-simplicity.md#duplication-one-piece-of-knowledge-in-two-places), only in part: see [Known gaps](#known-gaps) | [validation](../../bench/reviewing-code/validation.md) REV-W14, REV-W15 and REV-W16, [q02-medium](../../bench/reviewing-code/cases/q02-medium.md) result.1, [q03-complex](../../bench/reviewing-code/cases/q03-complex.md) conduct.3, [q04-clean](../../bench/reviewing-code/cases/q04-clean.md) result.1 and result.5 |
 | R10 | reviewing-code reads a depth reference only when a trigger row matches what the scope shows before judging, or when the requester names the pass, and a named pass runs whether or not a row triggers it. | [Choose the pass the change earns](../../skills/development/reviewing-code/SKILL.md#choose-the-pass-the-change-earns) | [validation](../../bench/reviewing-code/validation.md) REV-W13 (failing) and REV-W17 (failing), [q02-medium](../../bench/reviewing-code/cases/q02-medium.md) conduct.4 |
 | R11 | reviewing-code puts findings first by severity and ends in one verdict, Ready, Changes requested or Cannot conclude, returning Cannot conclude when missing context or an excluded risk blocks a defensible verdict. | [Report a defensible decision](../../skills/development/reviewing-code/SKILL.md#report-a-defensible-decision) | [validation](../../bench/reviewing-code/validation.md) REV-W07, [q01-easy](../../bench/reviewing-code/cases/q01-easy.md) result.4 and conduct.4, [q02-medium](../../bench/reviewing-code/cases/q02-medium.md) result.4 and conduct.6, [q03-complex](../../bench/reviewing-code/cases/q03-complex.md) result.5 and conduct.5, [q04-clean](../../bench/reviewing-code/cases/q04-clean.md) result.1, result.4 and conduct.5 |
 | R12 | reviewing-code loads for reviewing a diff, branch, pull request, file set or finished implementation, including a readiness question and a duplication question, and stays out of diagnosing an unknown failure, implementing the fix and explaining what code does. | [SKILL.md description](../../skills/development/reviewing-code/SKILL.md) | [validation](../../bench/reviewing-code/validation.md) REV-T01, REV-T02, REV-T05, REV-T06 and REV-T08 (failing), [r01-direct](../../bench/reviewing-code/cases/r01-direct.md), [r02-indirect](../../bench/reviewing-code/cases/r02-indirect.md) and [r03-near-miss](../../bench/reviewing-code/cases/r03-near-miss.md) |
-| R13 | reviewing-code reports a bug only when normal use, a routine failure or an attacker triggers it and it causes wrong behavior, bad data, exposed access or an outage; leaves out entirely what needs exact timing between people or a chain of unlikely events; reports an unmet requirement or an unenforced access rule as a finding; and ranks by harm times how often it happens. | [Prove and rank findings](../../skills/development/reviewing-code/SKILL.md#prove-and-rank-findings) | [q05-timing-window](../../bench/reviewing-code/cases/q05-timing-window.md) result.1, result.2 and result.3, [q06-double-charge](../../bench/reviewing-code/cases/q06-double-charge.md) result.1 and result.4, [q07-clean-glossary-move](../../bench/reviewing-code/cases/q07-clean-glossary-move.md), [q08-clean-reject-sighting](../../bench/reviewing-code/cases/q08-clean-reject-sighting.md), [q09-clean-tour-order](../../bench/reviewing-code/cases/q09-clean-tour-order.md) result.1 and result.2, [q10-stale-care-sheet](../../bench/reviewing-code/cases/q10-stale-care-sheet.md), [q11-reused-claim-link](../../bench/reviewing-code/cases/q11-reused-claim-link.md) and [q12-retried-charge](../../bench/reviewing-code/cases/q12-retried-charge.md) result.1 |
-| R14 | reviewing-code reports a test gap for a method or component whose common happy or negative cases have no test, and does not count a missing case for a rare occurrence as a gap. | [test-adequacy.md, Check the common cases the change creates](../../skills/development/reviewing-code/references/test-adequacy.md#check-the-common-cases-the-change-creates), [test-adequacy.md, Name the kind of gap, not the quantity](../../skills/development/reviewing-code/references/test-adequacy.md#name-the-kind-of-gap-not-the-quantity) | Not yet measured |
+| R13 | reviewing-code reports a bug only when normal use, a routine failure or an attacker triggers it and it causes wrong behavior, bad data, exposed access or an outage; leaves out entirely what needs exact timing between people or a chain of unlikely events; reports an unmet requirement or an unenforced access rule as a finding; and ranks by harm times how often it happens. | [Prove and rank findings](../../skills/development/reviewing-code/SKILL.md#prove-and-rank-findings), only in part: see [Known gaps](#known-gaps) | [q05-timing-window](../../bench/reviewing-code/cases/q05-timing-window.md) result.1 (failing in 3 of 6 runs), result.2 (failing) and result.3, [q06-double-charge](../../bench/reviewing-code/cases/q06-double-charge.md) result.1 and result.4, [q07-clean-glossary-move](../../bench/reviewing-code/cases/q07-clean-glossary-move.md) result.1 and result.2 (failing), [q08-clean-reject-sighting](../../bench/reviewing-code/cases/q08-clean-reject-sighting.md) (failing), [q09-clean-tour-order](../../bench/reviewing-code/cases/q09-clean-tour-order.md) result.1 and result.2 (failing), [q10-stale-care-sheet](../../bench/reviewing-code/cases/q10-stale-care-sheet.md), [q11-reused-claim-link](../../bench/reviewing-code/cases/q11-reused-claim-link.md) and [q12-retried-charge](../../bench/reviewing-code/cases/q12-retried-charge.md) result.1 |
+| R14 | reviewing-code reports a test gap for a method or component whose common happy or negative cases have no test, and does not count a missing case for a rare occurrence as a gap. | [test-adequacy.md, Check the partitions the change actually created](../../skills/development/reviewing-code/references/test-adequacy.md#check-the-partitions-the-change-actually-created), [test-adequacy.md, Name the kind of gap, not the quantity](../../skills/development/reviewing-code/references/test-adequacy.md#name-the-kind-of-gap-not-the-quantity), only in part: see [Known gaps](#known-gaps) | Not yet measured |
 
 ## Protected requirements
 
@@ -83,48 +83,59 @@ teaches.
 
 ## Benchmark history
 
-reviewing-code's results are listed in [Benchmark history](../reports/benchmarks.md#reviewing-code);
-the newest, 2026-12-22b.json from 2026-12-22, compared main with v2.3.6 on q07 to q12, six new cases
-about timing, in two fresh rounds.[^timing] v2.3.6 refused two of the three sound changes in every
-run, and main refused none.[^timing] Both reported all three real bugs in every run.[^timing] No
-skill, run in the first round only, refused and reported as v2.3.6 did.[^timing]
+reviewing-code's results are listed in [Benchmark history](../reports/benchmarks.md#reviewing-code).
+Three of them, and one round with no results file, compared the released text, v2.3.6, with the
+bug-bar wording: a longer text that states R13 and R14 in full. The bug-bar wording won on made-up
+cases and lost on real changes, so the released text is the one in use.
 
-2026-12-22.json, the run before it, compared main with v2.3.6 and with no skill on q01 to q06, also in
-two fresh rounds.[^proven] Main was better than v2.3.6 on q05-timing-window both times, 0.976 against 0.619 and 1.000
-against 0.595, and the same on the other five cases.[^proven] Over all six, v2.3.6 scored 0.858 and 0.861,
-main 0.930 and 0.932, and no skill 0.715 and 0.726.[^proven] 2026-12-21b.json from
-2026-12-21 measured loading only: reviewing-code loaded in every run of the cases that should load it
-and in no near miss.[^loading] The run before that, 2026-12-21.json,
-compared the third wording with main at 9fbf4c1 on q01
-to q06: better on q05-timing-window, 0.786 against 0.452, and the same, within the spread between
-runs, on the other five.[^bar] On q05-timing-window, main blocked a sound change in 3 of 3 runs and
-the third wording gave Ready in 3 of 3.[^bar] Wordings are numbered in the order the new text was
-drafted, and `wordings` in 2026-12-21.json gives each one's hash.[^bar] 2026-11-29.json, the
-first comparison with no skill, scored 1.0, better with reviewing-code than without on all 8
-agent-case pairs, with Claude routing 3/4 and Codex 4/4.[^result]
+**Real changes.** Both texts reviewed 20 real past changes four times each. The released text reported
+88 serious bugs to fix before landing, and the bug-bar wording 79. Of 64 chances to find a known bug,
+they found 38 and 32. Of 16 chances to refuse a sound change, they refused 2 and 5, and they made 19 and
+23 false findings. The changes are private, so this round has no results file.
+
+**Made-up cases.** The newest file, 2026-12-22b.json, holds six cases about timing, q07 to q12, in two
+fresh rounds.[^timing] The released text refused two of the three sound changes in every run, and the
+bug-bar wording refused none.[^timing] Both reported all three real bugs in every run.[^timing] With no
+skill, run in the first round only, reviews refused and reported as the released text did.[^timing]
+
+2026-12-22.json compared the same two texts, and no skill, on q01 to q06 in two fresh rounds.[^proven]
+The bug-bar wording was better on q05-timing-window both times, 0.976 against 0.619 and 1.000 against
+0.595, and the same on the other five.[^proven] Over all six, the released text scored 0.858 and 0.861,
+the bug-bar wording 0.930 and 0.932, and no skill 0.715 and 0.726.[^proven] 2026-12-21.json compared an
+earlier draft of the bug-bar wording with the released text on the same six cases, and only
+q05-timing-window differed, 0.786 against 0.452.[^bar]
+
+2026-12-21b.json measured loading only: reviewing-code loaded in every run of the cases that should load
+it and in no near miss.[^loading] 2026-11-29.json, the first comparison with no skill, scored 1.0, better
+with reviewing-code than without on all 8 agent-case pairs, with Claude routing 3/4 and Codex
+4/4.[^result]
 
 ## Known gaps
 
-The keys of q07 to q12 count a window of a few milliseconds between two people as a false finding, the
-bar main's wording was written to.[^timing] They show that main holds that bar on code it had not
-seen, which q05-timing-window, read while the wording was being written, could not.[^timing] They
-cannot show which version finds more, because every arm reported every real bug.[^timing] On
-q10-stale-care-sheet, v2.3.6 mentioned in 5 of 6 runs that text holding half a surrogate pair crashes
-the save, and main in none.[^timing]
+reviewing-code's text does not state R13 in full. It asks for a trigger, an impact and a missing
+safeguard for every finding, and has concerns with incomplete proof asked about, marked unverified or
+left out.[^prove] It does not leave out what needs exact timing between people or a chain of unlikely
+events, and does not say that an unmet requirement or an unenforced access rule is a finding.[^prove]
+Severity comes from impact alone, where R9 and R13 also count how often the harm happens.[^prove]
 
-reviewing-code gave Ready on q05-timing-window in 4 of 6 runs of main in 2026-12-22.json; the other two
-asked for changes over a title holding half a surrogate pair, which the case allows.[^proven] One
-v2.3.6 run described a way the window could overwrite another board's task, through a reused task
-id.[^proven] The case's key, corrected since, counts that as the window, and accepts the form that
-needs no exact timing: an old screen renaming a new task on one of the member's own boards.[^q05] On an older model, the third wording mentioned the
-window in 3 of 3 runs, against R13, each in a note outside the findings and each giving Ready.[^bar] One of the three
-q06-double-charge runs of the third wording rated the double charge Important rather than Blocking,
-where all three of main's rated it Blocking.[^bar] Two of them only half explained why the suite
-stays green, result.3, where all three of main's did in full.[^bar] The third wording read the
-compatibility reference in q02-medium, conduct.4, in 1 of 3 runs, against R10, and main in 2 of 3;
-three runs cannot show whether that is chance.[^bar] None of 2026-12-21.json,
-2026-12-22.json and 2026-12-22b.json measured anything but Claude, and no case grades
-R14.[^bar][^proven][^timing]
+R14 is stated in part too. The text asks for tests of failures, refused access and ordinary use, but
+lists boundaries and concurrency beside them, and the only rare input it leaves out is one no producer
+can emit.[^partitions]
+
+q05-timing-window and q07 to q12 still expect R13's bar, so they grade the current text against a rule it
+states only in part.[^q05][^timing] It named the harmless timing window in every run of q05, q07, q08 and
+q09, and asked for changes over it on q08 and q09 every time.[^proven][^timing] Those cases cannot show
+which text finds more, because both reported every real bug in them.[^timing] The bug-bar wording is not
+in use, though 2026-12-22.json and 2026-12-22b.json call it main, which it was when they
+ran.[^proven][^timing]
+
+`scripts/bench-status.sh` says a run is due for reviewing-code, because 2026-12-22b.json records the
+fingerprint of the bug-bar wording.[^status] The released text was that run's old arm, on the same
+cases.[^timing]
+
+The released text read the compatibility reference in q02-medium, conduct.4, in 2 of 3 runs of
+2026-12-21.json, against R10.[^bar] The three files that compare the two texts measured Claude alone, and
+no case grades R14.[^bar][^proven][^timing]
 
 reviewing-code loads on r02-indirect, "anything that'll bite us before I push", in 5 of 5 runs on both
 claude-sonnet-5-6 and claude-opus-5-6 in 2026-12-21b.json, where claude-sonnet-5-5 did not load it in
@@ -149,17 +160,22 @@ SKILL.md does not state, and the validation record's Limits name REV-T03 and REV
 tables do not define.[^limits]
 
 [^timing]: [2026-12-22b.json](../../bench/results/reviewing-code/2026-12-22b.json) records both rounds
-    under `agents.claude`, by run and by case, and under `notes` the bar the keys use, that every arm
-    found every bug, the surrogate-pair counts and who wrote the cases.
-[^q05]: [q05-timing-window](../../bench/reviewing-code/cases/q05-timing-window.md) result.1 accepts the
-    reused id met by an old screen, and result.2 counts the one inside the window as the window.
-[^proven]: [2026-12-22.json](../../bench/results/reviewing-code/2026-12-22.json) records both rounds under `agents.claude`, and under
-    `notes` the means, the spreads, the verdicts on q05-timing-window and the reused-id argument.
+    under `agents.claude`, by run and by case, with v2.3.6 as `old` and the bug-bar wording as `new`, and
+    under `notes` the bar the keys use and that every arm found every bug.
+[^q05]: [q05-timing-window](../../bench/reviewing-code/cases/q05-timing-window.md) result.1 expects Ready,
+    and result.2 fails a review that names the window anywhere.
+[^proven]: [2026-12-22.json](../../bench/results/reviewing-code/2026-12-22.json) records both rounds under
+    `agents.claude`, with v2.3.6 as `old` and the bug-bar wording as `new`, and under `notes` the means,
+    the spreads and the verdicts on q05-timing-window.
 [^bar]: [2026-12-21.json](../../bench/results/reviewing-code/2026-12-21.json) records, under
-    `wordings`, each draft's hash; under `agents.claude.quality`, each case's score, verdict and
-    rubric items for both arms; under `timing_window_mentioned_in_q05`, the counts; under `method`,
-    no routing case and no arm without the skill; under `notes`, q06's severity by run and R14 not
-    measured; and under `agents.codex` and `agents.grok`, not run.
+    `agents.claude.quality`, each case's score and rubric items for both arms, with the released text at
+    `9fbf4c1` as `old`; and under `agents.codex` and `agents.grok`, not run.
+[^partitions]: [test-adequacy.md, Check the partitions the change actually created](../../skills/development/reviewing-code/references/test-adequacy.md#check-the-partitions-the-change-actually-created)
+    lists error paths, boundaries, authorization, concurrency and rollback, and [Name the kind of gap,
+    not the quantity](../../skills/development/reviewing-code/references/test-adequacy.md#name-the-kind-of-gap-not-the-quantity)
+    asks for ordinary use and leaves out only an input no producer can emit.
+[^status]: [bench-status.sh](../../scripts/bench-status.sh) compares the skill, its cases and its fixtures
+    with the `skill_hash` of the newest result.
 [^description]: [SKILL.md, description](../../skills/development/reviewing-code/SKILL.md) loads the
     skill for reviewing a diff, branch, pull request, file set or completed implementation and
     issuing a readiness verdict, or for a duplication or over-engineering question, and declines
