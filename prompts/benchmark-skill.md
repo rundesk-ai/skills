@@ -16,9 +16,10 @@ the line above still reads as the instruction to replace it, ask which skill and
    report that result and its date, and run again only when the owner asks. A run repeated on
    unchanged files spends the tokens and learns nothing. `changed`, `old` or `never` means a run is
    due; `./scripts/bench-status.sh --due` lists every skill that needs one.
-2. Load `writing-skills` and read `references/evaluating.md` in full. It owns the method; this prompt
+2. Read `docs/development/optimizing-reviewers-and-skills.md`: the test rules and the versions that lost.
+3. Load `writing-skills` and read `references/evaluating.md` in full. It owns the method; this prompt
    adds the harness, the agents and the record.
-3. Hold to the design every benchmark here follows. It takes two measurements: whether the skill
+4. Hold to the design every benchmark here follows. It takes two measurements: whether the skill
    fires, since its description is the whole trigger and a skill that never loads cannot help; and
    whether it improves the work, by running each case twice, with the skill available and without, and
    having a judge grade both against the case's rubric. The control arm is what separates a skill that
@@ -26,7 +27,7 @@ the line above still reads as the instruction to replace it, ask which skill and
    `bench/<skill>/cases/`, with front matter naming the skill, the variant if any, and the rubric. No
    runner exists yet, so you are the runner until one does; before writing one, assess whether
    `claude plugin eval` fits, since it already hosts eval suites with a JSON report and a sandbox.
-4. Read the skill in full, so the cases test what it claims rather than what you assume, and its
+5. Read the skill in full, so the cases test what it claims rather than what you assume, and its
    page in `docs/` when it has one: write a case for each requirement marked "Not yet measured", and
    say in the report which requirements held.
 
