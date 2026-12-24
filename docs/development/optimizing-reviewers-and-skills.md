@@ -62,7 +62,6 @@ compare them only within the row.
 | Half length[^senior264] | 669 | no risk checklists, no Unverified section | 58 of 75 | 0 of 21 | 0.11 | lost: missed the most |
 | Half length plus checklists[^senior] | 821 | security, data and stability lists back | 48 of 57 | 0 of 15 | 0.12 | lost; will not be tried on real changes |
 | Half length plus checklists, as steps[^senior] | 954 | one component at a time, then how they connect | 49 of 57 | 0 of 15 | 0.12 | lost: fewer serious bugs |
-| Three reviewers, one focus each | 992 to 1,221 | correctness; data and failures; security | *to come* | *to come* | *to come* | *to come* |
 | **dry-simplicity-reviewer** | | | | | | |
 | Plain session[^dry] | 0 | no instructions | 31 of 33 | 6 of 9 | 0.52 | for comparison |
 | Text in use[^dry] | 1,635 | released | 30 of 33 | 4 of 9 | 0.36 | **kept** |
@@ -96,7 +95,8 @@ harmless timing windows as false, which is what the bug bar was written to drop.
 These are past changes from one owner's private projects, so they have no results file. The first two
 groups are the same 20 changes: 16 brought in a bug that was fixed later, the "known bug", and 4 were
 sound. The large ones are 8 changes of 1,700 to 2,900 lines, 6 with a known bug. Each was reviewed twice,
-except in the rows marked four times: halve those counts to compare them with the rest.
+except in the rows marked four times, so halve those counts. The last group is all 28 changes: two
+figures there are two rounds, and its bottom two rows add up three runs.
 
 | Version | Serious bugs reported | Known bugs found | Sound changes refused | False findings per review | Verdict |
 |---|---|---|---|---|---|
@@ -114,6 +114,16 @@ except in the rows marked four times: halve those counts to compare them with th
 | Text in use | 29 | 4 of 12 | 4 of 4 | 0 | **kept** |
 | Bug bar, 1,548 words | 28 | 5 of 12 | 4 of 4 | 0.19 | level |
 | Half length plus checklists, as steps | 27 | 7 of 12 | 2 of 4 | 0.13 | level |
+| **senior-code-reviewer, all 28 changes** | | | | | |
+| Text in use, one review | 34 to 38 | 11 to 13 of 22 | 2 to 4 of 6 | 0.11 to 0.21 | **kept** |
+| Text in use, three reviews merged | 47; 48 | 15; 17 of 22 | 3; 4 of 6 | 0.21; 0.29 | for comparison, at three times the tokens |
+| Three reviewers with one focus each, merged | 50; 54 | 17; 16 of 22 | 3; 2 of 6 | 0.18; 0.29 | beat one review, level with three merged; not used, at more than twice the tokens |
+| A bug the code shows is a finding, not Unverified: 1,480 words, round 1 | 124, in use 107 | 42 of 66, in use 34 | 7 of 18, in use 10 | 0.19, in use 0.18 | won |
+| The same 1,480 words, round 2 | 123, in use 116 | 44 of 66, in use 41 | 10 of 18, in use 10 | 0.17, in use 0.19 | did not win, dropped |
+
+The split's second round and the 1,480-word text's first round were compared with the same three runs of
+the text in use. The three focused reviewers were never run on the made-up cases. The 1,480-word text was level there: 54
+serious bugs against 53, and 1 of 15 sound changes refused against none.
 
 ## Development skills
 
@@ -135,27 +145,33 @@ Each score is the share of a case's items met, from 0 to 1. One figure is the av
 - **A rule about what not to report can hide real bugs.** On four changes with a known bug,
   reviewing-code's text in use reported the bug in 11 of 16 reviews, and the bug-bar text in 5. The other
   11 bug-bar reviews all mention the bug, but call it optional or unverified, or leave it as a side note.
-- **So work next on what a reviewer does with a bug it has found,** not on finding more.
+- **One try at fixing that did not hold up.** The text in use reported a known bug only in part
+  22 of 110 times, mostly because it had filed the bug under Unverified. A new text told it to report any
+  bug the code shows. That won round 1 but not round 2.
+- **Reading a change three times finds more than reading it once.** Three focused reviewers found more
+  serious bugs than one review, but three ordinary reviews nearly matched them. So most of the gain comes
+  from the extra readings, not the focus.
 - **One loose phrase can hide a bug.** "Input nobody sends" took the cents bug from 8 of 9 reviews to
   none. Cutting the phrase brought back 7, on the case that text was tuned on.[^senior264]
-- **No new text for the four reviewers has passed the rule for winning twice.**
+- **No new text for the four reviewers has won twice.** Two won round 1 and not round 2, so always run
+  the second round.
 - **Adding rules for missed cases did not work for senior-code-reviewer.** The bug filter added 332 words
   and raised false findings from 0.17 to 0.29 a review.[^filter]
-- **Cutting senior-code-reviewer in half lost serious bugs.** The short text found 58 of 75, against 70
-  for the text in use.[^senior264] Two skills lost a fifth and two fifths of their words and stayed
-  level.[^work][^naming]
+- **Cutting senior-code-reviewer in half lost serious bugs.**[^senior264] Two skills lost a fifth and two
+  fifths of their words and stayed level.[^work][^naming]
 - **The four reviewers find about as many serious bugs as a plain session.** On made-up cases they make
-  fewer false findings. On the 20 real changes, senior-code-reviewer made about as many, 10 against 11,
-  but refused fewer sound changes, 1 of 8 against 4.
-- **Some bugs got past both senior-code-reviewer and the plain session.** Neither found four of the 16
-  known bugs. When a change broke other code that reads the same data, they missed it 8 times out of 8.
+  fewer false findings. On the 20 real changes, senior-code-reviewer made about as many, but refused fewer
+  sound changes.
+- **Some bugs got past both senior-code-reviewer and the plain session.** On the 20 changes, neither found
+  four of the 16 known bugs. Both missed every bug where a change broke other code that reads the same
+  data.
 - **A step reported as done may not be done well.** On the large changes, the text written as steps
   usually left changed files out of its own list. It sometimes wrote "matches" beside the connection
   that held the bug.
 
 ## Still open
 
-- Whether three reviewers with one focus each beat one reviewer run three times, at about the same cost.
+- How to get a reviewer to report every bug it has worked out. One wording has been tried.
 - Whether any of this holds on Codex or Grok, which were not run.[^agents]
 - Whether the real-change results hold for other owners' code, with more sound changes, and when the
   reviewer can run the tests.
