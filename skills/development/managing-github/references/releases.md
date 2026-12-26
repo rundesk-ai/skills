@@ -169,8 +169,11 @@ release sees it:
 - End each line with a link to the issue it closes, or the pull request when there is no issue.
 - List a new feature's parts under that feature, never as changes: users of the previous release
   never had it.
-- Put each breaking change, migration and security fix worth updating for under an "Action needed"
-  section, once, saying what the user must do.
+- Almost never write an "Action needed" section. Use it only for a change users really must make
+  themselves, because without it something they use stops working, they lose data or they are left
+  exposed; list it there once, saying what to do. Advice, optional settings and workarounds for rare
+  cases do not belong there, unless the rare case does one of those three and only the user can
+  repair it.
 - Leave out internal work such as refactors, tests, CI and dependency bumps; when it has an effect
   users feel, write the effect.
 - Name each fix instead of a catch-all such as "misc fixes" or "bug fixes and performance
