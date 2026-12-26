@@ -126,7 +126,7 @@ routing case.[^notes][^bug-tickets]
 [^notes]: [releases.md, Tag and prepare notes](../../skills/development/managing-github/references/releases.md#tag-and-prepare-notes)
     treats GitHub's generated notes as leads and replaces the draft's body with notes written from the
     change between the two releases: one past-tense line per change users notice, each with its issue
-    or pull request, every breaking change, migration and security fix under Action needed, and
+    or pull request, an Action needed section only for a change users must make themselves, and
     internal work and catch-alls left out.
 [^release-notes]: [writing-release-notes' SKILL.md](../../skills/writing/writing-release-notes/SKILL.md)
     loads for customer release notes and changelogs, and declines tagging or publishing the release.

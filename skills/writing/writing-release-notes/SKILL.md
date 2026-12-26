@@ -95,12 +95,21 @@ Internal work with an effect gets the effect, not the work:
 - Never write "bug fixes and performance improvements" or a bare "Minor fixes." They hide whether
   a customer's bug was fixed. A grouped line is different: it names the area it covers.
 
-**Keep everything customers must act on, at any length, and put only that under Action needed.**
-Customers must act when they have to do something themselves to keep the product working as
-before, keep their data or stay safe: a removed feature or endpoint they use, a migration to run,
-a setting that was reset, a security fix worth updating for. Most releases need no Action needed
-section, and a long one buries the item that matters.
+**Almost never write an Action needed section.** It is only for a change customers really must make
+themselves: without it, something they use stops working, they lose data or they are left exposed.
+A removed endpoint they call, a migration they must run and a leaked key they must replace all
+qualify. A customer who sees the heading stops to look for their part, so an item most of them can
+skip teaches them to skip the next one. When a change does qualify, never leave it out, at any length.
 
+- **Name what breaks for a customer who does nothing.** When the answer is nothing, or only that they
+  miss an improvement, there is no item.
+- **Advice is not an action:** saving files before an update, updating to get a fix, a setting they may
+  want to turn on or off. Leave the advice out; the change itself gets its usual line under What's
+  new, Changes or Fixes.
+- **A workaround for a rare case is not an action.** Write the fix as a Fixes line, and give the
+  workaround to the requester for the docs or support. When the rare case stops something
+  working, loses data or leaves customers exposed, and only they can repair it, it qualifies: open the
+  item with who it applies to.
 - **A change to something that still exists is a Changes line, not an instruction:** a reply
   field that moved or was renamed, a new place to read the same data, a help topic under a new
   name. Write "Changed an album's comments to come from `album_read` instead of `albums_list`", not
@@ -139,7 +148,8 @@ section, and a long one buries the item that matters.
 - <What to do>.
 ```
 
-Use the project's own section names when it has them, and omit an empty section.
+Use the project's own section names when it has them, and omit an empty section. Action needed is
+almost always empty.
 
 - **Open every line but Action needed with its verb in the past tense:** Added, Improved,
   Changed, Removed, Fixed. The verb tells a scanning customer what kind of change the line holds.
@@ -262,9 +272,9 @@ Then confirm:
   baseline have this? When not, it moves under the new feature in What's new, or goes. With
   slideshows new in the release, "Changed a running slideshow to show a 'Pause' button" fails, and
   "Added a 'Pause' button to a running slideshow" under What's new passes.
-- Every required action is present and easy to find, and every Action needed item is something
-  customers must do to keep the product working as before, keep their data or stay safe; a change
-  to something that still exists sits under Changes.
+- There is no Action needed section unless customers really must make a change themselves. For each
+  item, name what stops working, what data is lost or what is left exposed when they do nothing; an
+  item with no answer goes. Every change that does qualify is present.
 - Every changelog line but Action needed opens with its verb; every item runs one sentence.
 - Every change stated as done is one the diff or a test shows working.
 - No line but Action needed says "you" or "your", and no line has software telling, asking,
