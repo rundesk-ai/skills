@@ -29,7 +29,7 @@ it: issues, pull requests, or releases.[^choose]
 
 managing-github shares release notes with writing-release-notes. Because a project can install
 managing-github alone, releases.md carries a short form of writing-release-notes' rules: generated
-notes are leads, and the published body has one past-tense line per change users notice, each with
+notes are leads, and the published body has one line per change users notice, each with
 its issue or pull-request link.[^notes][^alone] The full workflow for finding and ranking what
 changed stays in writing-release-notes.[^release-notes] A bug report filed as a GitHub issue also matches
 writing-bug-tickets, whose description names GitHub issues among the trackers it writes for.[^bug-tickets]
@@ -125,7 +125,7 @@ routing case.[^notes][^bug-tickets]
     only when the request spans them.
 [^notes]: [releases.md, Tag and prepare notes](../../skills/development/managing-github/references/releases.md#tag-and-prepare-notes)
     treats GitHub's generated notes as leads and replaces the draft's body with notes written from the
-    change between the two releases: one past-tense line per change users notice, each with its issue
+    change between the two releases: one line per change users notice, each with its issue
     or pull request, no Action needed section, and
     internal work and catch-alls left out.
 [^release-notes]: [writing-release-notes' SKILL.md](../../skills/writing/writing-release-notes/SKILL.md)

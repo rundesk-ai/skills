@@ -161,9 +161,11 @@ file that says what changed between the previous release and this tag, as a user
 release sees it:
 
 - Keep the sections and format of the repository's earlier releases or notes policy.
-- Write one line per change users will notice, not one per button or tool. Open with a past-tense
-  verb and say what users can now do or what works differently, not the button or setting that does
-  it, with a short reason only when it isn't obvious: "Added CSV export for invoices. ([#41](<issue link>))".
+- Write one line per change users will notice, not one per button or tool. Show what users can do
+  now that they couldn't before, what they now control or what works differently, in the plainest
+  sentence for that change: "Invoices can now be exported as CSV. ([#41](<issue link>))", "Added a
+  dark theme." Lines don't all open the same way; fixes open with "Fixed". Give a reason only when
+  users can't guess it from the line.
 - Name a fix by its failure and the condition that triggered it: "Fixed a crash when an album was
   renamed during a sync".
 - End each line with a link to the issue it closes, or the pull request when there is no issue.

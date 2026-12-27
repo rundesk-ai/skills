@@ -91,13 +91,12 @@ Forty-six words, one sentence an item. The changelog below adds the issue links.
 
 ## Changelog
 
-The default: every change customers will notice, each on its own line, opened by its verb and
-ending on the issue it closes.
+The default: every change customers will notice, each on its own line, saying what they
+gained and ending on the issue it closes.
 
 > ## What's new
 >
-> - Added a way to share an album by link, so people without an account can view the photos and
->   comment. ([#201](https://github.com/example/lumen/pull/201))
+> - Albums can now be shared by link with people who have no account. ([#201](https://github.com/example/lumen/pull/201))
 >
 > ## Changes
 >
@@ -180,7 +179,7 @@ show wording only: a fix almost nobody would hit folds into its area's line inst
 
 | Published | Rewrite | What was wrong |
 |---|---|---|
-| Added **Run now** while other runs of a routine with several steps are still going, each with its own focus. | Added multiple runs of the same routine at the same time, so each can work on something different. | A button and a condition, with no sign of what people can now do or why |
+| Added **Run now** while other runs of a routine with several steps are still going, each with its own focus. | Routines can now run several times at once. | A button and a condition, with no sign of what people can now do |
 | Changed what Rundesk tells agents, so an agent creates or changes a project, workspace or page in Pages only when you asked. | Changed the instructions given to Rundesk agents to allow a project, workspace or Pages change only on request. | Software as a speaker, a "so" tail, and "you" |
 | Fixed a reply from an integration you connected being able to crash Rundesk. | Fixed a crash when a connected integration sent a deeply nested reply. | The failure buried in "being able to", and "you" |
 | Fixed an agent you asked to put something in its notes writing it in your Pages instead of the note beside the agent. | Fixed an agent writing to Pages instead of its own note when asked to update its notes. | The reader as the actor |
@@ -188,22 +187,24 @@ show wording only: a fix almost nobody would hit folds into its area's line inst
 | Fixed a freeze when a connected integration sent a reply built to slip past the parser's nesting limit. | Fixed a freeze when a connected integration sent a malformed reply. | The mechanism, and a reply given an intent |
 | Added a question before quitting Rundesk or archiving a working agent, naming what is still at work; turn it off with **Confirm before stopping work in progress** in Settings › General. | Added a confirmation before quitting Rundesk or archiving a working agent that lists what is still running. | An instruction to the reader, and a setting that is only part of the change |
 
-## Lines that lead with the action or the result
+## Lines that show what customers gained
 
-Each draft repeats a mistake found in published notes, moved to Lumen; each rewrite follows the
-line rules in step 5. They show wording only: a fix almost nobody would hit folds into its area's
-line instead.
+The drafts repeat mistakes found in published notes, moved to Lumen. The rewrites open in different
+ways, because each is the plainest sentence for its change. A fact the draft lacks came from the issue.
 
-| Draft | Rewrite | What was wrong |
-|---|---|---|
-| Changed what Lumen tells the sync service, so it only uploads on Wi-Fi when you asked. | Changed sync to upload only on Wi-Fi when **Wi-Fi only** is on. | Software as a speaker, and "you" |
-| Fixed a reply from a connected service you added being able to crash Lumen. | Fixed a crash when a connected service sent an oversized reply. | The failure buried in "being able to", and "you" |
-| Fixed your albums closing when you switched the sidebar to Places. | Fixed open albums closing after the sidebar switched to Places. | The reader as the subject |
-| Added a **Duplicates** view to the Library sidebar, for finding and deleting copies of the same photo. | Added a way to find and delete copies of the same photo, in **Duplicates** in the Library sidebar. | The view leads, not what it is for |
-| Added search to the 'Select album' window, so finding an album is quick. | Added search when choosing an album. | A reason that only repeats the change |
-| Added a **Library** toggle to an album's window. / Added `shared_albums` to the API's album list. | Added a way to use one album in several libraries, so its photos aren't imported again for each. | One change split by its controls; the reason comes from its issue |
-| Quitting Lumen during an import now asks first and tells you what is still running. | Added a confirmation, listing the imports still running, when Lumen quits during an import. | Software that asks and tells |
-| Fixed thumbnails sometimes not updating. | Fixed that thumbnails didn't refresh after a photo was edited in another app. | No condition, so no customer recognizes the bug |
+| Kind | Draft | Rewrite | What was wrong |
+|---|---|---|---|
+| A button | Added **Move to** to the album menu. | Added the ability to move an album to another library. | The button, not what it does |
+| A view | Added a **Duplicates** view to the Library sidebar, for finding and deleting copies of the same photo. | Copies of the same photo can now be found and deleted, in **Duplicates** in the Library sidebar. | The view leads; its name stays because customers have to look for it |
+| A setting | Added a **Wi-Fi only** setting to Settings › Sync. | Sync can now be limited to Wi-Fi. | The setting, not what customers now control |
+| A tool for agents | Added `album_export` to the tools for AI agents. | AI agents can now export albums. | A tool's name for what agents can do |
+| A limit lifted | Raised the shared-album member maximum from 10 to 100. | An album can now be shared with 100 people, up from 10. | The limit, not what customers can now do |
+| Several controls | Added a **Library** toggle to an album's window. / Added `shared_albums` to the API's album list. | One album can now be used in several libraries. | One change split by its controls |
+| A new thing | Implemented dark mode support. | Added a dark theme. | The team's work |
+| A question | Quitting Lumen during an import now asks first and tells you what is still running. | Quitting during an import now shows a confirmation that lists the imports still running. | Software that asks and tells, and "you" |
+| A fix | Fixed the retry when uploading to an album. | Fixed photos missing from an album after the connection dropped during an upload. | The part that was repaired, not what went wrong |
+| A fix | Fixed your albums closing when you switched the sidebar to Places. | Fixed open albums closing after the sidebar switched to Places. | The reader as the subject |
+| A fix | Fixed thumbnails sometimes not updating. | Fixed that thumbnails didn't refresh after a photo was edited in another app. | No condition, so no customer recognizes the bug |
 
 ## Grouping a run of polish, in short notes
 
