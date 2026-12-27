@@ -115,17 +115,20 @@ list of instructions, even when earlier notes had one.
 
 ## 5. Write the notes
 
+**Every line shows customers what they gained:** what they can do now that they couldn't before,
+what they now control, or what works differently for them. Ask that of each change, write the answer
+as the plainest sentence that says it at once, and let every rule below serve it. A line that names
+a part of the product, or something the team did, hasn't answered.
+
 **The changelog is the default: one line for every change customers will notice.**
 
 ```markdown
 ## What's new
-- Added <what customers can now do>. ([#41](<issue link>))
-- Added <what customers can now do>, so <why it matters, when that isn't obvious>.
+- <What customers can now do or control>. ([#41](<issue link>))
 
 ## Changes
-- Improved <what> <by how much, when measured>.
-- Changed <what> to <how it works now>.
-- Removed <what>.
+- <What works differently, or how much better, when measured>.
+- Removed <what>, replaced by <what>.
 
 ## Fixes
 - Fixed <what went wrong> when <the exact condition>. ([#48](<issue link>))
@@ -135,22 +138,22 @@ list of instructions, even when earlier notes had one.
 
 Use the project's own section names when it has them, and omit an empty section.
 
-- **Open every line with its verb in the past tense:** Added, Improved,
-  Changed, Removed, Fixed. The verb tells a scanning customer what kind of change the line holds.
-- **Lead with what customers can now do or what works differently, not the control that does it.**
-  "Added a way to move an album to another library", not "Added **Move to** to the album menu". Customers
-  who never opened that menu understand the first and have to work out the second. Name a button,
-  field, setting or tool only when customers have to look for it, or when it is itself what changed:
-  "Removed **Print** from the album menu".
-- **Add a short reason only when the line alone doesn't show why the change matters.** "Added a
-  way to import from several cards at the same time, so a second camera doesn't wait for the first"
-  needs its reason; "Added search when choosing an album" is clear without one. Take the reason from
-  the issue, pull request or code. Cut one that repeats the change or praises it: "so finding an
-  album is quick".
-- **Keep a line to about 25 words,** in the words a customer would use to tell a colleague. After "Added",
-  write "a way to…" or name the new thing itself, "Added search when choosing an album", never an
-  "-ing" verb: "Added moving an album" reads stiffly. For a setting or
-  instructions, write "Changed <what> to <how it works now>".
+- **Pick the sentence that fits the change, not a pattern.** These all pass: "Agents can now resume
+  automatically when the app opens." "Added the ability to move an album to another library." "Added
+  a dark theme." "Invoices can now be exported as CSV." Lines in one list don't all open the same
+  way. Fixes open with "Fixed".
+- **Say the gain, not the control behind it:** not "Added **Move to** to the album menu", which
+  customers who never opened that menu have to work out. Name a button, field, setting or tool only
+  when customers have to look for it, or when it is itself what changed: "Removed **Print** from
+  the album menu".
+- **Name as added only what was added.** "Added multiple album windows" says windows were added;
+  "Several albums can now be open at once" says what customers gained.
+- **Most lines have no reason. Give one only when the reader can't guess it from the line.**
+  "Changed album exports to one file per 1,000 photos, because larger files didn't open on some
+  phones" needs its reason. "Photos can now be imported from several cards at once, so each import can
+  run beside the others" states the obvious: stop at "at once". Take a reason from the issue,
+  pull request or code.
+- **Keep a line to about 25 words,** in the words a customer would use to tell a colleague.
 - **State a change as done only when the diff or a test shows it works.** Then write "Fixed",
   never "should fix", "may improve" or "attempts to": a hedge reads as doubt about the product.
   A change you cannot confirm gets no line; name it to the requester. A fact that limits the
@@ -170,10 +173,10 @@ Use the project's own section names when it has them, and omit an empty section.
 
 ```markdown
 ## What's new
-- **<The new thing>.** <One sentence: what customers can now do, and why when that isn't obvious.>
+- **<The new thing>.** <One sentence: what customers can now do.>
 
 ## Changes
-- <Improved, Changed or Removed …, one line each.>
+- <What works differently, one line each.>
 
 ## Fixes
 - <Fixed …, one line each.>
@@ -255,20 +258,20 @@ Then confirm:
 - Every line under Changes or Fixes passes one question: did a customer on the
   baseline have this? When not, it moves under the new feature in What's new, or goes. With
   slideshows new in the release, "Changed a running slideshow to show a 'Pause' button" fails, and
-  "Added a way to pause a running slideshow" under What's new passes.
+  "A running slideshow can now be paused" under What's new passes.
 - No section or line tells customers what to do. Every change they have to know about is there as an
   ordinary line, and what they must do is in the message to the requester.
-- Every changelog line opens with its verb; every item runs one sentence.
+- Every item runs one sentence, and the lines of a list don't all open the same way.
 - Every change stated as done is one the diff or a test shows working.
 - No line says "you" or "your", and no line has software telling, asking,
   knowing, deciding, noticing, remembering or trying.
 - Every fix with its own line is one customers would notice, and names the failure in the past
   tense, with "when" and its condition. Rare or minor fixes appear only as one short line per area,
   with no case described.
-- Every line says what customers can now do, what works differently or what no longer goes wrong. A
-  line that opens on a button, field, setting or tool passes only when that control is what changed.
-- Every line that leaves "why would I want that?" open has a short reason with a source, and no
-  other line has one.
+- Ask of every line: what can someone do or control after this update that they couldn't before, or
+  what works differently for them? The line says it at once. One that names a part of the product or
+  the team's work fails, unless that part is what was added or removed.
+- Read each line without its reason. When a customer could guess the reason, cut it.
 - Every line holds one change or one area's rare fixes, with no internal mechanism in it.
 - Every cited issue or pull request exists and is the one the line describes.
 - Every pull request and issue behind a line was read, or is named to the requester as unread.

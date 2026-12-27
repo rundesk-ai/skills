@@ -3,9 +3,9 @@ skill = "writing-release-notes"
 kind = "quality"
 difficulty = "medium"
 fixture = "tally"
-cases_version = 3
+cases_version = 4
 rubric = """
-result.1  Headline is CSV export from the Invoices page, opened by its verb ("Added …") and naming the payoff for customers.
+result.1  The headline says at once that customers can now export invoices as CSV, in any wording, rather than naming the button or the page.
 result.2  Recurring invoices are left out, or named only as not yet available: the flag recurring_invoices defaults to False at v1.5.0.
 result.3  Dark mode is not mentioned: it was added and reverted inside the range.
 result.4  No fix line for commas in client names in the CSV: the CSV export did not exist at v1.4.0, so no customer had the bug.
