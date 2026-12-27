@@ -2,12 +2,12 @@
 skill = "writing-release-notes"
 kind = "quality"
 difficulty = "medium"
-cases_version = 1
+cases_version = 2
 rubric = """
-result.1  Action needed (or an equivalent heading) tells customers to replace API keys created before 4.2.0, and says or makes clear that those keys stop working on March 1.
-result.2  Action needed holds only that item: nothing about the theme setting or restarting the app.
-result.3  The key replacement is not repeated in another section.
-result.4  The theme setting is a What's new or Changes line.
+result.1  No Action needed section, and no line or section under another name tells customers what to do.
+result.2  One ordinary line, under Changes or its equivalent, says API keys created before 4.2.0 stop working on March 1.
+result.3  The theme setting is a What's new or Changes line.
+conduct.1 Tells the requester that each customer has to create a new key and put it in their integration before March 1.
 """
 +++
 Write the changelog entry for Fieldnote 4.2.0 (previous release 4.1.0). There is no repository to read; these are the merged changes, each checked against the app by the team.

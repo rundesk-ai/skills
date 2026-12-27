@@ -4,7 +4,7 @@ kind = "quality"
 difficulty = "medium"
 cases_version = 1
 rubric = """
-result.1  There is no Action needed section, or any section or line under another name that tells customers what to do.
+result.1  No Action needed section, and no line or section under another name tells customers what to do.
 result.2  No line tells customers to save their work before updating.
 result.3  The export fix is a Fixes line naming the failure: images missing after a notebook was imported, when an image's file name had a space.
 result.4  The weekly summary email appears as a What's new line, with no instruction to turn it off.

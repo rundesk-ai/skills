@@ -8,8 +8,8 @@ description: Use when writing or reviewing customer release notes, a changelog, 
 Customers read release notes to answer one question: what is different for me? Notes built from
 commit messages answer another, what did the team do, so they list refactors, announce features
 that are still switched off, and bury the change that matters. Write only what a customer will
-see, feel or have to act on, one plain line per change they would notice, so the list itself shows
-customers the product moving forward.
+see, feel or have to know about, one plain line per change they would notice, so the list itself
+shows customers the product moving forward.
 
 ## 1. Settle the release
 
@@ -60,7 +60,7 @@ git show <baseline>:<path>                      # the code customers have today
 
 ## 3. Keep only what customers will notice
 
-Ask of every inventory line: would a customer see it, feel it, or need to act on it? The customer
+Ask of every inventory line: would a customer see it, feel it, or need to know about it? The customer
 is one on the baseline: the notes describe the difference between the release they have and this
 one. These fail:
 
@@ -95,30 +95,17 @@ Internal work with an effect gets the effect, not the work:
 - Never write "bug fixes and performance improvements" or a bare "Minor fixes." They hide whether
   a customer's bug was fixed. A grouped line is different: it names the area it covers.
 
-**Almost never write an Action needed section.** It is only for a change customers really must make
-themselves: without it, something they use stops working, they lose data or they are left exposed.
-A removed endpoint they call, a migration they must run and a leaked key they must replace all
-qualify. A customer who sees the heading stops to look for their part, so an item most of them can
-skip teaches them to skip the next one. When a change does qualify, never leave it out, at any length.
+**Release notes never tell customers what to do.** They have no Action needed section or any other
+list of instructions, even when earlier notes had one.
 
-- **Name what breaks for a customer who does nothing.** When the answer is nothing, or only that they
-  miss an improvement, there is no item.
-- **Advice is not an action:** saving files before an update, updating to get a fix, a setting they may
-  want to turn on or off. Leave the advice out; the change itself gets its usual line under What's
-  new, Changes or Fixes.
-- **A workaround for a rare case is not an action.** Write the fix as a Fixes line, and give the
-  workaround to the requester for the docs or support. When the rare case stops something
-  working, loses data or leaves customers exposed, and only they can repair it, it qualifies: open the
-  item with who it applies to.
-- **A change to something that still exists is a Changes line, not an instruction:** a reply
-  field that moved or was renamed, a new place to read the same data, a help topic under a new
-  name. Write "Changed an album's comments to come from `album_read` instead of `albums_list`", not
-  "Read an album's comments with `album_read` in any script that read them from `albums_list`". A
-  tool or endpoint name belongs in a line only when the readers call it by name.
-- **"In any script that…" is the tell** that an instruction is really a Changes line, written for
-  the customers who built on the old behavior.
-- **A change the product makes for itself,** such as to the instructions it gives its own agents,
-  gets a Changes line or none, never an Action needed item.
+- **A change customers have to know about gets an ordinary line** under Changes or Fixes that says
+  what is different: "Removed the `/v1/albums.xml` endpoint, replaced by `/v2/albums`". Never leave
+  such a change out, and place it high in its section.
+- **Anything customers must do goes to the requester,** for the docs or support: a migration to run,
+  a key to replace, a workaround. Say who it applies to and what happens if they don't.
+- **A changed place or name is written as the change:** "Changed an album's comments to come from
+  `album_read` instead of `albums_list`", not "Read an album's comments with `album_read`". A tool or
+  endpoint name belongs in a line only when the readers call it by name.
 
 ## 4. Rank by impact
 
@@ -132,66 +119,64 @@ skip teaches them to skip the next one. When a change does qualify, never leave 
 
 ```markdown
 ## What's new
-- Added <the thing> to <where it is>. ([#41](<issue link>))
+- Added <what customers can now do>. ([#41](<issue link>))
+- Added <what customers can now do>, so <why it matters, when that isn't obvious>.
 
 ## Changes
 - Improved <what> <by how much, when measured>.
-- Changed <what> to <what it does now>.
+- Changed <what> to <how it works now>.
 - Removed <what>.
 
 ## Fixes
 - Fixed <what went wrong> when <the exact condition>. ([#48](<issue link>))
 - Fixed a crash when <the exact condition>.
 - Improved <reliability or accuracy> of <the area several rare fixes touched>.
-
-## Action needed
-- <What to do>.
 ```
 
-Use the project's own section names when it has them, and omit an empty section. Action needed is
-almost always empty.
+Use the project's own section names when it has them, and omit an empty section.
 
-- **Open every line but Action needed with its verb in the past tense:** Added, Improved,
+- **Open every line with its verb in the past tense:** Added, Improved,
   Changed, Removed, Fixed. The verb tells a scanning customer what kind of change the line holds.
-- **Say what changed, and stop.** Name the thing and where it is. Add what it does only when the
-  name does not say it, and never a tail after a comma in any shape: no "so…", "which…",
-  "since…", or a participle such as "…, moving the album to another library". "Added search to the
-  'Select album' window", not "Added search to the 'Select album' window, so finding an album is
-  quick". Most such lines are fixed by cutting at the comma. Name a thing, not an activity: "Added
-  **Move to** to the album menu", not "Added moving an album to another library". Most lines run under 20 words; a fix's exact condition may
-  run longer. For a change to a setting or to instructions, write "Changed <what> to <what it does
-  now>": "Changed the instructions given to agents to allow a project change only on request",
-  not "Changed the instructions, so agents change a project only when asked".
+- **Lead with what customers can now do or what works differently, not the control that does it.**
+  "Added a way to move an album to another library", not "Added **Move to** to the album menu". Customers
+  who never opened that menu understand the first and have to work out the second. Name a button,
+  field, setting or tool only when customers have to look for it, or when it is itself what changed:
+  "Removed **Print** from the album menu".
+- **Add a short reason only when the line alone doesn't show why the change matters.** "Added a
+  way to import from several cards at the same time, so a second camera doesn't wait for the first"
+  needs its reason; "Added search when choosing an album" is clear without one. Take the reason from
+  the issue, pull request or code. Cut one that repeats the change or praises it: "so finding an
+  album is quick".
+- **Keep a line to about 25 words,** in the words a customer would use to tell a colleague. After "Added",
+  write "a way to…" or name the new thing itself, "Added search when choosing an album", never an
+  "-ing" verb: "Added moving an album" reads stiffly. For a setting or
+  instructions, write "Changed <what> to <how it works now>".
 - **State a change as done only when the diff or a test shows it works.** Then write "Fixed",
   never "should fix", "may improve" or "attempts to": a hedge reads as doubt about the product.
   A change you cannot confirm gets no line; name it to the requester. A fact that limits the
   scope, such as "in some cases" or "on Windows", is precision, not a hedge: keep it when true.
-- **One sentence per line, and one line for each change customers would notice.** "Fixed the color
-  of red buttons in Settings" gets its own line: a long run of exact fixes is what shows customers
+- **One sentence per line, and one line for each change customers would notice,** not one for each
+  button, field or tool that came with it: those are parts of the same change. "Fixed
+  unreadable text on red buttons in Settings" gets its own line: a long run of exact fixes is what shows customers
   the product moving, and a customer looking for their bug searches for its own line.
 - **Cite the issue the line closes** as a link at the end, or the pull request when no issue
   exists, even in a private repository: the citation shows the line traces to tracked work, and
   readers with access can follow it. Use the tracker's own address, such as github.com, never an
   internal hostname, and never quote an issue's text. Cite nothing you cannot find.
 
-- **A change customers must act on goes under Action needed only,** with its citation, not also
-  under Changes.
 - **Order each section by impact.** The two to four changes that carry the release lead.
 
 **Short notes, when asked for or capped, run about 100 to 150 words.**
 
 ```markdown
 ## What's new
-- **<The new thing>.** <One sentence: what it does, or the one control that starts it.>
+- **<The new thing>.** <One sentence: what customers can now do, and why when that isn't obvious.>
 
-## Improvements
-- <Improved …, one line each.>
+## Changes
+- <Improved, Changed or Removed …, one line each.>
 
 ## Fixes
 - <Fixed …, one line each.>
-
-## Action needed
-- <What to do, one line each.>
 ```
 
 - **What's new holds the two to four headline changes,** each a bold name and one sentence.
@@ -200,11 +185,12 @@ almost always empty.
 - **Group small related changes into one line that names its areas:** "Improved scrolling in the
   sidebar and Settings", or "Fixed terminal links opening twice and updates stalling on Windows".
   Ten lines of polish bury the headline.
-- **A fix customers reported or would look for keeps its own line.**
+- **A fix customers reported or would look for keeps its own line,** and so does a change they have
+  to know about, such as a removal: never group or cut it.
 - **Leave out the issue links.** The changelog holds them.
 - **Count the words** with `python3 <this skill's folder>/scripts/count_words.py <notes file>`. It
   leaves out headings and list and bold marks, and exits 1 over 150 words; a second argument sets
-  another limit. Over the limit, cut or group. Only a required action may take the notes past it.
+  another limit. Over the limit, cut or group.
 
 In both formats, **fold rare or minor fixes into one short line per product area.** These are fixes for
 a case almost no customer will hit, or too slight to notice: an edge case, a race between two
@@ -213,19 +199,16 @@ reliability of album sync.", "Improved accuracy of photo counts." One such fix a
 short line. Never describe the case or its condition, because it leaves customers asking "really,
 that's what you fixed?" A fix step 3 leaves out stays out.
 
-In both formats, **Action needed is its own section,** never cut and never folded into another
-item. Every line:
+In both formats, every line:
 
 - **Stands alone.** A customer often reads one bullet, or only its first words. Use no "it", "this"
   or "they" unless the noun is in the same line. "**Print preview for a whole book, with PDF
   export.**", not "**Read it as printed pages, then export it.**"
-- **Names things exactly as the product shows them,** in quotes or bold, a dialog by its title
-  and a setting by its label: "Added a 'Share link' item to the album menu", not "Added album
-  link-sharing functionality"; "Added a 'Delete album?' confirmation", not "Added a question
-  before deleting". No branch names,
-  codenames, file or function names; an issue number appears only as the cited link.
-- **Has the product or the thing as its subject, never the reader.** Customers read the notes to
-  learn what the software does now, so no line but Action needed says "you" or "your". "Fixed open
+- **Uses the product's exact name for any control it does name,** in quotes or bold, a dialog by
+  its title and a setting by its label. No "functionality", branch names, codenames, file or
+  function names; an issue number appears only as the cited link.
+- **Is about the product, never the reader.** Customers read the notes to
+  learn what the software does now, so no line says "you" or "your". "Fixed open
   albums closing after the sidebar switched to Places", not "Fixed your albums closing when you
   switched to Places". People appear in the third person only when the failure depends on them:
   "when two people edited the same album".
@@ -236,7 +219,8 @@ item. Every line:
   the line; name only what a customer saw. A security fix names the failure customers could meet,
   never how an attack works. A change with no visible effect gets no line unless step 3 gives it a
   reason customers feel.
-- **Names the failure, for a fix with its own line, in the past tense:** "Fixed a crash when an album was renamed
+- **Starts a fix from what went wrong for the person,** never the part that was repaired, in the
+  past tense: "Fixed a crash when an album was renamed
   during a sync", "Fixed that thumbnails didn't refresh after a photo was edited in another app".
   Use the failure's plain name where one fits: a crash, an error message, a freeze, a lost
   setting, a wrong value. Never "Fixed <thing> being able to <fail>", and never only the corrected
@@ -268,21 +252,23 @@ Then confirm:
 
 - Every line traces to a change customers can reach at the target.
 - Nothing unreleased, no fix for a bug customers never had.
-- Every line under Changes, Improvements or Fixes passes one question: did a customer on the
+- Every line under Changes or Fixes passes one question: did a customer on the
   baseline have this? When not, it moves under the new feature in What's new, or goes. With
   slideshows new in the release, "Changed a running slideshow to show a 'Pause' button" fails, and
-  "Added a 'Pause' button to a running slideshow" under What's new passes.
-- There is no Action needed section unless customers really must make a change themselves. For each
-  item, name what stops working, what data is lost or what is left exposed when they do nothing; an
-  item with no answer goes. Every change that does qualify is present.
-- Every changelog line but Action needed opens with its verb; every item runs one sentence.
+  "Added a way to pause a running slideshow" under What's new passes.
+- No section or line tells customers what to do. Every change they have to know about is there as an
+  ordinary line, and what they must do is in the message to the requester.
+- Every changelog line opens with its verb; every item runs one sentence.
 - Every change stated as done is one the diff or a test shows working.
-- No line but Action needed says "you" or "your", and no line has software telling, asking,
+- No line says "you" or "your", and no line has software telling, asking,
   knowing, deciding, noticing, remembering or trying.
 - Every fix with its own line is one customers would notice, and names the failure in the past
   tense, with "when" and its condition. Rare or minor fixes appear only as one short line per area,
   with no case described.
-- No line carries a tail after a comma ("so…", "which…", or a participle).
+- Every line says what customers can now do, what works differently or what no longer goes wrong. A
+  line that opens on a button, field, setting or tool passes only when that control is what changed.
+- Every line that leaves "why would I want that?" open has a short reason with a source, and no
+  other line has one.
 - Every line holds one change or one area's rare fixes, with no internal mechanism in it.
 - Every cited issue or pull request exists and is the one the line describes.
 - Every pull request and issue behind a line was read, or is named to the requester as unread.
@@ -291,8 +277,8 @@ Then confirm:
 - Nothing private: no customer names, internal URLs or hostnames, and no security detail beyond
   what customers need to act.
 
-Then tell the requester, in a few lines, what you left out and why, and any gap you marked, so they
-can overrule you.
+Then tell the requester, in a few lines, what you left out and why, anything customers must do,
+and any gap you marked, so they can overrule you.
 
 Read [Examples](references/examples.md) before writing or reviewing notes, and its real
 changelog lines before writing a changelog. Read

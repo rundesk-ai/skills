@@ -78,8 +78,8 @@ What is wrong with it, line by line:
 
 > ## What's new
 >
-> - **Album links.** **Share link** in an album's menu opens the album to anyone with the link, to
->   view the photos and comment, with no account needed.
+> - **Share an album by link.** Anyone with the link can view the photos and comment, with no
+>   account needed.
 > - **Big libraries open fast.** A library of 50,000 photos opens in about two seconds, down from
 >   nine.
 >
@@ -87,7 +87,7 @@ What is wrong with it, line by line:
 >
 > - Fixed HEIC photos from newer phones importing as blank tiles.
 
-Fifty-three words, one sentence an item. The changelog below adds the issue links.
+Forty-six words, one sentence an item. The changelog below adds the issue links.
 
 ## Changelog
 
@@ -96,8 +96,8 @@ ending on the issue it closes.
 
 > ## What's new
 >
-> - Added album links, from **Share link** in the album menu, for viewing and commenting without
->   an account. ([#201](https://github.com/example/lumen/pull/201))
+> - Added a way to share an album by link, so people without an account can view the photos and
+>   comment. ([#201](https://github.com/example/lumen/pull/201))
 >
 > ## Changes
 >
@@ -175,21 +175,20 @@ show wording only: a fix almost nobody would hit folds into its area's line inst
 | Fixed a crash when closing the game while Technology GUI and Factoriopedia were both open. | A crash, then the one exact action that triggered it |
 | Fixed that pipette didn't use the quality of things marked for upgrade. | "Fixed that X didn't Y": the failure in the past tense |
 | Fixed texture seams in space platform background planet shader which were visible on some graphics driver configurations. | A true scope fact, kept |
-| Fixed styling of red buttons in Factoriopedia. | A small fix on its own line |
-| Added search to the 'Select planet to drop to' GUI. | What was added and where, then stop; the label quoted |
 
 **Rewritten lines, from a desktop app's published notes:**
 
 | Published | Rewrite | What was wrong |
 |---|---|---|
+| Added **Run now** while other runs of a routine with several steps are still going, each with its own focus. | Added multiple runs of the same routine at the same time, so each can work on something different. | A button and a condition, with no sign of what people can now do or why |
 | Changed what Rundesk tells agents, so an agent creates or changes a project, workspace or page in Pages only when you asked. | Changed the instructions given to Rundesk agents to allow a project, workspace or Pages change only on request. | Software as a speaker, a "so" tail, and "you" |
 | Fixed a reply from an integration you connected being able to crash Rundesk. | Fixed a crash when a connected integration sent a deeply nested reply. | The failure buried in "being able to", and "you" |
 | Fixed an agent you asked to put something in its notes writing it in your Pages instead of the note beside the agent. | Fixed an agent writing to Pages instead of its own note when asked to update its notes. | The reader as the actor |
 | Fixed an error, "the sessions changed meanwhile; try again", and a lost order when an agent or terminal was dragged within five seconds of archiving another. | Improved reliability of reordering agents and terminals. | A case almost nobody hits, described in full |
 | Fixed a freeze when a connected integration sent a reply built to slip past the parser's nesting limit. | Fixed a freeze when a connected integration sent a malformed reply. | The mechanism, and a reply given an intent |
-| Added a question before quitting Rundesk or archiving a working agent, naming what is still at work; turn it off with **Confirm before stopping work in progress** in Settings › General. | Added a "Quit Rundesk?" confirmation that lists the agents, terminals and commands still running. / Added **Confirm before stopping work in progress** to Settings › General. | Two changes in one line, a dialog not named by its title, and an instruction to the reader |
+| Added a question before quitting Rundesk or archiving a working agent, naming what is still at work; turn it off with **Confirm before stopping work in progress** in Settings › General. | Added a confirmation before quitting Rundesk or archiving a working agent that lists what is still running. | An instruction to the reader, and a setting that is only part of the change |
 
-## Lines that say what changed, and stop
+## Lines that lead with the action or the result
 
 Each draft repeats a mistake found in published notes, moved to Lumen; each rewrite follows the
 line rules in step 5. They show wording only: a fix almost nobody would hit folds into its area's
@@ -200,7 +199,9 @@ line instead.
 | Changed what Lumen tells the sync service, so it only uploads on Wi-Fi when you asked. | Changed sync to upload only on Wi-Fi when **Wi-Fi only** is on. | Software as a speaker, and "you" |
 | Fixed a reply from a connected service you added being able to crash Lumen. | Fixed a crash when a connected service sent an oversized reply. | The failure buried in "being able to", and "you" |
 | Fixed your albums closing when you switched the sidebar to Places. | Fixed open albums closing after the sidebar switched to Places. | The reader as the subject |
-| Added a **Duplicates** view, so you can quickly find and clean up copies of the same photo. | Added a **Duplicates** view to the Library sidebar. | A selling clause the name already makes |
+| Added a **Duplicates** view to the Library sidebar, for finding and deleting copies of the same photo. | Added a way to find and delete copies of the same photo, in **Duplicates** in the Library sidebar. | The view leads, not what it is for |
+| Added search to the 'Select album' window, so finding an album is quick. | Added search when choosing an album. | A reason that only repeats the change |
+| Added a **Library** toggle to an album's window. / Added `shared_albums` to the API's album list. | Added a way to use one album in several libraries, so its photos aren't imported again for each. | One change split by its controls; the reason comes from its issue |
 | Quitting Lumen during an import now asks first and tells you what is still running. | Added a confirmation, listing the imports still running, when Lumen quits during an import. | Software that asks and tells |
 | Fixed thumbnails sometimes not updating. | Fixed that thumbnails didn't refresh after a photo was edited in another app. | No condition, so no customer recognizes the bug |
 
@@ -237,10 +238,10 @@ say what they saw. The changelog keeps all seven lines.
 
 **Rewrite:**
 
-> - **Album links.** **Share link** in an album's menu opens the album to anyone with the link, to
->   view the photos and comment, with no account needed. [Sharing options →]
+> - **Share an album by link.** Anyone with the link can view the photos and comment, with no
+>   account needed. [Sharing options →]
 
-What changed: the payoff leads, and only the one control a customer needs to start stays in.
+What changed: what customers can do leads, and the controls go.
 Expiry, covers, shortcuts and comment management move to the linked help page, where someone who
 wants them will look. "Renaming an album keeps its link" goes entirely: it was a fix made during the
 build, and no customer ever saw it break.
