@@ -161,19 +161,17 @@ file that says what changed between the previous release and this tag, as a user
 release sees it:
 
 - Keep the sections and format of the repository's earlier releases or notes policy.
-- Write one line per change users will notice. Make the product the subject, open with a
-  past-tense verb, say what changed, and stop: "Added CSV export to the Invoices page.
-  ([#41](<issue link>))".
+- Write one line per change users will notice, not one per button or tool. Open with a past-tense
+  verb and say what users can now do or what works differently, not the button or setting that does
+  it, with a short reason only when it isn't obvious: "Added CSV export for invoices. ([#41](<issue link>))".
 - Name a fix by its failure and the condition that triggered it: "Fixed a crash when an album was
   renamed during a sync".
 - End each line with a link to the issue it closes, or the pull request when there is no issue.
 - List a new feature's parts under that feature, never as changes: users of the previous release
   never had it.
-- Almost never write an "Action needed" section. Use it only for a change users really must make
-  themselves, because without it something they use stops working, they lose data or they are left
-  exposed; list it there once, saying what to do. Advice, optional settings and workarounds for rare
-  cases do not belong there, unless the rare case does one of those three and only the user can
-  repair it.
+- Never write an "Action needed" section or tell users what to do. Give a breaking change its
+  ordinary line saying what is different, and report anything users must do to the requester, for the
+  docs or support.
 - Leave out internal work such as refactors, tests, CI and dependency bumps; when it has an effect
   users feel, write the effect.
 - Name each fix instead of a catch-all such as "misc fixes" or "bug fixes and performance
