@@ -6,10 +6,11 @@ description: Use when writing or reviewing customer release notes, a changelog, 
 # Writing release notes
 
 Customers read release notes to answer one question: what is different for me? Notes built from
-commit messages answer another, what did the team do, so they list refactors, announce features
-that are still switched off, and bury the change that matters. Write only what a customer will
-see, feel or have to know about, one plain line per change they would notice, so the list itself
-shows customers the product moving forward.
+commit messages answer another, what did the team do, so they list every refactor, announce
+features that are still switched off, and bury the change that matters. Write what a customer will
+see, feel or have to know about, one plain line per change they would notice, and a line or two for
+substantial work on the product's quality, so the list itself shows customers the product moving
+forward.
 
 ## 1. Settle the release
 
@@ -38,7 +39,8 @@ git show <baseline>:<path>                      # the code customers have today
 ```
 
 - Write one inventory line per change: what a customer did or saw before, what they do or see
-  now, where, and the evidence.
+  now, where, and the evidence. For work on quality they can't see, write the areas, the size of the
+  work and its purpose.
 - When the diff does not show the behavior, read the code around it at both ends.
 - **Read the pull request and issues behind each change.** Find them from the `(#41)`, `Merge
   pull request #41` and `closes #48` references in the log, and read each one's description and
@@ -76,8 +78,8 @@ one. These fail:
   none reaches the flaw, customers could not hit it, and the fix gets no line.
 - **A part of a new feature, as a change.** A customer on the baseline never had the feature, so
   nothing in it changed for them. Every part of it belongs with that feature under What's new.
-- **Internal work with no effect:** refactors, tests, CI, tooling, dependency bumps, contributor
-  docs.
+- **Small internal work with no effect:** a minor cleanup, CI, lint, tooling, dependency bumps,
+  contributor docs.
 
 Internal work with an effect gets the effect, not the work:
 
@@ -86,14 +88,25 @@ Internal work with an effect gets the effect, not the work:
 - Use a number only when a measurement exists. Never invent one.
 - The customer line carries the result and who it applies to. How it was measured goes to the
   requester.
-- Internal work worth showing, such as a rebuilt engine or storage layer, gets one line that says
-  why it matters to customers, in the same sentence: "Rebuilt <area> to <the reason customers
-  feel>". The what alone tells a customer nothing. Take the reason from the pull request, issue or
-  commit that did the work, and never invent one. A reason customers do not feel ("easier to
-  maintain", "a cleaner architecture") or a feature not yet released ("to prepare for sync") gets
-  no line. Read the examples under "Internal work, with its reason".
-- Never write "bug fixes and performance improvements" or a bare "Minor fixes." They hide whether
-  a customer's bug was fixed. A grouped line is different: it names the area it covers.
+- A rebuild made for a reason customers feel says that reason: "Rebuilt how albums are stored to stop
+  a crash from losing their order". Take it from the pull request, issue or commit, never invent one,
+  and never name an unreleased feature as the reason.
+
+**Substantial work on quality gets one or two lines under Changes, even when customers can't see it:**
+refactoring, decoupling, removed duplication, wider test coverage. Customers should know the product
+is being kept in good shape.
+
+- **Name the areas in customers' words and what the work is for,** such as stability or refinement:
+  "Reworked photo import and sync behind the scenes, to keep them reliable as new features are added."
+  Leave out the technique.
+- **Say what was worked on and why, never a result nobody measured.** "Lumen is now more stable" and
+  "fewer crashes" need proof. The purpose stays in the line even when it seems obvious.
+- **Combine it all into those one or two lines,** citing each pull request they cover. A small cleanup
+  gets none. Read the examples under
+  "Internal work, with its reason".
+
+Never write "bug fixes and performance improvements" or a bare "Minor fixes." They hide whether
+a customer's bug was fixed. A grouped line is different: it names the area it covers.
 
 **Release notes never tell customers what to do.** They have no Action needed section or any other
 list of instructions, even when earlier notes had one.
@@ -111,6 +124,7 @@ list of instructions, even when earlier notes had one.
 
 - Impact is how many customers a change touches times how much it changes their work.
 - Pick the two to four changes that carry the release. A big measured win can lead.
+- When work on quality was the release's main focus, its line goes high in Changes, in short notes too.
 - When several features add up to one new thing customers can do, that thing is the headline.
 
 ## 5. Write the notes
@@ -118,7 +132,8 @@ list of instructions, even when earlier notes had one.
 **Every line shows customers what they gained:** what they can do now that they couldn't before,
 what they now control, or what works differently for them. Ask that of each change, write the answer
 as the plainest sentence that says it at once, and let every rule below serve it. A line that names
-a part of the product, or something the team did, hasn't answered.
+a part of the product, or something the team did, hasn't answered. Only step 3's lines for work on
+quality are about the team's work.
 
 **The changelog is the default: one line for every change customers will notice.**
 
@@ -129,6 +144,7 @@ a part of the product, or something the team did, hasn't answered.
 ## Changes
 - <What works differently, or how much better, when measured>.
 - Removed <what>, replaced by <what>.
+- Reworked <areas customers know> behind the scenes, to <what the work is for>.
 
 ## Fixes
 - Fixed <what went wrong> when <the exact condition>. ([#48](<issue link>))
@@ -215,13 +231,13 @@ In both formats, every line:
   albums closing after the sidebar switched to Places", not "Fixed your albums closing when you
   switched to Places". People appear in the third person only when the failure depends on them:
   "when two people edited the same album".
-- **Holds one change,** or one area's rare fixes. Never join two with ";", ":" or "and a": "Fixed a ⌘-click on a deleted file
+- **Holds one change,** one area's rare fixes, or the release's work on quality. Never join two with ";", ":" or "and a": "Fixed a ⌘-click on a deleted file
   doing nothing; the error bar now shows why" is two lines, a Fixed and a Changed. Keep one term
   per thing.
 - **Leaves the mechanism out.** Parsers, hooks, address checks, caches and refactors stay out of
   the line; name only what a customer saw. A security fix names the failure customers could meet,
-  never how an attack works. A change with no visible effect gets no line unless step 3 gives it a
-  reason customers feel.
+  never how an attack works. A change with no visible effect gets no line of its own unless step 3
+  gives it one.
 - **Starts a fix from what went wrong for the person,** never the part that was repaired, in the
   past tense: "Fixed a crash when an album was renamed
   during a sync", "Fixed that thumbnails didn't refresh after a photo was edited in another app".
@@ -253,7 +269,7 @@ Customers scan release notes. Read them three ways:
 
 Then confirm:
 
-- Every line traces to a change customers can reach at the target.
+- Every line traces to a change customers can reach at the target, or to substantial work on quality.
 - Nothing unreleased, no fix for a bug customers never had.
 - Every line under Changes or Fixes passes one question: did a customer on the
   baseline have this? When not, it moves under the new feature in What's new, or goes. With
@@ -270,9 +286,13 @@ Then confirm:
   with no case described.
 - Ask of every line: what can someone do or control after this update that they couldn't before, or
   what works differently for them? The line says it at once. One that names a part of the product or
-  the team's work fails, unless that part is what was added or removed.
-- Read each line without its reason. When a customer could guess the reason, cut it.
-- Every line holds one change or one area's rare fixes, with no internal mechanism in it.
+  the team's work fails, unless that part is what was added or removed, or the line is one of step 3's
+  for work on quality.
+- Substantial work on quality has its one or two lines, which name areas and a purpose, with no
+  technique and no unmeasured result.
+- Read each line without its reason. When a customer could guess the reason, cut it, except in a line
+  for work on quality.
+- Every line holds one change, one area's rare fixes or the release's work on quality, with no internal mechanism in it.
 - Every cited issue or pull request exists and is the one the line describes.
 - Every pull request and issue behind a line was read, or is named to the requester as unread.
 - Short notes are 150 words or fewer.

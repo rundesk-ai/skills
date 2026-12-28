@@ -127,7 +127,7 @@ routing case.[^notes][^bug-tickets]
     treats GitHub's generated notes as leads and replaces the draft's body with notes written from the
     change between the two releases: one line per change users notice, each with its issue
     or pull request, no Action needed section, and
-    internal work and catch-alls left out.
+    small internal work and catch-alls left out, and one or two lines for substantial work on quality.
 [^release-notes]: [writing-release-notes' SKILL.md](../../skills/writing/writing-release-notes/SKILL.md)
     loads for customer release notes and changelogs, and declines tagging or publishing the release.
 [^bug-tickets]: [writing-bug-tickets' SKILL.md](../../skills/writing/writing-bug-tickets/SKILL.md)

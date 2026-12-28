@@ -174,8 +174,11 @@ release sees it:
 - Never write an "Action needed" section or tell users what to do. Give a breaking change its
   ordinary line saying what is different, and report anything users must do to the requester, for the
   docs or support.
-- Leave out internal work such as refactors, tests, CI and dependency bumps; when it has an effect
-  users feel, write the effect.
+- Leave out small internal work such as a minor cleanup, CI and dependency bumps; when it has an effect
+  users feel, write the effect. Give substantial work on quality, such as refactoring or wider test
+  coverage, one or two lines that name the areas and what the work is for: "Reworked invoices and
+  payments behind the scenes, to keep them reliable as new features are added." Leave out the
+  technique, and claim no result nobody measured.
 - Name each fix instead of a catch-all such as "misc fixes" or "bug fixes and performance
   improvements".
 
