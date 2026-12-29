@@ -27,8 +27,9 @@ that needs a different answer changes the table first, and then every screen tha
 | Charge, send or print | a dialog with the number it will really change, its main button in the brand color | |
 | Delete, or anything else lost for good that Undo can't restore | a dialog that names the thing and what depends on it, its red button repeating the verb | |
 | Actions Undo can take back in full | (name them): at once, with Undo in the note | |
-| Settings | groups on two columns, four on a wide window, Save in the footer | |
-| Record page | breadcrumb title, state in the second bar, tables on the left, facts 360 wide on the right, Save in the footer once something changed | |
+| Settings | all pages in a column of their own, in named groups; fields on two columns, four on a wide window; Save in the footer | |
+| Records people come back to | (name them): a sidebar with sections after the navigation, 320 wide; comments, history and tables in the middle | |
+| Records that are one document | (name them): breadcrumb title, state in the second bar, tables on the left, facts 360 wide on the right, Save in the footer once something changed | |
 | Dashboard | period in the second bar, one band of figures, latest records on the left, what needs attention on the right | |
 | Reports | fixed pages, one question each; the period in the second bar, other filters behind one button; the chart above, the table with totals below | |
 | Charts | (the component), 240 high, numbers under the pointer, at most five colors | |
@@ -48,5 +49,6 @@ that needs a different answer changes the table first, and then every screen tha
 | Counts in the navigation shrunk to icons | a dot, or the number up to (9+ or 99+) | |
 | Phones | a narrow window doesn't break; no layouts of their own | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |
+| Sentences the owner approved, besides errors, questions, warnings, notes and empty lists | (the sentences), or none | |
 | Dates, times, money, empty value | (formats; in the US times with am and pm), and a dash | |
 | Components for each of these | (name the project's component for every row above) | |

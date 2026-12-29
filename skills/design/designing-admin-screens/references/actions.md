@@ -96,6 +96,34 @@ People who work in a list all day expect it to answer like a desktop app. `listK
   in React or SortableJS without a framework. Save the new order at once, with Undo.
 - **Files can be dropped** where they are chosen, several at once, each with its own progress.
 
+## Many entries behind a button
+
+A menu holds about ten entries. More than that, such as the columns of a wide table, open in a panel under the button:
+
+- At the top stand its name, how many are on, such as "7 of 30", and what sets everything back.
+- A search comes next, and it stays in view while the entries scroll.
+- The entries stand in named groups, with what is on first. Ticking one while a search is on moves nothing.
+- It has a foot only when a choice has to be applied.
+
+## Words that belong together
+
+A button and the one that takes it back use one pair of words, the same in the whole admin. Where the project has a
+naming guide, follow it. Otherwise:
+
+| Does | Takes back |
+|---|---|
+| Add, for what belongs to another thing, such as a tag | Remove |
+| Add, for a record of its own | Delete |
+| Archive | Restore |
+| Open | Close |
+| Show | Hide |
+| Expand | Collapse |
+| Turn on | Turn off |
+| Select | Clear |
+| Increase | Decrease |
+| Approve | Decline |
+| Start | Finish |
+
 ## Copying
 
 A copy button shows a check in its icon's place for two seconds, and no note. `data-copy` in

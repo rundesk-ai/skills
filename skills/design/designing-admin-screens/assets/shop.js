@@ -16,6 +16,10 @@ document.querySelector('.app').insertAdjacentHTML('beforebegin', `<svg width="0"
   <symbol id="i-down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
   <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></symbol>
   <symbol id="i-desc" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><path d="M2 3.5h12v9H2ZM2 4.5l6 4.5 6-4.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M3 2.5h2.5l1.2 3-1.6 1.2a8 8 0 0 0 4.2 4.2l1.2-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="i-side" viewBox="0 0 16 16"><path d="M2 3h12v10H2ZM6.5 3v10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M13.5 8H3M7 4 3 8l4 4"/></symbol>
   <symbol id="i-left" viewBox="0 0 16 16"><path d="m10 4-4 4 4 4"/></symbol>
   <symbol id="i-right" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
@@ -36,7 +40,7 @@ document.querySelector('.app').insertAdjacentHTML('afterbegin', `
       <a href="#"><svg><use href="#i-home"/></svg>Home</a>
       <h2>Selling</h2>
       <a href="record.html"><svg><use href="#i-order"/></svg>Orders<span class="n">18</span></a>
-      <a href="#"><svg><use href="#i-people"/></svg>Customers</a>
+      <a href="customer.html"><svg><use href="#i-people"/></svg>Customers</a>
       <a href="dialog.html"><svg><use href="#i-percent"/></svg>Discounts</a>
       <h2>Catalog</h2>
       <a href="list.html"><svg><use href="#i-box"/></svg>Products</a>
@@ -47,6 +51,6 @@ document.querySelector('.app').insertAdjacentHTML('afterbegin', `
       <a href="report.html"><svg><use href="#i-chart"/></svg>Reports</a>
       <a href="settings.html"><svg><use href="#i-gear"/></svg>Settings</a>
     </nav>
-    <div class="bar foot account"><div>Robin Vale<small>Store manager</small></div><button class="bare icon push" style="margin-right:-8px" aria-label="Account menu"><svg><use href="#i-updown"/></svg></button></div>
+    <div class="bar foot account"><div>Robin Vale<small>Store manager</small></div><button class="bare icon push" style="margin-right:-8px" aria-label="Account menu"><span class="initials">RV</span><svg><use href="#i-updown"/></svg></button></div>
   </div>
 `);

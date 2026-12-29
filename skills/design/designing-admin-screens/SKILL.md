@@ -17,10 +17,11 @@ Open these pictures before planning anything.
 | Picture | What it shows | Source page |
 |---|---|---|
 | [list.png](assets/list.png) | the frame, a full list, three rows selected; its tabs, search, filters, sorting and paging work | [list.html](assets/list.html) |
-| [settings.png](assets/settings.png) | switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
+| [settings.png](assets/settings.png) | the settings pages in a column of their own, switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
 | [panel.png](assets/panel.png) | a bigger form over its list: tabs, unsaved changes, the open row marked | [panel.html](assets/panel.html) |
 | [report.png](assets/report.png) | a chart over its table, filters behind one button, a day opened in place | [report.html](assets/report.html) |
+| [customer.png](assets/customer.png) | a record people come back to: its sidebar with sections that open, comments and history | [customer.html](assets/customer.html) |
 | [record.png](assets/record.png) | one order: items, totals, history, facts; its menu and confirmation are in the code | [record.html](assets/record.html) |
 | [theme.png](assets/theme.png) | the same list in another project's colors, with only the variables changed | |
 
@@ -32,8 +33,8 @@ Open these pictures before planning anything.
   reason.
 - With neither, take [admin.css](assets/admin.css) and [frame.js](assets/frame.js) as they are, and replace
   [shop.js](assets/shop.js), the made-up shop's icons, brand and navigation, with the project's own.
-  They hold the full navigation only. Build compact, mini, a second column, radio buttons or a segmented control
-  from the sizes here and in [Navigation](references/navigation.md), in a file of your own.
+  They hold the full navigation, a section's own column, and the icons-only navigation beside it. Build compact, a
+  button that changes the size, radio buttons or a segmented control from the sizes here and in [Navigation](references/navigation.md), in a file of your own.
 - Whatever you build with, sizes and states follow [admin.css](assets/admin.css).
 
 ## 2. Settle the patterns once
@@ -153,7 +154,7 @@ changes asks first.
 
 Read the page that fits before you build:
 
-- [Page types](references/pages.md): a side panel, a record's page, a dashboard.
+- [Page types](references/pages.md): settings, a side panel, a record's page, a dashboard.
 - [Reports and charts](references/reports.md): anything with a chart, or a table of sums.
 - [Forms](references/forms.md): the order of fields, which control, errors, switches in a list.
 - [Actions](references/actions.md): acting on many rows, Undo or a question, what a delete says, what a save and
@@ -165,7 +166,12 @@ content area, and "none yet" and "no matches" are different sentences.
 
 ## 5. Help and warnings
 
-Pick by what the person risks:
+**Labels, values and buttons carry the screen.** A sentence belongs in five places: an error, a question before
+something happens, a warning, a note that says what happened, and an empty list. Any other needs the owner's word.
+"This list shows all your products" tells nobody anything, so leave it out; a [?] is no place to keep it either. In your
+reply, list every sentence you put on a screen, help texts included, so that the owner can strike one.
+
+For help and warnings, pick by what the person risks:
 
 1. **Nothing,** when the label is clear. This is most fields.
 2. **A [?] beside the label,** when a person would otherwise have to ask someone. It opens on hover and
@@ -210,6 +216,7 @@ Two traps:
 Name the job of each thing on the screen, and take out what has none:
 
 - a badge that says the same on every row, unless the owner asked to see it
+- a sentence nobody asked for
 - a second title
 - two links to the same place
 - a button carried over from an old admin that nobody presses

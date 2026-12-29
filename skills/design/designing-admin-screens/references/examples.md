@@ -30,11 +30,11 @@ Weak: [settings-weak.png](../assets/settings-weak.png).
 
 | Weak | Good | Why |
 |---|---|---|
-| A narrow stack of cards in the middle | Groups from edge to edge, the same on every settings page | Changing tabs moves nothing |
+| A narrow stack of cards in the middle | Groups from edge to edge, the same on every settings page | Changing pages moves nothing |
 | A checkbox pauses checkout, with its effect in gray | A switch, and a warning notice while it is on | Customers can't order, and that must not be missed |
 | Fields of three widths, three of them alone on their rows | Every field on the same columns | The eye goes straight down |
 | Gray sentences under titles, fields and the checkbox | A [?] on the one group that needs it | Help is there when wanted, out of the way when not |
-| Tabs where the page's actions belong | Tabs on the second bar | The header keeps its place for actions |
+| Tabs for the settings pages, where the page's actions belong | All pages in a column of their own, in named groups | Every page is in sight, and the header keeps its place for actions |
 | Save at the end of the form | Save in the footer, counting unsaved changes | It is always in view, and says what it will save |
 
 ## Adding and editing
@@ -85,6 +85,16 @@ version. Look at these:
 - Manage opens a menu with "Cancel order" last, in red, and its confirmation says what will happen.
 - The page has one main button and no footer at rest. Typing in the staff note brings in the footer, with
   the count of unsaved changes, Discard and Save.
+
+## A record people come back to
+
+[customer.png](../assets/customer.png), built by [customer.html](../assets/customer.html). It has no weak version. Look at
+these:
+
+- The facts stand in a sidebar after the navigation, so they stay in place while the tabs in the middle change.
+- Every section of the sidebar runs from edge to edge, and its whole heading opens and closes it.
+- Collapse the sidebar: its button stays where it was, and the name moves into the header.
+- No sentence explains anything. The only ones on the page are those staff wrote.
 
 ## Another project's theme
 

@@ -33,7 +33,7 @@ between, and count the pages first.
 |---|---|
 | 2 to 6 views of one thing, such as orders by status | tabs in the second bar, no layer |
 | up to about 7 pages of its own | children in place, under the section |
-| more than that, or groups of its own | a second column |
+| more than that, groups of its own, or it is Settings with more than one page | a second column |
 
 - **Children in place** are as high as their parent, with no icons, and their names line up with the
   parent's name. Open the section the person is in, and keep the others as they left them; on

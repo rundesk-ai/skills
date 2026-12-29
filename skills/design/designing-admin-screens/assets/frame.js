@@ -1,12 +1,37 @@
 // What every page shares, whatever the project: the open page in the navigation, the phone navigation, help,
 // notes, menus and the question before leaving. Take it as it is, after the file that draws the navigation.
-for (const link of document.querySelectorAll('.side nav a'))  // the link's own text, without a count beside it
-  if ([...link.childNodes].some(n => n.nodeType == 3 && n.data.trim() == document.documentElement.dataset.page)) link.setAttribute('aria-current', 'page');
+const narrow = matchMedia('(max-width: 860px)'), section = document.querySelector('.side.section'), record = document.querySelector('.sidebar'), glance = document.querySelector('header .state');
+for (const link of document.querySelectorAll('.side:not(.section) nav a'))  // the link's own text, without a count beside it
+  if ([...link.childNodes].some(n => n.nodeType == 3 && n.data.trim() == document.documentElement.dataset.page)) link.setAttribute('aria-current', section ? 'true' : 'page');
+
+// Beside a section's own column, and beside a record's sidebar in a window under 1400, the navigation keeps to its icons.
+// On a phone there is one list: the section's pages stand under it, and the sidebar comes first in the content.
+{
+  const side = document.querySelector('.side:not(.section)'), pages = section?.querySelector('nav'), tight = matchMedia('(max-width: 1399px)');
+  const place = () => {
+    side.classList.toggle('mini', !narrow.matches && !!(section || record && tight.matches));
+    if (pages) narrow.matches ? side.querySelector('[aria-current]').after(pages) : section.append(pages);
+    if (record) narrow.matches ? document.querySelector('.content').prepend(record) : document.querySelector('.page').before(record);
+    if (record && glance) narrow.matches ? record.before(glance) : document.querySelector('header .crumb').after(glance);
+  };
+  place(); for (const m of [narrow, tight]) m.addEventListener('change', place);
+
+  // The name of an icon stands beside it, because above it would cover the next one.
+  const tip = document.createElement('div'); tip.className = 'beside'; tip.popover = 'manual'; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
+  const name = link => {
+    if (!link || !link.closest('.mini')) return tip.hidePopover();
+    const n = link.querySelector('.n'), b = link.getBoundingClientRect(); tip.textContent = [...link.childNodes].filter(c => c.nodeType == 3).map(c => c.data).join('').trim() + (n ? ', ' + n.textContent : '');
+    tip.showPopover(); tip.style.left = b.right + 6 + 'px'; tip.style.top = b.top + (b.height - tip.offsetHeight) / 2 + 'px';
+  };
+  side.addEventListener('pointerover', e => name(e.target.closest('nav a'))); side.addEventListener('pointerleave', () => name(null));
+  side.addEventListener('focusin', e => name(e.target.matches(':focus-visible') ? e.target.closest('nav a') : null)); side.addEventListener('focusout', () => name(null));
+  side.addEventListener('keydown', e => e.key == 'Escape' && name(null)); side.querySelector('nav').addEventListener('scroll', () => name(null));
+}
 
 // A navigation longer than the window scrolls without a bar, which would make it narrower, and fades where it goes on.
 // The open page is in sight on load.
-{
-  const list = document.querySelector('.side nav'), fade = () => {
+for (const list of document.querySelectorAll('.side nav')) {
+  const fade = () => {
     list.style.setProperty('--above', Math.min(24, list.scrollTop) + 'px');
     list.style.setProperty('--below', Math.min(24, Math.max(0, list.scrollHeight - list.clientHeight - list.scrollTop)) + 'px');
   };
@@ -219,23 +244,48 @@ function resizableColumns(table, name) {
   apply(); return apply;
 }
 
-// Lets a person drag the left edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A
-// double click goes back to 800, arrows move it from the keyboard, and the width is remembered under `name`.
-function resizable(panel, name) {
-  panel.insertAdjacentHTML('beforeend', '<div class="edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the panel" aria-valuemin="480"></div>');
-  const edge = panel.lastElementChild, most = () => innerWidth - (document.querySelector('.side')?.offsetWidth || 0), key = 'panel-width:' + name;
+// Lets a person drag the edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A double
+// click goes back to the start, arrows move it from the keyboard, and the width is remembered under `name`. For a
+// record's sidebar it is the right edge: { side: 'right', least: 280, start: 320, most: () => 480 }.
+function resizable(panel, name, { side = 'left', least = 480, start = 800, most = () => innerWidth - document.querySelector('.page').getBoundingClientRect().left, label = 'Width of the panel' } = {}) {
+  panel.insertAdjacentHTML('beforeend', `<div class="edge ${side}" role="separator" tabindex="0" aria-orientation="vertical" aria-label="${label}" aria-valuemin="${least}"></div>`);
+  const edge = panel.lastElementChild, key = 'panel-width:' + name, sign = side == 'left' ? 1 : -1;
   const set = (width, keep = true) => {
-    width = Math.round(Math.max(480, Math.min(most(), width))); panel.style.setProperty('--panel', width + 'px');
+    width = Math.round(Math.max(least, Math.min(most(), width))); panel.style.setProperty('--panel', width + 'px');
     edge.setAttribute('aria-valuenow', width); edge.setAttribute('aria-valuemax', most());
     if (keep) try { localStorage.setItem(key, width); } catch {}  // a browser can forbid storage
   };
   let stored; try { stored = +localStorage.getItem(key); } catch {}
-  set(stored || 800, false);
-  edge.onpointerdown = e => { edge.setPointerCapture(e.pointerId); edge.classList.add('held'); };
-  edge.onpointermove = e => { if (edge.hasPointerCapture(e.pointerId)) set(innerWidth - e.clientX); };
+  set(stored || start, false);
+  edge.onpointerdown = e => { if (e.button) return; e.preventDefault(); edge.focus({ focusVisible: false }); edge.setPointerCapture(e.pointerId); edge.classList.add('held'); };  // or the browser selects the text beside it and ends the pull
+  edge.onpointermove = e => { if (edge.hasPointerCapture(e.pointerId)) { const box = panel.getBoundingClientRect(); set(side == 'left' ? box.right - e.clientX : e.clientX - box.left); } };
   edge.onpointerup = edge.onpointercancel = () => edge.classList.remove('held');
-  edge.ondblclick = () => set(800);
-  edge.onkeydown = e => { const by = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (by) { e.preventDefault(); set(panel.offsetWidth + by * (e.shiftKey ? 4 : 1)); } };
+  edge.ondblclick = () => set(start);
+  edge.onkeydown = e => { const by = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (by) { e.preventDefault(); set(panel.offsetWidth + sign * by * (e.shiftKey ? 4 : 1)); } };
+}
+
+// Sections that open in place, each a button.fold with aria-expanded, its data-fold name, and an .opens after its
+// heading. What a person opened and closed is remembered under `name`, for every record of the kind. On a phone they start closed.
+function folds(root, name) {
+  let kept = {}; try { kept = JSON.parse(localStorage.getItem(name)) || {}; } catch {}
+  for (const button of root.querySelectorAll('button.fold')) {
+    const id = button.dataset.fold, body = button.closest('h2').nextElementSibling;
+    const show = open => { button.setAttribute('aria-expanded', open); body.classList.toggle('open', open); };
+    show(narrow.matches ? false : kept[id] ?? button.getAttribute('aria-expanded') == 'true');
+    button.onclick = () => { const open = button.getAttribute('aria-expanded') != 'true'; show(open); if (narrow.matches) return; kept[id] = open; try { localStorage.setItem(name, JSON.stringify(kept)); } catch {} };
+  }
+}
+
+// Collapses a record's sidebar to a strip with its button. The page's header then shows the name that stood in it.
+function collapsible(sidebar, name) {
+  const button = sidebar.querySelector('.collapse'), title = document.querySelector('.page .crumb');
+  const show = open => { sidebar.classList.toggle('closed', !open); button.setAttribute('aria-expanded', open); title.classList.toggle('stands-in', open); };
+  let open = true; try { open = localStorage.getItem(name) != 'closed'; } catch {}
+  show(open);
+  let still; button.onclick = () => {
+    sidebar.classList.add('glides'); clearTimeout(still); still = setTimeout(() => sidebar.classList.remove('glides'), 300);
+    open = !open; show(open); try { localStorage.setItem(name, open ? 'open' : 'closed'); } catch {}
+  };
 }
 
 // A button with data-copy="…" copies that text, and shows a check in its icon's place for two seconds.

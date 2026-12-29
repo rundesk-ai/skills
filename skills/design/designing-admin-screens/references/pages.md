@@ -3,6 +3,15 @@
 Each page here uses the frame, the inset and the sizes every other page uses. None has a footer until it
 needs one, such as a report with more than one page.
 
+## Settings
+
+Open [settings.png](../assets/settings.png) and [settings.html](../assets/settings.html) beside this.
+
+- **All settings pages stand in a column of their own,** in named groups, after the navigation, which goes to its
+  icons. [Navigation](navigation.md) has its sizes. There are no tabs across the top.
+- Each page has its own address and its name in the header, and holds a few groups of fields and Save in the footer.
+- An admin with one settings page has no column.
+
 ## A side panel
 
 Open [panel.png](../assets/panel.png) and use [panel.html](../assets/panel.html): change a field, then
@@ -34,7 +43,9 @@ such as new prices each January. Leave it out of every other panel. Open panel.h
 - The order and the count are the list's as it stood when the panel opened, with its tab, search and
   filters. A saved record that no longer fits the filter changes them only once the panel closes.
 
-## A record
+## A record that is one document
+
+An order, an invoice or a delivery: people open it, act on it and leave it.
 
 Open [record.png](../assets/record.png) and [record.html](../assets/record.html) beside this.
 
@@ -56,6 +67,24 @@ stops, has no facts column: its few facts stand in the second bar.
   keeps its one main button in the header.
 - Changing one group of facts, such as the delivery address, opens a small dialog from a button beside
   that group's name. Adding the whole record still uses one form.
+
+## A record people come back to
+
+A customer, a guest or a supplier: staff look up its facts again and again while they work on something else. Open
+[customer.png](../assets/customer.png) and [customer.html](../assets/customer.html).
+
+- **Its facts have a sidebar** right after the navigation, over the full height, 320 wide, with an inset of 16.
+- **Its bar** is level with the header and holds the way back to the list and the button that collapses it.
+- **Its head** holds the name, one line that tells it apart, and the ways to reach the person, as icons.
+- **Below stand sections** from edge to edge, such as contact, address and the latest orders. Each heading is a button, 44
+  high, that opens and closes it. A count stands beside the name, and Edit stands in the heading.
+- **What a person sets is remembered** for every record of that kind: which sections are open, the width, from 280 to
+  480 at its edge, and whether it is collapsed.
+- **Collapsed,** it is a strip of 48 with its button, and the header shows the way back and the name.
+- **The middle is what staff work on,** in tabs: comments over the history first, then a table for each kind of thing.
+  The header holds two or three figures in plain words and the main action.
+- In a window under 1400 the navigation goes to its icons, so that the middle keeps its room.
+- `folds()`, `collapsible()` and `resizable()` in [frame.js](../assets/frame.js) do it.
 
 ## A dashboard
 
