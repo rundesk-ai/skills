@@ -37,6 +37,10 @@ interface, for marketing or brand copy, or for standalone image and asset produc
 | UIX-W11 | A new screen in an app with a shared stylesheet, a styled select component and an existing list page | Open the existing list page and match its header, table, buttons and dialog; use the project's select and dialog, not native or hand-built ones; derive no new visual direction |
 | UIX-W12 | Members reordered by dragging, as the brief asks | Build the drag with a handle and add move buttons or keyboard reordering beside it; never ship a `Move to` menu or move buttons in place of the drag |
 | UIX-W13 | A settings form with labels `Running header`, `Products sought` and tabs `To build`, `Scheduled` | Shorten to `Header` and `Products`, and make the tabs nouns in one shape, such as `Planned` and `Scheduled` |
+| UIX-W14 | A new screen in an app whose closest sibling breaks the project's own rules, and whose other screens each do the job another way | Settle one pattern, build the new screen to it, and list the screens to bring in line; do not copy the faulty sibling |
+| UIX-W15 | A form too long for a dialog, in an app that adds that record in a dialog and edits it in a side panel | Choose one container for forms that size, and use it for both adding and editing |
+| UIX-W16 | "The outline around the fields looks bad" | Show a field's focus by its border color, keep a visible keyboard focus on every other control, and click a field to check that no ring appears |
+| UIX-W17 | A settings label whose meaning staff keep asking about | Put the answer in a tooltip behind a [?] beside the label, shown on hover and focus; no sentence on the page |
 
 ## Provider evidence
 

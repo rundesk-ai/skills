@@ -27,6 +27,10 @@ content and constraints, and ends only when the rendered result has been inspect
 
 ## Neighboring work
 
+A screen staff work in loads two skills. [designing-admin-screens](designing-admin-screens.md) owns
+its frame, sizes and shared patterns, and designing-ui-ux still holds its states, errors, labels and
+accessibility.[^admin]
+
 designing-ui-ux declines backend behavior with no interface, marketing or brand copy, standalone
 image and asset production, CSS or Tailwind mechanics alone, a campaign landing page and a
 storefront purchase journey.[^description] Interface text is shared: naming-software-terms'
@@ -59,8 +63,10 @@ overlap.[^naming-terms][^actions] The rest of the nearby work has one owner each
 | R10 | designing-ui-ux chooses breakpoints from content pressure, preserves zoom and 320 CSS-pixel reflow, and recomposes dense data on a narrow screen by the comparison task rather than squeezing every column. | [mobile-and-responsive.md, Preserve the task, not the desktop arrangement](../../skills/design/designing-ui-ux/references/mobile-and-responsive.md#preserve-the-task-not-the-desktop-arrangement), [mobile-and-responsive.md, Set the viewport and preserve zoom](../../skills/design/designing-ui-ux/references/mobile-and-responsive.md#set-the-viewport-and-preserve-zoom), [responsive-data-and-connectivity.md, Recompose dense data by comparison task](../../skills/design/designing-ui-ux/references/responsive-data-and-connectivity.md#recompose-dense-data-by-comparison-task) | Not yet measured |
 | R11 | designing-ui-ux renders the result and inspects it rather than trusting source code, exercising the first viewport, every interactive state, mobile, zoom, long content, loading, empty, error and permission states, keyboard traversal and a screen-reader path, opens every screen the change touches and every other screen using a component it changed, does not call an interface done that nothing rendered, and records what was tested. | [Implement and prove the experience](../../skills/design/designing-ui-ux/SKILL.md#implement-and-prove-the-experience) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W06 |
 | R12 | designing-ui-ux loads for interface design, including a form that loses what users typed and a data table on a narrow screen, and stays out of backend work with no interface, landing-page marketing copy and standalone logos or icon families. | [SKILL.md description](../../skills/design/designing-ui-ux/SKILL.md) | [validation](../../bench/designing-ui-ux/validation.md) UIX-T01, UIX-T02, UIX-T03, UIX-T04, UIX-T05 and UIX-T06 |
-| R13 | designing-ui-ux keeps the screen to labels, the user's data and the messages an action needs, adding no helper sentence, tooltip, eyebrow label, repeated heading or demo tag the brief did not ask for; shows a status only where someone acts on it; and closes a gap by building the behavior rather than explaining it on screen or substituting a lesser control. | [Keep the screen quiet](../../skills/design/designing-ui-ux/SKILL.md#keep-the-screen-quiet), [Give feedback and recovery](../../skills/design/designing-ui-ux/SKILL.md#give-feedback-and-recovery) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W10 and UIX-W12 |
-| R14 | designing-ui-ux takes an existing product's visual direction from the product, matching a new screen to the closest existing screen of its kind, and derives a new visual thesis only for a new product or a requested redesign. | [Ground the experience](../../skills/design/designing-ui-ux/SKILL.md#ground-the-experience), [Implement and prove the experience](../../skills/design/designing-ui-ux/SKILL.md#implement-and-prove-the-experience) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W11 |
+| R13 | designing-ui-ux keeps the screen to labels, the user's data and the messages an action needs, adding no helper sentence, tooltip, eyebrow label, repeated heading or demo tag the brief did not ask for, except a needed field hint, the name of an icon-only control, and a [?] where a person would otherwise have to ask; shows a status only where someone acts on it; and closes a gap by building the behavior rather than explaining it on screen or substituting a lesser control. | [Keep the screen quiet](../../skills/design/designing-ui-ux/SKILL.md#keep-the-screen-quiet), [Give feedback and recovery](../../skills/design/designing-ui-ux/SKILL.md#give-feedback-and-recovery) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W10, UIX-W12 and UIX-W17 |
+| R14 | designing-ui-ux takes an existing product's visual direction from the product, matching a new screen to the closest existing screen of its kind, settles one pattern first when that screen is the fault or its siblings disagree, and derives a new visual thesis only for a new product or a requested redesign. | [Ground the experience](../../skills/design/designing-ui-ux/SKILL.md#ground-the-experience), [Implement and prove the experience](../../skills/design/designing-ui-ux/SKILL.md#implement-and-prove-the-experience) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W11 and UIX-W14 |
+| R15 | designing-ui-ux uses one container, a page or a side panel, for every form in the app that does not fit a dialog, and opens adding and editing the same way. | [Build hierarchy before decoration](../../skills/design/designing-ui-ux/SKILL.md#build-hierarchy-before-decoration) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W15 |
+| R16 | designing-ui-ux shows focus on the control's own edge instead of a ring around it, keeps it visible from the keyboard, and checks that a clicked field draws no ring. | [Make accessibility part of quality](../../skills/design/designing-ui-ux/SKILL.md#make-accessibility-part-of-quality) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W16 |
 
 ## Protected requirements
 
@@ -97,6 +103,7 @@ anyone observed; visual judgment stays with the owner.[^validation] No case grad
 floor, line length, field borders, shadows, Enter in a form, delayed progress marks, dialogs that
 hold typed input, or a list's search, sort and selection.[^validation] UIX-W10 to UIX-W13, for R13, R14,
 the drag rule in R5, the component rule in R6 and the label-length part of R4, were written with those rules and have not been run either.[^validation]
+Neither have UIX-W14 to UIX-W17, for R14, R15, R16 and the [?] in R13.[^validation]
 
 [^description]: [SKILL.md, description](../../skills/design/designing-ui-ux/SKILL.md) loads the skill
     for designing, implementing or critiquing web UI and UX, supplies a workflow for task flow,
@@ -115,11 +122,13 @@ the drag rule in R5, the component rule in R6 and the label-length part of R4, w
     records the Apache-2.0 notice, the license and the modifications to Anthropic's `frontend-design`
     skill, and [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) lists the same upstream.
 [^validation]: [validation.md](../../bench/designing-ui-ux/validation.md) lists trigger cases UIX-T01
-    to UIX-T06 and workflow cases UIX-W01 to UIX-W13, records Claude Code as pending and Codex as not
+    to UIX-T06 and workflow cases UIX-W01 to UIX-W17, records Claude Code as pending and Codex as not
     run, marks no case passed, names UIX-T04 and UIX-T05 as the likeliest misfires, and says no case
     renders an interface.
 [^assets]: [designing-assets' SKILL.md](../../skills/design/designing-assets/SKILL.md) loads for
     logos, icon families, SVGs and illustrations, and declines page layout and interaction design.
+[^admin]: [designing-admin-screens' SKILL.md](../../skills/design/designing-admin-screens/SKILL.md) loads
+    for a screen staff work in, and supplies one frame, patterns decided once, sizes and example screens.
 [^landing]: [designing-landing-pages' SKILL.md](../../skills/design/designing-landing-pages/SKILL.md)
     loads for a campaign landing page or focused conversion path and declines general application UI.
 [^ecommerce]: [marketing-ecommerce's SKILL.md](../../skills/marketing/marketing-ecommerce/SKILL.md)

@@ -21,7 +21,8 @@ Before implementation:
    states. Include long content, translation, narrow viewports, zoom, keyboard, and touch.
 5. In an existing product, take the visual direction from the product: open the closest existing
    screen of the same kind and match its components, spacing, type, and layout, because a screen
-   that looks different from its siblings reads as broken or bolted on.
+   that looks different from its siblings reads as broken or bolted on. When that screen is itself
+   the fault, or its siblings disagree, settle one pattern first and list the screens to bring in line.
 6. For a new product, or a redesign the brief asks for, derive a visual thesis from the subject's
    real language, materials, artifacts, and environment. Turn it into typography roles, palette
    roles, composition, density, imagery, and motion choices. When appropriate, choose one signature
@@ -77,7 +78,8 @@ pointer and keyboard states, touch targets, gestures, or mixed-input behavior.
   when the project has no component for it, because an unstyled native control stands out on a
   styled screen.
 - Keep an action in the same place on every step of a flow. Keep a dialog's body short enough to fit
-  a laptop window without scrolling; move a form that does not fit to a page or a side panel.
+  a laptop window without scrolling. Move a form that does not fit to a page or a side panel, one
+  of the two for the whole app, and open adding and editing the same way.
 - On a list or dashboard, show the content first, and open filters and secondary detail on demand.
 - Use color to reinforce hierarchy and state, never as the only carrier of meaning. Do not rely on
   size alone for heading hierarchy.
@@ -103,8 +105,9 @@ competes with the content.
 
 - Put on screen the labels, the user's data, and the messages an action needs, such as an error.
   Add no helper sentence, tooltip, eyebrow label above a title, heading that repeats its tab or page
-  name, `Coming soon`, or `Sample` or `Demo` tag unless the brief asks for it. Two exceptions hold: a
-  field hint most people filling the field need, and a tooltip that names an icon-only control.
+  name, `Coming soon`, or `Sample` or `Demo` tag unless the brief asks for it. Three exceptions hold:
+  a field hint most people filling the field need, a tooltip that names an icon-only control, and a
+  [?] beside a label where a person would otherwise have to ask someone.
 - Show a status only where someone acts on it, as plain text in a table column or beside the action
   it calls for. Keep badges, chips, and status pills off cards and list rows that nobody acts on.
 - Close a gap instead of explaining it. Build the missing behavior rather than shipping a disabled
@@ -144,6 +147,8 @@ transitions.
 - Prefer semantic elements and native controls; add ARIA only for semantics HTML cannot express.
 - Preserve logical heading, reading, and focus order. Keep focus visible and unobscured, and return
   it to a sensible location after dialogs or removed content.
+- Show focus on the control's own edge, such as a field's border color, not as a ring around it. Click
+  a field to check: a clicked text field matches `:focus-visible`, so a shared ring appears there too.
 - Give every control an accessible name and every input a persistent label. Add instructions for
   required formats and programmatically associated errors when needed.
 - Make the complete flow work by keyboard, touch, pointer, voice, zoom, and reflow. Do not infer a

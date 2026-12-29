@@ -103,9 +103,9 @@ visible text label. A menu button indicates that it opens choices.
 Bad: an unlabeled icon relies on recognition or hover-only tooltip text; an ellipsis performs an
 immediate destructive action.
 
-Do not make tooltips carry essential instructions, and add one only to name an icon-only control.
-When a tooltip is useful, show it on focus and
-hover, associate it with the trigger, keep it dismissible, and use a non-modal dialog instead when
+Do not make tooltips carry essential instructions. Add one only to name an icon-only control, or
+behind a [?] to answer what a person would otherwise have to ask. When a tooltip is useful, show it on
+focus and hover, associate it with the trigger, keep it dismissible, and use a non-modal dialog instead when
 the revealed content must itself be interactive.
 
 ## Manage dialog focus
