@@ -20,6 +20,9 @@ Weak: [list-weak.png](../assets/list-weak.png).
 | 0 in stock looks like 340 | "Out of stock" in red, "9 left" in amber | The rows that need work stand out |
 | An empty supplier | A dash | A blank looks like a fault |
 
+Then use [list.html](../assets/list.html): tick three rows and press Archive. It acts at once, the rows
+say "Archived", the tabs' counts follow, and Undo in the note puts everything back.
+
 ## Settings
 
 Good: [settings.png](../assets/settings.png), built by [settings.html](../assets/settings.html).
@@ -47,6 +50,9 @@ Weak: [dialog-weak.png](../assets/dialog-weak.png).
 | Badges in the title | "Edit" and the record's name | The form already holds the rest |
 | Dates as 2026-12-01 | Dec 1, 2026 | People say dates this way |
 | Buttons at the left, one of them bare text | Cancel, then the main button, at the right | The same end as every other bar |
+
+Then open a row's menu in [dialog.html](../assets/dialog.html) and press Delete. The question names the
+discount and says what happens to the orders that used it.
 
 ## One record
 

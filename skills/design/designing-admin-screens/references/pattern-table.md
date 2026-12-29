@@ -23,13 +23,14 @@ that needs a different answer changes the table first, and then every screen tha
 | Act on several rows | the footer's selection bar; a new page, search, filter or tab clears it | |
 | Act on one row | the name opens it, the rest in one ⋯ menu | |
 | On or off | switch | |
-| Pick one | select; a segmented control for two or three short choices | |
-| Delete, or anything that can't be undone | a dialog that names the thing, its red button repeating the verb | |
+| Pick one | select; for two or three short choices (radio buttons, or a segmented control) | |
+| Delete, or anything that can't be undone | a dialog that names the thing and what depends on it, its red button repeating the verb | |
+| Actions Undo can take back in full | (name them): at once, with Undo in the note | |
 | Settings | groups on two columns, four on a wide window, Save in the footer | |
 | Record page | breadcrumb title, state in the second bar, tables on the left, facts 360 wide on the right, Save in the footer once something changed | |
 | Dashboard | period in the second bar, one band of figures, latest records on the left, what needs attention on the right | |
 | Reports | period and filters in the second bar, in one order, totals in the last row, Export of every row the filters match | |
-| Status | plain text, only on rows that differ; tabs with counts where people work by status | |
+| Status | plain text, only on rows that differ; a State column on (name the lists whose rows move through states); tabs with counts where people work by status | |
 | Help | [?] beside the label | |
 | Warnings | tinted notice: info, warning, danger | |
 | Saved, failed | a note above the footer; a failure stays until closed | |

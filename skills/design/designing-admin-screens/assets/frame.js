@@ -71,15 +71,20 @@ document.addEventListener('keydown', e => e.key == 'Escape' && document.querySel
 for (const help of document.querySelectorAll('.help'))
   for (const leave of ['pointerleave', 'focusout']) help.addEventListener(leave, () => help.classList.remove('shut'));
 
-// Says what happened. A success leaves after five seconds; a failure stays until it is closed.
-function toast(text, failed = false) {
+// Says what happened, in place of the note before it. A success leaves after five seconds, or ten when it
+// carries Undo, but not while someone is on it. A failure stays until it is closed.
+function toast(text, { failed = false, undo } = {}) {
   document.querySelector('.toast')?.remove();
   const place = document.activeElement.closest('dialog[open]') || document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
   place.insertAdjacentHTML('beforeend', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}"><span></span></div>`);
   const note = document.querySelector('.toast'), foot = document.querySelector('.page .foot:not([hidden])');
   note.firstChild.textContent = text; note.style.bottom = (foot ? foot.offsetHeight : 0) + 16 + 'px';
-  if (!failed) return setTimeout(() => note.remove(), 5000);
-  note.insertAdjacentHTML('beforeend', '<button type="button">Close</button>'); note.lastChild.onclick = () => note.remove();
+  if (failed || undo) {
+    note.insertAdjacentHTML('beforeend', `<button type="button">${undo ? 'Undo' : 'Close'}</button>`);
+    note.lastChild.onclick = () => { note.remove(); undo?.(); };
+  }
+  const leave = () => note.matches(':hover, :focus-within') ? setTimeout(leave, 1000) : note.remove();
+  if (!failed) setTimeout(leave, undo ? 10000 : 5000);
 }
 
 // Asks before leaving a page whose footer counts unsaved changes.
