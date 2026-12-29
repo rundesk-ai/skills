@@ -57,6 +57,9 @@ accessibility for any interface.[^ui-ux]
 | R17 | A record's page has its state in the second bar, tables on the left, facts on the right with one line between, and saves its fields with Save in the footer, shown once something changed. | [pages.md, A record](../../skills/design/designing-admin-screens/references/pages.md#a-record) | [q02-kennel](../../bench/designing-admin-screens/cases/q02-kennel.md) result.4 to result.6 |
 | R18 | The navigation comes in full, compact and mini, with a second layer only where a section needs one, and the open page and its parents are marked at every layer; mini is chosen, never the default. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame), [navigation.md](../../skills/design/designing-admin-screens/references/navigation.md) | [q03-theater](../../bench/designing-admin-screens/cases/q03-theater.md) result.1 and result.2, [q05-book-publisher](../../bench/designing-admin-screens/cases/q05-book-publisher.md) result.2 |
 | R19 | A dashboard shows its period, one band of figures, the latest records and what needs attention, in the same frame. A report keeps its filters in one order, its totals in the last row and its export to the rows shown. | [pages.md, A dashboard](../../skills/design/designing-admin-screens/references/pages.md#a-dashboard) | [q03-theater](../../bench/designing-admin-screens/cases/q03-theater.md) result.4, [q04-animal-clinic](../../bench/designing-admin-screens/cases/q04-animal-clinic.md) result.8 |
+| R20 | A form's fields are ordered for the person filling it in, related ones share a row, and none asks for what the system already knows. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q06-marina](../../bench/designing-admin-screens/cases/q06-marina.md) result.1 to result.3 |
+| R21 | A side panel's footer is there only when it has a job: a change, a new record, or moving to the next one. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q06-marina](../../bench/designing-admin-screens/cases/q06-marina.md) result.4 |
+| R22 | On a phone, text in fields is 16, so that a tap does not zoom the page in. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame) | [q06-marina](../../bench/designing-admin-screens/cases/q06-marina.md) result.5 |
 
 ## Protected requirements
 
@@ -74,12 +77,13 @@ designing-admin-screens' results are listed in
 2026-12-29, Sonnet with the draft skill met 8.5 of 9 results on the music school's admin, and Opus
 without it met 3.5.[^result] The list built without the skill was good; its settings page had checkboxes
 for every setting, a warning in gray text and one narrow column.[^result] The released version then met 9
-of 9 on a publisher's admin that it had not been corrected against.[^result-b]
+of 9 on a publisher's admin that it had not been corrected against.[^result-b] With the rules for a form's
+fields it met 6 of 6 on a marina's admin, and the version before them 1 of 6.[^result-c]
 
 ## Known gaps
 
-The released version ran once, on one brief, with the skill only.[^result-b] The one comparison with a
-build without the skill used a draft.[^result] Every run was graded by the skill's author, not blind, and
+Each version ran once on a brief.[^result-b][^result-c] The one comparison with a build without the skill
+used a draft.[^result] Every run was graded by the skill's author, not blind, and
 on Claude only.[^result-b] The example pages were checked in Chrome only, and with no screen
 reader. R3, R9 and the list-row rule in R8 have no case.
 
@@ -104,6 +108,9 @@ reader. R3, R9 and the list-row rule in R8 have no case.
     good screen beside its weak version and says why the weak versions are pictures only.
 [^sources]: [sources.md, Measured screens](../../skills/design/designing-admin-screens/references/sources.md#measured-screens)
     records the measured admins and the components the rejected one had.
+[^result-c]: [2026-12-29c.json](../../bench/results/designing-admin-screens/2026-12-29c.json) sets the
+    version with the form rules beside v2.4.0.
+
 [^result-b]: [2026-12-29b.json](../../bench/results/designing-admin-screens/2026-12-29b.json) records the
     later runs, what they missed and what was corrected between them.
 

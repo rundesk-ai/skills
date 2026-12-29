@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-29",
+  "subject": "designing-admin-screens",
+  "kind": "skill",
+  "skill_hash": "c67f27f6b904f6bb",
+  "compared": {
+    "new": "the skill with rules for a form's fields, a side panel's footer and field text on a phone",
+    "old": "v2.4.0, skill hash 8376f8746e3a7cc1"
+  },
+  "cases_run": [
+    "q06-marina"
+  ],
+  "agents": {
+    "claude": {
+      "q06-marina, claude-sonnet-5-6": {
+        "new": {
+          "runs": 1,
+          "result": "6 of 6"
+        },
+        "old": {
+          "runs": 1,
+          "result": "1 of 6",
+          "met": "result.6",
+          "missed": "arrives and leaves on two rows with nights between them; the form asks for nights; the fields follow the table's columns; Save shows in the panel of a boat with no change; fields at 13 and 14 on a phone"
+        }
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "One run per arm in scratch folders outside the repository. Graded by the skill's author from pictures and measurements in the page, not blind. The brief was written with the new rules in mind, so it shows whether they are followed, not how often a form needs them.",
+  "notes": "Both builders said that no example shows a side panel, that the text does not say which of Save and Save and next is the main button, and that the stylesheet's last column assumes a row menu."
+}

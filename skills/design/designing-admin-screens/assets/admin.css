@@ -253,7 +253,8 @@ dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12p
 dialog footer span { margin-right: auto; align-self: center; }
 dialog footer button { height: var(--control); padding: 0 15px; font-size: 14px; }
 
-/* A side panel, for a big form over its list: a dialog along the right edge, its bars level with the page's. */
+/* A side panel, for a big form over its list: a dialog along the right edge, its bars level with the page's.
+   Hide its footer until something changed, unless the record is new or the footer has another job. */
 dialog.panel { width: 800px; max-width: calc(100vw - var(--nav)); height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
 dialog.panel form { height: 100%; max-height: none; }
 dialog.panel header { height: var(--bar); flex: none; padding: 0 16px 0 24px; }
@@ -363,6 +364,7 @@ input[type=checkbox]:disabled, select:disabled, textarea:disabled, .field:has(:d
   button.menu { display: inline-flex; margin-left: -8px; }
   .subbar { height: auto; flex-wrap: wrap; padding-bottom: 8px; }
   .subbar:has(> .tabs:only-child) { padding-bottom: 0; }
+  .subbar:not(:has(.tabs)) { padding-top: 8px; }
   th.name, td.name { position: sticky; left: 0; z-index: 1; background: inherit; }  /* a row keeps its name while the rest scrolls */
   th.name { z-index: 2; background: var(--band); }
   .subbar.state { gap: 4px 16px; padding-block: 12px; align-content: center; }
@@ -370,6 +372,7 @@ input[type=checkbox]:disabled, select:disabled, textarea:disabled, .field:has(:d
   .tabs { flex-basis: 100%; height: 47px; overflow-x: auto; margin: 0; }
   .tabs a { margin-bottom: 0; white-space: nowrap; }
   .subbar .field { flex: 1; margin-left: 0; }
+  .field input, .fields .field input, textarea, select, .fields select, .subbar select, td select { font-size: 16px; }  /* a phone can zoom the page in on a tap into smaller text */
   .group, .fields { grid-template-columns: minmax(0, 1fr); }
   .group { row-gap: 12px; }
   .figures { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }

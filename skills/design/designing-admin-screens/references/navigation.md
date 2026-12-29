@@ -34,8 +34,9 @@ between, and count the pages first.
 - **Children in place** are as high as their parent, with no icons, and their names line up with the
   parent's name. Open the section the person is in, and keep the others as they left them.
 - **A second column** is 200 wide, on the page's own background, with the section's name at 14 in a 56 bar
-  level with the header and no bar at its foot. Use compact or mini beside it, or the two columns take
-  440.
+  level with the header and no bar at its foot. Make the first column compact or mini on every
+  page of the admin, or the two take 440 and the first changes width between sections. On a phone, list
+  the section's pages under it in the one navigation.
 - **Stop at two layers.** What lies below goes into tabs or onto the record's page. Named groups inside a
   column don't count as a layer.
 
