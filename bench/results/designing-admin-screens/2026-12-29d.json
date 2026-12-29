@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-29",
+  "subject": "designing-admin-screens",
+  "kind": "skill",
+  "skill_hash": "91cbc6beb9571349 for q07 and 8f544116fae13fee for q08; the released text differs from both, see notes",
+  "compared": {
+    "new": "the skill with rules for actions on many rows, questions, notices and the side panel",
+    "old": "v2.4.1, on q07 only"
+  },
+  "cases_run": [
+    "q07-library",
+    "q08-nursery, cases version 2"
+  ],
+  "agents": {
+    "claude": {
+      "q07-library, claude-sonnet-5-6": {
+        "new": {
+          "runs": 1,
+          "result": "6 of 6"
+        },
+        "old": {
+          "runs": 1,
+          "result": "5 of 6",
+          "missed": "result.4: the notice about the closed catalog changed when the switch was flipped, before Save",
+          "note": "it asked before withdrawing books, which passes result.1, but gave no way back"
+        }
+      },
+      "q08-nursery, claude-sonnet-5-6": {
+        "new": {
+          "runs": 1,
+          "result": "9 of 9"
+        }
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "One run per arm in scratch folders outside the repository. Graded by the skill's author by using the pages in Chrome and from measurements, not blind.",
+  "notes": "Changed after these runs, and tested only in the example pages: Undo stays until it has worked, Undo replaces a question only when it brings back everything outside the screen, a question counts the rows that will really change, a column that tells rows apart stays on a narrow window, and a State column is left out of a tab with one state. The q08 builder found that the panel example asked before leaving the page with nothing unsaved; that was fixed too."
+}

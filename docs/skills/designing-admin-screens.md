@@ -83,7 +83,8 @@ designing-admin-screens' results are listed in
 without it met 3.5.[^result] The list built without the skill was good; its settings page had checkboxes
 for every setting, a warning in gray text and one narrow column.[^result] The released version then met 9
 of 9 on a publisher's admin that it had not been corrected against.[^result-b] With the rules for a form's
-fields it met 6 of 6 on a marina's admin, and the version before them 1 of 6.[^result-c]
+fields it met 6 of 6 on a marina's admin, and the version before them 1 of 6.[^result-c] The rules for
+actions on many rows made less difference: 6 of 6 against 5 of 6 on a library's admin.[^result-d]
 
 ## Known gaps
 
@@ -113,6 +114,9 @@ reader. R3, R9 and the list-row rule in R8 have no case.
     good screen beside its weak version and says why the weak versions are pictures only.
 [^sources]: [sources.md, Measured screens](../../skills/design/designing-admin-screens/references/sources.md#measured-screens)
     records the measured admins and the components the rejected one had.
+[^result-d]: [2026-12-29d.json](../../bench/results/designing-admin-screens/2026-12-29d.json) sets the
+    rules for many rows beside v2.4.1, and has the side panel's run.
+
 [^result-c]: [2026-12-29c.json](../../bench/results/designing-admin-screens/2026-12-29c.json) sets the
     version with the form rules beside v2.4.0.
 
