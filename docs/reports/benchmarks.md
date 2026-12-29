@@ -33,7 +33,7 @@ record.
 | Name | Date | Agents | Compared | Headline |
 |---|---|---|---|---|
 | [debugging-code](#debugging-code) | [2026-12-21](../../bench/results/debugging-code/2026-12-21b.json) | Claude | new wording vs current | Score 0.0; asking for common cases in place of boundary cases scored lower in both rounds and was dropped |
-| [designing-admin-screens](#designing-admin-screens) | [2026-12-29d](../../bench/results/designing-admin-screens/2026-12-29d.json) | Claude | new vs v2.4.1 | q07-library 6 of 6 new against 5 of 6 old, q08-nursery 9 of 9 new, one run each |
+| [designing-admin-screens](#designing-admin-screens) | [2026-12-29e](../../bench/results/designing-admin-screens/2026-12-29e.json) | Claude | new vs v2.4.2 | q09-climbing-hall 8 of 8 new against 4 of 8 old, one run each |
 | [designing-apis](#designing-apis) | No result recorded | None | None | No benchmark result recorded |
 | [designing-assets](#designing-assets) | No result recorded | None | None | No benchmark result recorded |
 | [designing-databases](#designing-databases) | No result recorded | None | None | No benchmark result recorded |
@@ -111,7 +111,7 @@ record.
 | [writing-skills](#writing-skills) | [2026-12-05b](../../bench/results/writing-skills/2026-12-05b.json) | Claude | with vs without, writer stage of three cases | Score 0.33; q04-offer-script 0.417 and 0.417 with against 0.167 without, q03-tighten 0.833 and 0.75 against 0.833, q01-clubroll 0.955 and 0.955 against 1.0 |
 | [writing-social-content](#writing-social-content) | No result recorded | None | None | No benchmark result recorded |
 | [writing-task-tickets](#writing-task-tickets) | [2026-12-02f](../../bench/results/writing-task-tickets/2026-12-02f.json) | Claude | skilled arm on four cases | Better than the control on all four; the full set, 2026-12-02e.json, routing 3 of 4 |
-| [admin-screen-reviewer](#admin-screen-reviewer) | [2026-12-29b](../../bench/results/admin-screen-reviewer/2026-12-29b.json) | Claude | the subagent only | 11 of 11 planted faults in an admin it had not been corrected against, one run |
+| [admin-screen-reviewer](#admin-screen-reviewer) | [2026-12-29e](../../bench/results/admin-screen-reviewer/2026-12-29e.json) | Claude | the subagent only | 11 of 11 planted faults that show only in motion or in use, one run |
 | [change-analyst](#change-analyst) | [2026-11-29](../../bench/results/change-analyst/2026-11-29b.json) | Claude | the merge-base rule, read by hand | c02-branch compared from the merge base in 2 of 2 runs; the full comparison, 2026-11-29.json, scored c01-release 0.917 against 0.771 and c02-branch 1.0 against 0.667 |
 | [code-quality-reviewer](#code-quality-reviewer) | [2026-12-21](../../bench/results/code-quality-reviewer/2026-12-21c.json) | Claude | narrower workflow wording vs old (in use) vs none, six held-out cases | Score 0.0; serious items found 51/51 in both arms and 50/51 none, noise per run 0 in both and 0.39 none |
 | [dry-simplicity-reviewer](#dry-simplicity-reviewer) | [2026-12-21](../../bench/results/dry-simplicity-reviewer/2026-12-21.json) | Claude | short and workflow wordings vs old (in use) vs none | Score -0.02; recall 0.929 old, 0.958 short, 0.959 workflow and 0.886 none; noise per run 0.36, 0.24, 0.38 and 0.52 |
@@ -138,6 +138,7 @@ designing-admin-screens' requirements are on
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-29 (e) | new (the rule on motion, skill hash `f9e48d75f857164e`) vs old (v2.4.2) on q09-climbing-hall | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author from every frame | 8 of 8 new, 4 of 8 old | [2026-12-29e.json](../../bench/results/designing-admin-screens/2026-12-29e.json) |
 | 2026-12-29 (d) | new (actions on many rows, questions, notices and the side panel, on two versions before the released one) vs old (v2.4.1) on q07-library; new alone on q08-nursery | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author by using the pages | q07: 6 of 6 new, 5 of 6 old; q08: 9 of 9 new | [2026-12-29d.json](../../bench/results/designing-admin-screens/2026-12-29d.json) |
 | 2026-12-29 (c) | new (skill hash `c67f27f6b904f6bb`: a form's fields in the filler's order, a panel's footer only with a job, field text of 16 on a phone) vs old (v2.4.0), on q06-marina, written for these rules | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author from pictures and measurements | 6 of 6 new, 1 of 6 old | [2026-12-29c.json](../../bench/results/designing-admin-screens/2026-12-29c.json) |
 | 2026-12-29 (b) | the skill alone on q03-theater, q04-animal-clinic and q05-book-publisher, corrected after q03 and q04; q05 ran on skill hash `8376f8746e3a7cc1` | Claude, claude-sonnet-5-6, 1 run per case, graded by the author from pictures and measurements | q03: 9 of 10; q04: 10 of 10; q05: 9 of 9 | [2026-12-29b.json](../../bench/results/designing-admin-screens/2026-12-29b.json) |
@@ -705,6 +706,7 @@ admin-screen-reviewer's requirements are on [admin-screen-reviewer](../subagents
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-29 (e) | the subagent alone on a05-lamps, whose faults show only in motion or in use | Claude, claude-sonnet-5-6, 1 run, graded by the author against the key | Planted faults found: 11 of 11 | [2026-12-29e.json](../../bench/results/admin-screen-reviewer/2026-12-29e.json) |
 | 2026-12-29 (b) | the subagent alone on a02-gym, a03-bike-hire and a04-pottery, corrected after a02 and a03 | Claude, claude-sonnet-5-6, 1 run per case, graded by the author against the keys | Planted faults found of 11: 10, 9 and 11 | [2026-12-29b.json](../../bench/results/admin-screen-reviewer/2026-12-29b.json) |
 | 2026-12-29 | the subagent file vs its first draft vs none, on a01-garden-shop; the second draft was written after reading the first one's report | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author against the key | Planted faults found of 11: 11, 10 and 8.5 | [2026-12-29.json](../../bench/results/admin-screen-reviewer/2026-12-29.json) |
 

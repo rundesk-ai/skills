@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-29",
+  "subject": "admin-screen-reviewer",
+  "kind": "subagent",
+  "commit": "08adac0 on the branch of the change; the steps on a control's states and on leaving a searched list were added after it",
+  "compared": {
+    "with": "the subagent file"
+  },
+  "cases_run": [
+    "a05-lamps"
+  ],
+  "agents": {
+    "claude": {
+      "model": "claude-sonnet-5-6",
+      "runs_per_arm": 1,
+      "must_items_found": {
+        "a05-lamps": "11 of 11, no decoy"
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "Graded by the subagent's author against the case's key, not blind. The case was written after the steps it tests, and used once.",
+  "notes": "It also named two faults that were not planted and came from the skill's own example pages: a saved discount did not show in its list, and a folded notice left a gap. Both are fixed."
+}
