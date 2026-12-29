@@ -61,7 +61,8 @@ Look at these:
 
 - The panel's header, tabs and footer are level with the page's own bars.
 - The footer fills when something changes, and no field moves.
-- The place in the list and the count of changes stand at the left, the buttons at the right.
+- The count of changes stands at the left, Cancel and Save at the right. At rest there is no footer.
+- The open row is gray in the list behind.
 - An error stands under its field, with a dot on its tab.
 
 ## One record

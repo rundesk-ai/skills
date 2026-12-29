@@ -6,23 +6,29 @@ needs one, such as a report with more than one page.
 ## A side panel
 
 Open [panel.png](../assets/panel.png) and use [panel.html](../assets/panel.html): change a field, then
-press next, then the browser's Back.
+press the browser's Back.
 
-- **At rest** the footer holds previous, next and "3 of 22" at the left, and nothing else. A panel without
-  previous and next has no footer at rest.
-- **With a change** the footer takes the unsaved tint, the count of changes stands beside "3 of 22", and
-  Cancel, "Save and next" and "Save changes" come in at the right. Previous and next keep their place.
-- **"Save changes"** is the main button and closes the panel. "Save and next" is an ordinary button that
-  saves and opens the next record on the same tab. On the last record both next and "Save and next" are
-  disabled.
-- **The order and the count** are the list's as it stood when the panel opened, with its tab, search and
-  filters. A saved record that no longer fits the filter changes them only once the panel closes.
-- **A new record** has no previous, next or count: only Cancel and the add button, from the start.
-- **Every way out asks when something changed:** Cancel, the cross, Escape, Back, previous and next. Ask in
-  the footer, and send them all through one check.
+- **At rest** it has no footer.
+- **With a change** the footer comes in, in the unsaved tint: the count of changes at the left, Cancel and
+  "Save changes" at the right. Saving closes the panel.
+- **A new record** has the footer from the start, with Cancel and the add button.
+- **The open row is marked in the list behind** with the gray of the open navigation item, not with the
+  selection's tint. The mark stays after closing, until another row opens.
+- **Every way out asks when something changed:** Cancel, the cross, Escape and Back. Ask in the footer, and
+  send them all through one check, before the address changes.
 - **Each record has its own address,** with its tab. Back closes the panel.
-- **On a phone** the panel fills the window and its footer wraps: previous, next and the counts first, the
-  buttons under them.
+- **On a phone** the panel fills the window, and its footer wraps when it has to.
+
+**Going through a list one by one** is an extra, for work that takes staff through many records in a row,
+such as new prices each January. Leave it out of every other panel. Open panel.html?walking to see it.
+
+- Previous, next and "3 of 22" stand at the left from the start, so the footer is there at rest.
+- With a change, "1 unsaved change" takes the place of "3 of 22", and Cancel and "Save and next" come in. It
+  is the only Save button, and opens the next record on the same tab. On the last record next is disabled
+  and the button says "Save changes".
+- Previous and next ask first when something changed, like every way out.
+- The order and the count are the list's as it stood when the panel opened, with its tab, search and
+  filters. A saved record that no longer fits the filter changes them only once the panel closes.
 
 ## A record
 

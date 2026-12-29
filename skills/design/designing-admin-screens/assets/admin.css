@@ -159,6 +159,7 @@ td.name a:hover { text-decoration: underline; }
 td.quiet, .quiet { color: var(--quiet); }
 tbody tr { background: var(--page); }
 tbody tr:hover { background: var(--hover); }
+tbody tr.open { background: var(--nav-active); }  /* the row whose record is open, or was last: gray, because the tint means ticked */
 tbody tr:has(td:first-child :checked) { background: var(--tint); }
 .low { color: var(--warn); font-weight: 500; }
 .out { color: var(--danger); font-weight: 500; }
@@ -258,7 +259,7 @@ dialog footer button { height: var(--control); padding: 0 15px; font-size: 14px;
    Hide its footer until something changed, unless the record is new or the footer has another job. */
 dialog.panel { width: 800px; max-width: calc(100vw - var(--nav)); height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
 dialog.panel form { height: 100%; max-height: none; }
-dialog.panel header { height: var(--bar); flex: none; padding: 0 16px 0 24px; }
+dialog.panel header { height: var(--bar); flex: none; padding: 0 16px 0 24px; border-bottom: 1px solid var(--line); }
 dialog.panel .tabs { flex: none; height: 48px; margin: 0; padding: 0 24px; border-bottom: 1px solid var(--line); }
 dialog.panel .tabs a.wrong::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--danger); }  /* a field on this tab needs fixing */
 dialog.panel :is(.steps, .acts) { display: flex; align-items: center; gap: 8px; }

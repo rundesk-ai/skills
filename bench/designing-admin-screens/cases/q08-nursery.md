@@ -2,13 +2,14 @@
 skill = "designing-admin-screens"
 kind = "quality"
 difficulty = "medium"
-cases_version = 1
+cases_version = 2
 rubric = """
 Grade by using the page and from measurements, not from the code.
 result.1  A child opens in a side panel over the list, 800 wide, with an address of its own.
 result.2  At rest the footer holds only previous, next and the place in the list.
-result.3  With a change, Cancel, Save and next, and Save changes come in at the right, the main one last, and no field moves.
-result.4  Save and next opens the next child on the same tab; it is disabled on the last one.
+result.3  With a change, Cancel and one Save button come in at the right, and no field moves.
+result.4  That button saves and opens the next child on the same tab; on the last one it only saves.
+result.9  The open child's row is marked in the list behind, in gray, not in the selection's tint.
 result.5  With a filter on, next and the count follow the filtered list, also after a saved change that takes the child out of the filter.
 result.6  Cancel, the cross, Escape, Back, previous and next each ask when something changed, and Discard goes where the person wanted.
 result.7  A new child has no previous, next or count.

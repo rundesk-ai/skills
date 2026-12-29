@@ -46,9 +46,10 @@
       <label class="toggle">Pays for the shipping<input type="checkbox" role="switch" id="ships"></label>
     </div>
     <footer id="foot">
-      <div class="steps" id="steps"><button type="button" class="icon" id="before" aria-label="Previous supplier"><svg><use href="#i-left"/></svg></button><button type="button" class="icon" id="after" aria-label="Next supplier"><svg><use href="#i-right"/></svg></button><span class="quiet" id="place"></span></div>
+      <!-- Only for a list that staff work through one by one: see "walking" below. Leave it out otherwise. -->
+      <div class="steps" id="steps"><button type="button" class="icon" id="before" aria-label="Previous supplier"><svg><use href="#i-left"/></svg></button><button type="button" class="icon" id="after" aria-label="Next supplier"><svg><use href="#i-right"/></svg></button></div>
       <span id="changed" role="status"></span>
-      <div class="acts" id="actions"><button type="button" data-close>Cancel</button><button type="button" id="save-next">Save and next</button><button class="main" id="save"></button></div>
+      <div class="acts" id="actions"><button type="button" data-close>Cancel</button><button class="main" id="save"></button></div>
       <div class="acts" id="leave" hidden><span role="status">Discard what you typed?</span><button type="button" id="keep">Keep editing</button><button type="button" class="red-fill" id="drop">Discard</button></div>
     </footer>
   </form>
@@ -70,6 +71,9 @@ list();
 // The address says which supplier is open and on which tab: "#3", "#3/terms" or "#new". Every way out goes
 // through it (Cancel, the cross, Escape, the browser's Back, previous and next), so one check guards them all.
 let here = '', tab = 'details', opened = [], wanted = '';
+// Open panel.html?walking to see the extra for a list that staff go through one by one: previous, next and the
+// place in the list, and one Save button that goes on to the next record.
+const walking = new URLSearchParams(location.search).has('walking'), last = () => +here == rows.length - 1;
 const typed = () => ids.map(id => $(id).type == 'checkbox' ? $(id).checked : $(id).value);
 const changes = () => dialog.open ? typed().filter((v, i) => v !== opened[i]).length : 0;
 const asks = address => address.split('/')[0] != here && changes() > 0 && (wanted = address, ask(true), true);
@@ -83,23 +87,28 @@ function open(id) {
   const r = rows[id] || {}; here = id;
   ids.forEach(k => $(k).type == 'checkbox' ? $(k).checked = !!r[k] : $(k).value = r[k] ?? ($(k).tagName == 'SELECT' ? $(k).options[0].value : ''));
   opened = typed(); wrong(false);
-  $('title').textContent = id == 'new' ? 'Add supplier' : r.name; $('save').textContent = id == 'new' ? 'Add supplier' : 'Save changes';
-  $('steps').hidden = id == 'new'; $('place').textContent = `${+id + 1} of ${rows.length}`;
-  $('before').disabled = id == 0; $('after').disabled = $('save-next').disabled = id == rows.length - 1;
+  $('title').textContent = id == 'new' ? 'Add supplier' : r.name;
+  $('save').textContent = id == 'new' ? 'Add supplier' : walking && !last() ? 'Save and next' : 'Save changes';
+  $('steps').hidden = !walking || id == 'new'; $('before').disabled = id == 0; $('after').disabled = last();
+  mark(id);
   if (!dialog.open) dialog.showModal();
   ask(false); draw();
 }
-function close() { const last = here; here = ''; opened = typed(); dialog.close(); (document.querySelector(`tbody a[href="#${last}"]`) || $('add')).focus(); }
+// The open row is marked in the list behind, and stays so after closing, to show where one was.
+const row = id => document.querySelector(`tbody a[href="#${id}"]`);
+const mark = id => { document.querySelector('tr.open')?.classList.remove('open'); row(id)?.closest('tr').classList.add('open'); };
+function close() { const was = here; here = ''; opened = typed(); dialog.close(); (row(was) || $('add')).focus(); }
 function show(part) {
   tab = part;
   dialog.querySelectorAll('[data-part]').forEach(p => p.hidden = p.dataset.part != part);
   dialog.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab == part ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
-// The footer has a job when there is a next one to go to, a change to save, or a new supplier to add.
+// The footer has a job when there is a change to save, a new supplier to add, or a next one to go to.
 function draw() {
   const n = changes(), adding = here == 'new';
-  $('changed').textContent = n && !adding ? `${n} unsaved ${n == 1 ? 'change' : 'changes'}` : '';
-  $('foot').classList.toggle('picked', n > 0 && !adding); $('actions').hidden = !(n || adding); $('save-next').hidden = adding;
+  $('changed').textContent = n && !adding ? `${n} unsaved ${n == 1 ? 'change' : 'changes'}` : walking && !adding ? `${+here + 1} of ${rows.length}` : '';
+  $('changed').classList.toggle('quiet', !n); $('foot').hidden = !(n || adding || walking);
+  $('foot').classList.toggle('picked', n > 0 && !adding); $('actions').hidden = !(n || adding);
 }
 const ask = yes => { $('leave').hidden = !yes; $('changed').hidden = yes; if (yes) { $('actions').hidden = true; $('keep').focus(); } else draw(); };
 const wrong = yes => { $('name').setAttribute('aria-invalid', yes); $('name-error').hidden = !yes; dialog.querySelector('[data-tab=details]').classList.toggle('wrong', yes); if (yes) { show('details'); $('name').focus(); } };
@@ -107,7 +116,7 @@ function save(then) {
   if (!$('name').value.trim()) return wrong(true);
   const value = Object.fromEntries(ids.map((k, i) => [k, typed()[i]])), adding = here == 'new';
   if (adding) rows.push({ ...value, products: 0 }); else Object.assign(rows[here], value);
-  opened = typed(); list(); to(then); toast(`${value.name} ${adding ? 'added' : 'saved'}`);
+  opened = typed(); list(); mark(here); to(then); toast(`${value.name} ${adding ? 'added' : 'saved'}`);
 }
 // The browser's Back has already changed the address, so staying means putting it back.
 addEventListener('popstate', () => asks(location.hash.slice(1)) ? history.pushState(null, '', `#${here}/${tab}`) : route());
@@ -116,11 +125,10 @@ $('add').onclick = () => to('new');
 dialog.querySelectorAll('[data-tab]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', `#${here}/${a.dataset.tab}`); show(a.dataset.tab); });
 dialog.querySelectorAll('[data-close]').forEach(b => b.onclick = () => to(''));
 $('before').onclick = () => to(`${+here - 1}/${tab}`); $('after').onclick = () => to(`${+here + 1}/${tab}`);
-$('save-next').onclick = () => save(`${+here + 1}/${tab}`);
 $('keep').onclick = () => { ask(false); $(tab == 'details' ? 'name' : tab == 'terms' ? 'agreed' : 'back').focus(); };
 $('drop').onclick = () => { opened = typed(); ask(false); to(wanted); };
 dialog.oninput = () => { if ($('name').value) wrong(false); draw(); };
-dialog.querySelector('form').onsubmit = e => { e.preventDefault(); save(''); };
+dialog.querySelector('form').onsubmit = e => { e.preventDefault(); save(walking && here != 'new' && !last() ? `${+here + 1}/${tab}` : ''); };
 dialog.onkeydown = e => { if (e.key != 'Escape') return; e.preventDefault(); $('leave').hidden ? to('') : $('keep').click(); };
 dialog.oncancel = e => { e.preventDefault(); to(''); };
 addEventListener('beforeunload', e => { if (changes()) e.preventDefault(); });

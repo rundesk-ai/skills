@@ -19,7 +19,7 @@ Open these pictures before planning anything.
 | [list.png](assets/list.png) | the frame, a full list, three rows selected | [list.html](assets/list.html) |
 | [settings.png](assets/settings.png) | switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
-| [panel.png](assets/panel.png) | a bigger form over its list: tabs, previous and next, unsaved changes | [panel.html](assets/panel.html) |
+| [panel.png](assets/panel.png) | a bigger form over its list: tabs, unsaved changes, the open row marked | [panel.html](assets/panel.html) |
 | [record.png](assets/record.png) | one order: items, totals, history, facts; its menu and confirmation are in the code | [record.html](assets/record.html) |
 | [theme.png](assets/theme.png) | the same list in another project's colors, with only the variables changed | |
 
@@ -155,7 +155,7 @@ record, and use the choice for both adding and editing.
 - **A side panel over the list** for a bigger form that staff open one after another, such as products.
   The list stays where it was. Make the panel 800 wide, with tabs for its parts and an address of its own.
   Its footer follows the page's rule: it comes in with Cancel and Save once something changed, and is
-  there from the start for a new record. When staff go through many records, add previous and next. Read
+  there from the start for a new record. Mark the open row in the list behind. Read
   [A side panel](references/pages.md#a-side-panel) before building one.
 - **A page** for a record that people read and act on, such as an order.
 
