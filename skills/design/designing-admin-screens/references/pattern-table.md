@@ -45,6 +45,7 @@ that needs a different answer changes the table first, and then every screen tha
 | Lists people put in order | (name them): dragged by a grip | |
 | Remembered for each person | for good: widths, order, rows per page, folded sections; while the tab lives: tab, filters, opened rows; never: the search | |
 | Red counts in the navigation | (name what waits for approval), or none | |
+| Counts in the navigation shrunk to icons | a dot, or the number up to (9+ or 99+) | |
 | Phones | a narrow window doesn't break; no layouts of their own | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |
 | Dates, times, money, empty value | (formats; in the US times with am and pm), and a dash | |

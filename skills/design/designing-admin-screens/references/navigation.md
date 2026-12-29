@@ -21,7 +21,8 @@ Let its edge fade over 24 where the list goes on, and have the open page in sigh
 
 In mini, show each name in a tooltip on the right, because above it would cover the next icon, on hover and on keyboard focus, and give each link its
 name for assistive technology. Draw the tooltip outside the scrolling list, which would cut it off. A
-count becomes a dot, and the tooltip holds the number.
+count becomes a dot. A project can choose the number instead, cut off at 9+ or 99+, gray, or red where an approval
+waits. Either way the tooltip holds the whole number.
 
 ## Layers
 
