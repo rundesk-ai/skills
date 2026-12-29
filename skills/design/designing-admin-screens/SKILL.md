@@ -125,8 +125,9 @@ A switch among fields lines up with the fields themselves, not with their labels
 enough for one line.
 
 **On a narrow window** the least-needed column leaves first, then the table stops shrinking and scrolls
-sideways in its own area, while each row keeps its name in view. On a phone the navigation opens from a button in the
-header, and fields stack.
+sideways in its own area, while each row keeps its name in view. On a phone the navigation
+opens from a button in the header, fields stack, and the text in every field, search and select is 16,
+because a phone can zoom the whole page in when someone taps a smaller one.
 
 ## 4. Choose each pattern
 
@@ -151,12 +152,20 @@ record, and use the choice for both adding and editing.
 
 - **A dialog** for a small form: up to about eight fields, with no tabs or uploads.
 - **A side panel over the list** for a bigger form that staff open one after another, such as products.
-  The list stays where it was. Make the panel 800 wide with tabs for its parts, a fixed footer with its
-  buttons at the right and the main one last, and an address of its own. When staff go through many
-  records, add previous, next and "Save and next" to that footer.
+  The list stays where it was. Make the panel 800 wide, with tabs for its parts and an address of its own.
+  Its footer follows the page's rule: it comes in with Cancel and Save once something changed, is there
+  from the start for a new record, and has its buttons at the right, the main one last. When staff go
+  through many records, previous and next give it a job from the start, and "Save and next" joins them.
 - **A page** for a record that people read and act on, such as an order.
 
 Closing any of them with changes asks first.
+
+**Order a form's fields for the person filling it in,** not by the table's columns.
+
+- Fields that belong together share a row: starts with ends, arrives with leaves, date with due. Move a
+  field that would come between them.
+- Never ask for what the system already knows or works out, such as when a record last changed or how
+  many orders a customer has. Show it on the record instead.
 
 **A switch may sit in a list row** only when flipping it back undoes everything, it changes that row
 alone, and no customer sees, pays or receives anything because of it. Otherwise it belongs in the
