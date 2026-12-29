@@ -32,7 +32,7 @@ that needs a different answer changes the table first, and then every screen tha
 | Dashboard | period in the second bar, one band of figures, latest records on the left, what needs attention on the right | |
 | Reports | period and filters in the second bar, in one order, totals in the last row; Export, where asked for, of every row the filters match | |
 | Status | plain text, only on rows that differ; a State column on (name the lists whose rows move through states); tabs with counts where people work by status | |
-| Help | [?] beside the label | |
+| Help | [?] beside the label, its text above it | |
 | Warnings | tinted notice: info, warning, danger | |
 | Motion | what opens slides, drops or grows in, and goes back the same way; 120, 180 and 240 ms on one curve | |
 | A button's states | hover deeper, pressed 1 down and deeper still, disabled at half strength, its hover look while its menu is open | |

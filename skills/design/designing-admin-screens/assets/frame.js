@@ -18,10 +18,28 @@ function navigation(open) {
 app.addEventListener('click', e => navigation(!!e.target.closest('.menu') || (app.classList.contains('nav-open') && !!e.target.closest('.side'))));
 app.addEventListener('keydown', e => e.key == 'Escape' && navigation(false));
 
-// Escape closes an open [?]; leaving it lets it open again.
-document.addEventListener('keydown', e => e.key == 'Escape' && document.querySelectorAll('.help:is(:hover, :focus-within)').forEach(h => h.classList.add('shut')));
-for (const help of document.querySelectorAll('.help'))
-  for (const leave of ['pointerleave', 'focusout']) help.addEventListener(leave, () => help.classList.remove('shut'));
+// Help opens above its [?], or below when there is no room, and floats over everything, so that no edge cuts it off.
+// It opens under the pointer, on a tap and on keyboard focus. Escape, a scroll or a press elsewhere closes it.
+{
+  let helped = null, shut = null;  // the open one, and the one Escape closed while the pointer is still on it
+  const help = on => {
+    if (on == helped) return;
+    helped?.querySelector('[role=tooltip]').hidePopover(); helped = on; if (!on) return;
+    const tip = on.querySelector('[role=tooltip]'), b = on.querySelector('button').getBoundingClientRect();
+    tip.popover = 'manual'; tip.showPopover();
+    const above = b.top - tip.offsetHeight - 4;
+    tip.style.top = (above < 8 ? b.bottom + 4 : above) + 'px';
+    tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, b.left + (b.width - tip.offsetWidth) / 2)) + 'px';
+  };
+  document.addEventListener('pointerover', e => {
+    const on = e.target.closest('.help'); if (on != shut) shut = null;
+    if (on ? !shut : !helped?.querySelector('button:focus-visible')) help(on);
+  });
+  document.addEventListener('focusin', e => help(e.target.matches(':focus-visible') ? e.target.closest('.help') : document.querySelector('.help:hover')));
+  document.addEventListener('focusout', e => { if (e.target.closest('.help') && !document.querySelector('.help:hover')) help(null); });
+  document.addEventListener('keydown', e => { if (e.key == 'Escape' && helped) { shut = helped; help(null); } });
+  document.addEventListener('scroll', () => help(null), true);
+}
 
 // Says what happened. Notes stack above the footer, the newest in front, and fan out under the pointer or the focus,
 // where their time stands still. One leaves after five seconds, or ten when it carries Undo. A failure stays until it
@@ -105,7 +123,7 @@ function listKeys(body) {
     else if (e.key == ' ' && box(r)) { tick(r, !box(r).checked); from = null; }
     else if (e.key == 'Enter') r.querySelector('td.name a, td.name button')?.click();
     else if (e.key == 'ContextMenu' || (e.key == 'F10' && e.shiftKey)) menu(r, null);
-    else if (e.key == 'Escape' && !document.querySelector('.drop:popover-open')) { const search = document.querySelector('input[type=search]'), ticked = all.filter(x => box(x)?.checked); if (ticked.length) { ticked.forEach(x => tick(x, false)); from = null; } else if (search?.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); } }
+    else if (e.key == 'Escape' && !document.querySelector(':popover-open')) { const search = document.querySelector('input[type=search]'), ticked = all.filter(x => box(x)?.checked); if (ticked.length) { ticked.forEach(x => tick(x, false)); from = null; } else if (search?.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); } }
     else return;
     e.preventDefault();
   });

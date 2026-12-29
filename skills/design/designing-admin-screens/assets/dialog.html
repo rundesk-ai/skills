@@ -112,7 +112,7 @@ const leave = () => typed() == opened ? dialog.close() : ask(true);
 dialog.querySelectorAll('[data-close]').forEach(b => b.onclick = leave);
 // The key itself is caught: a browser closes a dialog on a second Escape, whatever the page says.
 // Escape on an open [?] closes only that. A phone's Back gesture sends no key, so cancel is caught too.
-dialog.onkeydown = e => { if (e.key != 'Escape') return; e.preventDefault(); if (dialog.querySelector('.help:is(:hover, :focus-within):not(.shut)')) return; $('leave').hidden ? leave() : ask(false); };
+dialog.onkeydown = e => { if (e.key != 'Escape') return; e.preventDefault(); if (dialog.querySelector('[role=tooltip]:popover-open')) return; $('leave').hidden ? leave() : ask(false); };
 dialog.oncancel = e => { e.preventDefault(); leave(); };
 addEventListener('beforeunload', e => { if (dialog.open && typed() != opened) e.preventDefault(); });
 addEventListener('resize', () => dialog.style.marginTop = '');  // a lower window centers it again, so its buttons stay in view

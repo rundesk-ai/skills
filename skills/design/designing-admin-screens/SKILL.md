@@ -160,7 +160,8 @@ Pick by what the person risks:
 
 1. **Nothing,** when the label is clear. This is most fields.
 2. **A [?] beside the label,** when a person would otherwise have to ask someone. It opens on hover and
-   on keyboard focus, and Escape closes it.
+   on keyboard focus, and Escape closes it. Every tooltip opens above what it explains, centered, and below only
+   when there is no room. Another side needs a reason, such as names beside a navigation shrunk to icons.
 3. **A tinted notice with an icon,** info, warning or danger, when they must know it before going on: money,
    access, lost data, or something customers will notice. It is for a state that is on now or an effect about
    to happen; what is always true goes behind a [?].

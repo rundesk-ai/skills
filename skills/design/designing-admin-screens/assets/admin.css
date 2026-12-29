@@ -224,22 +224,16 @@ input[role=switch]:focus-visible { box-shadow: inset 0 0 0 1px var(--page); bord
 }
 .group:last-child { border-bottom: 0; }
 .group h2 { display: flex; align-items: center; gap: 4px; height: 20px; font-size: 14px; font-weight: 600; }
-.group h2 { position: relative; }  /* its help opens under the name, clear of the fields */
 .group:has(> .fields > :is(.toggle, .notice, .opens):first-child) > h2 { height: var(--control); }  /* level with a switch or a notice */
-.group h2 .help { position: static; }
-.group h2 [role=tooltip] { left: 0; max-width: 232px; }
 
 /* Help sits behind a [?]; a notice is for what a person must know before going on. */
-.help { position: relative; display: inline-flex; }
+.help { display: inline-flex; }
 .help button { width: 20px; height: 20px; padding: 0; justify-content: center; border-color: transparent; background: none; color: var(--quiet); }
 .help button:hover { color: var(--ink); background: none; }
 .help button:focus-visible { border-color: var(--accent-ink); background: var(--tint); color: var(--accent-ink); }
-.help [role=tooltip] { position: absolute; z-index: 5; top: 26px; left: -8px; width: max-content; max-width: 280px; padding: 6px 10px; border-radius: var(--corner); background: var(--ink); color: var(--page); font-size: 12px; line-height: 16px; font-weight: 400; visibility: hidden; }
+.help [role=tooltip] { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; width: max-content; max-width: min(280px, 100vw - 16px); padding: 6px 10px; border-radius: var(--corner); background: var(--ink); color: var(--page); font-size: 12px; line-height: 16px; font-weight: 400; }  /* frame.js places it */
+.help [role=tooltip]:not(:popover-open) { display: none; }
 .help [role=tooltip]::before { content: ""; position: absolute; inset: -8px; z-index: -1; }  /* lets the pointer cross onto the text */
-th:has(.help) { overflow: visible; }
-.help:hover [role=tooltip], .help button:focus-visible + [role=tooltip] { visibility: visible; }
-.help.shut [role=tooltip] { visibility: hidden !important; }
-.fields .help [role=tooltip] { top: auto; bottom: -2px; left: 24px; max-width: 160px; }  /* over the free end of the label, clear of its field */
 .notice { display: flex; gap: 8px; padding: 8px 12px; border-radius: var(--corner); font-size: 13px; }
 .notice svg { margin-top: 2px; }
 .notice.warning { background: var(--warn-page); color: var(--warn-ink); }
@@ -399,8 +393,9 @@ dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }  /* w
 .toast.gone { opacity: 0; transform: translateY(calc(var(--y, 0px) + 8px)); transition-duration: var(--quick); pointer-events: none; }
 .toast.deep { opacity: 0; visibility: hidden; }  /* beyond the third, until the stack fans out */
 @starting-style { .toast { opacity: 0; transform: translateY(8px); } }
-.help [role=tooltip] { opacity: 0; transition: opacity var(--quick) var(--ease), visibility var(--quick); }
-.help:hover [role=tooltip], .help button:focus-visible + [role=tooltip] { opacity: 1; }
+.help [role=tooltip][popover] { opacity: 0; transition: opacity var(--quick) var(--ease), display var(--quick) allow-discrete, overlay var(--quick) allow-discrete; }
+.help [role=tooltip][popover]:popover-open { opacity: 1; }
+@starting-style { .help [role=tooltip][popover]:popover-open { opacity: 0; } }
 
 /* A footer that comes in slides up from the bottom edge and takes its height from what scrolls. */
 .comes { transition: margin-bottom var(--move) var(--ease), background-color var(--move) var(--ease); }

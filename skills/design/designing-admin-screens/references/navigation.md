@@ -16,7 +16,7 @@ Open [nav.png](../assets/nav.png): the three sizes and both kinds of layer, side
 The brand bar and the account bar stay 56 in every size, so the lines still meet the header's and, where
 a page has one, the footer's.
 
-In mini, show each name in a tooltip on the right, on hover and on keyboard focus, and give each link its
+In mini, show each name in a tooltip on the right, because above it would cover the next icon, on hover and on keyboard focus, and give each link its
 name for assistive technology. Draw the tooltip outside the scrolling list, which would cut it off. A
 count becomes a dot, and the tooltip holds the number.
 
