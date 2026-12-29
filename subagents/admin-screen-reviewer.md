@@ -40,6 +40,9 @@ Use whatever browser you have: a browser tool, the project's own browser tests, 
 2. Take the whole window at 1440 by 900 for every screen, then the main ones at 1280, 1920 and 390 wide.
 3. Take each state you can reach: rows selected, a dialog open for adding and for editing, a [?] open, a field clicked, a control reached with Tab, unsaved changes, an empty list, no matches.
 4. Open and look at every picture. A measurement finds a line that is 3 off; only looking finds a button that lost its color.
+5. When the parent says the data is disposable, press every action, not one of each kind: each bulk action with a few rows and with all of them, each kind of record's Delete, each Undo, and Save on each form left empty. Two buttons that look alike often behave differently.
+6. After each action, look its result up on the other screens: the tabs' counts, the lists that name the record, the record's own page. What a question left out shows there.
+7. Make a save and an Undo fail, when the project has a way to, and see what the person is left with.
 
 ## 3. Measure
 
@@ -73,7 +76,6 @@ The numbers in brackets count how often a value appears, so a value that appears
 3. **Each screen with the closest example or the standard.** Put the two pictures side by side and name each difference that has no reason.
 4. **Each thing on the screen.** Name its job. Report what has none, such as a badge that reads the same on every row.
 5. **What each control tells the person.** What can be clicked, what is selected, unsaved, saving, dangerous, or needs attention.
-
 6. **The standard, line by line.** Go through every bullet of the standard for each screen, and note whether it holds. Do this last: it catches the fault that is the same on every row, which the eye stops seeing.
 
 ## 5. Report

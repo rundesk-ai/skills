@@ -125,7 +125,8 @@ its last places empty; order it so that related fields share a row, and stretch 
 A switch among fields lines up with the fields themselves, not with their labels, and its label is short
 enough for one line.
 
-**On a narrow window** the least-needed column leaves first, then the table stops shrinking and scrolls
+**On a narrow window** the least-needed column leaves first, never the one that tells rows apart, such as
+Paid on a list of invoices, then the table stops shrinking and scrolls
 sideways in its own area, while each row keeps its name in view. On a phone the navigation
 opens from a button in the header, fields stack, and the text in every field, search and select is 16,
 because a phone can zoom the whole page in when someone taps a smaller one.
