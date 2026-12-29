@@ -96,13 +96,15 @@ it moves.
 - Give a section children in place for up to about seven pages, and a second column for more. Use tabs
   when the pages are views of one thing.
 - Mark the open page and each parent above it, at every layer and in every size.
+- Settle the whole navigation before the first screen, and show all of it while the admin is being built,
+  so its groups and layers can be judged. Take out what isn't built before staff use it.
 
 Use these sizes everywhere:
 
 | Thing | Size |
 |---|---|
 | Table row, table header | 44, or 56 when the row holds a second line; 36 |
-| Buttons and fields | 36 in a form or dialog, 32 in a bar or a table |
+| Buttons and fields | 36 in a form or dialog, 32 in a bar or a table. A field in a table keeps the edge it has in a form, at 3:1 or more; only in a bar is the edge lighter |
 | Text | 13 in tables, navigation and field labels, 14 in fields, 12 for table headers and help |
 | Titles | 20 for the page, 16 for a dialog, 14 for a group |
 | Weight | 500 for labels and buttons, 600 for titles |
@@ -137,15 +139,16 @@ header, and fields stack.
 | Delete, or anything that can't be undone | a dialog that names the thing and says what will happen, its red button repeating the verb | one press on Undo restores all of it: act at once, and put Undo in the note |
 | Show a status | plain text, only on rows that differ from the rest of that tab | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily |
 | Change a status | the row's menu and the record's page | |
-| Show one record | its own page, in the shape [Page types](references/pages.md) gives | editing is all anyone does with it: open the dialog |
+| Show one record | its own page, in the shape [Page types](references/pages.md) gives | there is little to read on it: its name opens the form, and its other actions sit in the row's menu |
+| Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | |
 
 **Where a form opens** depends on how big it is and how people use it. Choose once for each kind of
 record, and use the choice for both adding and editing.
 
 - **A dialog** for a small form: up to about eight fields, with no tabs or uploads.
 - **A side panel over the list** for a bigger form that staff open one after another, such as products.
-  The list stays where it was, so the next one is a click away. Make it 720 wide with tabs for its parts,
-  a fixed footer with the main button first on the left, and an address of its own.
+  The list stays where it was, so the next one is a click away. Make it 800 wide with tabs for its parts,
+  a fixed footer with its buttons at the right and the main one last, and an address of its own.
 - **A page** for a record that people read and act on, such as an order.
 
 Closing any of them with changes asks first.
@@ -206,9 +209,14 @@ Two traps:
 
 ## 7. Remove what has no job
 
-Name the job of each thing on the screen. Take out what has none: a link to a page that isn't built, a
-badge that says the same on every row, a second title, two links to the same place, a button carried
-over from an old admin that nobody presses. List what you removed in your reply.
+Name the job of each thing on the screen, and take out what has none:
+
+- a badge that says the same on every row, unless the owner asked to see it
+- a second title
+- two links to the same place
+- a button carried over from an old admin that nobody presses
+
+List what you removed in your reply.
 
 ## 8. Check the look
 
@@ -221,6 +229,7 @@ You can't see a crooked line or a moving column in the code, so open the screens
 4. Measure the bar heights, both insets and the row heights against section 3. A few pixels are easy
    to miss by eye.
 5. Select rows, open help, save, and compare again: nothing may have moved.
-6. Have an agent that did not build the screens review the pictures.
+6. Have an agent that did not build the screens review the pictures, or say in your reply that nobody
+   has.
 
 Read [Sources](references/sources.md) when auditing or changing a rule here.

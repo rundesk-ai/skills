@@ -47,6 +47,7 @@
   </div>
 </div>
 
+<div class="drop" id="row" popover><button>Edit</button><button>Duplicate</button><button>View in store</button><hr><button class="red">Archive</button></div>
 <script src="frame.js"></script>
 <script>
 // Fifty rows, so the screen is judged full: long names, a missing supplier, low and empty stock.
@@ -92,7 +93,7 @@ document.querySelector('tbody').innerHTML = [...rows, ...more].map(([name, sku, 
   return `<tr><td><input type="checkbox" aria-label="Select ${name}"></td><td class="name"><a href="#" title="${name}">${name}</a>${draft ? '<span class="quiet">Draft</span>' : ''}</td>
     <td class="quiet">${sku}</td><td>${cat}</td><td>${S[s] || '<span class="quiet">–</span>'}</td><td class="num">${stock}</td>
     <td class="num">$${price}</td><td class="quiet spare">Nov ${day}, 2026</td>
-    <td><button class="bare icon" aria-label="Actions for ${name}">${icon('dots')}</button></td></tr>`;
+    <td><button class="bare icon" popovertarget="row" aria-label="Actions for ${name}">${icon('dots')}</button></td></tr>`;
 }).join('');
 
 const all = document.getElementById('all'), boxes = [...document.querySelectorAll('tbody input')];

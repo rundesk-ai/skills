@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-page="Overview">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Overview</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><div class="page">
+<header class="bar"><h1>Overview</h1></header>
+<div class="subbar"><b>This week</b><span class="quiet">Dec 28 to Jan 3</span></div>
+<main class="content"><div class="tiles"><div>Bookings<b>64</b>↑ 12% on last week</div><div>Income<b>$3,418.00</b>↑ 8% on last week</div><div>Bikes out<b>31</b>↓ 4% on last week</div><div>Late returns<b>2</b>Same as last week</div></div>
+<div class="record" style="min-height:0"><div><div class="items"><h2>Latest bookings</h2><table style="min-width:0"><colgroup><col class="name"><col style="--w:180"><col style="--w:140"><col style="--w:110"></colgroup><thead><tr><th>Customer</th><th>Bike</th><th>Out</th><th class="num">Total</th></tr></thead><tbody></tbody></table></div></div>
+<aside class="facts"><section><h2>Needs attention</h2><a href="bookings.html" class="count">Late returns<b>2</b></a><a href="bikes.html" class="count">Bikes to repair<b>5</b></a><a href="bookings.html" class="count quiet">Deposits to return<b>0</b></a></section></aside></div></main>
+<footer class="bar foot"></footer>
+</div></div><script src="app.js"></script><script>
+const first = 'Abel Britta Cosmo Delia Emre Fenna Gil Hester Ivo Juno'.split(' '), last = 'Aldous Brandt Corrie Dekker Ellery Faulk Grist'.split(' ');
+const who = i => first[i % 10] + ' ' + last[(i * 3 + (i / 10 | 0)) % 7];
+const bikes = 'City 7|Cargo long|Tandem classic|Trail 29|Folding 16|Kids 20|Road light|Electric city'.split('|');
+document.querySelector('tbody').innerHTML = Array.from({ length: 8 }, (_, i) => `<tr><td class="name"><a href="booking.html">${who(i)}</a></td><td>${bikes[i % 8]}</td><td>Dec ${28 - (i >> 1)}, ${9 + i % 4}:00 AM</td><td class="num">$${24 + i * 7}.00</td></tr>`).join('');
+</script></html>

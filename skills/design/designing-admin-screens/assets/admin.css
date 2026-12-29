@@ -24,6 +24,7 @@
   --edge: #858d89;
   --hover: #f2f4f3;
   --shade: rgb(27 31 29 / .4);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23626a66' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");  /* a select's arrow, in the color of --quiet */
 
   /* Navigation, light or dark. */
   --nav-page: #f7f8f7;
@@ -35,8 +36,9 @@
   --nav-active-ink: #1b1f1d;
   --nav-mark: #1d6b48;        /* the logo and the active item's icon */
 
-  /* Meaning, the same in every project. Where the brand is close to one of these, change the brand's
-     --accent-ink, not these, and never let color say it without a word or an icon. */
+  /* Meaning, the same in every project. Put the main button beside the red one:
+     if a person could take one for the other, change the brand's shade, not these. Never let color say
+     it without a word or an icon. */
   --warn: #8a5300;
   --warn-page: #fdf3e1;
   --warn-ink: #6b4100;
@@ -71,6 +73,7 @@ a { color: inherit; text-decoration: none; }
 .subbar { height: var(--subbar); flex: none; display: flex; align-items: center; gap: 8px; padding: 0 var(--inset); border-bottom: 1px solid var(--line); }
 .content { flex: 1; min-height: 0; overflow: auto; container: page / inline-size; }
 .push { margin-left: auto; }
+h2 { font-size: 14px; line-height: 20px; font-weight: 600; }
 h1 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; }
 
 /* Navigation */
@@ -113,7 +116,7 @@ input[type=checkbox]:is(:checked, :indeterminate) { background: var(--accent-ink
 input[type=checkbox]:not([role=switch]):is(:checked, :indeterminate)::before { content: ""; width: 12px; height: 12px; background: var(--page); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5'/%3E%3C/svg%3E"); }
 input[type=checkbox]:not([role=switch]):indeterminate::before { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6h6'/%3E%3C/svg%3E"); }
 
-.subbar .field { border-color: var(--line); }  /* a darker edge here looks focused */
+.subbar .field { min-width: 128px; border-color: var(--line); }  /* a darker edge here looks focused */
 .subbar .field:hover { border-color: var(--line-deep); }
 .subbar .field:focus-within { border-color: var(--accent-ink); }
 
@@ -121,7 +124,7 @@ input[type=checkbox]:not([role=switch]):indeterminate::before { mask: url("data:
 .subbar select:hover { background-color: var(--hover); border-color: var(--line-deep); }
 
 /* Tabs: the active one's line sits on the bar's own hairline. */
-.tabs { display: flex; gap: 24px; align-self: stretch; }
+.tabs { display: flex; flex: none; gap: 24px; align-self: stretch; white-space: nowrap; }
 .tabs a { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--quiet); border-bottom: 2px solid transparent; margin-bottom: -1px; padding-top: 2px; }
 .tabs a:hover { color: var(--ink); }
 .tabs a[aria-current] { color: var(--ink); border-color: var(--accent-ink); }
@@ -170,7 +173,8 @@ td button.icon { color: var(--quiet); }
 :focus { outline: 1px solid transparent; }
 .field:focus-within { border-color: var(--accent-ink); }
 a:focus-visible, button:focus-visible { border-color: var(--accent-ink); background: var(--tint); }
-.tabs a:focus-visible { color: var(--accent-ink); }
+.tabs a:focus-visible:not([aria-current]) { border-color: transparent; }  /* the line under a tab means open, never focused */
+.tabs a:focus-visible { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
 td.name a:focus-visible { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 2px; }
 /* Places with colors of their own need the same signal, or it is lost there. */
 .side :is(a, button):focus-visible, .side nav a[aria-current]:focus-visible { border-color: var(--nav-mark); background: var(--nav-hover); }
@@ -187,7 +191,7 @@ input[type=checkbox]:checked:focus-visible, input[type=checkbox]:indeterminate:f
 .fields .field { height: var(--control); font-size: 14px; margin: 0; }
 .fields .field input, .fields select { font-size: 14px; }
 .fields .unit { color: var(--quiet); }
-select { appearance: none; width: 100%; height: var(--control); padding: 0 32px 0 10px; border: 1px solid var(--edge); border-radius: var(--corner); font: inherit; color: inherit; cursor: pointer; background: var(--page) right 10px center/16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23626a66' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); }
+select { appearance: none; width: 100%; height: var(--control); padding: 0 32px 0 10px; border: 1px solid var(--edge); border-radius: var(--corner); font: inherit; color: inherit; cursor: pointer; background: var(--page) right 10px center/16px no-repeat var(--arrow); }
 .field:hover:not(:focus-within), select:hover:not(:focus) { border-color: var(--ink); }
 select:focus { border-color: var(--accent-ink); }
 .error { margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--danger); }
@@ -207,7 +211,10 @@ input[role=switch]:focus-visible { box-shadow: inset 0 0 0 1px var(--page); bord
    switches on one grid that ends on the right inset. Two columns, or four once each has 280px:
    never three, which splits every second pair and leaves four fields as three and one. */
 .group { display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: 40px; padding: 20px var(--inset); border-bottom: 1px solid var(--line); }
-@container page (min-width: 1488px) { .group .fields { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container page (min-width: 1488px) {
+  .group .fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .group .fields .wide:not(.notice) { grid-column: span 2; }  /* a long field takes two places, not the whole row */
+}
 .group:last-child { border-bottom: 0; }
 .group h2 { display: flex; align-items: center; gap: 4px; height: 20px; font-size: 14px; font-weight: 600; }
 .group h2 { position: relative; }  /* its help opens under the name, clear of the fields */
@@ -261,16 +268,20 @@ dialog footer button { height: var(--control); padding: 0 15px; font-size: 14px;
   .subbar .field { flex: 1; margin-left: 0; }
   .group, .fields { grid-template-columns: minmax(0, 1fr); }
   .group { row-gap: 12px; }
+  .figures { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .figures > div { border-top: 1px solid var(--line); }
+  .halves { grid-template-columns: minmax(0, 1fr); }
+  dialog.panel { max-width: 100vw; }
   .foot.picked { height: auto; min-height: var(--bar); flex-wrap: wrap; padding-block: 11px; }
 }
 
 /* A side panel, for a big form over its list: a dialog along the right edge, its bars level with the page's. */
-dialog.panel { width: 720px; height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
+dialog.panel { width: 800px; max-width: calc(100vw - var(--nav)); height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
 dialog.panel form { height: 100%; max-height: none; }
 dialog.panel header { height: var(--bar); flex: none; padding: 0 16px 0 24px; }
 dialog.panel .tabs { flex: none; height: 48px; margin: 0; padding: 0 24px; border-bottom: 1px solid var(--line); }
 dialog.panel .fields { flex: 1; align-content: start; }
-dialog.panel footer { justify-content: flex-start; align-items: center; height: var(--bar); flex: none; padding: 0 24px; }
+dialog.panel footer { align-items: center; height: var(--bar); flex: none; padding: 0 24px; }
 
 /* A menu: what is used most comes first, and what can't be undone sits last, in red, under a line. */
 .drop { position: fixed; inset: auto; min-width: 176px; margin: 0; padding: 4px; border: 1px solid var(--line); border-radius: calc(var(--corner) + 2px); background: var(--page); color: var(--ink); box-shadow: 0 8px 24px color-mix(in srgb, var(--shade) 50%, transparent); }
@@ -296,8 +307,8 @@ button.red-fill:focus-visible { background: color-mix(in srgb, var(--danger) 85%
 .facts section, .history { padding: 20px var(--inset); }
 .record > div > .notice { margin: 16px var(--inset); }  /* what needs action, above the first table */
 .record > div > .notice + .items { border-top: 1px solid var(--line); }
-.items > h2 { height: 52px; margin: 0; padding: 0 var(--inset); border-bottom: 1px solid var(--line); }  /* a table's name, where a record has several */
-.items ~ .items { border-top: 1px solid var(--line); }
+.items.items > h2 { display: flex; align-items: center; justify-content: space-between; height: 48px; margin: 0; padding: 0 var(--inset); border-bottom: 1px solid var(--line); }  /* a table's name, where a record has several */
+.record .items ~ .items { border-top: 1px solid var(--line); }
 .facts section + section { border-top: 1px solid var(--line); }
 .record h2 { display: flex; align-items: center; justify-content: space-between; height: 20px; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
 .record h2 button { height: 28px; margin-right: -7px; }
@@ -314,10 +325,23 @@ button.red-fill:focus-visible { background: color-mix(in srgb, var(--danger) 85%
 tfoot td { height: 32px; border-bottom: 0; }
 tfoot tr:first-child td { height: 44px; padding-top: 12px; }
 tfoot tr:last-child td { height: 44px; padding-bottom: 12px; font-weight: 600; border-bottom: 1px solid var(--line); }
-.record td:last-child, .record th:last-child { padding-right: var(--inset); }
+.items td:last-child, .items th:last-child { padding-right: var(--inset); }
 .history ol { display: grid; gap: 12px; padding: 0; list-style: none; font-size: 13px; }
 .history li { display: grid; grid-template-columns: 136px minmax(0, 1fr); column-gap: 12px; }
 .history time { color: var(--quiet); }
+/* A dashboard: one band of figures, then the same two parts as a record, then halves. */
+.figures { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.figures > div { padding: 20px var(--inset); font-size: 13px; color: var(--quiet); }
+.figures > div + div { border-left: 1px solid var(--line); }
+.figures b { display: block; margin: 4px 0; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.facts a.count { display: flex; align-items: center; height: 44px; margin: 0 calc(-1 * var(--inset)); padding: 0 var(--inset); border: 1px solid transparent; border-bottom-color: var(--line); font-size: 13px; }
+.facts a.count:hover { background: var(--hover); }
+.facts a.count b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.figures ~ .record { min-height: 0; }
+.figures ~ .record .facts section { padding-top: 14px; }  /* its name level with the table's name beside it */
+.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -1px; border-top: 1px solid var(--line); }
+.halves > * + * { border-left: 1px solid var(--line); }
+
 textarea { display: block; width: 100%; min-height: 72px; padding: 8px 10px; border: 1px solid var(--edge); border-radius: var(--corner); background: var(--page); color: var(--ink); font: inherit; resize: vertical; }
 textarea:hover { border-color: var(--ink); }
 textarea:focus { border-color: var(--accent-ink); }
@@ -338,3 +362,9 @@ textarea:focus { border-color: var(--accent-ink); }
 }
 .toast.failed { background: var(--danger); }
 .toast button { height: 24px; border-color: transparent; background: none; color: inherit; text-decoration: underline; }
+
+/* A field in a table: 32 high to fit the row, with the same edge it has in a form. */
+td .field, td select { height: 32px; font-size: 13px; }
+
+/* The browser's own date and time icons, as quiet as the rest. */
+::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; }

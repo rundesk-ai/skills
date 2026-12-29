@@ -33,7 +33,8 @@ A dashboard answers "how are we doing, and what needs me" in one look.
   at 13 in gray, the number at 24 in weight 600, and one comparison, whose arrow and sign say what its
   color says.
 - Below, the wide part holds the latest records and the 360 part on the right holds what needs attention,
-  each line a count that opens those records. Zero stays, in gray.
+  each line a count that opens those records. Zero stays, in gray. Where there is no page to open yet,
+  list the records there instead.
 - Further tables stand in two equal halves, each under its name, with "View all" on the right.
 
 ## A report

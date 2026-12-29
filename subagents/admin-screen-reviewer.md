@@ -63,7 +63,7 @@ Run this in the page on each screen at 1440 wide, and once more after selecting 
 }
 ```
 
-The numbers in brackets count how often a value appears, so a value that appears once beside one that appears forty times is where to look. `headings` before and after a selection must match: a heading that moved or changed width is a finding.
+The numbers in brackets count how often a value appears, so a value that appears once beside one that appears forty times is where to look. `headings` gives each heading's left, top and width. Compare all three before and after selecting rows. A bar that comes in above the table and pushes it down changes only the top, so columns that keep their widths don't clear it.
 
 ## 4. Compare
 

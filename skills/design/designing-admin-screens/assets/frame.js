@@ -67,7 +67,8 @@ function toast(text, failed = false) {
   document.querySelector('.toast')?.remove();
   const place = document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
   place.insertAdjacentHTML('beforeend', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}"><span></span></div>`);
-  const note = document.querySelector('.toast'); note.firstChild.textContent = text;
+  const note = document.querySelector('.toast'), foot = document.querySelector('.page .foot:not([hidden])');
+  note.firstChild.textContent = text; note.style.bottom = (foot ? foot.offsetHeight : 0) + 16 + 'px';
   if (!failed) return setTimeout(() => note.remove(), 5000);
   note.insertAdjacentHTML('beforeend', '<button type="button">Close</button>'); note.lastChild.onclick = () => note.remove();
 }
@@ -75,9 +76,15 @@ function toast(text, failed = false) {
 // Asks before leaving a page whose footer counts unsaved changes.
 addEventListener('beforeunload', e => { if (document.querySelector('#unsaved:not([hidden]), #changed:not(:empty)')) e.preventDefault(); });
 
-// Opens a menu under its button, its right edge on the button's. The browser closes it on Escape or a press outside.
+// Opens a menu at the button that was pressed, its right edge on the button's, or above it when there
+// is no room below. One menu can serve every row. The browser closes it on Escape or a press outside.
+let opener;
+document.addEventListener('click', e => { opener = e.target.closest('[popovertarget]') || opener; }, true);
 for (const menu of document.querySelectorAll('.drop')) {
-  const button = document.querySelector(`[popovertarget=${menu.id}]`);
-  menu.addEventListener('toggle', () => { const b = button.getBoundingClientRect(); menu.style.top = b.bottom + 4 + 'px'; menu.style.left = b.right - menu.offsetWidth + 'px'; });
+  menu.addEventListener('toggle', () => {
+    const b = opener.getBoundingClientRect(), below = b.bottom + 4 + menu.offsetHeight < innerHeight;
+    menu.style.top = (below ? b.bottom + 4 : b.top - 4 - menu.offsetHeight) + 'px';
+    menu.style.left = Math.max(8, b.right - menu.offsetWidth) + 'px';
+  });
   menu.addEventListener('click', () => menu.hidePopover());
 }

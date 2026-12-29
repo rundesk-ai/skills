@@ -18,7 +18,7 @@ that needs a different answer changes the table first, and then every screen tha
 | What may use the brand color | main button, selection, focus, links, switches, ticks, active tab | |
 | Row, table header | 44, 36 | |
 | Small forms, up to about 8 fields | a dialog, 512 wide: (name the records) | |
-| Bigger forms opened one after another from a list | a side panel, 720 wide, over the list: (name the records) | |
+| Bigger forms opened one after another from a list | a side panel, 800 wide, over the list: (name the records) | |
 | Records people read and act on | a page: (name the records) | |
 | Act on several rows | the footer's selection bar; a new page, search, filter or tab clears it | |
 | Act on one row | the name opens it, the rest in one ⋯ menu | |

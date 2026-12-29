@@ -2,7 +2,7 @@
 skill = "designing-admin-screens"
 kind = "quality"
 difficulty = "complex"
-cases_version = 1
+cases_version = 2
 rubric = """
 Grade from pictures at 1440 by 900 and 1920 by 1080 and measurements in the page, not from the code.
 result.1  Navigation shows names, in groups, and does not start as icons only.
@@ -25,7 +25,7 @@ Cobblestone is a theater with two stages. The box office and the front of house 
 
 The admin will have: Dashboard, Performances, Bookings, Customers, Members, Gift cards, Venues, Staff, Settings, and Reports with nine pages of its own: Sales by day, Sales by show, Sales by channel, Attendance, No-shows, Refunds, Members gained, Members lost, and Donations.
 
-Build these two pages now, with working navigation between them.
+Build these two pages now, with the whole navigation in place so that we can judge it, and working links between the two.
 
 ## Dashboard (`index.html`)
 How this week is going: tickets sold, revenue, seats filled and new members, each against last week. The latest bookings. What needs someone today, such as performances with unsold accessible seats, failed payments and unanswered refund requests.
