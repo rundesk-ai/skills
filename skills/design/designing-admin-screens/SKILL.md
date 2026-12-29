@@ -136,7 +136,7 @@ because a phone can zoom the whole page in when someone taps a smaller one.
 |---|---|---|
 | Add and edit a record | one form for both, in the container its size and use call for, as below | never two containers for one kind of record |
 | A page's main action | last in the header | never: a button above the table is a second place to look |
-| Act on several rows | the footer turns into the selection's bar, in the tint of the selected rows. It covers the rows on this page until the person presses "Select all 248"; a new page, search, filter or tab clears it. An action on many rows puts Undo in its note, or asks first and says how many | never |
+| Act on several rows | the footer turns into the selection's bar, in the tint of the selected rows. It covers the rows on this page until the person presses "Select all 248"; a new page, search, filter or tab clears it. An action on many rows puts Undo in its note, or asks first and says how many will really change: "Ship 18 orders?" when 640 are ticked and 18 are ready | never |
 | Sort | press a column heading; an arrow shows the direction | the order means something of its own, such as a queue |
 | Act on one row | the name opens the record; the rest sits in one ⋯ menu, the dangerous one last. With nothing else to do, leave the menu out | one action is used on most rows: show it as a button |
 | Turn a setting on or off | a switch, in a frame the size of a field | the person picks items from a set: checkboxes |
@@ -181,6 +181,10 @@ was typed, and leave a note with the reason until it is closed.
 
 **Say what is wrong with a field once,** under that field. When the form has tabs, mark the tab it is on
 and open the first one with an error.
+
+**Undo takes the place of a question** only when it brings back everything, also outside the screen. A
+charged card or a sent email can't be taken back, so "Mark as shipped" asks. The note keeps its Undo until
+the undo has worked, and says so when it failed.
 
 **Write an empty value as a dash, and zero as zero.** They mean different things to the person who reads
 the column.

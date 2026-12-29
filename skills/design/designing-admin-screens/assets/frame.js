@@ -72,8 +72,10 @@ for (const help of document.querySelectorAll('.help'))
   for (const leave of ['pointerleave', 'focusout']) help.addEventListener(leave, () => help.classList.remove('shut'));
 
 // Says what happened, in place of the note before it. A success leaves after five seconds, or ten when it
-// carries Undo, but not while someone is on it. A failure stays until it is closed.
+// carries Undo, but not while someone is on it. A failure stays until it is closed, and Undo stays until it
+// has worked: `undo` may return a promise.
 function toast(text, { failed = false, undo } = {}) {
+  let busy = false, keep = false;
   document.querySelector('.toast')?.remove();
   const place = document.activeElement.closest('dialog[open]') || document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
   place.insertAdjacentHTML('beforeend', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}"><span></span></div>`);
@@ -81,9 +83,14 @@ function toast(text, { failed = false, undo } = {}) {
   note.firstChild.textContent = text; note.style.bottom = (foot ? foot.offsetHeight : 0) + 16 + 'px';
   if (failed || undo) {
     note.insertAdjacentHTML('beforeend', `<button type="button">${undo ? 'Undo' : 'Close'}</button>`);
-    note.lastChild.onclick = () => { note.remove(); undo?.(); };
+    note.lastChild.onclick = async () => {
+      if (busy) return;
+      busy = true;
+      try { await undo?.(); note.remove(); }
+      catch { busy = false; keep = true; note.classList.add('failed'); note.firstChild.textContent = 'Not undone. Try again.'; }
+    };
   }
-  const leave = () => note.matches(':hover, :focus-within') ? setTimeout(leave, 1000) : note.remove();
+  const leave = () => keep ? 0 : busy || note.matches(':hover, :focus-within') ? setTimeout(leave, 1000) : note.remove();
   if (!failed) setTimeout(leave, undo ? 10000 : 5000);
 }
 
