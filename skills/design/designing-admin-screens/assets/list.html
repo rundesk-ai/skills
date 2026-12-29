@@ -147,7 +147,10 @@ function draw() {
   $('prev').onclick = () => turn(page - 1); $('next').onclick = () => turn(page + 1);
   pick();
 }
-function turn(page) { go({ page: String(page) }); document.querySelector('.content').scrollTop = 0; }
+function turn(page) {
+  const pressed = document.activeElement; go({ page: String(page) }); document.querySelector('.content').scrollTop = 0;
+  if (pressed.disabled) $(pressed.id == 'next' ? 'prev' : 'next').focus();  // the first and the last page switch one off
+}
 function pick() {
   const n = picked.size, here = shown.filter(p => picked.has(p.id)).length, all = $('all');
   all.checked = !!here && here == shown.length; all.indeterminate = here > 0 && !all.checked; all.disabled = !shown.length;
@@ -156,6 +159,8 @@ function pick() {
   $('archive').textContent = view.tab == 'Archived' ? 'Restore' : 'Archive';
   $('picked').hidden = !n; $('paging').hidden = !!n;
 }
+const settle = () => ($('all').disabled ? $('q') : $('all')).focus();  // an empty table has nothing to tick
+const clear = () => { picked.clear(); draw(); };
 const tickAll = list => { list.forEach(p => picked.add(p.id)); draw(); };
 
 // The controls. Typing replaces the address instead of adding to it, or Back would go letter by letter.
@@ -166,29 +171,30 @@ $('q').oninput = () => { history.replaceState(null, '', address({ q: $('q').valu
 $('reset').onclick = () => { go({ q: '', cat: '', supplier: '' }); $('q').focus(); };
 document.querySelector('thead').onclick = e => { const sort = e.target.closest('[data-sort]')?.dataset.sort; if (sort) go({ sort, down: sort == view.sort && !view.down ? '1' : '' }); };
 for (const e of ['popstate', 'hashchange']) addEventListener(e, read);
-$('all').onchange = () => { shown.forEach(p => $('all').checked ? picked.add(p.id) : picked.delete(p.id)); body.querySelectorAll('td:first-child input').forEach(b => b.checked = $('all').checked); pick(); };
+$('all').onchange = () => { if ($('all').checked) shown.forEach(p => picked.add(p.id)); else picked.clear(); body.querySelectorAll('td:first-child input').forEach(b => b.checked = $('all').checked); pick(); };
 body.addEventListener('change', e => { const id = +e.target.closest('tr').dataset.id; e.target.checked ? picked.add(id) : picked.delete(id); pick(); });
 $('every').onclick = () => { tickAll(found()); $('clear').focus(); };
-$('clear').onclick = () => { picked.clear(); draw(); $('all').focus(); };
+$('clear').onclick = () => { clear(); settle(); };
+body.addEventListener('click', e => { if (e.target.closest('td.name a')) e.preventDefault(); });  // drawn only: a product would open here
 
 // Archiving acts at once, on one row or on many, because one press on Undo puts everything back,
-// except a row that someone has changed since.
-function become(list, state) {
-  list = list.filter(p => p.state != state); const before = list.map(p => p.state), done = state == 'Archived' ? 'archived' : 'restored';
-  list.forEach(p => p.state = state); picked.clear(); draw();
+// except a row that someone has changed since. A restored draft is a draft again, or restoring would publish it.
+function archive(list, away = true) {
+  list = list.filter(p => (p.state == 'Archived') != away); const before = list.map(p => p.state), done = away ? 'archived' : 'restored';
+  list.forEach(p => { if (away) p.was = p.state; p.state = away ? 'Archived' : p.was || 'Active'; picked.delete(p.id); }); const after = list.map(p => p.state); draw();
   if (!list.length) return toast(`Already ${done}`);
   toast(list.length == 1 ? `${list[0].name} ${done}` : `${list.length} products ${done}`, { undo: () => {
-    const back = list.filter(p => p.state == state), changed = list.length - back.length;
-    back.forEach(p => p.state = before[list.indexOf(p)]); draw(); $('all').focus();
+    const back = list.filter((p, i) => p.state == after[i]), changed = list.length - back.length;
+    back.forEach(p => p.state = before[list.indexOf(p)]); draw(); settle();
     if (changed) toast(`${back.length} of ${list.length} products are back. ${changed} ${changed == 1 ? 'was' : 'were'} changed since.`);
   } });
 }
-$('archive').onclick = () => { become(products.filter(p => picked.has(p.id)), view.tab == 'Archived' ? 'Active' : 'Archived'); $('all').focus(); };
+$('archive').onclick = () => { archive(products.filter(p => picked.has(p.id)), view.tab != 'Archived'); settle(); };
 let one, place;
 $('row').addEventListener('beforetoggle', e => { if (e.newState != 'open') return; const tr = opener.closest('tr'); one = products[tr.dataset.id]; place = tr.rowIndex - 1; $('archive-one').textContent = one.state == 'Archived' ? 'Restore' : 'Archive'; });
-$('archive-one').onclick = () => { become([one], one.state == 'Archived' ? 'Active' : 'Archived'); (body.rows[Math.min(place, body.rows.length - 1)] || $('all')).focus(); };
+$('archive-one').onclick = () => { archive([one], one.state != 'Archived'); const next = body.rows[Math.min(place, body.rows.length - 1)]; next ? next.focus() : settle(); };
 
-read(); listKeys(body);
+read(); listKeys(body, { clear });
 if (location.hash == '#selected') tickAll([1, 4, 5].map(i => shown[i]));
 </script>
 </html>

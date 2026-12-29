@@ -3,6 +3,17 @@
 for (const link of document.querySelectorAll('.side nav a'))  // the link's own text, without a count beside it
   if ([...link.childNodes].some(n => n.nodeType == 3 && n.data.trim() == document.documentElement.dataset.page)) link.setAttribute('aria-current', 'page');
 
+// A navigation longer than the window scrolls without a bar, which would make it narrower, and fades where it goes on.
+// The open page is in sight on load.
+{
+  const list = document.querySelector('.side nav'), fade = () => {
+    list.style.setProperty('--above', Math.min(24, list.scrollTop) + 'px');
+    list.style.setProperty('--below', Math.min(24, Math.max(0, list.scrollHeight - list.clientHeight - list.scrollTop)) + 'px');
+  };
+  list.addEventListener('scroll', fade, { passive: true }); const sizes = new ResizeObserver(fade); for (const e of [list, ...list.children]) sizes.observe(e);
+  list.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); fade();
+}
+
 // Text from data goes through esc() before it is put into a page's HTML.
 const esc = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
@@ -38,7 +49,8 @@ app.addEventListener('keydown', e => e.key == 'Escape' && navigation(false));
   document.addEventListener('focusin', e => help(e.target.matches(':focus-visible') ? e.target.closest('.help') : document.querySelector('.help:hover')));
   document.addEventListener('focusout', e => { if (e.target.closest('.help') && !document.querySelector('.help:hover')) help(null); });
   document.addEventListener('keydown', e => { if (e.key == 'Escape' && helped) { shut = helped; help(null); } });
-  document.addEventListener('scroll', () => help(null), true);
+  document.addEventListener('scroll', () => { const on = helped; help(null); if (on?.querySelector('button:focus-visible')) help(on); }, true);  // focus can scroll the page itself
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget && e.pointerType == 'mouse' && !helped?.querySelector('button:focus-visible')) help(null); });  // out of the window
 }
 
 // Says what happened. Notes stack above the footer, the newest in front, and fan out under the pointer or the focus,
@@ -100,9 +112,10 @@ const toast = (() => {
 
 // A list works from the keyboard as it does in a desktop app. The list is one tab stop, and the focus is on a row, so
 // that a screen reader hears it: arrows, Home and End move, Shift extends the selection, Space ticks, Enter opens the
-// row's name, and Shift F10 or a right click opens its menu. Call it once for each table body. Escape goes one step
+// row's name, and Shift F10 or a right click opens its menu. Call it once for each table body. `clear` clears a
+// selection that goes beyond the rows on the page; without it Escape unticks the rows. Escape goes one step
 // back: help, menu and dialog close themselves, then the selection clears, then the search.
-function listKeys(body) {
+function listKeys(body, { clear } = {}) {
   const rows = () => [...body.children].filter(r => !r.matches('.fold') && !r.hidden), box = r => r.querySelector('td:first-child input[type=checkbox]');
   const tick = (r, on) => { const b = box(r); if (b && b.checked != on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); } };
   let from = null;
@@ -127,7 +140,7 @@ function listKeys(body) {
     else if (e.key == ' ' && box(r)) { tick(r, !box(r).checked); from = null; }
     else if (e.key == 'Enter') r.querySelector('td.name a, td.name button')?.click();
     else if (e.key == 'ContextMenu' || (e.key == 'F10' && e.shiftKey)) menu(r, null);
-    else if (e.key == 'Escape' && !document.querySelector(':popover-open')) { const search = document.querySelector('input[type=search]'), ticked = all.filter(x => box(x)?.checked); if (ticked.length) { ticked.forEach(x => tick(x, false)); from = null; } else if (search?.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); } }
+    else if (e.key == 'Escape' && !document.querySelector(':popover-open')) { const search = document.querySelector('input[type=search]'), ticked = all.filter(x => box(x)?.checked); if (ticked.length) { clear ? clear() : ticked.forEach(x => tick(x, false)); from = null; } else if (search?.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); } }
     else return;
     e.preventDefault();
   });

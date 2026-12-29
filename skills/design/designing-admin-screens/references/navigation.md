@@ -16,6 +16,9 @@ Open [nav.png](../assets/nav.png): the three sizes and both kinds of layer, side
 The brand bar and the account bar stay 56 in every size, so the lines still meet the header's and, where
 a page has one, the footer's.
 
+When the navigation is longer than the window, it scrolls without a scroll bar, because a bar takes 15 of its width.
+Let its edge fade over 24 where the list goes on, and have the open page in sight on load.
+
 In mini, show each name in a tooltip on the right, because above it would cover the next icon, on hover and on keyboard focus, and give each link its
 name for assistive technology. Draw the tooltip outside the scrolling list, which would cut it off. A
 count becomes a dot, and the tooltip holds the number.

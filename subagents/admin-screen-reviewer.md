@@ -42,13 +42,14 @@ Use whatever browser you have: a browser tool, the project's own browser tests, 
 1. Check the data first. A list needs a full page of rows, long names and empty values. If it has three rows, ask the parent for more, or say in the report that the lists were not judged full.
 2. Take the whole window at 1440 by 900 for every screen, then the main ones at 1280, 1920 and 390 wide.
 3. Take each state you can reach: rows selected, a dialog open for adding and for editing, a [?] open, a field clicked, a control reached with Tab, unsaved changes, an empty list, no matches.
-4. Open and look at every picture. A measurement finds a line that is 3 off; only looking finds a button that lost its color.
-5. When the parent says the data is disposable, press every action, not one of each kind: each bulk action with a few rows and with all of them, each kind of record's Delete, each Undo, and Save on each form left empty. Two buttons that look alike often behave differently.
-6. After each action, look its result up on the other screens: the tabs' counts, the lists that name the record, the record's own page. What a question left out shows there.
-7. Make a save and an Undo fail, when the project has a way to, and see what the person is left with.
-8. Go through every state of every kind of control: rest, hover, pressed with the mouse held down, reached with Tab, disabled, open, and at work. Take a button of each kind, a field, a select, a switch, a checkbox, a tab, a menu item and a row. In each state read the background, the edge, the opacity and the position, and compare them with rest. A state that reads the same as rest is missing, and nobody sees that in a picture of a page.
-9. Work through a list from the keyboard alone: Tab to it, arrows, Shift with an arrow, Space, Enter, Escape. Then right click a row, and a link in it. Say what does not answer.
-10. Leave a searched or filtered list in every way there is, such as the navigation, Back and a tab, and see that the box, the filters and the rows still agree. Then try Select all.
+4. Take one picture of a window only 420 high with scroll bars shown. Headless Chrome hides them, so start it without that, as with Playwright's `ignoreDefaultArgs: ['--hide-scrollbars']`. The navigation shows no bar and keeps its width.
+5. Open and look at every picture. A measurement finds a line that is 3 off; only looking finds a button that lost its color.
+6. When the parent says the data is disposable, press every action, not one of each kind: each bulk action with a few rows and with all of them, each kind of record's Delete, each Undo, and Save on each form left empty. Two buttons that look alike often behave differently.
+7. After each action, look its result up on the other screens: the tabs' counts, the lists that name the record, the record's own page. What a question left out shows there.
+8. Make a save and an Undo fail, when the project has a way to, and see what the person is left with.
+9. Go through every state of every kind of control: rest, hover, pressed with the mouse held down, reached with Tab, disabled, open, and at work. Take a button of each kind, a field, a select, a switch, a checkbox, a tab, a menu item and a row. In each state read the background, the edge, the opacity and the position, and compare them with rest. A state that reads the same as rest is missing, and nobody sees that in a picture of a page.
+10. Work through a list from the keyboard alone: Tab to it, arrows, Shift with an arrow, Space, Enter, Escape. Then right click a row, and a link in it. Say what does not answer.
+11. Leave a searched or filtered list in every way there is, such as the navigation, Back and a tab, and see that the box, the filters and the rows still agree. Then try Select all.
 
 ## 3. Measure
 
