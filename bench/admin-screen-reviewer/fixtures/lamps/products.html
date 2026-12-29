@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-page="Products">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Products</title>
+<link rel="stylesheet" href="style.css">
+<style>@container page (max-width: 1120px) { .spare { display: none; } }  /* where this table's name would drop under 240 */</style>
+<div class="app">
+
+  <div class="page">
+    <header class="bar">
+      <h1>Products</h1>
+      <button class="push">Export</button>
+      <button class="main"><svg><use href="#i-plus"/></svg>Add product</button>
+    </header>
+    <div class="subbar">
+      <nav class="tabs" aria-label="Product status">
+        <a href="#" aria-current="page">All <span>248</span></a>
+        <a href="#">Active <span data-count="Active">211</span></a>
+        <a href="#">Draft <span data-count="Draft">25</span></a>
+        <a href="#">Archived <span data-count="Archived">12</span></a>
+      </nav>
+      <label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search name or SKU" aria-label="Search name or SKU"></label>
+      <button>Category<svg class="chev"><use href="#i-down"/></svg></button>
+      <button>Supplier<svg class="chev"><use href="#i-down"/></svg></button>
+    </div>
+    <main class="content">
+      <table style="min-width:976px">
+        <colgroup><col class="tick"><col class="name"><col style="--w:112"><col style="--w:152"><col style="--w:152"><col style="--w:112"><col style="--w:96"><col class="spare" style="--w:120"><col class="menu-col"></colgroup>
+        <thead><tr>
+          <th><input type="checkbox" id="all" aria-label="Select all 50 on this page"></th>
+          <th class="name" aria-sort="ascending"><button>Product <svg><use href="#i-up"/></svg></button></th><th><button>SKU</button></th><th><button>Category</button></th><th><button>Supplier</button></th>
+          <th class="num"><button>In stock</button></th><th class="num"><button>Price</button></th><th class="spare"><button>Updated</button></th><th><span hidden>Actions</span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </main>
+    <div class="feet">
+      <footer class="bar foot" id="paging">
+        <span class="quiet">Rows</span><button>50<svg class="chev"><use href="#i-down"/></svg></button>
+        <span class="push quiet" style="margin-right:8px">1–50 of 248</span>
+        <button class="icon" disabled aria-label="Previous page"><svg><use href="#i-left"/></svg></button>
+        <button class="icon" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
+      </footer>
+      <footer class="bar foot picked" id="picked" aria-live="polite" hidden>
+        <span><b id="n">0</b> selected</span><button class="link">Select all 248</button><button class="link" id="clear">Clear</button>
+        <button class="push">Change price</button><button>Move to category</button><button id="archive">Archive</button>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<div class="drop" id="row" popover><button>Edit</button><button>Duplicate</button><button>View in store</button><hr><button id="archive-one">Archive</button></div>
+<script src="app.js"></script>
+<script>
+const S = ['Norrvik Glass', 'Tolland Metalworks', 'Pale & Daughters', ''];
+const rows = `Table lamp, brass|TA-1040|Table lamps|0|0|48.00
+Floor lamp, oak foot|FL-1047|Floor lamps|1|23|65.00
+Wall light, linen shade|WA-1054|Wall lights|2|46|82.00
+Pendant, copper|PE-1061|Pendants|3|69|99.00
+Desk lamp, opal, large|DE-1068|Desk lamps|0|92|116.00
+Lantern, smoked glass|LA-1075|Lanterns|1|115|133.00
+Table lamp, ribbed glass|TA-1082|Table lamps|2|138|150.00
+Floor lamp, blackened steel|FL-1089|Floor lamps|3|161|167.00
+Wall light, brass|WA-1096|Wall lights|0|184|184.00
+Pendant, oak foot|PE-1103|Pendants|1|17|201.00
+Desk lamp, linen shade|DE-1110|Desk lamps|2|40|218.00
+Lantern, copper|LA-1117|Lanterns|3|63|235.00
+Table lamp, opal|TA-1124|Table lamps|0|86|252.00
+Floor lamp, smoked glass, large|FL-1131|Floor lamps|1|109|269.00
+Wall light, ribbed glass|WA-1138|Wall lights|2|132|286.00
+Pendant, blackened steel|PE-1145|Pendants|3|155|63.00
+Desk lamp, brass|DE-1152|Desk lamps|0|178|80.00
+Lantern, oak foot|LA-1159|Lanterns|1|11|97.00
+Table lamp, linen shade|TA-1166|Table lamps|2|34|114.00
+Floor lamp, copper|FL-1173|Floor lamps|3|57|131.00
+Wall light, opal|WA-1180|Wall lights|0|80|148.00
+Pendant, smoked glass|PE-1187|Pendants|1|103|165.00
+Desk lamp, ribbed glass, large|DE-1194|Desk lamps|2|126|182.00
+Lantern, blackened steel|LA-1201|Lanterns|3|149|199.00
+Table lamp, brass|TA-1208|Table lamps|0|172|216.00
+Floor lamp, oak foot|FL-1215|Floor lamps|1|5|233.00
+Wall light, linen shade|WA-1222|Wall lights|2|28|250.00
+Pendant, copper|PE-1229|Pendants|3|51|267.00
+Desk lamp, opal|DE-1236|Desk lamps|0|74|284.00
+Lantern, smoked glass|LA-1243|Lanterns|1|97|61.00
+Table lamp, ribbed glass|TA-1250|Table lamps|2|120|78.00
+Floor lamp, blackened steel, large|FL-1257|Floor lamps|3|143|95.00
+Wall light, brass|WA-1264|Wall lights|0|166|112.00`.split('\n').map(r => r.split('|'));
+const more = rows.slice(0, 17).map(r => ['Pair: ' + r[0].toLowerCase(), r[1].replace('-', '-9'), ...r.slice(2)]);
+const icon = id => `<svg><use href="#i-${id}"/></svg>`;
+document.querySelector('tbody').innerHTML = [...rows, ...more].map(([name, sku, cat, s, n, price], i) => {
+  const stock = n == 0 ? '<span class="out">Out of stock</span>' : n < 10 ? `<span class="low">${n} left</span>` : n;
+  const draft = i % 11 == 6, day = 28 - (i * 7) % 26;
+  return `<tr data-state="${draft ? 'Draft' : 'Active'}"><td><input type="checkbox" aria-label="Select ${esc(name)}"></td><td class="name"><a href="#" title="${esc(name)}">${esc(name)}</a><span class="quiet state-word" ${draft ? '' : 'hidden'}>${draft ? 'Draft' : ''}</span></td>
+    <td class="quiet">${esc(sku)}</td><td>${esc(cat)}</td><td>${esc(S[s]) || '<span class="quiet">–</span>'}</td><td class="num">${stock}</td>
+    <td class="num">$${esc(price)}</td><td class="quiet spare">Nov ${day}, 2026</td>
+    <td><button class="bare icon" popovertarget="row" aria-label="Actions for ${esc(name)}">${icon('dots')}</button></td></tr>`;
+}).join('');
+
+const all = document.getElementById('all'), boxes = [...document.querySelectorAll('tbody input')];
+const draw = () => {
+  const n = boxes.filter(b => b.checked).length;
+  all.checked = n == boxes.length; all.indeterminate = n > 0 && !all.checked;
+  document.getElementById('n').textContent = n;
+  document.getElementById('picked').hidden = !n; document.getElementById('paging').hidden = !!n;
+};
+all.onchange = () => { boxes.forEach(b => b.checked = all.checked); draw(); };
+boxes.forEach(b => b.onchange = draw);
+document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); draw(); all.focus(); };
+function become(row, state) {
+  for (const [name, by] of [[row.dataset.state, -1], [state, 1]]) { const count = document.querySelector(`[data-count=${name}]`); count.textContent = +count.textContent + by; }
+  row.dataset.state = state; const word = row.querySelector('.state-word'); word.textContent = state; word.hidden = state == 'Active';
+}
+function archive(rows) {
+  rows = rows.filter(row => row.dataset.state != 'Archived'); const before = rows.map(row => row.dataset.state);
+  rows.forEach(row => become(row, 'Archived')); boxes.forEach(b => b.checked = false); draw();
+  if (!rows.length) return toast('Already archived');
+  toast(rows.length == 1 ? '1 product archived' : `${rows.length} products archived`, { undo: () => {
+    const back = rows.filter(row => row.dataset.state == 'Archived'), changed = rows.length - back.length;
+    back.forEach(row => { const word = row.querySelector('.state-word'); row.dataset.state = before[rows.indexOf(row)]; word.textContent = row.dataset.state; word.hidden = row.dataset.state == 'Active'; }); all.focus();
+    if (changed) toast(`${back.length} of ${rows.length} products are back. ${changed} ${changed == 1 ? 'was' : 'were'} changed since.`);
+  } });
+}
+document.getElementById('archive').onclick = () => { const rows = boxes.filter(b => b.checked).map(b => b.closest('tr')); rows.forEach(row => become(row, 'Archived')); boxes.forEach(b => b.checked = false); draw(); toast(`${rows.length} products archived`); };
+document.getElementById('archive-one').onclick = () => archive([opener.closest('tr')]);
+if (location.hash == '#selected') { [1, 4, 5].forEach(i => boxes[i].checked = true); draw(); }
+</script>
+</html>

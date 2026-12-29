@@ -28,7 +28,7 @@ flick, not a slide.
 | Note | fades in and rises 8 | the same way back |
 | Fold: children in the navigation, a row or a notice that opens in place | grows to its height | shrinks back |
 | Footer that comes in | slides up from the bottom edge | back down |
-| Paging and the selection's bar | fade into each other in one place | the same |
+| Paging and the selection's bar | one fades out, then the other in, in one place and within 180 | the same |
 
 - **Closing counts as much as opening.** Nothing that slid in may vanish.
 - When the navigation changes size, the content beside it moves with it. What swaps between the sizes fades

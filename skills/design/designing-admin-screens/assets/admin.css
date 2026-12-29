@@ -392,10 +392,11 @@ dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }  /* w
 .comes { transition: margin-bottom var(--move) var(--ease), background-color var(--move) var(--ease); }
 .comes[hidden] { display: flex !important; visibility: hidden; margin-bottom: calc(-1 * var(--bar)); transition: margin-bottom var(--quick) var(--ease), visibility var(--quick); }
 
-/* Two footers in one place: the paging and the selection's bar fade into each other. */
+/* Two footers in one place: the paging fades out, then the selection's bar fades in, so that their words never
+   stand on top of each other. A press works from the start. */
 .feet { display: grid; flex: none; }
-.feet > .foot { grid-area: 1 / 1; min-width: 0; transition: opacity var(--move) var(--ease), visibility var(--move); }
-.feet > [hidden] { display: flex !important; visibility: hidden; opacity: 0; pointer-events: none; }
+.feet > .foot { grid-area: 1 / 1; min-width: 0; transition: opacity calc(var(--move) / 2) var(--ease) calc(var(--move) / 2); }
+.feet > [hidden] { display: flex !important; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity calc(var(--move) / 2) var(--ease), visibility calc(var(--move) / 2); }
 
 /* A fold: a part that opens in place grows to its height, and shrinks back. Its one child holds the content. */
 .opens { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows var(--quick) var(--ease), margin-top var(--quick) var(--ease), opacity var(--quick) var(--ease), visibility var(--quick); }
