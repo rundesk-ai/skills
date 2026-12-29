@@ -33,7 +33,7 @@ record.
 | Name | Date | Agents | Compared | Headline |
 |---|---|---|---|---|
 | [debugging-code](#debugging-code) | [2026-12-21](../../bench/results/debugging-code/2026-12-21b.json) | Claude | new wording vs current | Score 0.0; asking for common cases in place of boundary cases scored lower in both rounds and was dropped |
-| [designing-admin-screens](#designing-admin-screens) | [2026-12-29c](../../bench/results/designing-admin-screens/2026-12-29c.json) | Claude | new vs v2.4.0 | q06-marina 6 of 6 new against 1 of 6 old, one run each |
+| [designing-admin-screens](#designing-admin-screens) | [2026-12-29d](../../bench/results/designing-admin-screens/2026-12-29d.json) | Claude | new vs v2.4.1 | q07-library 6 of 6 new against 5 of 6 old, q08-nursery 9 of 9 new, one run each |
 | [designing-apis](#designing-apis) | No result recorded | None | None | No benchmark result recorded |
 | [designing-assets](#designing-assets) | No result recorded | None | None | No benchmark result recorded |
 | [designing-databases](#designing-databases) | No result recorded | None | None | No benchmark result recorded |
@@ -138,6 +138,7 @@ designing-admin-screens' requirements are on
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-29 (d) | new (actions on many rows, questions, notices and the side panel, on two versions before the released one) vs old (v2.4.1) on q07-library; new alone on q08-nursery | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author by using the pages | q07: 6 of 6 new, 5 of 6 old; q08: 9 of 9 new | [2026-12-29d.json](../../bench/results/designing-admin-screens/2026-12-29d.json) |
 | 2026-12-29 (c) | new (skill hash `c67f27f6b904f6bb`: a form's fields in the filler's order, a panel's footer only with a job, field text of 16 on a phone) vs old (v2.4.0), on q06-marina, written for these rules | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author from pictures and measurements | 6 of 6 new, 1 of 6 old | [2026-12-29c.json](../../bench/results/designing-admin-screens/2026-12-29c.json) |
 | 2026-12-29 (b) | the skill alone on q03-theater, q04-animal-clinic and q05-book-publisher, corrected after q03 and q04; q05 ran on skill hash `8376f8746e3a7cc1` | Claude, claude-sonnet-5-6, 1 run per case, graded by the author from pictures and measurements | q03: 9 of 10; q04: 10 of 10; q05: 9 of 9 | [2026-12-29b.json](../../bench/results/designing-admin-screens/2026-12-29b.json) |
 | 2026-12-29 | the draft skill vs none on q01-music-school, the skill alone on q02-kennel, and routing; the skill was corrected after the runs | Claude, claude-sonnet-5-6 and claude-opus-5-6, 1 run per arm, graded by the author from pictures and measurements | q01: 8.5 of 9 with (Sonnet), 9 with (Opus), 3.5 without (Opus); q02: 7 of 7 with (Sonnet); routing 7 of 8, then 9 of 9 with the committed description | [2026-12-29.json](../../bench/results/designing-admin-screens/2026-12-29.json) |

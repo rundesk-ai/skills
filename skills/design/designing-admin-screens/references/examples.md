@@ -20,6 +20,9 @@ Weak: [list-weak.png](../assets/list-weak.png).
 | 0 in stock looks like 340 | "Out of stock" in red, "9 left" in amber | The rows that need work stand out |
 | An empty supplier | A dash | A blank looks like a fault |
 
+Then use [list.html](../assets/list.html): tick three rows and press Archive. It acts at once, the rows
+say "Archived", the tabs' counts follow, and Undo in the note puts everything back.
+
 ## Settings
 
 Good: [settings.png](../assets/settings.png), built by [settings.html](../assets/settings.html).
@@ -47,6 +50,20 @@ Weak: [dialog-weak.png](../assets/dialog-weak.png).
 | Badges in the title | "Edit" and the record's name | The form already holds the rest |
 | Dates as 2026-12-01 | Dec 1, 2026 | People say dates this way |
 | Buttons at the left, one of them bare text | Cancel, then the main button, at the right | The same end as every other bar |
+
+Then open a row's menu in [dialog.html](../assets/dialog.html) and press Delete. The question names the
+discount and says what happens to the orders that used it.
+
+## A bigger form over its list
+
+[panel.png](../assets/panel.png), built by [panel.html](../assets/panel.html). It has no weak version.
+Look at these:
+
+- The panel's header, tabs and footer are level with the page's own bars.
+- The footer fills when something changes, and no field moves.
+- The count of changes stands at the left, Cancel and Save at the right. At rest there is no footer.
+- The open row is gray in the list behind.
+- An error stands under its field, with a dot on its tab.
 
 ## One record
 

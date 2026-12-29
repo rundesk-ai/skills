@@ -8,7 +8,7 @@
   <div class="page">
     <header class="bar"><h1>Discounts</h1><button class="main push" id="add"><svg><use href="#i-plus"/></svg>Add discount</button></header>
     <div class="subbar">
-      <nav class="tabs" aria-label="Discount status"><a href="#" aria-current="page">All <span>14</span></a><a href="#">Running <span>5</span></a><a href="#">Scheduled <span>3</span></a><a href="#">Ended <span>5</span></a><a href="#">Off <span>1</span></a></nav>
+      <nav class="tabs" aria-label="Discount status"><a href="#" aria-current="page">All <span data-count="All">14</span></a><a href="#">Running <span data-count="Running">5</span></a><a href="#">Scheduled <span data-count="Scheduled">3</span></a><a href="#">Ended <span data-count="Ended">5</span></a><a href="#">Off <span data-count="Off">1</span></a></nav>
       <label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search code" aria-label="Search code"></label>
     </div>
     <main class="content">
@@ -18,7 +18,7 @@
         <tbody></tbody>
       </table>
     </main>
-    <footer class="bar foot"><span class="quiet">14 discounts</span></footer>
+    <footer class="bar foot"><span class="quiet" id="count">14 discounts</span></footer>
   </div>
 </div>
 
@@ -39,6 +39,14 @@
     <footer id="leave" hidden><span role="status">Discard what you typed?</span><button type="button" id="keep">Keep editing</button><button type="button" class="red-fill" id="drop">Discard</button></footer>
   </form>
 </dialog>
+<div class="drop" id="row" popover><button id="edit-one">Edit</button><hr><button class="red" id="delete-one">Delete</button></div>
+<dialog aria-labelledby="ask" id="sure">
+  <form method="dialog">
+    <header><h2 id="ask"></h2></header>
+    <p id="what"></p>
+    <footer><button>Cancel</button><button class="red-fill" value="yes">Delete discount</button></footer>
+  </form>
+</dialog>
 <script src="frame.js"></script>
 <script>
 const rows = `SPRINGBEDS|15|%|Seeds|0|Feb 1, 2027|Mar 31, 2027|1
@@ -56,9 +64,30 @@ OPENDAY|5.00|$|All products|89|Jun 13, 2026|Jun 14, 2026|1
 MAYSEEDS|10|%|Seeds|276|May 1, 2026|May 31, 2026|1
 EASTERPOTS|15|%|Pots and planters|141|Mar 30, 2026|Apr 12, 2026|1`.split('\n').map(r => r.split('|'));
 const $ = id => document.getElementById(id), dash = '<span class="quiet">–</span>';
-document.querySelector('tbody').innerHTML = rows.map(r => r.map(esc)).map(([code, n, unit, scope, used, from, to, on], i) =>
+const today = new Date('Dec 29, 2026'), state = ([, , , , , from, to, on]) => on != 1 ? 'Off' : new Date(from) > today ? 'Scheduled' : to && new Date(to) < today ? 'Ended' : 'Running';
+function list() {
+  document.querySelector('tbody').innerHTML = rows.map(r => r.map(esc)).map(([code, n, unit, scope, used, from, to, on], i) =>
   `<tr><td class="name"><a href="#" data-edit="${i}">${code}</a>${on == 1 ? '' : '<span class="quiet">Off</span>'}</td><td class="num">${unit == '$' ? '$' + n : n + '%'}</td><td>${scope}</td><td class="num">${used}</td><td>${from}</td><td>${to || dash}</td>
-  <td><button class="bare icon" aria-label="Actions for ${code}"><svg><use href="#i-dots"/></svg></button></td></tr>`).join('');
+  <td><button class="bare icon" popovertarget="row" data-row="${i}" aria-label="Actions for ${code}"><svg><use href="#i-dots"/></svg></button></td></tr>`).join('');
+  document.querySelectorAll('[data-count]').forEach(c => c.textContent = rows.filter(r => c.dataset.count == 'All' || state(r) == c.dataset.count).length);
+  $('count').textContent = `${rows.length} discounts`;
+  document.querySelectorAll('[data-edit]').forEach(a => a.onclick = e => { e.preventDefault(); open(rows[a.dataset.edit]); });
+}
+list();
+
+// Deleting can't be undone, so it asks, and says what happens to the orders that used the code.
+let going;
+$('edit-one').onclick = () => open(rows[opener.dataset.row]);
+$('delete-one').onclick = () => {
+  going = rows[opener.dataset.row]; const used = +going[4];
+  $('ask').textContent = `Delete ${going[0]}?`;
+  $('what').textContent = (used == 0 ? 'No order has used it.' : used == 1 ? 'The order that used it keeps its discount.' : `The ${used} orders that used it keep their discount.`) + " This can't be undone.";
+  $('sure').returnValue = ''; $('sure').showModal();
+};
+$('sure').onclose = () => {
+  if ($('sure').returnValue != 'yes') return opener.focus();
+  rows.splice(rows.indexOf(going), 1); list(); $('add').focus(); toast(`${going[0]} deleted`);
+};
 
 // One form. Adding opens it empty and editing opens it filled; the title and the button name which.
 const dialog = document.querySelector('dialog'); let opened = '';
@@ -74,7 +103,6 @@ function open(row) {
 function refuse(yes) { $('code').setAttribute('aria-invalid', yes); $('code-error').hidden = !yes; if (yes) $('code').focus(); }
 $('type').onchange = unit;
 $('add').onclick = () => open();
-document.querySelectorAll('[data-edit]').forEach(a => a.onclick = e => { e.preventDefault(); open(rows[a.dataset.edit]); });
 // Closing a form with changes asks first, in the footer, whether by Cancel, the cross or Escape.
 const typed = () => JSON.stringify([...dialog.querySelectorAll('input, select')].map(i => i.type == 'checkbox' ? i.checked : i.value));
 const ask = yes => { $('leave').hidden = !yes; $('actions').hidden = yes; $(yes ? 'keep' : 'code').focus(); };

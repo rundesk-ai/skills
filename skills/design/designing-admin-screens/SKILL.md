@@ -19,6 +19,7 @@ Open these pictures before planning anything.
 | [list.png](assets/list.png) | the frame, a full list, three rows selected | [list.html](assets/list.html) |
 | [settings.png](assets/settings.png) | switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
+| [panel.png](assets/panel.png) | a bigger form over its list: tabs, unsaved changes, the open row marked | [panel.html](assets/panel.html) |
 | [record.png](assets/record.png) | one order: items, totals, history, facts; its menu and confirmation are in the code | [record.html](assets/record.html) |
 | [theme.png](assets/theme.png) | the same list in another project's colors, with only the variables changed | |
 
@@ -28,7 +29,7 @@ Open these pictures before planning anything.
   the kit and use it from there: a second copy in one screen is how two looks begin.
 - Take sizes and behavior from [admin.css](assets/admin.css).
 - With no kit in the project, start from `admin.css` and [frame.js](assets/frame.js). They hold the full
-  navigation only: build compact, mini, children, a second column or a segmented control from the sizes
+  navigation only: build compact, mini, children, a second column, radio buttons or a segmented control from the sizes
   here and in [Navigation](references/navigation.md).
 
 ## 2. Settle the patterns once
@@ -124,7 +125,8 @@ its last places empty; order it so that related fields share a row, and stretch 
 A switch among fields lines up with the fields themselves, not with their labels, and its label is short
 enough for one line.
 
-**On a narrow window** the least-needed column leaves first, then the table stops shrinking and scrolls
+**On a narrow window** the least-needed column leaves first, never the one that tells rows apart, such as
+Paid on a list of invoices, then the table stops shrinking and scrolls
 sideways in its own area, while each row keeps its name in view. On a phone the navigation
 opens from a button in the header, fields stack, and the text in every field, search and select is 16,
 because a phone can zoom the whole page in when someone taps a smaller one.
@@ -135,17 +137,17 @@ because a phone can zoom the whole page in when someone taps a smaller one.
 |---|---|---|
 | Add and edit a record | one form for both, in the container its size and use call for, as below | never two containers for one kind of record |
 | A page's main action | last in the header | never: a button above the table is a second place to look |
-| Act on several rows | the footer turns into the selection's bar, in the tint of the selected rows. It covers the rows on this page until the person presses "Select all 248"; a new page, search, filter or tab clears it | never |
+| Act on several rows | the footer turns into the selection's bar, in the tint of the selected rows. It covers the rows on this page until the person presses "Select all 248"; a new page, search, filter or tab clears it. An action on many rows puts Undo in its note, or asks first and says how many will really change: "Ship 18 orders?" when 640 are ticked and 18 are ready | never |
 | Sort | press a column heading; an arrow shows the direction | the order means something of its own, such as a queue |
-| Act on one row | the name opens the record; the rest sits in one ⋯ menu, the dangerous one last | one action is used on most rows: show it as a button |
+| Act on one row | the name opens the record; the rest sits in one ⋯ menu, the dangerous one last. With nothing else to do, leave the menu out | one action is used on most rows: show it as a button |
 | Turn a setting on or off | a switch, in a frame the size of a field | the person picks items from a set: checkboxes |
-| Pick one | a select | two or three short choices worth comparing: a segmented control |
+| Pick one | a select; with more choices than fit on the screen, a field that narrows them as the person types | two or three short choices worth comparing: radio buttons or a segmented control, the same one of the two across the whole admin |
 | Save settings | Save in the footer, always enabled, with a count of unsaved changes and a question before leaving with some. With none, pressing Save says there is nothing to save | a switch in a list row, which saves as it flips |
-| Delete, or anything that can't be undone | a dialog that names the thing and says what will happen, its red button repeating the verb. When it needs an amount or a reason, the fields go in the same dialog, and the button says the amount | one press on Undo restores all of it: act at once, and put Undo in the note |
-| Show a status | plain text, only on rows that differ from the rest of that tab | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily. The owner asked to see it on every row: a column, with the usual value in gray |
+| Delete, or anything that can't be undone | a dialog that names the thing and says what will happen, also to what depends on it, such as "Its 40 products stay, without a category". Its red button repeats the verb. When it needs an amount, a reason or a new place for what depends on it, the fields go in the same dialog, and the button says the amount | one press on Undo restores all of it: act at once, and put Undo in the note |
+| Show a status | plain text, only on rows that differ from the rest of that tab. Where rows move through states and none is the normal one, such as orders, a State column in plain words, left out of a tab that holds one state | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily. The owner asked to see it on every row: a column, with the usual value in gray |
 | Change a status | the row's menu and the record's page | |
 | Show one record | its own page, in the shape [Page types](references/pages.md) gives | there is little to read on it: its name opens the form, and its other actions sit in the row's menu |
-| Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | |
+| Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | one press on Undo restores all of it: act at once, and put Undo in the note |
 
 **Where a form opens** depends on how big it is and how people use it. Choose once for each kind of
 record, and use the choice for both adding and editing.
@@ -153,9 +155,9 @@ record, and use the choice for both adding and editing.
 - **A dialog** for a small form: up to about eight fields, with no tabs or uploads.
 - **A side panel over the list** for a bigger form that staff open one after another, such as products.
   The list stays where it was. Make the panel 800 wide, with tabs for its parts and an address of its own.
-  Its footer follows the page's rule: it comes in with Cancel and Save once something changed, is there
-  from the start for a new record, and has its buttons at the right, the main one last. When staff go
-  through many records, previous and next give it a job from the start, and "Save and next" joins them.
+  Its footer follows the page's rule: it comes in with Cancel and Save once something changed, and is
+  there from the start for a new record. Mark the open row in the list behind. Read
+  [A side panel](references/pages.md#a-side-panel) before building one.
 - **A page** for a record that people read and act on, such as an order.
 
 Closing any of them with changes asks first.
@@ -171,12 +173,19 @@ Closing any of them with changes asks first.
 alone, and no customer sees, pays or receives anything because of it. Otherwise it belongs in the
 dialog or on the record's page, behind Save.
 
-**A record's page, a dashboard and a report** each have a set shape in the same frame. Read
+**A side panel, a record's page, a dashboard and a report** each have a set shape in the same frame. Read
 [Page types](references/pages.md) before building one.
 
 **Say what was saved.** While it saves, the control keeps its label and takes no second press. Then a
-short note above the footer names what changed. When saving fails, put the control back, keep what
+short note above the footer names what changed, and takes the place of the note before it. When saving fails, put the control back, keep what
 was typed, and leave a note with the reason until it is closed.
+
+**Say what is wrong with a field once,** under that field. When the form has tabs, mark the tab it is on
+and open the first one with an error.
+
+**Undo takes the place of a question** only when it brings back everything, also outside the screen. A
+charged card or a sent email can't be taken back, so "Mark as shipped" asks. The note keeps its Undo until
+the undo has worked, and says so when it failed.
 
 **Write an empty value as a dash, and zero as zero.** They mean different things to the person who reads
 the column.
@@ -192,7 +201,8 @@ Pick by what the person risks:
 2. **A [?] beside the label,** when a person would otherwise have to ask someone. It opens on hover and
    on keyboard focus, and Escape closes it.
 3. **A tinted notice with an icon,** when they must know it before going on: money, access, lost data,
-   or something customers will notice. Use info, warning or danger. A warning about one switch can take
+   or something customers will notice. Use info, warning or danger. A notice about a setting follows what
+   is saved, not the switch, so it stays until Save has worked. A warning about one switch can take
    the free place beside it, where it moves nothing when it appears. A warning about a whole record in a
    side panel goes in the panel's header, where every tab shows it.
 
@@ -206,7 +216,8 @@ text.
 
 - **Clickable:** the pointer, and a light tint on hover.
 - **Selected or unsaved:** one tint of the accent color, on the selected rows and on the footer.
-- **Dangerous:** red text in a menu, a red button only in the dialog that confirms.
+- **Dangerous:** red text in a menu, a red button only in the dialog that confirms. What is red always
+  asks first; an action with Undo is not red.
 - **Needs attention:** colored words, such as "Out of stock". Many people can't tell the colors
   apart, so the words must say it.
 - **Focused:** a field's border takes the accent color. Any other control shows focus only from the

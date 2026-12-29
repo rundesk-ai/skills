@@ -28,8 +28,8 @@ You review how an admin's screens look and behave, as the person who will work i
    - **Frame:** navigation with names, 240 or 200 wide, or 56 with icons where the project or a person chose it; the open page and its parents marked, a fixed header with the title left and the main action last on the right, tabs and filters on one second bar, content that alone scrolls, a fixed footer for paging, the selection's actions or Save. The second bar and the footer are there only when they have a job: a list and settings always have a footer, a dashboard and an unchanged record don't, and a report does only when it has more than one page. A record's page has tables on the left and facts on the right, with one line between them.
    - **Lines:** one inset of 24 for everything, content as wide on one page as on the next, bars that meet share a height, tables and section lines run edge to edge, no card around a table or a figure. A dashboard's figures stand in one band with lines between them. Numbers and money stand at the right of their column, and an empty value is a dash.
    - **Sizes:** bars 56, second bar 48, rows 44, or 56 with a second line, table header 36, controls 36, or 32 in a bar or a table, cell padding 12, fields 16 apart, and on a phone 16 for the text in fields.
-   - **Forms:** every field on the same columns, two or four; one form and one container for adding and editing one kind of record, a dialog, a side panel or a page; fields that belong together, such as starts and ends, on one row, and none for what the system already knows; a switch for on and off. A side panel has a footer only for a change, a new record or moving to the next one.
-   - **Text:** no sentence under a title; help behind a [?]; a real warning in a tinted notice; deleting asks first, in a dialog that names the thing, unless one press on Undo restores all of it.
+   - **Forms:** every field on the same columns, two or four; one form and one container for adding and editing one kind of record, a dialog, a side panel or a page; fields that belong together, such as starts and ends, on one row, and none for what the system already knows; a switch for on and off. A side panel has a footer only for a change, a new record or going through a list one by one, never two Save buttons, and its open row is marked in the list behind.
+   - **Text:** no sentence under a title; help behind a [?]; a real warning in a tinted notice; deleting asks first, in a dialog that names the thing and what happens to what depends on it, unless one press on Undo restores all of it. An action on many rows has Undo too, or asks and says how many will really change. What charges, sends or prints always asks, because Undo can't take it back. A notice about a setting stays until the change is saved, and an error shows once, under its field.
    - **Focus:** no ring or outline at all. A field shows focus by its border color, on a click and from the keyboard. Every other control shows it from the keyboard only, on its own edge, and a tab or a row's name by an underline in the accent color.
 
 ## 2. Take the pictures
@@ -40,6 +40,9 @@ Use whatever browser you have: a browser tool, the project's own browser tests, 
 2. Take the whole window at 1440 by 900 for every screen, then the main ones at 1280, 1920 and 390 wide.
 3. Take each state you can reach: rows selected, a dialog open for adding and for editing, a [?] open, a field clicked, a control reached with Tab, unsaved changes, an empty list, no matches.
 4. Open and look at every picture. A measurement finds a line that is 3 off; only looking finds a button that lost its color.
+5. When the parent says the data is disposable, press every action, not one of each kind: each bulk action with a few rows and with all of them, each kind of record's Delete, each Undo, and Save on each form left empty. Two buttons that look alike often behave differently.
+6. After each action, look its result up on the other screens: the tabs' counts, the lists that name the record, the record's own page. What a question left out shows there.
+7. Make a save and an Undo fail, when the project has a way to, and see what the person is left with.
 
 ## 3. Measure
 
@@ -73,7 +76,6 @@ The numbers in brackets count how often a value appears, so a value that appears
 3. **Each screen with the closest example or the standard.** Put the two pictures side by side and name each difference that has no reason.
 4. **Each thing on the screen.** Name its job. Report what has none, such as a badge that reads the same on every row.
 5. **What each control tells the person.** What can be clicked, what is selected, unsaved, saving, dangerous, or needs attention.
-
 6. **The standard, line by line.** Go through every bullet of the standard for each screen, and note whether it holds. Do this last: it catches the fault that is the same on every row, which the eye stops seeing.
 
 ## 5. Report

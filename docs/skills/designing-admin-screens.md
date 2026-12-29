@@ -60,6 +60,11 @@ accessibility for any interface.[^ui-ux]
 | R20 | A form's fields are ordered for the person filling it in, related ones share a row, and none asks for what the system already knows. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q06-marina](../../bench/designing-admin-screens/cases/q06-marina.md) result.1 to result.3 |
 | R21 | A side panel's footer is there only when it has a job: a change, a new record, or moving to the next one. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q06-marina](../../bench/designing-admin-screens/cases/q06-marina.md) result.4 |
 | R22 | On a phone, text in fields is 16, so that a tap does not zoom the page in. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame) | [q06-marina](../../bench/designing-admin-screens/cases/q06-marina.md) result.5 |
+| R23 | An action on many rows can be undone in one press, or asks first and says how many; what can be undone in full, also outside the screen, acts at once, and the note keeps its Undo until it has worked. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q07-library](../../bench/designing-admin-screens/cases/q07-library.md) result.1 and result.2 |
+| R24 | A delete question says what happens to what depends on the record. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q07-library](../../bench/designing-admin-screens/cases/q07-library.md) result.3 |
+| R25 | A notice about a setting follows what is saved, a new note replaces the last, and an error shows once, under its field. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern), [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings) | [q07-library](../../bench/designing-admin-screens/cases/q07-library.md) result.4 and result.5 |
+| R26 | A list whose rows move through states shows the state in plain words in a column. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q07-library](../../bench/designing-admin-screens/cases/q07-library.md) result.6 |
+| R27 | A side panel has no footer at rest and one Save button with a change, marks the open row in the list behind, and asks on every way out when something changed; previous and next are only for lists staff go through one by one. | [pages.md, A side panel](../../skills/design/designing-admin-screens/references/pages.md#a-side-panel) | [q08-nursery](../../bench/designing-admin-screens/cases/q08-nursery.md) |
 
 ## Protected requirements
 
@@ -78,7 +83,8 @@ designing-admin-screens' results are listed in
 without it met 3.5.[^result] The list built without the skill was good; its settings page had checkboxes
 for every setting, a warning in gray text and one narrow column.[^result] The released version then met 9
 of 9 on a publisher's admin that it had not been corrected against.[^result-b] With the rules for a form's
-fields it met 6 of 6 on a marina's admin, and the version before them 1 of 6.[^result-c]
+fields it met 6 of 6 on a marina's admin, and the version before them 1 of 6.[^result-c] The rules for
+actions on many rows made less difference: 6 of 6 against 5 of 6 on a library's admin.[^result-d]
 
 ## Known gaps
 
@@ -108,6 +114,9 @@ reader. R3, R9 and the list-row rule in R8 have no case.
     good screen beside its weak version and says why the weak versions are pictures only.
 [^sources]: [sources.md, Measured screens](../../skills/design/designing-admin-screens/references/sources.md#measured-screens)
     records the measured admins and the components the rejected one had.
+[^result-d]: [2026-12-29d.json](../../bench/results/designing-admin-screens/2026-12-29d.json) sets the
+    rules for many rows beside v2.4.1, and has the side panel's run.
+
 [^result-c]: [2026-12-29c.json](../../bench/results/designing-admin-screens/2026-12-29c.json) sets the
     version with the form rules beside v2.4.0.
 
