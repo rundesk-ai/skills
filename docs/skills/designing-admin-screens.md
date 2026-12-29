@@ -77,12 +77,13 @@ designing-admin-screens' results are listed in
 2026-12-29, Sonnet with the draft skill met 8.5 of 9 results on the music school's admin, and Opus
 without it met 3.5.[^result] The list built without the skill was good; its settings page had checkboxes
 for every setting, a warning in gray text and one narrow column.[^result] The released version then met 9
-of 9 on a publisher's admin that it had not been corrected against.[^result-b]
+of 9 on a publisher's admin that it had not been corrected against.[^result-b] With the rules for a form's
+fields it met 6 of 6 on a marina's admin, and the version before them 1 of 6.[^result-c]
 
 ## Known gaps
 
-The released version ran once, on one brief, with the skill only.[^result-b] The one comparison with a
-build without the skill used a draft.[^result] Every run was graded by the skill's author, not blind, and
+Each version ran once on a brief.[^result-b][^result-c] The one comparison with a build without the skill
+used a draft.[^result] Every run was graded by the skill's author, not blind, and
 on Claude only.[^result-b] The example pages were checked in Chrome only, and with no screen
 reader. R3, R9 and the list-row rule in R8 have no case.
 
@@ -107,6 +108,9 @@ reader. R3, R9 and the list-row rule in R8 have no case.
     good screen beside its weak version and says why the weak versions are pictures only.
 [^sources]: [sources.md, Measured screens](../../skills/design/designing-admin-screens/references/sources.md#measured-screens)
     records the measured admins and the components the rejected one had.
+[^result-c]: [2026-12-29c.json](../../bench/results/designing-admin-screens/2026-12-29c.json) sets the
+    version with the form rules beside v2.4.0.
+
 [^result-b]: [2026-12-29b.json](../../bench/results/designing-admin-screens/2026-12-29b.json) records the
     later runs, what they missed and what was corrected between them.
 
