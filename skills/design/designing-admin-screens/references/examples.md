@@ -65,6 +65,15 @@ Look at these:
 - The open row is gray in the list behind.
 - An error stands under its field, with a dot on its tab.
 
+## A report with rows that open
+
+[report.png](../assets/report.png), built by [report.html](../assets/report.html). It has no weak version.
+Look at these:
+
+- Each figure in an open day stands under the sum it belongs to.
+- The names of days and orders start on one line, also on the day with nothing to open.
+- The page has no footer, because everything fits on one page, and Export is an ordinary button.
+
 ## One record
 
 [record.png](../assets/record.png), built by [record.html](../assets/record.html). It has no weak

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-page="Reports">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sales by day</title>
+<link rel="stylesheet" href="admin.css">
+<div class="app">
+  <div class="page">
+    <header class="bar"><h1>Sales by day</h1><button class="push">Export</button></header>
+    <div class="subbar">
+      <select aria-label="Period"><option>December 2026</option><option>November 2026</option></select>
+      <select aria-label="Sold through"><option>Website and store</option><option>Website</option><option>Store</option></select>
+    </div>
+    <main class="content">
+      <table style="min-width:880px">
+        <colgroup><col class="name"><col style="--w:104"><col style="--w:136"><col style="--w:120"><col style="--w:120"><col style="--w:136"></colgroup>
+        <thead><tr><th class="name">Day</th><th class="num">Orders</th><th class="num">Products</th><th class="num">Shipping</th><th class="num">Refunds</th><th class="num">Net</th></tr></thead>
+        <tbody id="days"></tbody>
+        <tfoot><tr id="totals"></tr></tfoot>
+      </table>
+    </main>
+  </div>
+</div>
+<script src="shop.js"></script>
+<script src="frame.js"></script>
+<script>
+const people = 'Maren Holloway|Theo Okafor|Priya Raman|Callum Byrne|Ines Marchetti|Walter Pruitt|Noor Haddad|Luis Ortega'.split('|');
+const usd = n => (n < 0 ? '\u2212$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2 }), sum = (list, k) => list.reduce((t, x) => t + x[k], 0);
+// Every figure of a day is the sum of its orders, so what opens explains what stands above it.
+let next = 10311;
+const days = Array.from({ length: 28 }, (_, i) => ({ name: new Date(2026, 11, i + 1).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
+  orders: Array.from({ length: i % 7 == 5 ? 0 : 2 + i * 5 % 4 }, (_, k) => { const products = 18.5 + (i * 37 + k * 53) % 160, shipping = products > 75 ? 0 : 6.5, refunds = (i + k) % 11 == 10 ? -products : 0; return { id: next++, who: people[(i * 3 + k) % 8], products, shipping, refunds, net: products + shipping + refunds }; }) }));
+const figures = o => ['products', 'shipping', 'refunds', 'net'].map(k => `<td class="num">${usd(sum(o, k))}</td>`).join('');
+document.getElementById('days').innerHTML = days.map((d, i) => !d.orders.length
+  ? `<tr><td class="name"><span class="unfold">${esc(d.name)}</span></td><td class="num">0</td>${figures([])}</tr>`
+  : `<tr><td class="name"><button class="unfold" aria-expanded="false" aria-controls="day-${i}"><svg><use href="#i-right"/></svg>${esc(d.name)}</button></td><td class="num">${d.orders.length}</td>${figures(d.orders)}</tr>
+  <tr class="fold"><td colspan="6"><div class="opens" id="day-${i}"><div><table>
+    <colgroup><col class="name"><col style="--w:104"><col style="--w:136"><col style="--w:120"><col style="--w:120"><col style="--w:136"></colgroup>
+    <tbody>${d.orders.map(o => `<tr><td class="name"><a href="record.html">${o.id}</a><span class="quiet">${esc(o.who)}</span></td><td></td>${figures([o])}</tr>`).join('')}</tbody></table></div></div></td></tr>`).join('');
+const all = days.flatMap(d => d.orders);
+document.getElementById('totals').innerHTML = `<td>Total</td><td class="num">${all.length}</td>${figures(all)}`;
+// A day opens in place; several can stay open, so that two can be compared.
+document.getElementById('days').onclick = e => {
+  const button = e.target.closest('button.unfold'); if (!button) return;
+  const open = button.getAttribute('aria-expanded') == 'false';
+  button.setAttribute('aria-expanded', open); document.getElementById(button.getAttribute('aria-controls')).classList.toggle('open', open);
+};
+</script>
+</html>

@@ -43,7 +43,7 @@ document.querySelector('.app').insertAdjacentHTML('afterbegin', `
       <a href="panel.html"><svg><use href="#i-truck"/></svg>Suppliers</a>
       <a href="#"><svg><use href="#i-count"/></svg>Stock counts</a>
       <h2>Business</h2>
-      <a href="#"><svg><use href="#i-chart"/></svg>Reports</a>
+      <a href="report.html"><svg><use href="#i-chart"/></svg>Reports</a>
       <a href="settings.html"><svg><use href="#i-gear"/></svg>Settings</a>
     </nav>
     <div class="bar foot account"><div>Robin Vale<small>Store manager</small></div><button class="bare icon push" style="margin-right:-8px" aria-label="Account menu"><svg><use href="#i-updown"/></svg></button></div>

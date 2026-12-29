@@ -404,12 +404,32 @@ dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }  /* w
 .opens > * { min-height: 0; overflow: hidden; }
 .fields > .opens:not(.open) { margin-top: -16px; }  /* takes the gap with it */
 
+/* A row that opens in place: a button with an arrow in its name cell, then a row that holds the fold. The table
+   inside has the same columns, so its figures stand under the sums they make up. */
+.unfold { height: 28px; margin-left: -7px; padding: 0 7px 0 5px; gap: 6px; border-color: transparent; background: none; font: inherit; }
+td.name > span.unfold { display: inline-block; margin-left: 0; padding-left: 19px; line-height: 28px; }  /* nothing to open: no arrow, the name in line */
+.unfold svg { width: 14px; height: 14px; color: var(--quiet); transition: transform var(--move) var(--ease); }
+.unfold[aria-expanded=true] svg { transform: rotate(90deg); }
+tr.fold > td { height: 0; padding: 0; border: 0; overflow: visible; }
+.fold tr { background: var(--band); }
+.fold .opens td:first-child { padding-left: calc(var(--inset) + 19px); }
+
+/* Children under a section of the navigation: <button class="parent" aria-expanded>, then .opens > div with links. */
+.side nav button.parent { display: flex; width: 100%; height: 32px; gap: 10px; padding: 0 11px; border-color: transparent; background: none; font-size: 13px; font-weight: 400; color: var(--nav-ink); }
+.side nav button.parent:focus-visible { border-color: var(--nav-mark); }
+.side nav button.parent > svg:last-child { width: 14px; height: 14px; margin-left: auto; color: var(--nav-quiet); transition: transform var(--move) var(--ease); }
+.side nav button.parent[aria-expanded=true] > svg:last-child { transform: rotate(90deg); }
+.side nav button.parent:has(+ .opens [aria-current]) { font-weight: 600; color: var(--nav-active-ink); }
+.side nav button.parent:has(+ .opens [aria-current]) > svg:first-child { color: var(--nav-mark); }
+.side nav button.parent[aria-expanded=false]:has(+ .opens [aria-current]) { background: var(--nav-active); }
+.side nav .opens a { padding-left: 37px; }
+
 @media (prefers-reduced-motion: reduce) {  /* nothing travels or grows; a short fade stays */
   :root { --move: 120ms; --slide: 120ms; }
   dialog, .drop, .toast, .side { transform: none !important; }
   dialog.panel:not([open]) { opacity: 0; }
   @starting-style { dialog.panel[open] { opacity: 0; } }
-  .comes, .opens, input[role=switch]::before { transition: none; }
+  .comes, .opens, .unfold svg, .parent svg, input[role=switch]::before { transition: none !important; }
 }
 
 /* What can't be used now is paler, whichever control it is. */

@@ -20,6 +20,7 @@ Open these pictures before planning anything.
 | [settings.png](assets/settings.png) | switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
 | [panel.png](assets/panel.png) | a bigger form over its list: tabs, unsaved changes, the open row marked | [panel.html](assets/panel.html) |
+| [report.png](assets/report.png) | sums by day, and a day opened in place | [report.html](assets/report.html) |
 | [record.png](assets/record.png) | one order: items, totals, history, facts; its menu and confirmation are in the code | [record.html](assets/record.html) |
 | [theme.png](assets/theme.png) | the same list in another project's colors, with only the variables changed | |
 
@@ -30,7 +31,7 @@ Open these pictures before planning anything.
 - Take sizes and behavior from [admin.css](assets/admin.css).
 - With no kit in the project, start from `admin.css` and [frame.js](assets/frame.js), and take them as they
   are. Replace [shop.js](assets/shop.js), which holds the made-up shop's icons, brand and navigation, with
-  the project's own. They hold the full navigation only: build compact, mini, children, a second column,
+  the project's own. They hold the full navigation only: build compact, mini, a second column,
   radio buttons or a segmented control from the sizes here and in [Navigation](references/navigation.md).
 
 ## 2. Settle the patterns once
