@@ -36,7 +36,9 @@ that needs a different answer changes the table first, and then every screen tha
 | Motion | what opens slides, drops or grows in, and goes back the same way; 120, 180 and 240 ms on one curve | |
 | A button's states | hover deeper, pressed 1 down and deeper still, disabled at half strength, its hover look while its menu is open | |
 | A button at work | a spinner in its icon's place, or its label's; the width stays | |
-| Saved, failed | a note above the footer; a failure stays until closed | |
+| Saved, failed | notes that stack above the footer; a failure stays until closed | |
+| Keyboard and right click | arrows, Shift, Space, Enter and Escape in every list; a right click opens the row's menu | |
+| Panels whose edge can be dragged | (name them) | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |
 | Dates, money, empty value | (formats), and a dash | |
 | Components for each of these | (name the project's component for every row above) | |

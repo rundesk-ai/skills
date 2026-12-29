@@ -18,6 +18,9 @@ press the browser's Back.
   send them all through one check, before the address changes.
 - **Each record has its own address,** with its tab. Back closes the panel.
 - **On a phone** the panel fills the window, and its footer wraps when it has to.
+- **Its edge can be dragged** where more room helps, such as for a table or long text in the panel. It starts at
+  800 and goes from 480 until only the navigation is free. A double click goes back to 800, arrows move it from
+  the keyboard, and the width is remembered. `resizable()` in frame.js does it.
 
 **Going through a list one by one** is an extra, for work that takes staff through many records in a row,
 such as new prices each January. Leave it out of every other panel. Open panel.html?walking to see it.

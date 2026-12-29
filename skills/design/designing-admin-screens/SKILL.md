@@ -27,8 +27,8 @@ Open these pictures before planning anything.
 - Read [Examples](references/examples.md) next: weak versions of three of them, with the reasons.
 - Don't invent a part that exists. Take it from the project's shared kit first. When the kit lacks one, add
   it there and use it from there: a second copy in one screen is how two looks begin.
-- With no kit, start each part from shadcn/ui's own source where the project can use it, and keep its behavior
-  and its names for variants. Give it this skill's sizes, focus, motion and places. A part of your own needs a
+- With no kit, start each part from a well-known library the project can use, shadcn/ui's own source first, and
+  keep its behavior and its names for variants. Give it this skill's sizes, focus, motion and places. A part of your own needs a
   reason.
 - With neither, take [admin.css](assets/admin.css) and [frame.js](assets/frame.js) as they are, and replace
   [shop.js](assets/shop.js), the made-up shop's icons, brand and navigation, with the project's own.
@@ -140,8 +140,8 @@ Read the page that fits before you build:
 
 - [Page types](references/pages.md): a side panel, a record's page, a dashboard, a report.
 - [Forms](references/forms.md): the order of fields, which control, errors, switches in a list.
-- [Actions](references/actions.md): acting on many rows, Undo or a question, what a delete says, notes, a
-  button at work, and a search box that tells the truth.
+- [Actions](references/actions.md): acting on many rows, Undo or a question, what a delete says, notes that
+  stack, a button at work, the keyboard in a list, and a search box that tells the truth.
 
 Two rules hold on every page. Write an empty value as a dash and zero as zero, because they mean different
 things. And keep the frame through every state: loading, none yet, no matches and failed show inside the

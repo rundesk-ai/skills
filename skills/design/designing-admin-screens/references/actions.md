@@ -30,8 +30,11 @@ What is red always asks. An action with Undo is not red.
 
 ## Saying what happened
 
-- A short note above the footer names what changed, and takes the place of the note before it. It leaves after
-  five seconds, or ten when it carries Undo, but not while someone is on it.
+- A short note above the footer names what changed. It leaves after five seconds, or ten when it carries Undo.
+- Notes stack: the newest in front, older ones showing behind it, all of one width. Under the pointer or the
+  focus they fan out, and time stands still for all of them.
+- Of more than three, the oldest plain one leaves first, never one with Undo or a failure.
+- The stack stands above the footer in view, also a panel's own, and outlives the panel it appeared in.
 - When saving fails, put the control back, keep what was typed, and leave a note with the reason until it is
   closed.
 
@@ -40,6 +43,27 @@ What is red always asks. An action with Undo is not red.
 A button that takes time shows a real spinner in its icon's place, or in its label's when it has no icon. Its
 width, its color and its name stay, and it takes no second press. Show the spinner after 300 ms, so that quick
 work never flashes one. Under Reduced Motion it pulses.
+
+## The keyboard and the right click
+
+People who work in a list all day expect it to answer like a desktop app. `listKeys()` in
+[frame.js](../assets/frame.js) does this for a table body.
+
+| Press | What happens |
+|---|---|
+| Tab | the list is one stop, and the focus is on a row, so that a screen reader says which |
+| Arrows, Home, End | move from row to row |
+| Shift with an arrow or a click | extends the selection |
+| Space, Enter | ticks the row, opens its name |
+| Shift F10 or a right click | opens the row's menu, a right click at the pointer |
+| Escape | goes one step back: help, menu, dialog or panel, selection, search |
+| Cmd K or Ctrl K | goes to the search |
+
+- The keys work on the rows only while the list has the focus, never while someone types.
+- A right click on a link, or on text someone has selected, keeps the browser's own menu, or "Open in new tab" is
+  gone.
+- What people press is not text to select: buttons, tabs, bars, headings of columns, the navigation. What they
+  copy is: cells, facts, and the title of a record.
 
 ## The search box tells the truth
 

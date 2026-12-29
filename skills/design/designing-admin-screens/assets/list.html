@@ -94,7 +94,7 @@ const icon = id => `<svg><use href="#i-${id}"/></svg>`;
 document.querySelector('tbody').innerHTML = [...rows, ...more].map(([name, sku, cat, s, n, price], i) => {
   const stock = n == 0 ? '<span class="out">Out of stock</span>' : n < 10 ? `<span class="low">${n} left</span>` : n;
   const draft = i % 11 == 6, day = 28 - (i * 7) % 26;
-  return `<tr data-state="${draft ? 'Draft' : 'Active'}"><td><input type="checkbox" aria-label="Select ${esc(name)}"></td><td class="name"><a href="#" title="${esc(name)}">${esc(name)}</a><span class="quiet state-word" ${draft ? '' : 'hidden'}>${draft ? 'Draft' : ''}</span></td>
+  return `<tr tabindex="-1" data-state="${draft ? 'Draft' : 'Active'}"><td><input type="checkbox" aria-label="Select ${esc(name)}"></td><td class="name"><a href="#" title="${esc(name)}">${esc(name)}</a><span class="quiet state-word" ${draft ? '' : 'hidden'}>${draft ? 'Draft' : ''}</span></td>
     <td class="quiet">${esc(sku)}</td><td>${esc(cat)}</td><td>${esc(S[s]) || '<span class="quiet">–</span>'}</td><td class="num">${stock}</td>
     <td class="num">$${esc(price)}</td><td class="quiet spare">Nov ${day}, 2026</td>
     <td><button class="bare icon" popovertarget="row" aria-label="Actions for ${esc(name)}">${icon('dots')}</button></td></tr>`;
@@ -128,6 +128,7 @@ function archive(rows) {
 }
 document.getElementById('archive').onclick = () => { archive(boxes.filter(b => b.checked).map(b => b.closest('tr'))); all.focus(); };
 document.getElementById('archive-one').onclick = () => archive([opener.closest('tr')]);
+listKeys(document.querySelector('tbody'));
 if (location.hash == '#selected') { [1, 4, 5].forEach(i => boxes[i].checked = true); draw(); }
 </script>
 </html>

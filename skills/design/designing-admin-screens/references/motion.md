@@ -25,7 +25,7 @@ flick, not a slide.
 | Phone navigation | slides in from the left | back to the left |
 | Dialog | fades in and rises 8 | the same way back |
 | Menu | fades in and drops 4 from its button | the same way back |
-| Note | fades in and rises 8 | the same way back |
+| Note | fades in and rises 8; the stack fans out and folds back | the same way back |
 | Fold: children in the navigation, a row or a notice that opens in place | grows to its height | shrinks back |
 | Footer that comes in | slides up from the bottom edge | back down |
 | Paging and the selection's bar | one fades out, then the other in, in one place and within 180 | the same |
@@ -49,7 +49,7 @@ it is. Use transitions for that, not keyframe animations, which start over from 
 
 ## Reduced Motion
 
-Under `prefers-reduced-motion: reduce` nothing travels or grows. A fade of 120 ms may stay.
+Under `prefers-reduced-motion: reduce` nothing travels or grows, and a stack of notes is fanned out at once. A fade of 120 ms may stay.
 
 ## Traps
 

@@ -159,6 +159,9 @@ td.name a:hover { text-decoration: underline; }
 td.quiet, .quiet { color: var(--quiet); }
 tbody tr { background: var(--page); }
 tbody tr:hover { background: var(--hover); }
+tbody tr:focus { outline: 1px solid transparent; }
+tbody tr:focus-visible { background: var(--hover); }
+tbody tr:focus-visible > td { box-shadow: inset 0 1px var(--accent-ink), inset 0 -1px var(--accent-ink); }  /* the row the keyboard is on */
 tbody tr.open { background: var(--nav-active); }  /* the row whose record is open, or was last: gray, because the tint means ticked */
 tbody tr:has(td:first-child :checked) { background: var(--tint); }
 .low { color: var(--warn); font-weight: 500; }
@@ -256,7 +259,7 @@ dialog footer button { height: var(--control); padding: 0 15px; font-size: 14px;
 
 /* A side panel, for a big form over its list: a dialog along the right edge, its bars level with the page's.
    Hide its footer until something changed, unless the record is new or the footer has another job. */
-dialog.panel { width: 800px; max-width: calc(100vw - var(--nav)); height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
+dialog.panel { width: var(--panel, 800px); max-width: calc(100vw - var(--nav)); height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
 dialog.panel form { height: 100%; max-height: none; overflow: hidden; }
 dialog.panel header { height: var(--bar); flex: none; padding: 0 16px 0 24px; border-bottom: 1px solid var(--line); }
 dialog.panel .tabs { flex: none; height: 48px; margin: 0; padding: 0 24px; border-bottom: 1px solid var(--line); }
@@ -265,6 +268,11 @@ dialog.panel :is(.steps, .acts) { display: flex; align-items: center; gap: 8px; 
 dialog.panel .acts { margin-left: auto; }
 dialog.panel footer.picked { background: var(--tint); border-color: var(--tint-line); }
 dialog.panel .fields { flex: 1; align-content: start; }
+/* The edge a person can drag, where resizable() in frame.js turned it on. */
+.edge { position: absolute; inset: 0 auto 0 0; width: 8px; cursor: col-resize; touch-action: none; }
+.edge::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--accent-ink); opacity: 0; transition: opacity var(--quick) var(--ease); }
+.edge:is(:hover, :focus-visible, .held)::after { opacity: 1; }
+.edge:focus-visible { outline: 1px solid transparent; }
 dialog.panel footer { align-items: center; gap: 16px; height: var(--bar); flex: none; padding: 0 24px; }
 
 /* A menu: what is used most comes first, and what can't be undone sits last, in red, under a line. */
@@ -282,7 +290,8 @@ button.red-fill:where(:enabled):hover { background: color-mix(in srgb, var(--dan
 button.red-fill:focus-visible { background: color-mix(in srgb, var(--danger) 85%, #000); box-shadow: inset 0 0 0 1px var(--page); }
 
 /* What just happened, said where it does not cover the page's own actions. */
-.toast { position: fixed; right: var(--inset); bottom: calc(var(--bar) + 16px); z-index: 20; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: calc(var(--corner) + 2px); background: var(--ink); color: var(--page); font-size: 13px; box-shadow: 0 8px 24px color-mix(in srgb, var(--shade) 50%, transparent); }
+.notes { position: fixed; right: var(--inset); bottom: 72px; z-index: 20; width: min(320px, 100vw - 2 * var(--inset)); }  /* one width, so that a stack has straight edges */
+.toast { position: absolute; right: 0; bottom: 0; width: 100%; min-height: 40px; transform-origin: bottom; transform: translateY(var(--y, 0)) scale(var(--s, 1)); outline: 1px solid color-mix(in srgb, var(--page) 25%, transparent); display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: calc(var(--corner) + 2px); background: var(--ink); color: var(--page); font-size: 13px; box-shadow: 0 8px 24px color-mix(in srgb, var(--shade) 50%, transparent); }
 
 /* A record: what it is made of on the left, the facts about it on the right, one line between. */
 .record { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100%; }
@@ -345,7 +354,7 @@ textarea:focus { border-color: var(--accent-ink); }
   .items ~ * { order: 1; }  /* on a phone the facts follow the first table */
 }
 .toast.failed { background: var(--danger); }
-.toast button { height: 24px; border-color: transparent; background: none; color: inherit; text-decoration: underline; }
+.toast button { flex: none; margin-left: auto; height: 24px; border-color: transparent; background: none; color: inherit; text-decoration: underline; }
 
 /* A field in a table: 32 high to fit the row, with the same edge it has in a form. */
 td .field, td select { height: 32px; font-size: 13px; }
@@ -382,7 +391,9 @@ dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }  /* w
 }
 
 .toast { transition: opacity var(--move) var(--ease), transform var(--move) var(--ease); }
-.toast.gone { opacity: 0; transform: translateY(8px); transition-duration: var(--quick); pointer-events: none; }
+.toast::before { content: ""; position: absolute; inset: -9px 0; z-index: -1; }  /* no gap between fanned notes for the pointer to fall through */
+.toast.gone { opacity: 0; transform: translateY(calc(var(--y, 0px) + 8px)); transition-duration: var(--quick); pointer-events: none; }
+.toast.deep { opacity: 0; visibility: hidden; }  /* beyond the third, until the stack fans out */
 @starting-style { .toast { opacity: 0; transform: translateY(8px); } }
 .help [role=tooltip] { opacity: 0; transition: opacity var(--quick) var(--ease), visibility var(--quick); }
 .help:hover [role=tooltip], .help button:focus-visible + [role=tooltip] { opacity: 1; }
@@ -426,11 +437,16 @@ tr.fold > td { height: 0; padding: 0; border: 0; overflow: visible; }
 
 @media (prefers-reduced-motion: reduce) {  /* nothing travels or grows; a short fade stays */
   :root { --move: 120ms; --slide: 120ms; }
-  dialog, .drop, .toast, .side, button { transform: none !important; }
+  dialog, .drop, .side, button { transform: none !important; }
+  .toast { transition-property: opacity; }
   dialog.panel:not([open]) { opacity: 0; }
   @starting-style { dialog.panel[open] { opacity: 0; } }
   .comes, .opens, .fields, .unfold svg, .parent svg, input[role=switch]::before { transition: none !important; }
 }
+
+/* What people press is not text to select. What they copy is: names, numbers, addresses, the title of a record. */
+button, th, .side, .tabs, .bar, .subbar:not(.state), .toggle { user-select: none; -webkit-user-select: none; }
+h1, .field input { user-select: text; -webkit-user-select: text; }
 
 /* The other states of a button. Pressed: 1px down and a shade deeper than hover, at once. While its menu is open it
    keeps its hover look. Words that act as buttons, such as a heading that sorts, change shade and stay in place. */
@@ -483,7 +499,8 @@ input[type=checkbox]:disabled, select:disabled, textarea:disabled, .field:has(:d
   .figures { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .figures > div { border-top: 1px solid var(--line); }
   .halves { grid-template-columns: minmax(0, 1fr); }
-  dialog.panel { max-width: 100vw; }
+  dialog.panel { width: 100vw; max-width: 100vw; }
+  .edge { display: none; }
   dialog.panel footer { height: auto; flex-wrap: wrap; gap: 8px; padding-block: 10px; }
   dialog.panel footer:not(:has(button:not([hidden], [hidden] *))) { display: none; }
   .feet > [hidden] { display: none !important; }  /* there the selection's bar can take two rows */
