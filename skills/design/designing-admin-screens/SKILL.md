@@ -92,7 +92,7 @@ block alone.
 - **Nothing already there moves.** Selecting, hovering, saving and opening help use a place kept for them,
   such as the footer. Only what answers a person's own press pushes content down: an error under its field,
   a notice, a row that opens in place.
-- **What scrolls inside a page, a dialog or a panel** has a slim scroll bar over its content: no track, no width of its
+- **What scrolls inside a dialog, a panel or a box on the page,** such as a block of code, has a slim scroll bar over its content: no track, no width of its
   own, shown under the pointer and while one scrolls. The page's own content keeps the browser's bar.
 - **The footer comes and goes with its job.** A list always has one, for the count and the pager, or the
   count alone when everything fits, without a 0 when it is empty, and settings

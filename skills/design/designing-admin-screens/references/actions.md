@@ -84,8 +84,8 @@ People who work in a list all day expect it to answer like a desktop app. `listK
 
 ## Widths, order and files
 
-- **A column gets wider at the right edge of its heading,** from 80 to 800. The other columns keep their width, so the
-  table grows and scrolls. A double click goes back, and Shift with left or right on the heading does it from the
+- **A column gets wider at the right edge of its heading,** from 80 to 800, or to its own width where that is more. The
+  other columns keep theirs, so the table grows and scrolls, and the last column takes what is left. A double click goes back, and Shift with left or right on the heading does it from the
   keyboard. The edges are no stops for Tab. `resizableColumns()` in [frame.js](../assets/frame.js) does it.
 - **What a person set stays, for each list.** Column widths, the order, the rows per page and folded
   sections stay for good. The tab, the

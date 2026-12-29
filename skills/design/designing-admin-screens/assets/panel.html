@@ -140,7 +140,7 @@ $('on').onclick = () => save(`${+here + 1}/${tab}`);
 dialog.onkeydown = e => { if (e.key != 'Escape') return; e.preventDefault(); $('leave').hidden ? to('') : $('keep').click(); };
 dialog.oncancel = e => { e.preventDefault(); to(''); };
 // A press on the shade closes too, but only one that began there: a text marked with the mouse can end outside the panel.
-let shade = false; dialog.onpointerdown = e => shade = e.target == dialog; dialog.onclick = e => { if (e.target == dialog && shade) to(''); };
+let shade = false; dialog.onpointerdown = e => { shade = e.target == dialog; }; dialog.onclick = e => { if (e.target == dialog && shade) to(''); };
 addEventListener('beforeunload', e => { if (changes()) e.preventDefault(); });
 resizable(dialog, 'supplier');  // leave this out where nothing in the panel gains from more room
 dialog.classList.add('still'); route();  // a panel that its address opens is there at once

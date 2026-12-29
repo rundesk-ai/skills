@@ -214,7 +214,7 @@ $('row').addEventListener('beforetoggle', e => { if (e.newState != 'open') retur
 $('open-one').onclick = () => body.rows[at].querySelector('td.name a').click(); $('open-tab').onclick = () => open(body.rows[at].querySelector('td.name a').href);
 $('archive-one').onclick = () => { archive([one], one.state != 'Archived'); const next = body.rows[Math.min(at, body.rows.length - 1)]; next ? next.focus() : settle(); };
 
-arrive(); listKeys(body, { clear }); resizableColumns(document.querySelector('table'), LIST + 'columns');
+arrive(); listKeys(body, { clear }); const columns = resizableColumns(document.querySelector('table'), LIST + 'columns');  // call columns() after showing or hiding one
 if (location.hash == '#selected') tickAll([1, 4, 5].map(i => shown[i]));
 </script>
 </html>
