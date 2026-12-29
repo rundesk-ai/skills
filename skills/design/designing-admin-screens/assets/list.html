@@ -120,7 +120,7 @@ function archive(rows) {
   rows = rows.filter(row => row.dataset.state != 'Archived'); const before = rows.map(row => row.dataset.state);
   rows.forEach(row => become(row, 'Archived')); boxes.forEach(b => b.checked = false); draw();
   if (!rows.length) return toast('Already archived');
-  toast(rows.length == 1 ? '1 product archived' : `${rows.length} products archived`, { undo: () => {
+  toast(rows.length == 1 ? `${rows[0].querySelector('td.name a').textContent} archived` : `${rows.length} products archived`, { undo: () => {
     const back = rows.filter(row => row.dataset.state == 'Archived'), changed = rows.length - back.length;
     back.forEach(row => become(row, before[rows.indexOf(row)])); all.focus();
     if (changed) toast(`${back.length} of ${rows.length} products are back. ${changed} ${changed == 1 ? 'was' : 'were'} changed since.`);

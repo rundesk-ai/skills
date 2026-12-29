@@ -28,33 +28,41 @@ for (const help of document.querySelectorAll('.help'))
 // is closed, and Undo stays until it has worked: `undo` may return a promise. More than three: the oldest plain one
 // leaves first, never one with Undo or a failure.
 const toast = (() => {
+  const icon = path => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${path}"/></svg>`, ring = 'M14.2 8A6.2 6.2 0 1 1 1.8 8a6.2 6.2 0 0 1 12.4 0Z';
   const notes = document.createElement('div'); notes.className = 'notes'; document.body.append(notes);
   function leave(note) { note.classList.add('gone'); setTimeout(() => { note.remove(); stack(); }, 200); stack(); }  // it goes the way it came
   function stack() {
     const open = notes.matches(':hover, :focus-within'), foot = (notes.closest('dialog') || document.querySelector('.page')).querySelector('footer:not([hidden])');
     notes.classList.toggle('open', open); notes.style.bottom = (foot ? foot.offsetHeight : 0) + 16 + 'px'; let up = 0;
-    [...notes.children].filter(n => !n.classList.contains('gone')).forEach((n, i) => {
+    const live = [...notes.children].filter(n => !n.classList.contains('gone')); if (live[0]) live[0].style.height = '';
+    const front = live[0]?.offsetHeight;
+    live.forEach((n, i) => {
+      n.style.height = i && !open ? front + 'px' : ''; n.classList.toggle('behind', !open && i > 0);
       n.style.setProperty('--y', (open ? -up : -i * 8) + 'px'); n.style.setProperty('--s', open ? 1 : 1 - i * .04);
       n.style.zIndex = 9 - i; n.classList.toggle('deep', !open && i > 2); up += n.offsetHeight + 8;
     });
   }
   for (const e of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) notes.addEventListener(e, () => setTimeout(stack));
   addEventListener('resize', stack);
-  setInterval(() => { if (!document.hidden && !notes.matches(':hover, :focus-within')) for (const n of notes.children) if (!n.classList.contains('gone') && (n.left -= 100) <= 0) leave(n); }, 100);
+  setInterval(() => {
+    if (!notes.children.length) return;
+    stack();  // a footer that comes in later lifts the notes, or they would cover its buttons
+    if (!document.hidden && !notes.matches(':hover, :focus-within')) for (const n of notes.children) if (!n.classList.contains('gone') && (n.left -= 100) <= 0) leave(n);
+  }, 100);
   document.addEventListener('close', e => { if (e.target.contains(notes)) { document.body.append(notes); stack(); } }, true);  // notes outlive the dialog they appeared in
   return function toast(text, { failed = false, undo } = {}) {
     const place = document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
     if (notes.parentElement != place) place.append(notes);
-    notes.insertAdjacentHTML('afterbegin', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}"><span></span></div>`);
-    const note = notes.firstChild; let busy = false;
-    note.firstChild.textContent = text; note.left = failed ? Infinity : undo ? 10000 : 5000; note.keep = failed || !!undo;
-    if (note.keep) {
-      note.insertAdjacentHTML('beforeend', `<button type="button">${undo ? 'Undo' : 'Close'}</button>`);
-      note.lastChild.onclick = async () => {
+    notes.insertAdjacentHTML('afterbegin', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}">${icon(ring + (failed ? 'M6 6l4 4M10 6l-4 4' : 'M5.5 8.2l1.8 1.8 3.4-3.8'))}<span></span><button type="button" class="bare icon" aria-label="Close note">${icon('m4 4 8 8M12 4l-8 8')}</button></div>`);
+    const note = notes.firstChild, words = note.querySelector('span'); let busy = false;
+    words.textContent = text; note.lastChild.onclick = () => leave(note); note.left = failed ? Infinity : undo ? 10000 : 5000; note.keep = failed || !!undo;
+    if (undo) {
+      words.insertAdjacentHTML('afterend', '<button type="button">Undo</button>');
+      words.nextSibling.onclick = async () => {
         if (busy) return;
         busy = true; note.left = Infinity;
-        try { await undo?.(); leave(note); }
-        catch { busy = false; note.left = Infinity; note.classList.add('failed'); note.firstChild.textContent = `${text}. Not undone, try again.`; stack(); }
+        try { await undo(); leave(note); }
+        catch { busy = false; note.left = Infinity; note.classList.add('failed'); note.querySelector('path').setAttribute('d', ring + 'M6 6l4 4M10 6l-4 4'); words.textContent = `${text}. Not undone, try again.`; stack(); }
       };
     }
     const live = [...notes.children].filter(n => !n.classList.contains('gone')), plain = live.filter(n => !n.keep && n != note);

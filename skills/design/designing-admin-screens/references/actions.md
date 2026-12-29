@@ -31,8 +31,10 @@ What is red always asks. An action with Undo is not red.
 
 ## Saying what happened
 
-- A short note above the footer names what changed. It leaves after five seconds, or ten when it carries Undo.
-- Notes stack: the newest in front, older ones showing behind it, all of one width. Under the pointer or the
+- A short note above the footer says what changed. One thing goes by its name, "Beetroot seed, Boltardy archived",
+  because three notes that say "1 product archived" don't show which Undo is whose. Only several are counted. It leaves after five seconds, or ten when it carries Undo.
+- Notes stack: the newest in front, older ones showing behind it, all 360 wide. Each is a light
+  card with an icon for done or failed, the words, Undo where there is one, and a cross. Under the pointer or the
   focus they fan out, and time stands still for all of them.
 - Of more than three, the oldest plain one leaves first, never one with Undo or a failure.
 - The stack stands above the footer in view, also a panel's own, and outlives the panel it appeared in.
