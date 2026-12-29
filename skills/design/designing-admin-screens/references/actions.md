@@ -45,9 +45,9 @@ A button that takes time shows a real spinner in its icon's place, or in its lab
 width, its color and its name stay, and it takes no second press. Show the spinner after 300 ms, so that quick
 work never flashes one. Under Reduced Motion it pulses.
 
-A dialog stays open while its action runs, with Cancel and Escape off, because what was sent can't be stopped. When
-the action goes to several people one after another, mark each as done in the dialog. Then close it and leave a
-note. When some failed, keep it open with those that did.
+A dialog stays open while its action runs, with Cancel and Escape off, because what was sent can't be stopped. Then
+close it and leave a note. When the action goes to several people one after another, consider marking each as done
+in the dialog, and keeping those that failed in view.
 
 ## The keyboard and the right click
 
@@ -73,5 +73,5 @@ People who work in a list all day expect it to answer like a desktop app. `listK
 ## The search box tells the truth
 
 The box and the filters always say what the list shows. Keep both in the address, so that a link or Back changes
-them together. The search covers the open tab. When it finds nothing there but would elsewhere, offer to search
-all of them. A box that still says "fork" over all 177 rows lets someone archive the lot.
+them together. Where a list has tabs, say in the
+empty state which tab was searched, and consider a button that searches all of them. A box that still says "fork" over all 177 rows lets someone archive the lot.
