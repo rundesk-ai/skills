@@ -39,7 +39,7 @@ function toast(text, { failed = false, undo } = {}) {
       if (busy) return;
       busy = true;
       try { await undo?.(); note.remove(); }
-      catch { busy = false; keep = true; note.classList.add('failed'); note.firstChild.textContent = 'Not undone. Try again.'; }
+      catch { busy = false; keep = true; note.classList.add('failed'); note.firstChild.textContent = `${text}. Not undone, try again.`; }
     };
   }
   const leave = () => keep ? 0 : busy || note.matches(':hover, :focus-within') ? setTimeout(leave, 1000) : note.remove();

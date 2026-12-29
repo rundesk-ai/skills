@@ -108,7 +108,8 @@ const draw = () => {
 all.onchange = () => { boxes.forEach(b => b.checked = all.checked); draw(); };
 boxes.forEach(b => b.onchange = draw);
 document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); draw(); all.focus(); };
-// Archiving acts at once, on one row or on many, because one press on Undo puts everything back.
+// Archiving acts at once, on one row or on many, because one press on Undo puts everything back,
+// except a row that someone has changed since.
 function become(row, state) {
   for (const [name, by] of [[row.dataset.state, -1], [state, 1]]) { const count = document.querySelector(`[data-count=${name}]`); count.textContent = +count.textContent + by; }
   row.dataset.state = state; const word = row.querySelector('.state-word'); word.textContent = state; word.hidden = state == 'Active';
@@ -117,7 +118,7 @@ function archive(rows) {
   rows = rows.filter(row => row.dataset.state != 'Archived'); const before = rows.map(row => row.dataset.state);
   rows.forEach(row => become(row, 'Archived')); boxes.forEach(b => b.checked = false); draw();
   if (!rows.length) return toast('Already archived');
-  toast(rows.length == 1 ? '1 product archived' : `${rows.length} products archived`, { undo: () => { rows.forEach((row, i) => become(row, before[i])); all.focus(); } });
+  toast(rows.length == 1 ? '1 product archived' : `${rows.length} products archived`, { undo: () => { rows.forEach((row, i) => { if (row.dataset.state == 'Archived') become(row, before[i]); }); all.focus(); } });
 }
 document.getElementById('archive').onclick = () => { archive(boxes.filter(b => b.checked).map(b => b.closest('tr'))); all.focus(); };
 document.getElementById('archive-one').onclick = () => archive([opener.closest('tr')]);

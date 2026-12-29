@@ -186,7 +186,8 @@ and open the first one with an error.
 
 **Undo takes the place of a question** only when it brings back everything, also outside the screen. A
 charged card or a sent email can't be taken back, so "Mark as shipped" asks. The note keeps its Undo until
-the undo has worked, and says so when it failed.
+the undo has worked, and when it failed says what it is about: "177 products archived. Not undone, try
+again." An undo never puts the old state over what someone has changed since.
 
 **Write an empty value as a dash, and zero as zero.** They mean different things to the person who reads
 the column.
