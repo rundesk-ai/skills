@@ -29,7 +29,7 @@ that needs a different answer changes the table first, and then every screen tha
 | Settings | groups on two columns, four on a wide window, Save in the footer | |
 | Record page | breadcrumb title, state in the second bar, tables on the left, facts 360 wide on the right, Save in the footer once something changed | |
 | Dashboard | period in the second bar, one band of figures, latest records on the left, what needs attention on the right | |
-| Reports | period and filters in the second bar, in one order, totals in the last row, Export of every row the filters match | |
+| Reports | period and filters in the second bar, in one order, totals in the last row; Export, where asked for, of every row the filters match | |
 | Status | plain text, only on rows that differ; a State column on (name the lists whose rows move through states); tabs with counts where people work by status | |
 | Help | [?] beside the label | |
 | Warnings | tinted notice: info, warning, danger | |

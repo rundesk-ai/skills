@@ -28,6 +28,12 @@ Order them for the person filling the form in, not by the table's columns.
 no customer sees, pays or receives anything because of it. It saves as it flips. Otherwise it belongs in the
 form, behind Save.
 
+**A date** uses the project's date picker, or else the browser's own date field, which shows the date the way the
+person's computer does. The example pages have no picker, so they draw it as text.
+
+**Lines in a form,** such as the parts used on a repair, are a table from edge to edge under the fields, with Add in
+its heading and the sums as its last rows. In a side panel give them a tab of their own.
+
 ## Errors
 
 - Say what is wrong once, under the field. When the form has tabs, mark the tab it is on and open the first one

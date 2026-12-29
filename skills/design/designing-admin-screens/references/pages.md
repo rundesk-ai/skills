@@ -82,4 +82,5 @@ A report is a table people check and take away.
   turns as it opens. What opens has the same columns, so each figure stands under its sum. It sits on the
   gray of the table's header. Several can stay open, so that two can be compared, and a row with nothing
   to show has no arrow.
-- Export gives every row the filters match, not just this page. It is an ordinary button, not a filled one.
+- Export, when the brief asks for it, gives every row the filters match, not just this page. It is an ordinary
+  button, not a filled one.

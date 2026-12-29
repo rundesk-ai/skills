@@ -108,7 +108,7 @@ Use these sizes everywhere:
 columns, then four once each has 280, never three.
 
 **On a narrow window** the least-needed column leaves first, never the one that tells rows apart, such as Paid.
-Then the table scrolls sideways in its own area, with each row's name in view. On a phone the navigation opens
+Then the table scrolls sideways in its own area, with each row's name in view and never under 240 wide. On a phone the navigation opens
 from the header, fields stack, and text in fields is 16, because a phone zooms the page in on a tap into less.
 
 ## 4. Choose each pattern
@@ -123,9 +123,9 @@ from the header, fields stack, and text in fields is 16, because a phone zooms t
 | Turn a setting on or off | a switch, in a frame the size of a field | the person picks items from a set: checkboxes |
 | Pick one | a select; with more choices than fit on the screen, a field that narrows them as the person types | two or three short choices worth comparing: radio buttons or a segmented control, the same one of the two across the whole admin |
 | Save settings | Save in the footer, always enabled, with a count of unsaved changes and a question before leaving with some | a switch in a list row, which saves as it flips |
-| Delete, or anything that can't be undone | a dialog that names the thing and says what will happen, also to what depends on it. Its red button repeats the verb | one press on Undo restores all of it: act at once, and put Undo in the note |
+| Delete, or anything else that is lost for good | a dialog that names the thing and says what will happen, also to what depends on it. Its red button repeats the verb | one press on Undo restores all of it: act at once, and put Undo in the note |
 | Show a status | plain text, only on rows that differ from the rest of that tab. Where rows move through states and none is the normal one, such as orders, a State column in plain words, left out of a tab that holds one state | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily. The owner asked to see it on every row: a column, with the usual value in gray |
-| Change a status | the row's menu and the record's page | |
+| Change a status | the row's menu and the record's page. In a side panel the status stands in gray beside the title | |
 | Show one record | its own page, in the shape [Page types](references/pages.md) gives | there is little to read on it: its name opens the form, and its other actions sit in the row's menu |
 | Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | one press on Undo restores all of it: act at once, and put Undo in the note |
 

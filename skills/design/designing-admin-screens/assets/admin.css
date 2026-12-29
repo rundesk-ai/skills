@@ -163,7 +163,7 @@ tbody tr:focus { outline: 1px solid transparent; }
 tbody tr:focus-visible { background: var(--hover); }
 tbody tr:focus-visible > td { box-shadow: inset 0 1px var(--accent-ink), inset 0 -1px var(--accent-ink); }  /* the row the keyboard is on */
 tbody tr.open { background: var(--nav-active); }  /* the row whose record is open, or was last: gray, because the tint means ticked */
-tbody tr:has(td:first-child :checked) { background: var(--tint); }
+tbody tr:has(> td:first-child > input[type=checkbox]:checked) { background: var(--tint); }
 .low { color: var(--warn); font-weight: 500; }
 .out { color: var(--danger); font-weight: 500; }
 td button.icon { color: var(--quiet); }
@@ -172,7 +172,7 @@ td button.icon { color: var(--quiet); }
 /* Footer: paging, or the selection's actions in the same bar. */
 .foot { font-size: 13px; }
 .foot.picked { background: var(--tint); }
-.foot.picked button:not(.link, .bare, .main) { background: var(--page); border-color: var(--tint-line); }
+:where(.foot.picked) button:where(:not(.link, .bare, .main, .red-fill)) { background: var(--page); border-color: var(--tint-line); }
 .foot b { font-weight: 600; }
 
 /* Keyboard focus: the control's own edge changes, and nothing is drawn around it. A text field
@@ -186,7 +186,7 @@ a:focus-visible, button:focus-visible { border-color: var(--accent-ink); backgro
 td.name a:focus-visible { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 2px; }
 /* Places with colors of their own need the same signal, or it is lost there. */
 .side :is(a, button):focus-visible, .side nav a[aria-current]:focus-visible { border-color: var(--nav-mark); background: var(--nav-hover); }
-.foot.picked button:not(.link, .bare, .main):focus-visible, .foot button.link:focus-visible { border-color: var(--accent-ink); }
+.foot.picked button:not(.link, .bare, .main, .red-fill):focus-visible, .foot button.link:focus-visible { border-color: var(--accent-ink); }
 button.main:focus-visible { background: var(--accent-deep); border-color: var(--accent-deep); box-shadow: inset 0 0 0 1px var(--on-accent); }
 input[type=checkbox]:focus-visible { border-color: var(--accent-ink); background-color: var(--tint); }
 input[type=checkbox]:checked:focus-visible, input[type=checkbox]:indeterminate:focus-visible { background-color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--page); }

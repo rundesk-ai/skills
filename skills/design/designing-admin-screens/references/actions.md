@@ -8,7 +8,8 @@ Use [list.html](../assets/list.html): tick three rows, press Archive, then Undo.
 | The action | Do this |
 |---|---|
 | Undo can bring back everything, also outside the screen | act at once, on one row or on many, with Undo in the note |
-| It charges, sends or prints, or can't be brought back | ask first |
+| It charges, sends or prints | ask first; the main button keeps the brand color, because nothing is lost |
+| It deletes, or loses something for good | ask first, with a red button |
 | Customers notice it, and it can be reversed but not undone in one press | ask first, and say what they will notice; the main button keeps the brand color |
 
 What is red always asks. An action with Undo is not red.
@@ -44,6 +45,10 @@ A button that takes time shows a real spinner in its icon's place, or in its lab
 width, its color and its name stay, and it takes no second press. Show the spinner after 300 ms, so that quick
 work never flashes one. Under Reduced Motion it pulses.
 
+A dialog stays open while its action runs, with Cancel and Escape off, because what was sent can't be stopped. When
+the action goes to several people one after another, mark each as done in the dialog. Then close it and leave a
+note. When some failed, keep it open with those that did.
+
 ## The keyboard and the right click
 
 People who work in a list all day expect it to answer like a desktop app. `listKeys()` in
@@ -68,4 +73,5 @@ People who work in a list all day expect it to answer like a desktop app. `listK
 ## The search box tells the truth
 
 The box and the filters always say what the list shows. Keep both in the address, so that a link or Back changes
-them together. A box that still says "fork" over all 177 rows lets someone archive the lot.
+them together. The search covers the open tab. When it finds nothing there but would elsewhere, offer to search
+all of them. A box that still says "fork" over all 177 rows lets someone archive the lot.
