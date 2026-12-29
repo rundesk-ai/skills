@@ -33,7 +33,7 @@ record.
 | Name | Date | Agents | Compared | Headline |
 |---|---|---|---|---|
 | [debugging-code](#debugging-code) | [2026-12-21](../../bench/results/debugging-code/2026-12-21b.json) | Claude | new wording vs current | Score 0.0; asking for common cases in place of boundary cases scored lower in both rounds and was dropped |
-| [designing-admin-screens](#designing-admin-screens) | [2026-12-29e](../../bench/results/designing-admin-screens/2026-12-29e.json) | Claude | new vs v2.4.2 | q09-climbing-hall 8 of 8 new against 4 of 8 old, one run each |
+| [designing-admin-screens](#designing-admin-screens) | [2026-12-29f](../../bench/results/designing-admin-screens/2026-12-29f.json) | Claude | new vs v2.4.3 | q10-repair-shop 11 of 12 new against 9 of 12 old, one run each |
 | [designing-apis](#designing-apis) | No result recorded | None | None | No benchmark result recorded |
 | [designing-assets](#designing-assets) | No result recorded | None | None | No benchmark result recorded |
 | [designing-databases](#designing-databases) | No result recorded | None | None | No benchmark result recorded |
@@ -138,6 +138,7 @@ designing-admin-screens' requirements are on
 
 | Date | Compared | Agents and models | Result | Record |
 |---|---|---|---|---|
+| 2026-12-29 (f) | new (shorter main page, stacked notes, keyboard in lists, skill hash `2e67578c75950a5d`) vs old (v2.4.3) on q10-repair-shop | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author by using the pages | 11 of 12 new, 9 of 12 old | [2026-12-29f.json](../../bench/results/designing-admin-screens/2026-12-29f.json) |
 | 2026-12-29 (e) | new (the rule on motion, skill hash `f9e48d75f857164e`) vs old (v2.4.2) on q09-climbing-hall | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author from every frame | 8 of 8 new, 4 of 8 old | [2026-12-29e.json](../../bench/results/designing-admin-screens/2026-12-29e.json) |
 | 2026-12-29 (d) | new (actions on many rows, questions, notices and the side panel, on two versions before the released one) vs old (v2.4.1) on q07-library; new alone on q08-nursery | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author by using the pages | q07: 6 of 6 new, 5 of 6 old; q08: 9 of 9 new | [2026-12-29d.json](../../bench/results/designing-admin-screens/2026-12-29d.json) |
 | 2026-12-29 (c) | new (skill hash `c67f27f6b904f6bb`: a form's fields in the filler's order, a panel's footer only with a job, field text of 16 on a phone) vs old (v2.4.0), on q06-marina, written for these rules | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author from pictures and measurements | 6 of 6 new, 1 of 6 old | [2026-12-29c.json](../../bench/results/designing-admin-screens/2026-12-29c.json) |
