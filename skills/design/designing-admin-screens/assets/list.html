@@ -35,16 +35,18 @@
         <tbody></tbody>
       </table>
     </main>
-    <footer class="bar foot" id="paging">
-      <span class="quiet">Rows</span><button>50<svg class="chev"><use href="#i-down"/></svg></button>
-      <span class="push quiet" style="margin-right:8px">1–50 of 248</span>
-      <button class="icon" disabled aria-label="Previous page"><svg><use href="#i-left"/></svg></button>
-      <button class="icon" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
-    </footer>
-    <footer class="bar foot picked" id="picked" aria-live="polite" hidden>
-      <span><b id="n">0</b> selected</span><button class="link">Select all 248</button><button class="link" id="clear">Clear</button>
-      <button class="push">Change price</button><button>Move to category</button><button id="archive">Archive</button>
-    </footer>
+    <div class="feet">
+      <footer class="bar foot" id="paging">
+        <span class="quiet">Rows</span><button>50<svg class="chev"><use href="#i-down"/></svg></button>
+        <span class="push quiet" style="margin-right:8px">1–50 of 248</span>
+        <button class="icon" disabled aria-label="Previous page"><svg><use href="#i-left"/></svg></button>
+        <button class="icon" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
+      </footer>
+      <footer class="bar foot picked" id="picked" aria-live="polite" hidden>
+        <span><b id="n">0</b> selected</span><button class="link">Select all 248</button><button class="link" id="clear">Clear</button>
+        <button class="push">Change price</button><button>Move to category</button><button id="archive">Archive</button>
+      </footer>
+    </div>
   </div>
 </div>
 

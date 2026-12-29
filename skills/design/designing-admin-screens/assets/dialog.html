@@ -99,7 +99,7 @@ function open(row) {
   $('code').value = code; $('amount').value = n; $('type').value = u == '%' ? 'Percent off' : 'Amount off'; $('scope').value = scope;
   $('starts').value = from; $('ends').value = to; $('on').checked = on == 1; unit(); refuse(false);
   opened = typed(); dialog.style.marginTop = ''; dialog.showModal(); ask(false);
-  dialog.style.marginTop = dialog.getBoundingClientRect().top + 'px';  // an error that appears later moves no field above it
+  dialog.style.marginTop = dialog.offsetTop + 'px';  // an error that appears later moves no field above it
 }
 function refuse(yes) { $('code').setAttribute('aria-invalid', yes); $('code-error').hidden = !yes; if (yes) $('code').focus(); }
 $('type').onchange = unit;

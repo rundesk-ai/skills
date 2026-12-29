@@ -29,6 +29,7 @@ for (const help of document.querySelectorAll('.help'))
 function toast(text, { failed = false, undo } = {}) {
   let busy = false, keep = false;
   document.querySelector('.toast')?.remove();
+  const go = () => { note.classList.add('gone'); setTimeout(() => note.remove(), 200); };  // it leaves the way it came
   const place = document.activeElement.closest('dialog[open]') || document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
   place.insertAdjacentHTML('beforeend', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}"><span></span></div>`);
   const note = document.querySelector('.toast'), foot = (place == document.body ? document.querySelector('.page') : place).querySelector('footer:not([hidden])');
@@ -38,11 +39,11 @@ function toast(text, { failed = false, undo } = {}) {
     note.lastChild.onclick = async () => {
       if (busy) return;
       busy = true;
-      try { await undo?.(); note.remove(); }
+      try { await undo?.(); go(); }
       catch { busy = false; keep = true; note.classList.add('failed'); note.firstChild.textContent = `${text}. Not undone, try again.`; }
     };
   }
-  const leave = () => keep ? 0 : busy || note.matches(':hover, :focus-within') ? setTimeout(leave, 1000) : note.remove();
+  const leave = () => keep ? 0 : busy || note.matches(':hover, :focus-within') ? setTimeout(leave, 1000) : go();
   if (!failed) setTimeout(leave, undo ? 10000 : 5000);
 }
 
