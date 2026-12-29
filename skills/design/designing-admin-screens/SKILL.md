@@ -19,7 +19,7 @@ Open these pictures before planning anything.
 | [list.png](assets/list.png) | the frame, a full list, three rows selected | [list.html](assets/list.html) |
 | [settings.png](assets/settings.png) | switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
-| [record.png](assets/record.png) | one order: items, totals, history, facts, a menu, a confirmation | [record.html](assets/record.html) |
+| [record.png](assets/record.png) | one order: items, totals, history, facts; its menu and confirmation are in the code | [record.html](assets/record.html) |
 | [theme.png](assets/theme.png) | the same list in another project's colors, with only the variables changed | |
 
 - Read [Examples](references/examples.md) next: it sets the first three beside weak versions of the same
@@ -27,15 +27,17 @@ Open these pictures before planning anything.
 - Build with the project's shared kit where there is one. When the kit lacks a part, add the part to
   the kit and use it from there: a second copy in one screen is how two looks begin.
 - Take sizes and behavior from [admin.css](assets/admin.css).
-- With no kit in the project, start from `admin.css` and [frame.js](assets/frame.js).
+- With no kit in the project, start from `admin.css` and [frame.js](assets/frame.js). They hold the full
+  navigation only: build compact, mini, children, a second column or a segmented control from the sizes
+  here and in [Navigation](references/navigation.md).
 
 ## 2. Settle the patterns once
 
 1. Look for the project's pattern table in its docs or its rules file. The owner's own rules win over
    every default here.
 2. If there is none, copy [Pattern table](references/pattern-table.md) into the project's docs and
-   fill in every row, then point the project's rules file at it, or say in your reply that the project
-   has none.
+   fill in every row, then point the project's rules file at it. If the project has no rules file, say so
+   in your reply.
 3. In an existing admin, open its screens first and note how each one does each job. Where two ways
    exist, pick one, and list the screens that must change.
 4. When porting an old admin, take its features and data and leave its layout.
@@ -83,9 +85,9 @@ deeper shade of the brand for links, ticks, switches and focus edges.
   appears once a setting is saved. A dialog opens in the middle and then keeps its top edge.
 
 **Which pages have a footer.** A list always does: the count and the pager, or the count alone when
-everything fits. Settings do, for Save. A dashboard, a report and a record at rest don't. When something
-on a record changes, the footer comes in and takes its height from the scrolling area, so nothing above
-it moves.
+everything fits. Settings do, for Save. A report does only when it has more than one page. A dashboard
+and a record at rest don't. When something on a record changes, the footer comes in and takes its height
+from the scrolling area, so nothing above it moves.
 
 **Navigation comes in three sizes and up to two layers.** Read
 [Navigation](references/navigation.md) before choosing anything but the default.
@@ -103,7 +105,7 @@ Use these sizes everywhere:
 
 | Thing | Size |
 |---|---|
-| Table row, table header | 44, or 56 when the row holds a second line; 36 |
+| Table row; table header | a row is 44, or 56 when it holds a second line; the header is 36 |
 | Buttons and fields | 36 in a form or dialog, 32 in a bar or a table. A field in a table keeps the edge it has in a form, at 3:1 or more; only in a bar is the edge lighter |
 | Text | 13 in tables, navigation and field labels, 14 in fields, 12 for table headers and help |
 | Titles | 20 for the page, 16 for a dialog, 14 for a group |
@@ -195,9 +197,10 @@ text.
 - **Needs attention:** colored words, such as "Out of stock". Many people can't tell the colors
   apart, so the words must say it.
 - **Focused:** a field's border takes the accent color. Any other control shows focus only from the
-  keyboard, on its own edge with a light tint; a filled button gets a fine light line inside. Draw no
-  ring or outline around anything. Then press Tab through the whole page, because a part with colors of
-  its own, such as the navigation, can hide the signal.
+  keyboard, on its own edge with a light tint; a filled button gets a fine light line inside, and a tab
+  or a row's name is underlined in the accent color. Draw no ring or outline around anything. Then
+  press Tab through the whole page, because a part with colors of its own, such as the navigation, can
+  hide the signal.
 
 Two traps:
 

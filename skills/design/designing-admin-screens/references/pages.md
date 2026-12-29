@@ -1,7 +1,7 @@
 # Page types
 
 Each page here uses the frame, the inset and the sizes every other page uses. None has a footer until it
-needs one.
+needs one, such as a report with more than one page.
 
 ## A record
 
@@ -12,7 +12,8 @@ with one line between them from top to bottom.
 
 - The header holds one main action when the record's state calls for one, and the rest in a Manage menu.
 - The wide part on the left holds what the record is made of: tables such as items, payments and
-  history, each under its name. Totals are the table's own last rows, 32 high, under their column.
+  history, each under its name. Totals are the table's own last rows, closer together than
+  the rest, under their column.
 - The part on the right is 360 wide and holds the facts about it, such as customer and delivery, in
   named groups with a line between them. The names in every group share one width, 96 or as wide as the
   longest one needs.
@@ -21,7 +22,8 @@ with one line between them from top to bottom.
 - A field on the page, such as a staff note, has no Save of its own. Once it differs from what is
   stored, the footer comes in with the count, Discard and Save. Until then the page has no footer and
   keeps its one main button in the header.
-- A larger change, such as the delivery address, opens a dialog from a button beside its group's name.
+- Changing one group of facts, such as the delivery address, opens a small dialog from a button beside
+  that group's name. Adding the whole record still uses one form.
 
 ## A dashboard
 
@@ -45,4 +47,4 @@ A report is a table people check and take away.
 - Totals stand in the table's last row, in weight 600, and cover every row the filters match, not just
   this page.
 - A row that sums up others opens in place to show what its figure is made of.
-- Export gives exactly the rows the filters show.
+- Export gives every row the filters match, not just this page.
