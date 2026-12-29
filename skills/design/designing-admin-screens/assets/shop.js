@@ -25,6 +25,7 @@ document.querySelector('.app').insertAdjacentHTML('beforebegin', `<svg width="0"
   <symbol id="i-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M6.3 6.4c0-1 .7-1.6 1.7-1.6s1.7.6 1.7 1.5c0 1.2-1.7 1.3-1.7 2.5M8 11.1h.01"/></symbol>
   <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 2.2 14.5 13.5h-13ZM8 6.5v3.3M8 11.6h.01"/></symbol>
   <symbol id="i-date" viewBox="0 0 16 16"><path d="M2.5 3.5h11v10h-11ZM2.5 6.5h11M5.5 2v3M10.5 2v3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path d="M5.5 5.5h8v8h-8ZM10.5 5.5v-3h-8v8h3"/></symbol>
   <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
 </svg>
 `);

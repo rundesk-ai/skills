@@ -15,14 +15,13 @@ Order them for the person filling the form in, not by the table's columns.
   and stretch nothing to fill the gap.
 - Three columns are never right for settings: they break four fields into three and one.
 
+Adding and editing use the same form. Steps are only for something people start once and never edit, such as an import.
+
 ## Which control
 
 - **On or off:** a switch, in a frame the size of a field. Among fields it lines up with the fields themselves,
   not with their labels, and its label fits on one line.
-- **Picking from a set:** checkboxes.
-- **Two or three short choices:** radio buttons or a segmented control, the same one of the two across the whole
-  admin.
-- **More:** a select. With more choices than fit on the screen, a field that narrows them as the person types.
+- **Anything else** is in the main page's table: checkboxes, radio buttons, a select, or a field that narrows.
 
 **A switch may sit in a list row** only when flipping it back undoes everything, it changes that row alone, and
 no customer sees, pays or receives anything because of it. It saves as it flips. Otherwise it belongs in the
@@ -43,6 +42,6 @@ its heading and the sums as its last rows. In a side panel give them a tab of th
 
 ## Saving
 
-- Settings keep Save enabled. With nothing changed, pressing it says that there is nothing to save.
+- Pressing Save in settings with nothing changed says that there is nothing to save.
 - A dialog opens in the middle of the window and keeps its top edge, so an error that appears moves no field
   above it.

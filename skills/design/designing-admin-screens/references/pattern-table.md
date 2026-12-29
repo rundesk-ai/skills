@@ -11,7 +11,7 @@ that needs a different answer changes the table first, and then every screen tha
 | Sections with a layer of their own | (name them: children in place, or a second column) | |
 | Navigation groups, in order | (name them) | |
 | Header | 56, title left, actions right, main action last | |
-| Second bar | 48, tabs left, search and filters right | |
+| Second bar | 48, tabs left, search and a list's filters right | |
 | Footer | 56, only where it has a job: paging, selection, or Save | |
 | Inset | 24 | |
 | Theme | (brand color and the text on it, neutrals, font, corner radius, light or dark navigation) | |
@@ -20,7 +20,7 @@ that needs a different answer changes the table first, and then every screen tha
 | Small forms, up to about 8 fields | a dialog, 512 wide: (name the records) | |
 | Bigger forms opened one after another from a list | a side panel, 800 wide, over the list: (name the records) | |
 | Records people read and act on | a page: (name the records) | |
-| Act on several rows | the footer's selection bar; a new page, search, filter or tab clears it | |
+| Act on several rows | the footer's selection bar; a new page, search, filter, order or tab clears it | |
 | Act on one row | the name opens it, the rest in one ⋯ menu | |
 | On or off | switch | |
 | Pick one | select; for two or three short choices (radio buttons, or a segmented control) | |
@@ -30,16 +30,22 @@ that needs a different answer changes the table first, and then every screen tha
 | Settings | groups on two columns, four on a wide window, Save in the footer | |
 | Record page | breadcrumb title, state in the second bar, tables on the left, facts 360 wide on the right, Save in the footer once something changed | |
 | Dashboard | period in the second bar, one band of figures, latest records on the left, what needs attention on the right | |
-| Reports | period and filters in the second bar, in one order, totals in the last row; Export, where asked for, of every row the filters match | |
+| Reports | fixed pages, one question each; the period in the second bar, other filters behind one button; the chart above, the table with totals below | |
+| Charts | (the component), 240 high, numbers under the pointer, at most five colors | |
 | Status | plain text, only on rows that differ; a State column on (name the lists whose rows move through states); tabs with counts where people work by status | |
-| Help | [?] beside the label | |
+| Help | [?] beside the label, its text above it | |
 | Warnings | tinted notice: info, warning, danger | |
 | Motion | what opens slides, drops or grows in, and goes back the same way; 120, 180 and 240 ms on one curve | |
 | A button's states | hover deeper, pressed 1 down and deeper still, disabled at half strength, its hover look while its menu is open | |
 | A button at work | a spinner in its icon's place, or its label's; the width stays | |
-| Saved, failed | notes that stack above the footer; a failure stays until closed | |
-| Keyboard and right click | arrows, Shift, Space, Enter and Escape in every list; a right click opens the row's menu | |
+| Saved, failed | notes that stack at the bottom right, above a footer where there is one; a failure stays until closed | |
+| Keyboard and right click | arrows, Shift, Space, Enter and Escape in every list; a right click opens the row's menu, where it has one | |
+| A row's menu, on every list | Open and Open in new tab, or Edit where the name opens a form, (the rest), a line, (what takes it away) | |
 | Panels whose edge can be dragged | (name them) | |
+| Lists people put in order | (name them): dragged by a grip | |
+| Remembered for each person | for good: widths, order, rows per page, folded sections; while the tab lives: tab, filters, opened rows; never: the search | |
+| Red counts in the navigation | (name what waits for approval), or none | |
+| Phones | a narrow window doesn't break; no layouts of their own | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |
-| Dates, money, empty value | (formats), and a dash | |
+| Dates, times, money, empty value | (formats; in the US times with am and pm), and a dash | |
 | Components for each of these | (name the project's component for every row above) | |

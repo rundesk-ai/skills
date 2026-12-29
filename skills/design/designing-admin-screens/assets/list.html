@@ -15,47 +15,49 @@
     </header>
     <div class="subbar">
       <nav class="tabs" aria-label="Product status">
-        <a href="#" aria-current="page">All <span>248</span></a>
-        <a href="#">Active <span data-count="Active">211</span></a>
-        <a href="#">Draft <span data-count="Draft">25</span></a>
-        <a href="#">Archived <span data-count="Archived">12</span></a>
+        <a data-tab="">All <span></span></a>
+        <a data-tab="Active">Active <span></span></a>
+        <a data-tab="Draft">Draft <span></span></a>
+        <a data-tab="Archived">Archived <span></span></a>
       </nav>
-      <label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search name or SKU" aria-label="Search name or SKU"></label>
-      <button>Category<svg class="chev"><use href="#i-down"/></svg></button>
-      <button>Supplier<svg class="chev"><use href="#i-down"/></svg></button>
+      <label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search name or SKU" aria-label="Search name or SKU"></label>
+      <select id="cat" aria-label="Category"></select>
+      <select id="supplier" aria-label="Supplier"></select>
     </div>
     <main class="content">
       <table style="min-width:976px">
         <colgroup><col class="tick"><col class="name"><col style="--w:112"><col style="--w:152"><col style="--w:152"><col style="--w:112"><col style="--w:96"><col class="spare" style="--w:120"><col class="menu-col"></colgroup>
         <thead><tr>
           <th><input type="checkbox" id="all" aria-label="Select all 50 on this page"></th>
-          <th class="name" aria-sort="ascending"><button>Product <svg><use href="#i-up"/></svg></button></th><th><button>SKU</button></th><th><button>Category</button></th><th><button>Supplier</button></th>
-          <th class="num"><button>In stock</button></th><th class="num"><button>Price</button></th><th class="spare"><button>Updated</button></th><th><span hidden>Actions</span></th>
+          <th class="name"><button data-sort="name">Product</button></th><th><button data-sort="sku">SKU</button></th><th><button data-sort="cat">Category</button></th><th><button data-sort="supplier">Supplier</button></th>
+          <th class="num"><button data-sort="stock">In stock</button></th><th class="num"><button data-sort="price">Price</button></th><th class="spare"><button data-sort="updated">Updated</button></th><th><span hidden>Actions</span></th>
         </tr></thead>
         <tbody></tbody>
       </table>
+      <div class="empty" id="none" hidden><p></p><button id="reset">Clear search and filters</button></div>
     </main>
     <div class="feet">
       <footer class="bar foot" id="paging">
-        <span class="quiet">Rows</span><button>50<svg class="chev"><use href="#i-down"/></svg></button>
-        <span class="push quiet" style="margin-right:8px">1–50 of 248</span>
-        <button class="icon" disabled aria-label="Previous page"><svg><use href="#i-left"/></svg></button>
-        <button class="icon" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
+        <label class="quiet" for="size">Rows</label><select id="size"><option>25</option><option>50</option><option>100</option></select>
+        <span class="push quiet" id="range" role="status" style="margin-right:8px"></span>
+        <button class="icon" id="prev" aria-label="Previous page"><svg><use href="#i-left"/></svg></button>
+        <button class="icon" id="next" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
       </footer>
       <footer class="bar foot picked" id="picked" aria-live="polite" hidden>
-        <span><b id="n">0</b> selected</span><button class="link">Select all 248</button><button class="link" id="clear">Clear</button>
+        <span><b id="n">0</b> selected</span><button class="link" id="every"></button><button class="link" id="clear">Clear</button>
         <button class="push">Change price</button><button>Move to category</button><button id="archive">Archive</button>
       </footer>
     </div>
   </div>
 </div>
 
-<div class="drop" id="row" popover><button>Edit</button><button>Duplicate</button><button>View in store</button><hr><button id="archive-one">Archive</button></div>
+<div class="drop" id="row" popover><button id="open-one">Open</button><button id="open-tab">Open in new tab</button><button>Duplicate</button><button>View in store</button><hr><button id="archive-one">Archive</button></div>
 <script src="shop.js"></script>
 <script src="frame.js"></script>
 <script>
-// Fifty rows, so the screen is judged full: long names, a missing supplier, low and empty stock.
-const S = ['Brook & Son', 'Oakridge Tools', 'Tallow Seed Co.', 'Penhale Ceramics', ''];
+// Tabs, search, filters, sorting, paging, selecting and archiving work. Export, adding, editing, prices and moving are
+// drawn only. Enough rows to judge the screen full: long names, a missing supplier, low and empty stock.
+const $ = id => document.getElementById(id), S = ['Brook & Son', 'Oakridge Tools', 'Tallow Seed Co.', 'Penhale Ceramics', ''];
 const rows = `Anvil pruners, bypass blade|PRN-0142|Pruning|1|64|38.00
 Bamboo canes, 180 cm, pack of 20|SUP-0310|Plant supports|0|212|14.50
 Basket liner, coir, 35 cm|POT-0227|Pots and planters|0|9|6.25
@@ -89,46 +91,130 @@ Pea sticks, hazel, bundle of 25|SUP-0318|Plant supports|0|31|12.50
 Potato sacks, jute, pair|ACC-0152|Accessories|0|60|10.00
 Potting bench tray, zinc|ACC-0155|Accessories|4|19|48.00
 Pruning saw, curved, 270 mm|PRN-0155|Pruning|1|41|39.50`.split('\n').map(r => r.split('|'));
-const more = rows.slice(0, 17).map(r => ['Seasonal set: ' + r[0].toLowerCase(), r[1].replace('-', '-9'), ...r.slice(2)]);
-const icon = id => `<svg><use href="#i-${id}"/></svg>`;
-document.querySelector('tbody').innerHTML = [...rows, ...more].map(([name, sku, cat, s, n, price], i) => {
-  const stock = n == 0 ? '<span class="out">Out of stock</span>' : n < 10 ? `<span class="low">${n} left</span>` : n;
-  const draft = i % 11 == 6, day = 28 - (i * 7) % 26;
-  return `<tr tabindex="-1" data-state="${draft ? 'Draft' : 'Active'}"><td><input type="checkbox" aria-label="Select ${esc(name)}"></td><td class="name"><a href="#" title="${esc(name)}">${esc(name)}</a><span class="quiet state-word" ${draft ? '' : 'hidden'}>${draft ? 'Draft' : ''}</span></td>
-    <td class="quiet">${esc(sku)}</td><td>${esc(cat)}</td><td>${esc(S[s]) || '<span class="quiet">–</span>'}</td><td class="num">${stock}</td>
-    <td class="num">$${esc(price)}</td><td class="quiet spare">Nov ${day}, 2026</td>
-    <td><button class="bare icon" popovertarget="row" aria-label="Actions for ${esc(name)}">${icon('dots')}</button></td></tr>`;
-}).join('');
+const products = ['', 'Seasonal set: ', 'Trade pack: ', 'Trial size: ', 'Twin pack: ', 'Winter stock: ', 'Workshop lot: ', 'Youth size: ']
+  .flatMap((set, k) => rows.map(([name, sku, cat, s, stock, price]) => ({ name: set ? set + name.toLowerCase() : name, sku: k ? sku.replace('-', '-' + (10 - k)) : sku, cat, supplier: S[s], stock: +stock, price: +price })))
+  .slice(0, 248).map((p, id) => ({ ...p, id, updated: 28 - (id * 7) % 26, state: id > 50 && id % 16 == 15 ? 'Archived' : id % 11 == 6 || [70, 110, 150, 190].includes(id) ? 'Draft' : 'Active' }));
 
-const all = document.getElementById('all'), boxes = [...document.querySelectorAll('tbody input')];
-const draw = () => {
-  const n = boxes.filter(b => b.checked).length;
-  all.checked = n == boxes.length; all.indeterminate = n > 0 && !all.checked;
-  document.getElementById('n').textContent = n;
-  document.getElementById('picked').hidden = !n; document.getElementById('paging').hidden = !!n;
+// Everything the list shows is drawn from the address, so a link, Back and a reload all show the same rows, and the search
+// box and the filters always say what they are. The tab is always written, the rest only where it differs from the start.
+const START = { tab: '', q: '', cat: '', supplier: '', sort: 'name', down: '', size: '50', page: '1' };
+let view = START; const picked = new Set();
+const address = change => { const next = { ...view, page: '1', ...change }, p = new URLSearchParams(); for (const k in START) if (k == 'tab' || next[k] != START[k]) p.set(k, next[k]); return '#' + p; };
+const go = change => {
+  const to = address(change); for (const k in change) if (KEEP[k]) store(KEEP[k], k, change[k]);
+  place(); if (to != location.hash) history.pushState({}, '', to); read();
 };
-all.onchange = () => { boxes.forEach(b => b.checked = all.checked); draw(); };
-boxes.forEach(b => b.onchange = draw);
-document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); draw(); all.focus(); };
-// Archiving acts at once, on one row or on many, because one press on Undo puts everything back,
-// except a row that someone has changed since.
-function become(row, state) {
-  for (const [name, by] of [[row.dataset.state, -1], [state, 1]]) { const count = document.querySelector(`[data-count=${name}]`); count.textContent = +count.textContent + by; }
-  row.dataset.state = state; const word = row.querySelector('.state-word'); word.textContent = state; word.hidden = state == 'Active';
+// What a person chose stays: the order and the rows per page for good, the tab and the filters while the browser's tab
+// lives, the search never. An address that says something wins, so a shared link shows everyone the same.
+const KEEP = { sort: 'localStorage', down: 'localStorage', size: 'localStorage', tab: 'sessionStorage', cat: 'sessionStorage', supplier: 'sessionStorage' };
+const LIST = 'products:';  // each list needs a name of its own here, or two lists share what they remember
+const store = (where, key, value) => { try { if (value == null) return window[where].getItem(LIST + key); window[where].setItem(LIST + key, value); } catch {} };  // a browser can forbid storage
+// The place in the list is kept with each step of the browser's history, as soon as the scrolling rests.
+let resting; const content = document.querySelector('.content'), place = () => { clearTimeout(resting); history.replaceState({ ...history.state, top: content.scrollTop }, ''); };
+content.addEventListener('scroll', () => { clearTimeout(resting); resting = setTimeout(place, 120); }, { passive: true });
+function arrive() {
+  clearTimeout(resting);
+  if (location.hash.length < 2 && !history.state) { view = { ...START }; const kept = {}; for (const k in KEEP) { const v = store(KEEP[k], k); if (v != null) kept[k] = v; } history.replaceState({}, '', address(kept)); }
+  read();
 }
-function archive(rows) {
-  rows = rows.filter(row => row.dataset.state != 'Archived'); const before = rows.map(row => row.dataset.state);
-  rows.forEach(row => become(row, 'Archived')); boxes.forEach(b => b.checked = false); draw();
-  if (!rows.length) return toast('Already archived');
-  toast(rows.length == 1 ? `${rows[0].querySelector('td.name a').textContent} archived` : `${rows.length} products archived`, { undo: () => {
-    const back = rows.filter(row => row.dataset.state == 'Archived'), changed = rows.length - back.length;
-    back.forEach(row => become(row, before[rows.indexOf(row)])); all.focus();
-    if (changed) toast(`${back.length} of ${rows.length} products are back. ${changed} ${changed == 1 ? 'was' : 'were'} changed since.`);
+addEventListener('pagehide', place);
+function read() {
+  const p = new URLSearchParams(location.hash.slice(1)); view = Object.fromEntries(Object.entries(START).map(([k, v]) => [k, p.get(k) ?? v]));
+  // Someone can type anything into an address, so a value the page doesn't have goes back to the start.
+  if (!document.querySelector(`[data-sort="${CSS.escape(view.sort)}"]`)) view.down = START.down;
+  for (const k of ['tab', 'sort']) if (!document.querySelector(`[data-${k}="${CSS.escape(view[k])}"]`)) view[k] = START[k];
+  for (const k of ['cat', 'supplier', 'size']) if (![...$(k).options].some(o => o.value == view[k])) view[k] = START[k];
+  picked.clear(); draw(); content.scrollTop = history.state?.top ?? 0;  // a new page, search, filter, order or tab clears the selection
+}
+const matches = p => (!view.q || (p.name + ' ' + p.sku).toLowerCase().includes(view.q.trim().toLowerCase())) && (!view.cat || p.cat == view.cat) && (!view.supplier || p.supplier == view.supplier);
+function found() {
+  const by = view.sort, way = view.down ? -1 : 1;
+  return products.filter(p => (!view.tab || p.state == view.tab) && matches(p))
+    .sort((a, b) => way * (typeof a[by] == 'number' ? a[by] - b[by] : a[by].localeCompare(b[by])) || a.id - b.id);
+}
+
+const icon = id => `<svg><use href="#i-${id}"/></svg>`, body = document.querySelector('tbody');
+function row(p) {
+  const stock = p.stock == 0 ? '<span class="out">Out of stock</span>' : p.stock < 10 ? `<span class="low">${p.stock} left</span>` : p.stock;
+  const word = p.state != 'Active' && p.state != view.tab;  // a tab's own state needs no word on each row
+  return `<tr tabindex="-1" data-id="${p.id}" data-state="${p.state}"><td><input type="checkbox" aria-label="Select ${esc(p.name)}" ${picked.has(p.id) ? 'checked' : ''}></td><td class="name"><a href="#" title="${esc(p.name)}">${esc(p.name)}</a>${word ? `<span class="quiet state-word">${p.state}</span>` : ''}</td>
+    <td class="quiet">${esc(p.sku)}</td><td>${esc(p.cat)}</td><td>${esc(p.supplier) || '<span class="quiet">–</span>'}</td><td class="num">${stock}</td>
+    <td class="num">$${p.price.toFixed(2)}</td><td class="quiet spare">Nov ${p.updated}, 2026</td>
+    <td><button class="bare icon" popovertarget="row" aria-label="Actions for ${esc(p.name)}">${icon('dots')}</button></td></tr>`;
+}
+let shown = [], total = 0;
+function draw() {
+  const list = found(), size = +view.size, pages = Math.max(1, Math.ceil(list.length / size)), page = Math.min(pages, Math.max(1, parseInt(view.page) || 1)), first = (page - 1) * size;
+  total = list.length; shown = list.slice(first, first + size); body.innerHTML = shown.map(row).join('');
+  for (const a of document.querySelectorAll('[data-tab]')) {
+    const tab = a.dataset.tab; a.href = address({ tab }); a.toggleAttribute('aria-current', tab == view.tab); if (tab == view.tab) a.setAttribute('aria-current', 'page');
+    a.querySelector('span').textContent = products.filter(p => !tab || p.state == tab).length;
+  }
+  if ($('q').value.trim() != view.q.trim()) $('q').value = view.q;
+  for (const k of ['cat', 'supplier', 'size']) $(k).value = view[k];
+  for (const b of document.querySelectorAll('[data-sort]')) {
+    const on = b.dataset.sort == view.sort, th = b.closest('th'); b.querySelector('svg')?.remove(); th.removeAttribute('aria-sort');
+    if (on) { th.setAttribute('aria-sort', view.down ? 'descending' : 'ascending'); b.insertAdjacentHTML('beforeend', ' ' + icon(view.down ? 'desc' : 'up')); }
+  }
+  // None yet and no matches are different sentences, and each names the tab that was searched.
+  const kind = `${view.tab.toLowerCase()} products`.trim(), narrowed = view.q || view.cat || view.supplier;
+  $('none').hidden = !!total; $('reset').hidden = !narrowed;
+  $('none').firstChild.textContent = narrowed ? `No ${kind} match${view.q ? ` “${view.q.trim()}”` : ''}.` : `No ${kind} yet.`;
+  $('range').textContent = !total ? '' : total <= size ? `${total} product${total == 1 ? '' : 's'}` : `${first + 1}–${first + shown.length} of ${total}`;
+  $('prev').hidden = $('next').hidden = pages == 1; $('prev').disabled = page == 1; $('next').disabled = page == pages;
+  $('prev').onclick = () => turn(page - 1); $('next').onclick = () => turn(page + 1);
+  pick();
+}
+function turn(page) {
+  const pressed = document.activeElement; go({ page: String(page) });
+  if (pressed.disabled) $(pressed.id == 'next' ? 'prev' : 'next').focus();  // the first and the last page switch one off
+}
+function pick() {
+  const n = picked.size, here = shown.filter(p => picked.has(p.id)).length, all = $('all');
+  all.checked = !!here && here == shown.length; all.indeterminate = here > 0 && !all.checked; all.disabled = !shown.length;
+  all.ariaLabel = `Select all ${shown.length} on this page`; $('n').textContent = n;
+  $('every').textContent = `Select all ${total}`; $('every').hidden = n >= total;
+  $('archive').textContent = view.tab == 'Archived' ? 'Restore' : 'Archive';
+  $('picked').hidden = !n; $('paging').hidden = !!n;
+}
+const settle = () => ($('all').disabled ? $('q') : $('all')).focus();  // an empty table has nothing to tick
+const clear = () => { picked.clear(); draw(); };
+const tickAll = list => { list.forEach(p => picked.add(p.id)); draw(); };
+
+// The controls. Typing replaces the address instead of adding to it, or Back would go letter by letter.
+const options = (id, name, all) => $(id).innerHTML = `<option value="">${name}</option>` + [...new Set(all)].filter(Boolean).sort().map(v => `<option>${esc(v)}</option>`).join('');
+options('cat', 'Category', products.map(p => p.cat)); options('supplier', 'Supplier', products.map(p => p.supplier));
+for (const k of ['cat', 'supplier', 'size']) $(k).onchange = () => go({ [k]: $(k).value });
+$('q').oninput = () => { history.replaceState({}, '', address({ q: $('q').value })); read(); };
+document.querySelector('.tabs').addEventListener('click', e => { const tab = e.target.closest('[data-tab]'); if (tab && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); go({ tab: tab.dataset.tab }); } });
+$('reset').onclick = () => { go({ q: '', cat: '', supplier: '' }); $('q').focus(); };
+document.querySelector('thead').onclick = e => { const sort = e.target.closest('[data-sort]')?.dataset.sort; if (sort) go({ sort, down: sort == view.sort && !view.down ? '1' : '' }); };
+for (const e of ['popstate', 'hashchange']) addEventListener(e, arrive);
+$('all').onchange = () => { if ($('all').checked) shown.forEach(p => picked.add(p.id)); else picked.clear(); body.querySelectorAll('td:first-child input').forEach(b => b.checked = $('all').checked); pick(); };
+body.addEventListener('change', e => { const id = +e.target.closest('tr').dataset.id; e.target.checked ? picked.add(id) : picked.delete(id); pick(); });
+$('every').onclick = () => { tickAll(found()); $('clear').focus(); };
+$('clear').onclick = () => { clear(); settle(); };
+body.addEventListener('click', e => { if (e.target.closest('td.name a')) e.preventDefault(); });  // drawn only: a product would open here
+
+// Archiving acts at once, on one row or on many, because one press on Undo puts everything back,
+// except a row that someone has changed since. A restored draft is a draft again, or restoring would publish it.
+function archive(list, away = true) {
+  list = list.filter(p => (p.state == 'Archived') != away); const before = list.map(p => p.state), done = away ? 'archived' : 'restored';
+  list.forEach(p => { if (away) p.was = p.state; p.state = away ? 'Archived' : p.was || 'Active'; picked.delete(p.id); }); const after = list.map(p => p.state); draw();
+  if (!list.length) return toast(`Already ${done}`);
+  toast(list.length == 1 ? `${list[0].name} ${done}` : `${list.length} products ${done}`, { undo: () => {
+    const back = list.filter((p, i) => p.state == after[i]), changed = list.length - back.length;
+    back.forEach(p => p.state = before[list.indexOf(p)]); draw(); settle();
+    if (changed) toast(`${back.length} of ${list.length} products are back. ${changed} ${changed == 1 ? 'was' : 'were'} changed since.`);
   } });
 }
-document.getElementById('archive').onclick = () => { archive(boxes.filter(b => b.checked).map(b => b.closest('tr'))); all.focus(); };
-document.getElementById('archive-one').onclick = () => archive([opener.closest('tr')]);
-listKeys(document.querySelector('tbody'));
-if (location.hash == '#selected') { [1, 4, 5].forEach(i => boxes[i].checked = true); draw(); }
+$('archive').onclick = () => { archive(products.filter(p => picked.has(p.id)), view.tab != 'Archived'); settle(); };
+let one, at;
+$('row').addEventListener('beforetoggle', e => { if (e.newState != 'open') return; const tr = opener.closest('tr'); one = products[tr.dataset.id]; at = tr.rowIndex - 1; $('archive-one').textContent = one.state == 'Archived' ? 'Restore' : 'Archive'; });
+$('open-one').onclick = () => body.rows[at].querySelector('td.name a').click(); $('open-tab').onclick = () => open(body.rows[at].querySelector('td.name a').href);
+$('archive-one').onclick = () => { archive([one], one.state != 'Archived'); const next = body.rows[Math.min(at, body.rows.length - 1)]; next ? next.focus() : settle(); };
+
+arrive(); listKeys(body, { clear });
+if (location.hash == '#selected') tickAll([1, 4, 5].map(i => shown[i]));
 </script>
 </html>

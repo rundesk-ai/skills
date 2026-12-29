@@ -157,8 +157,9 @@ transitions.
 - Make the complete flow work by keyboard, touch, pointer, voice, zoom, and reflow. Do not infer a
   user's input method from viewport width.
 - Verify text, control, focus, and status contrast; never encode meaning with color alone. Draw a
-  field's border at 3:1 or more against its background, darker than a plain divider, so the field
-  can be found by its edge.
+  field's border darker than a plain divider, so an empty field can be found by its edge. WCAG asks for
+  3:1 against the background; a softer border is the owner's choice to make, and then hover, focus and
+  errors must stay strong.
 - Provide text alternatives for meaningful images, empty alternatives for decoration, live status
   announcements where needed, and reduced-motion behavior.
 - Use practical touch targets above the WCAG minimum when space permits; dense layouts still need

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-29",
+  "subject": "designing-admin-screens",
+  "kind": "skill",
+  "skill_hash": "a2419b39344473e2 for the run; the released text adds what notes lists",
+  "compared": {
+    "new": "the skill with the rules on reports and charts, filters behind one button, approvals and copying",
+    "old": "v2.4.4"
+  },
+  "cases_run": [
+    "q11-linen-service"
+  ],
+  "agents": {
+    "claude": {
+      "q11-linen-service, claude-sonnet-5-6": {
+        "new": {
+          "runs": 1,
+          "result": "11 of 12",
+          "missed": "result.12: a route's page scrolled sideways at 1024 and its name column left the view, a gap in the skill's stylesheet, fixed after the run"
+        },
+        "old": {
+          "runs": 1,
+          "result": "6 of 12",
+          "missed": "result.4: three filters always in the bar; result.5: the total was 2 dollars off its rounded rows; result.7: the spinner came after 300 ms, as its text said; result.8: nine sections with two built, and a gray count; result.9: a note after copying, no check; result.12: three pages scrolled sideways at 1024",
+          "note": "it also loaded a skill on charts from outside the project, so its chart shows less difference than the skill alone would"
+        }
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "One run per arm in empty scratch folders outside the repository. Graded by the skill's author, not blind, with a script that used the pages in Chrome. Neither builder was told what was new.",
+  "notes": "Added after the run and tested in the example pages only: the repairs of the chart after a review, what a list remembers, one menu on the whole row, softer field edges, 'Save and next' beside 'Save changes', and the answers to what both builders had to decide."
+}

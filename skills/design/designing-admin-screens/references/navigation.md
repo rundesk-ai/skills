@@ -16,7 +16,10 @@ Open [nav.png](../assets/nav.png): the three sizes and both kinds of layer, side
 The brand bar and the account bar stay 56 in every size, so the lines still meet the header's and, where
 a page has one, the footer's.
 
-In mini, show each name in a tooltip on the right, on hover and on keyboard focus, and give each link its
+When the navigation is longer than the window, it scrolls without a scroll bar, because a bar takes 15 of its width.
+Let its edge fade over 24 where the list goes on, and have the open page in sight on load.
+
+In mini, show each name in a tooltip on the right, because above it would cover the next icon, on hover and on keyboard focus, and give each link its
 name for assistive technology. Draw the tooltip outside the scrolling list, which would cut it off. A
 count becomes a dot, and the tooltip holds the number.
 
@@ -33,7 +36,8 @@ between, and count the pages first.
 
 - **Children in place** are as high as their parent, with no icons, and their names line up with the
   parent's name. Open the section the person is in, and keep the others as they left them; on
-  the first visit they are closed. Pressing the section folds it, and opens no page. Until one of its pages
+  the first visit they are closed. Pressing the section folds it, and opens no page. Leaving
+  it never folds it, or the items below would jump away from the pointer. Until one of its pages
   is open it looks like any other item. The styles are in `admin.css`, under Children.
 - **A second column** is 200 wide, on the navigation's own background, so that the two read as one navigation. The
   section's name stands at 14 in a 56 bar level with the header, after an arrow that leads out of the
@@ -55,5 +59,8 @@ between, and count the pages first.
 
 The sections, their groups and order, the icons, the brand at the top, and what stands at the foot. A
 project can also put one thing people need everywhere under the brand, such as a switch between stores.
-While the admin is being built, show every
-planned section, and take out what isn't built before staff use it.
+Show only sections that are built: a link
+that leads nowhere costs trust in the others. A name in a table, too, links only to a page that is built.
+
+A count beside a section is gray. It is a red badge only where something waits for a person's approval, and it goes
+when nothing does.

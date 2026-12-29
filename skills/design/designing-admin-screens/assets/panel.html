@@ -9,7 +9,7 @@
     <header class="bar"><h1>Suppliers</h1><button class="main push" id="add"><svg><use href="#i-plus"/></svg>Add supplier</button></header>
     <div class="subbar"><label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search supplier or contact" aria-label="Search supplier or contact"></label></div>
     <main class="content">
-      <table style="min-width:960px">
+      <table style="min-width:1000px">
         <colgroup><col class="name"><col style="--w:176"><col style="--w:176"><col style="--w:120"><col style="--w:152"><col style="--w:136"></colgroup>
         <thead><tr><th class="name" aria-sort="ascending"><button>Supplier <svg><use href="#i-up"/></svg></button></th><th><button>Contact</button></th><th><button>Delivers</button></th><th class="num"><button>Products</button></th><th><button>Prices agreed</button></th><th class="num"><button>Order minimum</button></th></tr></thead>
         <tbody></tbody>
@@ -49,7 +49,7 @@
       <!-- Only for a list that staff work through one by one: see "walking" below. Leave it out otherwise. -->
       <div class="steps" id="steps"><button type="button" class="icon" id="before" aria-label="Previous supplier"><svg><use href="#i-left"/></svg></button><button type="button" class="icon" id="after" aria-label="Next supplier"><svg><use href="#i-right"/></svg></button></div>
       <span id="tally" role="status"></span>
-      <div class="acts" id="actions"><button type="button" data-close>Cancel</button><button class="main" id="save"></button></div>
+      <div class="acts" id="actions"><button type="button" data-close>Cancel</button><button type="button" id="on">Save and next</button><button class="main" id="save"></button></div>
       <div class="acts" id="leave" hidden><span role="status">Discard what you typed?</span><button type="button" id="keep">Keep editing</button><button type="button" class="red-fill" id="drop">Discard</button></div>
     </footer>
   </form>
@@ -73,12 +73,13 @@ list(); listKeys(document.querySelector('tbody'));
 // through it (Cancel, the cross, Escape, the browser's Back, previous and next), so one check guards them all.
 let here = '', tab = 'details', opened = [], wanted = '';
 // Open panel.html?walking to see the extra for a list that staff go through one by one: previous, next and the
-// place in the list, and one Save button that goes on to the next record.
+// place in the list, and "Save and next" before the main button, which does the same in every panel: it saves and closes.
 const walking = new URLSearchParams(location.search).has('walking'), last = () => +here == rows.length - 1;
 const typed = () => ids.map(id => $(id).type == 'checkbox' ? $(id).checked : $(id).value);
 const changes = () => dialog.open ? typed().filter((v, i) => v !== opened[i]).length : 0;
 const asks = address => address.split('/')[0] != here && changes() > 0 && (wanted = address, ask(true), true);
-const to = address => { if (asks(address)) return; history.pushState(null, '', '#' + address); route(); };
+// Opening is a step in the browser's history, and what follows takes its place, so one Back always leads to the list.
+const to = address => { if (asks(address)) return; history[here ? 'replaceState' : 'pushState'](null, '', '#' + address); route(); };
 function route() {
   const [id, part = 'details'] = location.hash.slice(1).split('/');
   if (id != here) id == 'new' || rows[id] ? open(id) : close();
@@ -89,12 +90,13 @@ function open(id) {
   ids.forEach(k => $(k).type == 'checkbox' ? $(k).checked = !!r[k] : $(k).value = r[k] ?? ($(k).tagName == 'SELECT' ? $(k).options[0].value : ''));
   opened = typed(); wrong(false);
   $('title').textContent = id == 'new' ? 'Add supplier' : r.name;
-  $('save').textContent = id == 'new' ? 'Add supplier' : walking && !last() ? 'Save and next' : 'Save changes';
+  $('save').textContent = id == 'new' ? 'Add supplier' : 'Save changes'; $('on').hidden = !walking || id == 'new' || last();
   $('steps').hidden = !walking || id == 'new'; $('before').disabled = id == 0; $('after').disabled = last();
   mark(id);
   const first = !dialog.open; $('foot').classList.toggle('still', first);  // it comes in with the panel, and slides only later
   if (first) dialog.showModal();
   ask(false); draw(); setTimeout(() => $('foot').classList.remove('still'), 50);
+  const on = document.activeElement; if (!first && (on.disabled || !on.checkVisibility() || !dialog.contains(on))) field().focus();  // the button that was pressed can be gone
 }
 // The open row is marked in the list behind, and stays so after closing, to show where one was.
 const row = id => document.querySelector(`tbody a[href="#${id}"]`);
@@ -129,10 +131,12 @@ $('add').onclick = () => to('new');
 dialog.querySelectorAll('[data-tab]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', `#${here}/${a.dataset.tab}`); show(a.dataset.tab); });
 dialog.querySelectorAll('[data-close]').forEach(b => b.onclick = () => to(''));
 $('before').onclick = () => to(`${+here - 1}/${tab}`); $('after').onclick = () => to(`${+here + 1}/${tab}`);
-$('keep').onclick = () => { ask(false); $(tab == 'details' ? 'name' : tab == 'terms' ? 'agreed' : 'back').focus(); };
+const field = () => $(tab == 'details' ? 'name' : tab == 'terms' ? 'agreed' : 'back');
+$('keep').onclick = () => { ask(false); field().focus(); };
 $('drop').onclick = () => { opened = typed(); ask(false); to(wanted); };
 dialog.oninput = () => { if ($('name').value) wrong(false); draw(); };
-dialog.querySelector('form').onsubmit = e => { e.preventDefault(); save(walking && here != 'new' && !last() ? `${+here + 1}/${tab}` : ''); };
+dialog.querySelector('form').onsubmit = e => { e.preventDefault(); save(''); };
+$('on').onclick = () => save(`${+here + 1}/${tab}`);
 dialog.onkeydown = e => { if (e.key != 'Escape') return; e.preventDefault(); $('leave').hidden ? to('') : $('keep').click(); };
 dialog.oncancel = e => { e.preventDefault(); to(''); };
 addEventListener('beforeunload', e => { if (changes()) e.preventDefault(); });

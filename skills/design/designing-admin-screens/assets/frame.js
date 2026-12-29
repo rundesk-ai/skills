@@ -3,6 +3,17 @@
 for (const link of document.querySelectorAll('.side nav a'))  // the link's own text, without a count beside it
   if ([...link.childNodes].some(n => n.nodeType == 3 && n.data.trim() == document.documentElement.dataset.page)) link.setAttribute('aria-current', 'page');
 
+// A navigation longer than the window scrolls without a bar, which would make it narrower, and fades where it goes on.
+// The open page is in sight on load.
+{
+  const list = document.querySelector('.side nav'), fade = () => {
+    list.style.setProperty('--above', Math.min(24, list.scrollTop) + 'px');
+    list.style.setProperty('--below', Math.min(24, Math.max(0, list.scrollHeight - list.clientHeight - list.scrollTop)) + 'px');
+  };
+  list.addEventListener('scroll', fade, { passive: true }); const sizes = new ResizeObserver(fade); for (const e of [list, ...list.children]) sizes.observe(e);
+  list.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); fade();
+}
+
 // Text from data goes through esc() before it is put into a page's HTML.
 const esc = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
@@ -18,10 +29,29 @@ function navigation(open) {
 app.addEventListener('click', e => navigation(!!e.target.closest('.menu') || (app.classList.contains('nav-open') && !!e.target.closest('.side'))));
 app.addEventListener('keydown', e => e.key == 'Escape' && navigation(false));
 
-// Escape closes an open [?]; leaving it lets it open again.
-document.addEventListener('keydown', e => e.key == 'Escape' && document.querySelectorAll('.help:is(:hover, :focus-within)').forEach(h => h.classList.add('shut')));
-for (const help of document.querySelectorAll('.help'))
-  for (const leave of ['pointerleave', 'focusout']) help.addEventListener(leave, () => help.classList.remove('shut'));
+// Help opens above its [?], or below when there is no room, and floats over everything, so that no edge cuts it off.
+// It opens under the pointer, on a tap and on keyboard focus. Escape, a scroll or a press elsewhere closes it.
+{
+  let helped = null, shut = null;  // the open one, and the one Escape closed while the pointer is still on it
+  const help = on => {
+    if (on == helped) return;
+    helped?.querySelector('[role=tooltip]').hidePopover(); helped = on; if (!on) return;
+    const tip = on.querySelector('[role=tooltip]'), b = on.querySelector('button').getBoundingClientRect();
+    tip.popover = 'manual'; tip.showPopover();
+    const above = b.top - tip.offsetHeight - 4;
+    tip.style.top = (above < 8 ? b.bottom + 4 : above) + 'px';
+    tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, b.left + (b.width - tip.offsetWidth) / 2)) + 'px';
+  };
+  document.addEventListener('pointerover', e => {
+    const on = e.target.closest('.help'); if (on != shut) shut = null;
+    if (on ? !shut : !helped?.querySelector('button:focus-visible')) help(on);
+  });
+  document.addEventListener('focusin', e => help(e.target.matches(':focus-visible') ? e.target.closest('.help') : document.querySelector('.help:hover')));
+  document.addEventListener('focusout', e => { if (e.target.closest('.help') && !document.querySelector('.help:hover')) help(null); });
+  document.addEventListener('keydown', e => { if (e.key == 'Escape' && helped) { shut = helped; help(null); } });
+  document.addEventListener('scroll', () => { const on = helped; help(null); if (on?.querySelector('button:focus-visible')) help(on); }, true);  // focus can scroll the page itself
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget && e.pointerType == 'mouse' && !helped?.querySelector('button:focus-visible')) help(null); });  // out of the window
+}
 
 // Says what happened. Notes stack above the footer, the newest in front, and fan out under the pointer or the focus,
 // where their time stands still. One leaves after five seconds, or ten when it carries Undo. A failure stays until it
@@ -39,7 +69,7 @@ const toast = (() => {
   }
   function stack() {
     const open = notes.matches(':hover, :focus-within'), foot = (notes.closest('dialog') || document.querySelector('.page')).querySelector('footer:not([hidden])');
-    notes.classList.toggle('open', open); notes.style.bottom = Math.max(56, foot ? foot.offsetHeight : 0) + 16 + 'px'; let up = 0;
+    notes.classList.toggle('open', open); notes.style.bottom = foot ? foot.offsetHeight + 16 + 'px' : 'var(--inset)'; let up = 0;
     const live = [...notes.children].filter(n => !n.classList.contains('gone')); if (live[0]) live[0].style.height = '';
     const front = live[0]?.offsetHeight;
     live.forEach((n, i) => {
@@ -50,9 +80,10 @@ const toast = (() => {
   }
   for (const e of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) notes.addEventListener(e, () => setTimeout(stack));
   addEventListener('resize', stack);
+  new MutationObserver(() => { if (notes.children.length) stack(); }).observe(document.body, { subtree: true, attributeFilter: ['hidden'] });  // a footer that comes in lifts the notes in the same movement
   setInterval(() => {
     if (!notes.children.length) return;
-    stack();  // the footer's place stays free, also before it comes in; a footer of two rows lifts the notes
+    stack();  // a footer can also get a second row
     const covered = document.querySelector('dialog[open]') && !notes.closest('dialog');
     if (!document.hidden && !covered && !notes.matches(':hover, :focus-within')) for (const n of notes.children) if (!n.classList.contains('gone') && (n.left -= 100) <= 0) leave(n);
   }, 100);
@@ -82,15 +113,20 @@ const toast = (() => {
 
 // A list works from the keyboard as it does in a desktop app. The list is one tab stop, and the focus is on a row, so
 // that a screen reader hears it: arrows, Home and End move, Shift extends the selection, Space ticks, Enter opens the
-// row's name, and Shift F10 or a right click opens its menu. Call it once for each table body. Escape goes one step
+// row's name, and Shift F10 or a right click opens its menu. Call it once for each table body. `clear` clears a
+// selection that goes beyond the rows on the page; without it Escape unticks the rows. Escape goes one step
 // back: help, menu and dialog close themselves, then the selection clears, then the search.
-function listKeys(body) {
+function listKeys(body, { clear } = {}) {
   const rows = () => [...body.children].filter(r => !r.matches('.fold') && !r.hidden), box = r => r.querySelector('td:first-child input[type=checkbox]');
   const tick = (r, on) => { const b = box(r); if (b && b.checked != on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); } };
   let from = null;
   const at = r => { rows().forEach(x => x.tabIndex = -1); r.tabIndex = 0; };
   // Only what a key replaces leaves the Tab order: the tick, the name and the menu. A field, a switch or a link in an opened row stays.
-  const ready = () => { rows().forEach(r => { r.querySelectorAll('td:first-child input[type=checkbox], td.name a, td.name button, [popovertarget]').forEach(e => e.tabIndex = -1); if (!r.hasAttribute('tabindex')) r.tabIndex = -1; }); if (rows()[0] && !rows().some(r => r.tabIndex == 0)) at(rows()[0]); };
+  const ready = () => { rows().forEach(r => { r.querySelectorAll('td:first-child input[type=checkbox], td.name a, td.name button, [popovertarget]').forEach(e => e.tabIndex = -1); if (!r.hasAttribute('tabindex')) r.tabIndex = -1; });
+    const all = rows(); if (all[0] && !all.some(r => r.tabIndex == 0)) at(all[0]);
+    if (held >= 0 && document.activeElement == document.body) all[Math.min(held, all.length - 1)]?.focus({ preventScroll: true }); };
+  let held = -1;  // the row the focus is on, so that drawing the rows anew doesn't lose it
+  for (const e of ['focusin', 'pointerdown']) document.addEventListener(e, e => held = rows().indexOf(e.target.closest?.('tr')));
   const range = (a, b) => { const all = rows(), [i, j] = [all.indexOf(a), all.indexOf(b)].sort((x, y) => x - y); all.forEach((r, k) => tick(r, k >= i && k <= j)); };
   new MutationObserver(ready).observe(body, { childList: true }); ready();
   body.addEventListener('focusin', e => { const r = e.target.closest('tr'); if (r?.parentElement == body && !r.matches('.fold')) at(r); });
@@ -105,14 +141,17 @@ function listKeys(body) {
     else if (e.key == ' ' && box(r)) { tick(r, !box(r).checked); from = null; }
     else if (e.key == 'Enter') r.querySelector('td.name a, td.name button')?.click();
     else if (e.key == 'ContextMenu' || (e.key == 'F10' && e.shiftKey)) menu(r, null);
-    else if (e.key == 'Escape' && !document.querySelector('.drop:popover-open')) { const search = document.querySelector('input[type=search]'), ticked = all.filter(x => box(x)?.checked); if (ticked.length) { ticked.forEach(x => tick(x, false)); from = null; } else if (search?.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); } }
+    else if (e.key == 'Escape' && !document.querySelector(':popover-open')) { const search = document.querySelector('input[type=search]'), ticked = all.filter(x => box(x)?.checked); if (ticked.length) { clear ? clear() : ticked.forEach(x => tick(x, false)); from = null; } else if (search?.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); } }
     else return;
     e.preventDefault();
   });
   let last = null;  // a click with Shift ticks everything between
   body.addEventListener('click', e => { const b = e.target.closest('td:first-child input[type=checkbox]'); if (!b) return; const r = b.closest('tr'), all = rows(); if (e.shiftKey && last && all.includes(last)) { const [i, j] = [all.indexOf(last), all.indexOf(r)].sort((x, y) => x - y); for (let k = i; k <= j; k++) tick(all[k], b.checked); } last = r; });
-  // A right click on a link, or on text someone has selected, keeps the browser's own menu.
-  body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('a, input, select, textarea') || !getSelection().isCollapsed) return; e.preventDefault(); menu(r, { x: e.clientX, y: e.clientY }); });
+  // A right click anywhere in the row opens its menu, which has "Open in new tab" for a row with a link. On text someone had
+  // selected before, the browser keeps its own, for copying. A Mac selects the word under a right click by itself: that
+  // doesn't count, so what was selected is read as the button goes down, and the word is let go again.
+  let copying = false; body.addEventListener('pointerdown', e => { if (e.button == 2 || e.ctrlKey) copying = !getSelection().isCollapsed && getSelection().containsNode(e.target, true); }, true);
+  body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('input, select, textarea') || copying) return; e.preventDefault(); getSelection().removeAllRanges(); menu(r, { x: e.clientX, y: e.clientY }); });
 }
 // Lets a person drag the left edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A
 // double click goes back to 800, arrows move it from the keyboard, and the width is remembered under `name`.
@@ -133,16 +172,26 @@ function resizable(panel, name) {
   edge.onkeydown = e => { const by = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (by) { e.preventDefault(); set(panel.offsetWidth + by * (e.shiftKey ? 4 : 1)); } };
 }
 
+// A button with data-copy="…" copies that text, and shows a check in its icon's place for two seconds.
+document.addEventListener('click', async e => {
+  const button = e.target.closest('[data-copy]'); if (!button) return;
+  try { await navigator.clipboard.writeText(button.dataset.copy); }
+  catch { return toast('Nothing was copied. Select the text and copy it yourself.', { failed: true }); }
+  const icon = button.querySelector('svg'); if (icon) button.copied ??= icon.innerHTML; clearTimeout(button.back);
+  if (icon) icon.innerHTML = '<use/><path d="m3.5 8.5 3 3 6-7"/>'; button.insertAdjacentHTML('beforeend', button.querySelector('.unseen') ? '' : '<span role="status" class="unseen"></span>'); button.querySelector('.unseen').textContent = 'Copied';
+  button.back = setTimeout(() => { if (icon) icon.innerHTML = button.copied; button.querySelector('.unseen').textContent = ''; }, 2000);
+});
+
 // Cmd K, or Ctrl K, goes to the page's search from anywhere outside a dialog.
 addEventListener('keydown', e => { const search = document.querySelector('.subbar input[type=search]'); if (e.key?.toLowerCase() == 'k' && (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && search && !document.querySelector('dialog[open]')) { e.preventDefault(); search.focus(); search.select(); } });
 
-// Runs a button's task, which may take time: a second press does nothing, and after 300 ms a spinner shows, so that
-// quick work never flashes one. Returns what the task returns.
+// Runs a button's task, which may take time: the spinner shows with the press, and a second press does nothing. Once
+// shown it stays for 300 ms, so that quick work doesn't flicker, but nothing waits for it. Returns what the task returns.
 async function working(button, task) {
   if (button.dataset.working) return;
-  button.dataset.working = 'yes'; const wait = setTimeout(() => button.setAttribute('aria-busy', 'true'), 300);
+  button.dataset.working = 'yes'; clearTimeout(button.rest); button.setAttribute('aria-busy', 'true'); const since = performance.now();
   try { return await task(); }
-  finally { clearTimeout(wait); button.removeAttribute('aria-busy'); delete button.dataset.working; }
+  finally { delete button.dataset.working; button.rest = setTimeout(() => button.removeAttribute('aria-busy'), Math.max(0, 300 - (performance.now() - since))); }
 }
 
 // Asks before leaving a page whose footer counts unsaved changes.
@@ -160,7 +209,7 @@ for (const menu of document.querySelectorAll('.drop')) {
     const b = pointer ? { left: pointer.x, right: pointer.x + menu.offsetWidth, top: pointer.y, bottom: pointer.y - 4 } : opener.getBoundingClientRect(); pointer = null;
     const below = b.bottom + 4 + menu.offsetHeight < innerHeight;
     menu.style.top = (below ? b.bottom + 4 : b.top - 4 - menu.offsetHeight) + 'px';
-    menu.style.left = Math.max(8, b.right - menu.offsetWidth) + 'px';
+    menu.style.left = Math.max(8, Math.min(innerWidth - menu.offsetWidth - 8, b.right - menu.offsetWidth)) + 'px';
   });
-  menu.addEventListener('click', () => menu.hidePopover());
+  if (!menu.matches('.pick')) menu.addEventListener('click', () => menu.hidePopover());
 }

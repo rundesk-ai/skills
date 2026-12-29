@@ -12,7 +12,7 @@ Use [list.html](../assets/list.html): tick three rows, press Archive, then Undo.
 | It deletes or loses something for good, and Undo can't restore it | ask first, with a red button |
 | Customers notice it, and it can be reversed but not undone in one press | ask first, and say what they will notice; the main button keeps the brand color |
 
-What is red always asks. An action with Undo is not red. Every action on many rows has Undo or asks first, whatever
+Every action on many rows has Undo or asks first, whatever
 it does: six hundred wrong rows are hard to find again.
 
 - **A question about many rows gives the number that will really change:** "Ship 18 orders?" when 640 are
@@ -30,16 +30,18 @@ it does: six hundred wrong rows are hard to find again.
 - An undo never puts the old state over what someone has changed since. When it skipped a row, it says so: "175
   of 177 products are back. 2 were changed since." A full undo needs no note.
 
+**A text people must read before they act,** such as the reason for a refund, wraps to two lines in a row of 56.
+
 ## Saying what happened
 
-- A short note above the footer says what changed. One thing goes by its name, "Beetroot seed, Boltardy archived",
+- A short note at the bottom right says what changed. One thing goes by its name, "Beetroot seed, Boltardy archived",
   because three notes that say "1 product archived" don't show which Undo is whose. Only several are counted. It leaves after five seconds, or ten when it carries Undo.
 - Notes stack: the newest in front, older ones showing behind it, all 360 wide. Each is a light
   card with an icon for done or failed, the words, Undo where there is one, and a cross. Under the pointer or the
   focus they fan out, and time stands still for all of them.
 - Of more than three, the oldest plain one leaves first, never one with Undo or a failure.
-- The stack keeps the footer's place free, also while there is no footer, so nothing is covered when one comes in.
-  In a panel it stands above the panel's own footer, and it outlives the panel.
+- With no footer the stack stands as far from the bottom edge as from the side. A footer that comes in lifts it in the
+  same movement, so no button is covered, and lets it down again. In a panel it stands above the panel's own footer, and it outlives the panel.
 - Closing a note from the keyboard hands the focus to the next one, or back to where it came from. An undo that
   fails after its note was closed brings the note back.
 - When saving fails, put the control back, keep what was typed, and leave a note with the reason until it is
@@ -48,8 +50,9 @@ it does: six hundred wrong rows are hard to find again.
 ## A button at work
 
 A button that takes time shows a real spinner in its icon's place, or in its label's when it has no icon. Its
-width, its color and its name stay, and it takes no second press. Show the spinner after 300 ms, so that quick
-work never flashes one. Under Reduced Motion it pulses.
+width, its color and its name stay, and it takes no second press. The spinner shows with the
+press, because a wait before it feels like a press that didn't count. Once shown it stays for 300 ms, so that quick
+work doesn't flicker, but nothing waits for it. Under Reduced Motion it pulses.
 
 A dialog stays open while its action runs, with Cancel and Escape off, because what was sent can't be stopped. Then
 close it and leave a note. When the action goes to several people one after another, consider marking each as done
@@ -71,13 +74,35 @@ People who work in a list all day expect it to answer like a desktop app. `listK
 | Cmd K or Ctrl K | goes to the search |
 
 - The keys work on the rows only while the list has the focus, never while someone types.
-- A right click on a link, or on text someone has selected, keeps the browser's own menu, or "Open in new tab" is
-  gone.
+- The menu is the same behind ⋯, a right click and every part of the row, its name included. It has the same order on
+  every list: Open and "Open in new tab", or Edit where the name opens a form, then the rest, a line, and what takes
+  the record away. A list whose rows have no menu keeps the browser's.
+- On text someone had selected, and in a field, the browser keeps its own menu. A Mac selects the word under a right
+  click by itself, which doesn't count.
 - What people press is not text to select: buttons, tabs, bars, headings of columns, the navigation. What they
   copy is: cells, facts, and the title of a record.
 
+## Widths, order and files
+
+- **A column gets wider at the edge of its heading,** where the project's table component can do it. A double click
+  goes back. The example pages don't have it.
+- **What a person set stays, for each list.** Column widths, the order, the rows per page and folded
+  sections stay for good. The tab, the
+  filters and opened rows stay while the browser's tab lives. The search word never does. An address that says
+  something wins, or a shared link would show each person something else. Back returns to the same scroll position.
+- **Rows that have an order are dragged by a grip,** with a line where they will land. The keyboard can move them too.
+  A "Move up" in a menu doesn't replace dragging. Take a proven library for it, such as dnd kit
+  in React or SortableJS without a framework. Save the new order at once, with Undo.
+- **Files can be dropped** where they are chosen, several at once, each with its own progress.
+
+## Copying
+
+A copy button shows a check in its icon's place for two seconds, and no note. `data-copy` in
+[frame.js](../assets/frame.js) does it. When copying fails, a note says so.
+
 ## The search box tells the truth
 
-The box and the filters always say what the list shows. Keep both in the address, so that a link or Back changes
+The box and the filters always say what the list shows. [list.html](../assets/list.html) keeps the tab, search, filters,
+order and page in the address, and draws everything from it. Do the same, so that a link or Back changes
 them together. Where a list has tabs, say in the
 empty state which tab was searched, and consider a button that searches all of them. A box that still says "fork" over all 177 rows lets someone archive the lot.
