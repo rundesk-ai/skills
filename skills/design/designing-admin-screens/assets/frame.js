@@ -147,8 +147,9 @@ function listKeys(body, { clear } = {}) {
   });
   let last = null;  // a click with Shift ticks everything between
   body.addEventListener('click', e => { const b = e.target.closest('td:first-child input[type=checkbox]'); if (!b) return; const r = b.closest('tr'), all = rows(); if (e.shiftKey && last && all.includes(last)) { const [i, j] = [all.indexOf(last), all.indexOf(r)].sort((x, y) => x - y); for (let k = i; k <= j; k++) tick(all[k], b.checked); } last = r; });
-  // A right click on a link, or on text someone has selected, keeps the browser's own menu.
-  body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('a, input, select, textarea') || !getSelection().isCollapsed) return; e.preventDefault(); menu(r, { x: e.clientX, y: e.clientY }); });
+  // A right click anywhere in the row opens its menu, which has "Open in new tab" for a row with a link. On text someone
+  // has selected the browser keeps its own, for copying.
+  body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('input, select, textarea') || !getSelection().isCollapsed) return; e.preventDefault(); menu(r, { x: e.clientX, y: e.clientY }); });
 }
 // Lets a person drag the left edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A
 // double click goes back to 800, arrows move it from the keyboard, and the width is remembered under `name`.

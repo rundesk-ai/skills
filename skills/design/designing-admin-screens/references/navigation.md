@@ -36,7 +36,8 @@ between, and count the pages first.
 
 - **Children in place** are as high as their parent, with no icons, and their names line up with the
   parent's name. Open the section the person is in, and keep the others as they left them; on
-  the first visit they are closed. Pressing the section folds it, and opens no page. Until one of its pages
+  the first visit they are closed. Pressing the section folds it, and opens no page. Leaving
+  it never folds it, or the items below would jump away from the pointer. Until one of its pages
   is open it looks like any other item. The styles are in `admin.css`, under Children.
 - **A second column** is 200 wide, on the navigation's own background, so that the two read as one navigation. The
   section's name stands at 14 in a 56 bar level with the header, after an arrow that leads out of the
@@ -59,7 +60,7 @@ between, and count the pages first.
 The sections, their groups and order, the icons, the brand at the top, and what stands at the foot. A
 project can also put one thing people need everywhere under the brand, such as a switch between stores.
 Show only sections that are built: a link
-that leads nowhere costs trust in the others.
+that leads nowhere costs trust in the others. A name in a table, too, links only to a page that is built.
 
 A count beside a section is gray. It is a red badge only where something waits for a person's approval, and it goes
 when nothing does.

@@ -89,7 +89,7 @@ block alone.
   such as the footer. Only what answers a person's own press pushes content down: an error under its field,
   a notice, a row that opens in place.
 - **The footer comes and goes with its job.** A list always has one, for the count and the pager, or the
-  count alone when everything fits, and settings
+  count alone when everything fits, without a 0 when it is empty, and settings
   have one for Save. A report has one when it has more than one page. A dashboard and a record at rest have
   none; when something on a record changes, it comes in and takes its height from what scrolls.
 - **The navigation shows names.** Full is the default; compact and mini, a second layer, and when tabs do the
@@ -116,7 +116,7 @@ columns, then four once each has 280, never three.
 
 **On a narrow window** the least-needed column leaves first, never the one that tells rows apart, such as Paid
 on a list of invoices. Then the table scrolls sideways in its own area. The name column stays in view, never under
-240 wide. Staff work at a desk, so a narrow window must not break a page, but build phone layouts only when the
+240 wide: give the table a smallest width of its other columns plus 240. Staff work at a desk, so a narrow window must not break a page, but build phone layouts only when the
 project asks. `admin.css` has a plain one already.
 
 ## 4. Choose each pattern
@@ -127,12 +127,12 @@ project asks. `admin.css` has a plain one already.
 | A page's main action | last in the header | never: a button above the table is a second place to look |
 | Act on several rows | the footer turns into the selection's bar, in the tint of the selected rows. It covers the rows on this page until the person presses "Select all 248"; a new page, search, filter or tab clears it | never |
 | Sort | press a column heading; an arrow shows the direction | the order means something of its own, such as a queue |
-| Act on one row | the name opens the record; the rest sits in one ⋯ menu, the dangerous one last. With nothing else to do, leave the menu out | one action is used on most rows: show it as a button |
+| Act on one row | the name opens the record; the rest sits in one ⋯ menu, the dangerous one last. With nothing else to do, leave the menu out | one or two actions are used on most rows, such as Decline and Approve: show them as ordinary buttons, the agreeing one last |
 | Turn a setting on or off | a switch, in a frame the size of a field | the person picks items from a set: checkboxes |
 | Pick one | a select; with more choices than fit on the screen, a field that narrows them as the person types | two or three short choices worth comparing: radio buttons or a segmented control, the same one of the two across the whole admin |
 | Save settings | Save in the footer, always enabled, with a count of unsaved changes and a question before leaving with some | a switch in a list row, which saves as it flips |
 | Delete, or anything else that is lost for good | a dialog that names the thing and says what will happen, also to what depends on it. Its red button repeats the verb | one press on Undo restores all of it: act at once, and put Undo in the note |
-| Show a status | plain text, only on rows that differ from the rest of that tab. Where rows move through states and none is the normal one, such as orders, a State column in plain words, left out of a tab that holds one state | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily. The owner asked to see it on every row: a column, with the usual value in gray |
+| Show a status | plain text, only on rows that differ from the rest of that tab. Where rows move through states and none is the normal one, such as orders, a State column in plain words, on every tab, because a column that comes and goes moves the others | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily. The owner asked to see it on every row: a column, with the usual value in gray |
 | Change a status | the row's menu and the record's page. In a side panel, consider showing the status in gray beside the title | |
 | Show one record | its own page, in the shape [Page types](references/pages.md) gives | there is little to read on it: its name opens the form, and its other actions sit in the row's menu |
 | Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | one press on Undo restores all of it: act at once, and put Undo in the note |

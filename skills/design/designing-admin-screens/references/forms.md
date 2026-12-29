@@ -15,6 +15,8 @@ Order them for the person filling the form in, not by the table's columns.
   and stretch nothing to fill the gap.
 - Three columns are never right for settings: they break four fields into three and one.
 
+Adding and editing use the same form. Steps are only for something people start once and never edit, such as an import.
+
 ## Which control
 
 - **On or off:** a switch, in a frame the size of a field. Among fields it lines up with the fields themselves,

@@ -30,6 +30,8 @@ it does: six hundred wrong rows are hard to find again.
 - An undo never puts the old state over what someone has changed since. When it skipped a row, it says so: "175
   of 177 products are back. 2 were changed since." A full undo needs no note.
 
+**A text people must read before they act,** such as the reason for a refund, wraps to two lines in a row of 56.
+
 ## Saying what happened
 
 - A short note at the bottom right says what changed. One thing goes by its name, "Beetroot seed, Boltardy archived",
@@ -72,18 +74,21 @@ People who work in a list all day expect it to answer like a desktop app. `listK
 | Cmd K or Ctrl K | goes to the search |
 
 - The keys work on the rows only while the list has the focus, never while someone types.
-- A right click on a link, or on text someone has selected, keeps the browser's own menu, or "Open in new tab" is
-  gone.
+- The menu is the same behind ⋯, a right click and every part of the row, its name included. It has the same order on
+  every list: Open, "Open in new tab" where the row has a link, the rest, a line, and what takes the record away.
+- On text someone has selected, and in a field, the browser keeps its own menu.
 - What people press is not text to select: buttons, tabs, bars, headings of columns, the navigation. What they
   copy is: cells, facts, and the title of a record.
 
 ## Widths, order and files
 
-- **A column gets wider at the edge of its heading.** A double click goes back. Remember the width for the person,
-  and the sorting and folded sections with it. The address wins over what is remembered, or a shared link would show
-  each person something else.
+- **A column gets wider at the edge of its heading.** A double click goes back.
+- **What a person set stays, for each list.** Column widths, the order and the rows per page stay for good. The tab, the
+  filters and opened rows stay while the browser's tab lives. The search word never does. An address that says
+  something wins, or a shared link would show each person something else. Back returns to the same scroll position.
 - **Rows that have an order are dragged by a grip,** with a line where they will land. The keyboard can move them too.
-  A "Move up" in a menu doesn't replace dragging. Take a proven library for it.
+  A "Move up" in a menu doesn't replace dragging. Take a proven library for it, such as dnd kit
+  in React or SortableJS without a framework. Save the new order at once, with Undo.
 - **Files can be dropped** where they are chosen, several at once, each with its own progress.
 
 ## Copying

@@ -26,9 +26,9 @@ press the browser's Back.
 such as new prices each January. Leave it out of every other panel. Open panel.html?walking to see it.
 
 - Previous, next and "3 of 22" stand at the left from the start, so the footer is there at rest.
-- With a change, "1 unsaved change" takes the place of "3 of 22", and Cancel and "Save and next" come in. It
-  is the only Save button, and opens the next record on the same tab. On the last record next is disabled
-  and the button says "Save changes".
+- With a change, "1 unsaved change" takes the place of "3 of 22", and three buttons come in: Cancel, "Save and next"
+  as an ordinary button, and "Save changes" last. The main button does the same in every panel: it saves and closes.
+  "Save and next" opens the next record on the same tab, and is left out on the last one.
 - Previous and next ask first when something changed, like every way out.
 - The order and the count are the list's as it stood when the panel opened, with its tab, search and
   filters. A saved record that no longer fits the filter changes them only once the panel closes.
@@ -38,7 +38,8 @@ such as new prices each January. Leave it out of every other panel. Open panel.h
 Open [record.png](../assets/record.png) and [record.html](../assets/record.html) beside this.
 
 A record's page has a breadcrumb title, its state in plain words in the second bar, and two parts
-with one line between them from top to bottom.
+with one line between them from top to bottom. A record that is one wide table, such as a delivery route with its
+stops, has no facts column: its few facts stand in the second bar.
 
 - The header holds one main action when the record's state calls for one, and the rest in a Manage menu.
 - The wide part on the left holds what the record is made of: tables such as items, payments and

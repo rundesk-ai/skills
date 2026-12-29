@@ -40,9 +40,10 @@ that needs a different answer changes the table first, and then every screen tha
 | A button at work | a spinner in its icon's place, or its label's; the width stays | |
 | Saved, failed | notes that stack at the bottom right, above a footer where there is one; a failure stays until closed | |
 | Keyboard and right click | arrows, Shift, Space, Enter and Escape in every list; a right click opens the row's menu | |
+| A row's menu, on every list | Open, Open in new tab, (the rest), a line, (what takes it away) | |
 | Panels whose edge can be dragged | (name them) | |
 | Lists people put in order | (name them): dragged by a grip | |
-| Remembered for each person | widths of columns and panels, sorting, folded sections | |
+| Remembered for each person | for good: widths, order, rows per page, folded sections; while the tab lives: tab, filters, opened rows; never: the search | |
 | Red counts in the navigation | (name what waits for approval), or none | |
 | Phones | a narrow window doesn't break; no layouts of their own | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |

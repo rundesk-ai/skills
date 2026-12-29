@@ -62,7 +62,7 @@ function draw() {
   const days = books[m].map(d => ({ ...d, orders: d.orders.filter(keep) })), before = books[m - 1].map(d => sum(d.orders.filter(keep), 'net')), longest = Array.from({ length: Math.max(days.length, before.length) }), all = days.flatMap(d => d.orders);
   $('chosen').innerHTML = on.map(id => `<button class="on-show" data-off="${id}" aria-label="Remove ${FILTERS[id]}: ${esc($(id).value)}">${esc(id == 'buyer' ? $(id).value + ' customers' : $(id).value)}<svg><use href="#i-close"/></svg></button>`).join('');
   $('legend').innerHTML = `<b>Net</b><span><i style="background:var(--chart-1)"></i>${monthName(m)}</span><span><i style="background:var(--off)"></i>${monthName(m - 1)}</span>`;
-  lineChart($('net'), { label: `Net by day in ${monthName(m)}, beside ${monthName(m - 1)}`, format: usd, empty: 'No orders match these filters.',
+  lineChart($('net'), { label: `Net by day in ${monthName(m)}, beside ${monthName(m - 1)}`, format: usd, unit: '$', empty: 'No orders match these filters.',
     series: [{ name: monthName(m), filled: true }, { name: monthName(m - 1), quiet: true }], points: all.length ? longest.map((_, i) => ({ name: i < new Date(2026, m + 1, 0).getDate() ? `${monthName(m).slice(0, 3)} ${i + 1}` : `Day ${i + 1}`, values: [days[i] ? sum(days[i].orders, 'net') : null, before[i] ?? null] })) : [] });
   $('legend').style.visibility = all.length ? '' : 'hidden';  // its place stays, so the table does too
   $('days').innerHTML = days.map((d, i) => !d.orders.length

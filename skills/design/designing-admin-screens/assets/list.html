@@ -51,7 +51,7 @@
   </div>
 </div>
 
-<div class="drop" id="row" popover><button>Edit</button><button>Duplicate</button><button>View in store</button><hr><button id="archive-one">Archive</button></div>
+<div class="drop" id="row" popover><button id="open-one">Open</button><button id="open-tab">Open in new tab</button><button>Duplicate</button><button>View in store</button><hr><button id="archive-one">Archive</button></div>
 <script src="shop.js"></script>
 <script src="frame.js"></script>
 <script>
@@ -100,13 +100,26 @@ const products = ['', 'Seasonal set: ', 'Trade pack: ', 'Trial size: ', 'Twin pa
 const START = { tab: '', q: '', cat: '', supplier: '', sort: 'name', down: '', size: '50', page: '1' };
 let view = START; const picked = new Set();
 const address = change => { const next = { ...view, page: '1', ...change }, p = new URLSearchParams(); for (const k in START) if (next[k] != START[k]) p.set(k, next[k]); return '#' + p; };
-const go = change => { const to = address(change); if (to != (location.hash || '#')) history.pushState(null, '', to); read(); };
+const go = change => {
+  const to = address(change); for (const k in change) if (KEEP[k]) store(KEEP[k], k, change[k]);
+  if (to != (location.hash || '#')) { place(); history.pushState({}, '', to); } read();
+};
+// What a person chose stays: the order and the rows per page for good, the tab and the filters while the browser's tab
+// lives, the search never. An address that says something wins, so a shared link shows everyone the same.
+const KEEP = { sort: 'localStorage', down: 'localStorage', size: 'localStorage', tab: 'sessionStorage', cat: 'sessionStorage', supplier: 'sessionStorage' };
+const store = (where, key, value) => { try { if (value == null) return window[where].getItem('products:' + key); window[where].setItem('products:' + key, value); } catch {} };  // a browser can forbid storage
+const content = document.querySelector('.content'), place = () => history.replaceState({ ...history.state, top: content.scrollTop }, '');
+function arrive() {
+  if (location.hash.length < 2 && !history.state) { view = { ...START }; const kept = {}; for (const k in KEEP) { const v = store(KEEP[k], k); if (v != null) kept[k] = v; } history.replaceState({}, '', address(kept)); }
+  read();
+}
+addEventListener('pagehide', place);
 function read() {
   const p = new URLSearchParams(location.hash.slice(1)); view = Object.fromEntries(Object.entries(START).map(([k, v]) => [k, p.get(k) ?? v]));
   // Someone can type anything into an address, so a value the page doesn't have goes back to the start.
   for (const k of ['tab', 'sort']) if (!document.querySelector(`[data-${k}="${CSS.escape(view[k])}"]`)) view[k] = START[k];
   for (const k of ['cat', 'supplier', 'size']) if (![...$(k).options].some(o => o.value == view[k])) view[k] = START[k];
-  picked.clear(); draw();  // a new page, search, filter, order or tab clears the selection
+  picked.clear(); draw(); content.scrollTop = history.state?.top ?? 0;  // a new page, search, filter, order or tab clears the selection
 }
 const matches = p => (!view.q || (p.name + ' ' + p.sku).toLowerCase().includes(view.q.trim().toLowerCase())) && (!view.cat || p.cat == view.cat) && (!view.supplier || p.supplier == view.supplier);
 function found() {
@@ -142,13 +155,13 @@ function draw() {
   const kind = `${view.tab.toLowerCase()} products`.trim(), narrowed = view.q || view.cat || view.supplier;
   $('none').hidden = !!total; $('reset').hidden = !narrowed;
   $('none').firstChild.textContent = narrowed ? `No ${kind} match${view.q ? ` “${view.q.trim()}”` : ''}.` : `No ${kind} yet.`;
-  $('range').textContent = total <= size ? `${total} product${total == 1 ? '' : 's'}` : `${first + 1}–${first + shown.length} of ${total}`;
+  $('range').textContent = !total ? '' : total <= size ? `${total} product${total == 1 ? '' : 's'}` : `${first + 1}–${first + shown.length} of ${total}`;
   $('prev').hidden = $('next').hidden = pages == 1; $('prev').disabled = page == 1; $('next').disabled = page == pages;
   $('prev').onclick = () => turn(page - 1); $('next').onclick = () => turn(page + 1);
   pick();
 }
 function turn(page) {
-  const pressed = document.activeElement; go({ page: String(page) }); document.querySelector('.content').scrollTop = 0;
+  const pressed = document.activeElement; go({ page: String(page) });
   if (pressed.disabled) $(pressed.id == 'next' ? 'prev' : 'next').focus();  // the first and the last page switch one off
 }
 function pick() {
@@ -167,10 +180,11 @@ const tickAll = list => { list.forEach(p => picked.add(p.id)); draw(); };
 const options = (id, name, all) => $(id).innerHTML = `<option value="">${name}</option>` + [...new Set(all)].filter(Boolean).sort().map(v => `<option>${esc(v)}</option>`).join('');
 options('cat', 'Category', products.map(p => p.cat)); options('supplier', 'Supplier', products.map(p => p.supplier));
 for (const k of ['cat', 'supplier', 'size']) $(k).onchange = () => go({ [k]: $(k).value });
-$('q').oninput = () => { history.replaceState(null, '', address({ q: $('q').value })); read(); };
+$('q').oninput = () => { history.replaceState({}, '', address({ q: $('q').value })); read(); };
+document.querySelector('.tabs').addEventListener('click', e => { const tab = e.target.closest('[data-tab]'); if (tab && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); go({ tab: tab.dataset.tab }); } });
 $('reset').onclick = () => { go({ q: '', cat: '', supplier: '' }); $('q').focus(); };
 document.querySelector('thead').onclick = e => { const sort = e.target.closest('[data-sort]')?.dataset.sort; if (sort) go({ sort, down: sort == view.sort && !view.down ? '1' : '' }); };
-for (const e of ['popstate', 'hashchange']) addEventListener(e, read);
+for (const e of ['popstate', 'hashchange']) addEventListener(e, arrive);
 $('all').onchange = () => { if ($('all').checked) shown.forEach(p => picked.add(p.id)); else picked.clear(); body.querySelectorAll('td:first-child input').forEach(b => b.checked = $('all').checked); pick(); };
 body.addEventListener('change', e => { const id = +e.target.closest('tr').dataset.id; e.target.checked ? picked.add(id) : picked.delete(id); pick(); });
 $('every').onclick = () => { tickAll(found()); $('clear').focus(); };
@@ -190,11 +204,12 @@ function archive(list, away = true) {
   } });
 }
 $('archive').onclick = () => { archive(products.filter(p => picked.has(p.id)), view.tab != 'Archived'); settle(); };
-let one, place;
-$('row').addEventListener('beforetoggle', e => { if (e.newState != 'open') return; const tr = opener.closest('tr'); one = products[tr.dataset.id]; place = tr.rowIndex - 1; $('archive-one').textContent = one.state == 'Archived' ? 'Restore' : 'Archive'; });
-$('archive-one').onclick = () => { archive([one], one.state != 'Archived'); const next = body.rows[Math.min(place, body.rows.length - 1)]; next ? next.focus() : settle(); };
+let one, at;
+$('row').addEventListener('beforetoggle', e => { if (e.newState != 'open') return; const tr = opener.closest('tr'); one = products[tr.dataset.id]; at = tr.rowIndex - 1; $('archive-one').textContent = one.state == 'Archived' ? 'Restore' : 'Archive'; });
+$('open-one').onclick = () => body.rows[at].querySelector('td.name a').click(); $('open-tab').onclick = () => open(body.rows[at].querySelector('td.name a').href);
+$('archive-one').onclick = () => { archive([one], one.state != 'Archived'); const next = body.rows[Math.min(at, body.rows.length - 1)]; next ? next.focus() : settle(); };
 
-read(); listKeys(body, { clear });
+arrive(); listKeys(body, { clear });
 if (location.hash == '#selected') tickAll([1, 4, 5].map(i => shown[i]));
 </script>
 </html>
