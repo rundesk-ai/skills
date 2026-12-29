@@ -48,8 +48,9 @@ it does: six hundred wrong rows are hard to find again.
 ## A button at work
 
 A button that takes time shows a real spinner in its icon's place, or in its label's when it has no icon. Its
-width, its color and its name stay, and it takes no second press. Show the spinner after 300 ms, so that quick
-work never flashes one. Under Reduced Motion it pulses.
+width, its color and its name stay, and it takes no second press. The spinner shows with the
+press, because a wait before it feels like a press that didn't count. Once shown it stays for 300 ms, so that quick
+work doesn't flicker, but nothing waits for it. Under Reduced Motion it pulses.
 
 A dialog stays open while its action runs, with Cancel and Escape off, because what was sent can't be stopped. Then
 close it and leave a note. When the action goes to several people one after another, consider marking each as done
@@ -75,6 +76,20 @@ People who work in a list all day expect it to answer like a desktop app. `listK
   gone.
 - What people press is not text to select: buttons, tabs, bars, headings of columns, the navigation. What they
   copy is: cells, facts, and the title of a record.
+
+## Widths, order and files
+
+- **A column gets wider at the edge of its heading.** A double click goes back. Remember the width for the person,
+  and the sorting and folded sections with it. The address wins over what is remembered, or a shared link would show
+  each person something else.
+- **Rows that have an order are dragged by a grip,** with a line where they will land. The keyboard can move them too.
+  A "Move up" in a menu doesn't replace dragging. Take a proven library for it.
+- **Files can be dropped** where they are chosen, several at once, each with its own progress.
+
+## Copying
+
+A copy button shows a check in its icon's place for two seconds, and no note. `data-copy` in
+[frame.js](../assets/frame.js) does it. When copying fails, a note says so.
 
 ## The search box tells the truth
 

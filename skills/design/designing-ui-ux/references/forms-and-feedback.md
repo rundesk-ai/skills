@@ -75,7 +75,8 @@ Acknowledge the press at once, and hold a spinner or skeleton back for about 300
 finishes quickly never flashes one. Put words beside a spinner: when a Reduced Motion setting holds
 it still, a motionless mark reads as nothing happening, and the words still say what is.
 
-A button is the exception. Its spinner stands in the place of its icon, or of its label when it has none,
+A button is the exception. Its spinner shows with the press, stays for at least 300 ms so that it doesn't
+flicker, and holds nothing up. It stands in the place of its icon, or of its label when it has none,
 so that the width stays, and its name stays for assistive technology. Under Reduced Motion the spinner
 pulses instead of turning.
 

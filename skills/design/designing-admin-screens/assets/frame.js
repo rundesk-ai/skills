@@ -168,16 +168,26 @@ function resizable(panel, name) {
   edge.onkeydown = e => { const by = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (by) { e.preventDefault(); set(panel.offsetWidth + by * (e.shiftKey ? 4 : 1)); } };
 }
 
+// A button with data-copy="…" copies that text, and shows a check in its icon's place for two seconds.
+document.addEventListener('click', async e => {
+  const button = e.target.closest('[data-copy]'); if (!button) return;
+  try { await navigator.clipboard.writeText(button.dataset.copy); }
+  catch { return toast('Nothing was copied. Select the text and copy it yourself.', { failed: true }); }
+  const icon = button.querySelector('svg'); button.copied ??= icon.innerHTML; clearTimeout(button.back);
+  icon.innerHTML = '<use/><path d="m3.5 8.5 3 3 6-7"/>'; button.insertAdjacentHTML('beforeend', button.querySelector('.unseen') ? '' : '<span role="status" class="unseen"></span>'); button.querySelector('.unseen').textContent = 'Copied';
+  button.back = setTimeout(() => { icon.innerHTML = button.copied; button.querySelector('.unseen').textContent = ''; }, 2000);
+});
+
 // Cmd K, or Ctrl K, goes to the page's search from anywhere outside a dialog.
 addEventListener('keydown', e => { const search = document.querySelector('.subbar input[type=search]'); if (e.key?.toLowerCase() == 'k' && (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && search && !document.querySelector('dialog[open]')) { e.preventDefault(); search.focus(); search.select(); } });
 
-// Runs a button's task, which may take time: a second press does nothing, and after 300 ms a spinner shows, so that
-// quick work never flashes one. Returns what the task returns.
+// Runs a button's task, which may take time: the spinner shows with the press, and a second press does nothing. Once
+// shown it stays for 300 ms, so that quick work doesn't flicker, but nothing waits for it. Returns what the task returns.
 async function working(button, task) {
   if (button.dataset.working) return;
-  button.dataset.working = 'yes'; const wait = setTimeout(() => button.setAttribute('aria-busy', 'true'), 300);
+  button.dataset.working = 'yes'; button.setAttribute('aria-busy', 'true'); const since = performance.now();
   try { return await task(); }
-  finally { clearTimeout(wait); button.removeAttribute('aria-busy'); delete button.dataset.working; }
+  finally { setTimeout(() => { button.removeAttribute('aria-busy'); delete button.dataset.working; }, Math.max(0, 300 - (performance.now() - since))); }
 }
 
 // Asks before leaving a page whose footer counts unsaved changes.
@@ -197,5 +207,5 @@ for (const menu of document.querySelectorAll('.drop')) {
     menu.style.top = (below ? b.bottom + 4 : b.top - 4 - menu.offsetHeight) + 'px';
     menu.style.left = Math.max(8, b.right - menu.offsetWidth) + 'px';
   });
-  menu.addEventListener('click', () => menu.hidePopover());
+  if (!menu.matches('.pick')) menu.addEventListener('click', () => menu.hidePopover());
 }

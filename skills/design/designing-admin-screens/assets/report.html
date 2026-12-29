@@ -8,10 +8,12 @@
   <div class="page">
     <header class="bar"><h1>Sales by day</h1><button class="push" id="export">Export</button></header>
     <div class="subbar">
-      <select aria-label="Period"><option>December 2026</option><option>November 2026</option></select>
-      <select aria-label="Sold through"><option>Website and store</option><option>Website</option><option>Store</option></select>
+      <select id="month" aria-label="Month"><option value="11">December 2026</option><option value="10">November 2026</option><option value="9">October 2026</option></select>
+      <span id="chosen" class="push" style="display:flex; gap:8px"></span>
+      <button id="filter" popovertarget="pick">Filter</button>
     </div>
     <main class="content">
+      <figure class="sum"><figcaption id="legend"></figcaption><div id="net"></div></figure>
       <table style="min-width:880px">
         <colgroup><col class="name"><col style="--w:104"><col style="--w:136"><col style="--w:120"><col style="--w:120"><col style="--w:136"></colgroup>
         <thead><tr><th class="name">Day</th><th class="num">Orders</th><th class="num">Products</th><th class="num">Shipping</th><th class="num">Refunds</th><th class="num">Net</th></tr></thead>
@@ -21,25 +23,57 @@
     </main>
   </div>
 </div>
+<div class="drop pick" id="pick" popover role="dialog" aria-label="Filter">
+  <label for="via">Sold through</label><select id="via"><option value="">Website and store</option><option>Website</option><option>Store</option></select>
+  <label for="buyer">Customers</label><select id="buyer"><option value="">All customers</option><option>New</option><option>Returning</option></select>
+</div>
 <script src="shop.js"></script>
 <script src="frame.js"></script>
+<script src="chart.js"></script>
 <script>
 const people = 'Maren Holloway|Theo Okafor|Priya Raman|Callum Byrne|Ines Marchetti|Walter Pruitt|Noor Haddad|Luis Ortega'.split('|');
 const usd = n => (n < 0 ? '\u2212$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2 }), sum = (list, k) => list.reduce((t, x) => t + x[k], 0);
-// Every figure of a day is the sum of its orders, so what opens explains what stands above it.
+// Every figure of a day is the sum of its orders, so what opens explains what stands above it. The chart, the table and the
+// totals are drawn from the same rows, so they can't disagree.
 let next = 10311;
-const days = Array.from({ length: 28 }, (_, i) => ({ name: new Date(2026, 11, i + 1).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
-  orders: Array.from({ length: i % 7 == 5 ? 0 : 2 + i * 5 % 4 }, (_, k) => { const products = 18.5 + (i * 37 + k * 53) % 160, shipping = products > 75 ? 0 : 6.5, refunds = (i + k) % 11 == 10 ? -products : 0; return { id: next++, who: people[(i * 3 + k) % 8], products, shipping, refunds, net: products + shipping + refunds }; }) }));
+const $ = id => document.getElementById(id), monthName = m => new Date(2026, m, 1).toLocaleDateString('en-US', { month: 'long' });
+const books = { 11: 28, 10: 30, 9: 31, 8: 30 };  // the month and its days so far
+for (const m in books) books[m] = Array.from({ length: books[m] }, (_, i) => { const date = new Date(2026, m, i + 1), as = { month: 'short', day: 'numeric' }, n = i + (11 - m) * 3; return { short: date.toLocaleDateString('en-US', as), name: date.toLocaleDateString('en-US', { weekday: 'short', ...as }),
+  orders: Array.from({ length: m == 11 && i == 5 ? 0 : 4 + (n * 5 % 3) + (i > 17 ? 1 : 0) }, (_, k) => { const products = 38.5 + (n * 23 + k * 41) % 90, shipping = products > 75 ? 0 : 6.5, refunds = (n + k) % 11 == 10 ? -products : 0; return { id: m == 11 ? next++ : 9000 + m * 100 + i * 5 + k, who: people[(n * 3 + k) % 8], via: (n + k) % 3 ? 'Website' : 'Store', buyer: (n * 3 + k) % 4 ? 'Returning' : 'New', products, shipping, refunds, net: products + shipping + refunds }; }) }; });
+
+// The month and the filters are kept in the address, so a link or Back shows the same report.
+const FILTERS = { via: 'Sold through', buyer: 'Customers' };
+function read() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const [id, start] of [['month', '11'], ['via', ''], ['buyer', '']]) { const v = p.get(id) ?? start; $(id).value = [...$(id).options].some(o => o.value == v) ? v : start; }
+  draw();
+}
+function go() {
+  const p = new URLSearchParams(); if ($('month').value != '11') p.set('month', $('month').value); for (const id in FILTERS) if ($(id).value) p.set(id, $(id).value);
+  history.pushState(null, '', '#' + p); draw();
+}
+for (const id of ['month', ...Object.keys(FILTERS)]) $(id).onchange = go;
+for (const e of ['popstate', 'hashchange']) addEventListener(e, read);
+$('chosen').onclick = e => { const id = e.target.closest('button')?.dataset.off; if (!id) return; $(id).value = ''; go(); ($('chosen').querySelector('button') || $('filter')).focus(); };
+
 const figures = o => ['products', 'shipping', 'refunds', 'net'].map(k => `<td class="num">${usd(sum(o, k))}</td>`).join('');
-document.getElementById('days').innerHTML = days.map((d, i) => !d.orders.length
-  ? `<tr><td class="name"><span class="unfold">${esc(d.name)}</span></td><td class="num">0</td>${figures([])}</tr>`
-  : `<tr><td class="name"><button class="unfold" aria-expanded="false" aria-controls="day-${i}"><svg><use href="#i-right"/></svg>${esc(d.name)}</button></td><td class="num">${d.orders.length}</td>${figures(d.orders)}</tr>
-  <tr class="fold"><td colspan="6"><div class="opens" id="day-${i}"><div><table>
-    <colgroup><col class="name"><col style="--w:104"><col style="--w:136"><col style="--w:120"><col style="--w:120"><col style="--w:136"></colgroup>
-    <tbody>${d.orders.map(o => `<tr><td class="name"><a href="record.html">${o.id}</a><span class="quiet">${esc(o.who)}</span></td><td></td>${figures([o])}</tr>`).join('')}</tbody></table></div></div></td></tr>`).join('');
-listKeys(document.getElementById('days'));
-const all = days.flatMap(d => d.orders);
-document.getElementById('totals').innerHTML = `<td>Total</td><td class="num">${all.length}</td>${figures(all)}`;
+function draw() {
+  const on = Object.keys(FILTERS).filter(id => $(id).value), keep = o => on.every(id => o[id] == $(id).value), m = +$('month').value;
+  const days = books[m].map(d => ({ ...d, orders: d.orders.filter(keep) })), before = books[m - 1].map(d => sum(d.orders.filter(keep), 'net')), all = days.flatMap(d => d.orders);
+  $('chosen').innerHTML = on.map(id => `<button class="on-show" data-off="${id}" aria-label="Remove ${FILTERS[id]}: ${esc($(id).value)}">${esc(id == 'buyer' ? $(id).value + ' customers' : $(id).value)}<svg><use href="#i-close"/></svg></button>`).join('');
+  $('legend').innerHTML = `<b>Net</b><span><i style="background:var(--chart-1)"></i>${monthName(m)}</span><span><i style="background:var(--off)"></i>${monthName(m - 1)}</span>`;
+  lineChart($('net'), { label: `Net by day in ${monthName(m)}, beside ${monthName(m - 1)}`, format: usd, empty: 'No orders match these filters.',
+    series: [{ name: monthName(m), filled: true }, { name: monthName(m - 1), quiet: true }], points: all.length ? days.map((d, i) => ({ name: d.short, values: [sum(d.orders, 'net'), before[i] ?? null] })) : [] });
+  $('legend').hidden = !all.length;
+  $('days').innerHTML = days.map((d, i) => !d.orders.length
+    ? `<tr><td class="name"><span class="unfold">${esc(d.name)}</span></td><td class="num">0</td>${figures([])}</tr>`
+    : `<tr><td class="name"><button class="unfold" aria-expanded="false" aria-controls="day-${i}"><svg><use href="#i-right"/></svg>${esc(d.name)}</button></td><td class="num">${d.orders.length}</td>${figures(d.orders)}</tr>
+    <tr class="fold"><td colspan="6"><div class="opens" id="day-${i}"><div><table>
+      <colgroup><col class="name"><col style="--w:104"><col style="--w:136"><col style="--w:120"><col style="--w:120"><col style="--w:136"></colgroup>
+      <tbody>${d.orders.map(o => `<tr><td class="name"><a href="record.html">${o.id}</a><span class="quiet">${esc(o.who)}</span></td><td></td>${figures([o])}</tr>`).join('')}</tbody></table></div></div></td></tr>`).join('');
+  $('totals').innerHTML = `<td>Total</td><td class="num">${all.length}</td>${figures(all)}`;
+}
+read(); listKeys($('days'));
 // A day opens in place; several can stay open, so that two can be compared.
 document.getElementById('days').onclick = e => {
   const button = e.target.closest('button.unfold'); if (!button) return;

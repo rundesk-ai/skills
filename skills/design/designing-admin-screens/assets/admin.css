@@ -302,6 +302,8 @@ button.red-fill:focus-visible { background: color-mix(in srgb, var(--danger) 85%
 .facts dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; font-size: 13px; }
 .facts dt { color: var(--quiet); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts dd:has(.copy) { position: relative; margin-right: -4px; padding-right: 28px; }  /* a place kept at the right edge, whatever the value's length */
+.facts .copy { position: absolute; top: -2px; right: 0; width: 24px; height: 24px; color: var(--quiet); }
 .facts dd a, .crumb a { color: var(--accent-ink); }
 .facts dd a:hover, .crumb a:hover { text-decoration: underline; }
 .crumb { display: flex; align-items: center; gap: 6px; min-width: 0; }
@@ -358,6 +360,35 @@ td .field, td select { height: 32px; font-size: 13px; }
 
 /* The browser's own date and time icons, as quiet as the rest. */
 ::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; }
+
+/* A chart over its table, drawn by chart.js. The brand comes first; the others turn its hue, light and dark by turns. */
+:root { --chart-1: var(--accent-ink); --chart-2: oklch(from var(--accent) .65 .12 calc(h + 150)); --chart-3: oklch(from var(--accent) .44 .12 calc(h + 120)); --chart-4: oklch(from var(--accent) .65 .12 calc(h + 45)); --chart-5: oklch(from var(--accent) .44 .12 calc(h + 270)); }
+.sum { margin: 0; padding: 20px var(--inset) 16px; border-bottom: 1px solid var(--line); }
+.sum figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-bottom: 12px; font-size: 12px; line-height: 20px; color: var(--quiet); }
+.sum figcaption b { margin-right: auto; font-size: 14px; font-weight: 600; color: var(--ink); }
+.sum i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
+.sum + table thead th { border-top: 0; }
+.chart { position: relative; min-height: 240px; touch-action: pan-y; }
+.chart:focus-visible { outline: 1px solid transparent; }  /* the point it reads shows where the keyboard is */
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart line { stroke: var(--line); }
+.chart text { fill: var(--quiet); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart .line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chart .area { opacity: .1; }
+.chart .now line { stroke: var(--line-deep); }
+.chart .now circle { stroke: var(--page); stroke-width: 2; }
+.reading { position: absolute; top: 8px; display: grid; gap: 4px; min-width: 128px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--corner); background: var(--page); box-shadow: 0 8px 24px color-mix(in srgb, var(--shade) 30%, transparent); font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none; }
+.reading[hidden] { display: none; }
+.reading b { font-weight: 500; }
+.reading span { display: flex; align-items: center; color: var(--quiet); }
+.reading em { margin-left: auto; padding-left: 16px; font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }  /* for a screen reader only */
+
+/* A report's filters open from one button, and what is on stands beside it in words. */
+.pick { width: 320px; padding: 16px 16px 20px; }
+.pick label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 500; }
+.pick label:not(:first-child) { margin-top: 16px; }
+button.on-show { border-color: var(--tint-line); background: var(--tint); }
 
 /* Motion. A thing comes in from where it belongs and goes back the same way. --quick is for color, hover, help,
    menus and ticks; --move for dialogs, notes, switches, folds and bars; --slide for what travels far. Closing takes

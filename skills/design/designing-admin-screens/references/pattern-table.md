@@ -11,7 +11,7 @@ that needs a different answer changes the table first, and then every screen tha
 | Sections with a layer of their own | (name them: children in place, or a second column) | |
 | Navigation groups, in order | (name them) | |
 | Header | 56, title left, actions right, main action last | |
-| Second bar | 48, tabs left, search and filters right | |
+| Second bar | 48, tabs left, search and a list's filters right | |
 | Footer | 56, only where it has a job: paging, selection, or Save | |
 | Inset | 24 | |
 | Theme | (brand color and the text on it, neutrals, font, corner radius, light or dark navigation) | |
@@ -30,7 +30,8 @@ that needs a different answer changes the table first, and then every screen tha
 | Settings | groups on two columns, four on a wide window, Save in the footer | |
 | Record page | breadcrumb title, state in the second bar, tables on the left, facts 360 wide on the right, Save in the footer once something changed | |
 | Dashboard | period in the second bar, one band of figures, latest records on the left, what needs attention on the right | |
-| Reports | period and filters in the second bar, in one order, totals in the last row; Export, where asked for, of every row the filters match | |
+| Reports | fixed pages, one question each; the period in the second bar, other filters behind one button; the chart above, the table with totals below | |
+| Charts | (the component), 240 high, numbers under the pointer, at most five colors | |
 | Status | plain text, only on rows that differ; a State column on (name the lists whose rows move through states); tabs with counts where people work by status | |
 | Help | [?] beside the label, its text above it | |
 | Warnings | tinted notice: info, warning, danger | |
@@ -40,6 +41,10 @@ that needs a different answer changes the table first, and then every screen tha
 | Saved, failed | notes that stack above the footer; a failure stays until closed | |
 | Keyboard and right click | arrows, Shift, Space, Enter and Escape in every list; a right click opens the row's menu | |
 | Panels whose edge can be dragged | (name them) | |
+| Lists people put in order | (name them): dragged by a grip | |
+| Remembered for each person | widths of columns and panels, sorting, folded sections | |
+| Red counts in the navigation | (name what waits for approval), or none | |
+| Phones | a narrow window doesn't break; no layouts of their own | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |
-| Dates, money, empty value | (formats), and a dash | |
+| Dates, times, money, empty value | (formats; in the US times with am and pm), and a dash | |
 | Components for each of these | (name the project's component for every row above) | |

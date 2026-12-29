@@ -69,18 +69,4 @@ A dashboard answers "how are we doing, and what needs me" in one look.
   list the records there instead.
 - Further tables stand in two equal halves, each under its name, with "View all" on the right.
 
-## A report
-
-Open [report.png](../assets/report.png) and use [report.html](../assets/report.html): press a day.
-
-A report is a table people check and take away.
-
-- Its filters sit in the second bar, in the same order on every report, and stay in the address.
-- Totals stand in the table's last row, in weight 600, and cover every row the filters match, not just
-  this page.
-- A row that sums up others opens in place to show what its figure is made of. An arrow before its name
-  turns as it opens. What opens has the same columns, so each figure stands under its sum. It sits on the
-  gray of the table's header. Several can stay open, so that two can be compared, and a row with nothing
-  to show has no arrow.
-- Export, when the brief asks for it, gives every row the filters match, not just this page. It is an ordinary
-  button, not a filled one.
+A report has a page of its own: [Reports and charts](reports.md).

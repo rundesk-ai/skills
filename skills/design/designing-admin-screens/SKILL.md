@@ -20,7 +20,7 @@ Open these pictures before planning anything.
 | [settings.png](assets/settings.png) | switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
 | [panel.png](assets/panel.png) | a bigger form over its list: tabs, unsaved changes, the open row marked | [panel.html](assets/panel.html) |
-| [report.png](assets/report.png) | sums by day, and a day opened in place | [report.html](assets/report.html) |
+| [report.png](assets/report.png) | a chart over its table, filters behind one button, a day opened in place | [report.html](assets/report.html) |
 | [record.png](assets/record.png) | one order: items, totals, history, facts; its menu and confirmation are in the code | [record.html](assets/record.html) |
 | [theme.png](assets/theme.png) | the same list in another project's colors, with only the variables changed | |
 
@@ -45,7 +45,8 @@ Open these pictures before planning anything.
    in your reply.
 3. In an existing admin, open its screens first and note how each one does each job. Where two ways
    exist, pick one, and list the screens that must change.
-4. When porting an old admin, take its features and data and leave its layout.
+4. When rebuilding an old admin, keep every feature and the flows staff like, such as dropping in pictures. Take the
+   look from here.
 
 Match an existing screen only where it follows the table. Copying the nearest screen spreads its
 faults.
@@ -74,7 +75,7 @@ block alone.
 |---|---|---|
 | Navigation | 240 wide | the brand in a 56 bar at the top, items 32 high in a softer ink at weight 400, under group names at 12 in weight 600 and full ink, one active item in weight 600 on its gray, the account in a 56 bar at the foot |
 | Header | 56, fixed, on every page | the title on the left; the page's actions on the right, the main one last |
-| Second bar | 48, fixed | tabs on the left, with search and filters on the right, or a record's state in plain words. Leave it out when a page has none of these |
+| Second bar | 48, fixed | tabs on the left, with search and a list's filters on the right, a report's period, or a record's state in plain words. Leave it out when a page has none of these |
 | Content | the rest | the only part that scrolls |
 | Footer | 56, fixed | what acts on the whole page: paging, the selection's actions, or Save. Leave it out when it has no job, and let the content run to the bottom |
 
@@ -92,15 +93,15 @@ block alone.
   have one for Save. A report has one when it has more than one page. A dashboard and a record at rest have
   none; when something on a record changes, it comes in and takes its height from what scrolls.
 - **The navigation shows names.** Full is the default; compact and mini, a second layer, and when tabs do the
-  job are in [Navigation](references/navigation.md). Settle all of it before the first screen, and show all
-  of it while the admin is being built. Mark the open page and each parent above it.
+  job are in [Navigation](references/navigation.md). Settle its groups before the first screen, and show only
+  the sections that are built. Mark the open page and each parent above it.
 
 Use these sizes everywhere:
 
 | Thing | Size |
 |---|---|
 | Table row; table header | a row is 44, or 56 when it holds a second line; the header is 36 |
-| Buttons and fields | 36 in a form or dialog, 32 in a bar or a table. A field in a table keeps the edge it has in a form, at 3:1 or more; only in a bar is the edge lighter |
+| Buttons and fields | 36 in a form or dialog, 32 in a bar or a table. A field in a table keeps the edge it has in a form; only in a bar is the edge lighter. An empty field is found by its edge, so it is always darker than a line between rows |
 | Text | 13 in tables, navigation and field labels, 14 in a form's fields and 13 in those of a bar or a table, 12 for table headers and help |
 | Titles | 20 for the page, 16 for a dialog, 14 for a group |
 | Weight | 500 for labels and buttons, 600 for titles |
@@ -115,8 +116,8 @@ columns, then four once each has 280, never three.
 
 **On a narrow window** the least-needed column leaves first, never the one that tells rows apart, such as Paid
 on a list of invoices. Then the table scrolls sideways in its own area. The name column stays in view, never under
-240 wide. On a phone the navigation opens
-from the header, fields stack, and the text in every field, search and select is 16, because a phone zooms the page in on a tap into less.
+240 wide. Staff work at a desk, so a narrow window must not break a page, but build phone layouts only when the
+project asks. `admin.css` has a plain one already.
 
 ## 4. Choose each pattern
 
@@ -145,7 +146,8 @@ changes asks first.
 
 Read the page that fits before you build:
 
-- [Page types](references/pages.md): a side panel, a record's page, a dashboard, a report.
+- [Page types](references/pages.md): a side panel, a record's page, a dashboard.
+- [Reports and charts](references/reports.md): anything with a chart, or a table of sums.
 - [Forms](references/forms.md): the order of fields, which control, errors, switches in a list.
 - [Actions](references/actions.md): acting on many rows, Undo or a question, what a delete says, what a save and
   a failed save say, notes that stack, a button at work, the keyboard in a list, and a search box that tells the truth.
@@ -212,7 +214,8 @@ List what you removed in your reply.
 You can't see a crooked line or a moving column in the code, so open the screens in a browser.
 
 1. Fill them with real amounts of data: fifty rows, long names, empty values.
-2. Take whole-window pictures at 1440 by 900, then at 1920, 1280 and 390 wide.
+2. Take whole-window pictures at 1440 by 900, then at 1920 and 1280, and at 1024 to
+   see that nothing breaks. Add 390 when the project asks for phones.
 3. Put each beside the closest example, then beside the app's other screens. Fix what differs without
    a reason.
 4. Measure the bar heights, both insets and the row heights against section 3. A few pixels are easy

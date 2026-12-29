@@ -58,5 +58,8 @@ between, and count the pages first.
 
 The sections, their groups and order, the icons, the brand at the top, and what stands at the foot. A
 project can also put one thing people need everywhere under the brand, such as a switch between stores.
-While the admin is being built, show every
-planned section, and take out what isn't built before staff use it.
+Show only sections that are built: a link
+that leads nowhere costs trust in the others.
+
+A count beside a section is gray. It is a red badge only where something waits for a person's approval, and it goes
+when nothing does.
