@@ -34,7 +34,7 @@ You review how an admin's screens look and behave, as the person who will work i
    - **Motion:** what opens, closes or changes place moves there and back the same way: a panel slides from its edge, a menu drops from its button, a dialog and a note fade and rise, a fold grows and shrinks. 120 ms for small things, 180 for dialogs, notes and folds, 240 for a panel. The list behind stays still, nothing moves when a page loads, focus shows at once, and a second press turns it around.
    - **A button's states:** hover a shade deeper, pressed 1 down and deeper still, disabled its own fill at half strength with no hover or press, and its hover look while its menu is open. Look at each on an ordinary, a main and a dangerous button.
    - **At work:** a button that takes time shows a turning spinner in place of its icon, or of its label when it has none, keeps its width, and takes no second press. A thin moving line is not one.
-   - **Focus:** no ring or outline at all. A field shows focus by its border color, on a click and from the keyboard. Every other control shows it from the keyboard only, on its own edge, and a tab or a row's name by an underline in the accent color.
+   - **Focus:** no ring or outline at all. A field shows focus by its border color, on a click and from the keyboard. Every other control shows it from the keyboard only, on its own edge, a tab or a row's name by an underline in the accent color, and a chart by its zero line.
 
 ## 2. Take the pictures
 

@@ -174,9 +174,9 @@ document.addEventListener('click', async e => {
   const button = e.target.closest('[data-copy]'); if (!button) return;
   try { await navigator.clipboard.writeText(button.dataset.copy); }
   catch { return toast('Nothing was copied. Select the text and copy it yourself.', { failed: true }); }
-  const icon = button.querySelector('svg'); button.copied ??= icon.innerHTML; clearTimeout(button.back);
-  icon.innerHTML = '<use/><path d="m3.5 8.5 3 3 6-7"/>'; button.insertAdjacentHTML('beforeend', button.querySelector('.unseen') ? '' : '<span role="status" class="unseen"></span>'); button.querySelector('.unseen').textContent = 'Copied';
-  button.back = setTimeout(() => { icon.innerHTML = button.copied; button.querySelector('.unseen').textContent = ''; }, 2000);
+  const icon = button.querySelector('svg'); if (icon) button.copied ??= icon.innerHTML; clearTimeout(button.back);
+  if (icon) icon.innerHTML = '<use/><path d="m3.5 8.5 3 3 6-7"/>'; button.insertAdjacentHTML('beforeend', button.querySelector('.unseen') ? '' : '<span role="status" class="unseen"></span>'); button.querySelector('.unseen').textContent = 'Copied';
+  button.back = setTimeout(() => { if (icon) icon.innerHTML = button.copied; button.querySelector('.unseen').textContent = ''; }, 2000);
 });
 
 // Cmd K, or Ctrl K, goes to the page's search from anywhere outside a dialog.
@@ -186,9 +186,9 @@ addEventListener('keydown', e => { const search = document.querySelector('.subba
 // shown it stays for 300 ms, so that quick work doesn't flicker, but nothing waits for it. Returns what the task returns.
 async function working(button, task) {
   if (button.dataset.working) return;
-  button.dataset.working = 'yes'; button.setAttribute('aria-busy', 'true'); const since = performance.now();
+  button.dataset.working = 'yes'; clearTimeout(button.rest); button.setAttribute('aria-busy', 'true'); const since = performance.now();
   try { return await task(); }
-  finally { setTimeout(() => { button.removeAttribute('aria-busy'); delete button.dataset.working; }, Math.max(0, 300 - (performance.now() - since))); }
+  finally { delete button.dataset.working; button.rest = setTimeout(() => button.removeAttribute('aria-busy'), Math.max(0, 300 - (performance.now() - since))); }
 }
 
 // Asks before leaving a page whose footer counts unsaved changes.

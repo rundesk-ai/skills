@@ -44,15 +44,16 @@ Use the charts of the project's kit, or its chart library, such as shadcn/ui's c
   Only light horizontal lines stand behind.
 - **One scale.** Two units on one chart suggest a link that may not be there. Draw two charts, or put one in the table.
 - **Colors:** the brand first, at most five, and gray for what the others are compared with. A part keeps its color
-  when a filter takes others away. Check a brand's five for color blindness, because some brands put two too close.
+  when a filter takes others away, so give each its own number. Check a brand's five for color blindness, because some brands put two too close.
 - **Two lines or more have a legend** above the chart, next to what it measures. One needs none.
-- **A gap in the numbers is a gap in the line,** never a zero.
-- **While new numbers load,** the old chart stays, a little faded. With nothing to draw, one sentence stands in its
-  place.
+- **A gap in the numbers is a gap in the line,** never a zero. Two periods of different length both show whole.
+- **While new numbers load,** the old chart stays, a little faded: `aria-busy` on its place. With nothing to draw, one
+  sentence stands in its place at the same height, so the table under it doesn't move.
+- **From the keyboard** the zero line takes the accent color, because that is a chart's own edge.
 
 ## The table under it
 
 - Totals stand in the last row, in weight 600, and cover every row the filters match, not just this page.
 - A row that sums up others opens in place to show what its figure is made of. An arrow before its name turns as it
-  opens. What opens has the same columns, so each figure stands under its sum. It sits on the gray of the table's
+  opens. What opens has the same columns, so each figure stands under its sum, also where it is a 1. It sits on the gray of the table's
   header. Several can stay open, so that two can be compared, and a row with nothing to show has no arrow.
