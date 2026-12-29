@@ -32,14 +32,14 @@ it does: six hundred wrong rows are hard to find again.
 
 ## Saying what happened
 
-- A short note above the footer says what changed. One thing goes by its name, "Beetroot seed, Boltardy archived",
+- A short note at the bottom right says what changed. One thing goes by its name, "Beetroot seed, Boltardy archived",
   because three notes that say "1 product archived" don't show which Undo is whose. Only several are counted. It leaves after five seconds, or ten when it carries Undo.
 - Notes stack: the newest in front, older ones showing behind it, all 360 wide. Each is a light
   card with an icon for done or failed, the words, Undo where there is one, and a cross. Under the pointer or the
   focus they fan out, and time stands still for all of them.
 - Of more than three, the oldest plain one leaves first, never one with Undo or a failure.
-- The stack keeps the footer's place free, also while there is no footer, so nothing is covered when one comes in.
-  In a panel it stands above the panel's own footer, and it outlives the panel.
+- With no footer the stack stands as far from the bottom edge as from the side. A footer that comes in lifts it in the
+  same movement, so no button is covered, and lets it down again. In a panel it stands above the panel's own footer, and it outlives the panel.
 - Closing a note from the keyboard hands the focus to the next one, or back to where it came from. An undo that
   fails after its note was closed brings the note back.
 - When saving fails, put the control back, keep what was typed, and leave a note with the reason until it is

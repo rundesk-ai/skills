@@ -69,7 +69,7 @@ const toast = (() => {
   }
   function stack() {
     const open = notes.matches(':hover, :focus-within'), foot = (notes.closest('dialog') || document.querySelector('.page')).querySelector('footer:not([hidden])');
-    notes.classList.toggle('open', open); notes.style.bottom = Math.max(56, foot ? foot.offsetHeight : 0) + 16 + 'px'; let up = 0;
+    notes.classList.toggle('open', open); notes.style.bottom = foot ? foot.offsetHeight + 16 + 'px' : 'var(--inset)'; let up = 0;
     const live = [...notes.children].filter(n => !n.classList.contains('gone')); if (live[0]) live[0].style.height = '';
     const front = live[0]?.offsetHeight;
     live.forEach((n, i) => {
@@ -80,9 +80,10 @@ const toast = (() => {
   }
   for (const e of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) notes.addEventListener(e, () => setTimeout(stack));
   addEventListener('resize', stack);
+  new MutationObserver(() => { if (notes.children.length) stack(); }).observe(document.body, { subtree: true, attributeFilter: ['hidden'] });  // a footer that comes in lifts the notes in the same movement
   setInterval(() => {
     if (!notes.children.length) return;
-    stack();  // the footer's place stays free, also before it comes in; a footer of two rows lifts the notes
+    stack();  // a footer can also get a second row
     const covered = document.querySelector('dialog[open]') && !notes.closest('dialog');
     if (!document.hidden && !covered && !notes.matches(':hover, :focus-within')) for (const n of notes.children) if (!n.classList.contains('gone') && (n.left -= 100) <= 0) leave(n);
   }, 100);
