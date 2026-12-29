@@ -17,10 +17,11 @@ Open these pictures before planning anything.
 | Picture | What it shows | Source page |
 |---|---|---|
 | [list.png](assets/list.png) | the frame, a full list, three rows selected; its tabs, search, filters, sorting and paging work | [list.html](assets/list.html) |
-| [settings.png](assets/settings.png) | switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
+| [settings.png](assets/settings.png) | the settings pages in a column of their own, switches, field groups, a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
 | [panel.png](assets/panel.png) | a bigger form over its list: tabs, unsaved changes, the open row marked | [panel.html](assets/panel.html) |
 | [report.png](assets/report.png) | a chart over its table, filters behind one button, a day opened in place | [report.html](assets/report.html) |
+| [customer.png](assets/customer.png) | a record people come back to: its sidebar with sections that open, comments and history | [customer.html](assets/customer.html) |
 | [record.png](assets/record.png) | one order: items, totals, history, facts; its menu and confirmation are in the code | [record.html](assets/record.html) |
 | [theme.png](assets/theme.png) | the same list in another project's colors, with only the variables changed | |
 
@@ -32,8 +33,8 @@ Open these pictures before planning anything.
   reason.
 - With neither, take [admin.css](assets/admin.css) and [frame.js](assets/frame.js) as they are, and replace
   [shop.js](assets/shop.js), the made-up shop's icons, brand and navigation, with the project's own.
-  They hold the full navigation only. Build compact, mini, a second column, radio buttons or a segmented control
-  from the sizes here and in [Navigation](references/navigation.md), in a file of your own.
+  They hold the full navigation, a section's own column, and the icons-only navigation beside it. Build compact, a
+  button that changes the size, radio buttons or a segmented control from the sizes here and in [Navigation](references/navigation.md), in a file of your own.
 - Whatever you build with, sizes and states follow [admin.css](assets/admin.css).
 
 ## 2. Settle the patterns once
@@ -78,12 +79,12 @@ block alone.
 | Part | Size | What goes in it |
 |---|---|---|
 | Navigation | 240 wide | the brand in a 56 bar at the top, items 32 high in a softer ink at weight 400, under group names at 12 in weight 600 and full ink, one active item in weight 600 on its gray, the account in a 56 bar at the foot |
-| Header | 56, fixed, on every page | the title on the left; the page's actions on the right, the main one last |
+| Header | 56, fixed, on every page | the title on the left; the page's actions on the right, the main one last. While a record's sidebar shows its name, a few figures stand in the title's place |
 | Second bar | 48, fixed | tabs on the left, with search and a list's filters on the right, a report's period, or a record's state in plain words. Leave it out when a page has none of these |
 | Content | the rest | the only part that scrolls |
 | Footer | 56, fixed | what acts on the whole page: paging, the selection's actions, or Save. Leave it out when it has no job, and let the content run to the bottom |
 
-- **One inset, 24.** The title, first tab, first cell and footer text start on one line. The main
+- **One inset, 24,** and 16 inside a record's narrow sidebar. The title, first tab, first cell and footer text start on one line. The main
   button, last filter, last cell and last footer button end on another.
 - **Bars that meet share a height,** so the brand and header end on one line, and the account and
   footer start on one line.
@@ -92,8 +93,9 @@ block alone.
 - **Nothing already there moves.** Selecting, hovering, saving and opening help use a place kept for them,
   such as the footer. Only what answers a person's own press pushes content down: an error under its field,
   a notice, a row that opens in place.
-- **What scrolls inside a dialog, a panel or a box on the page,** such as a block of code, has a slim scroll bar over its content: no track, no width of its
-  own, shown under the pointer and while one scrolls. The page's own content keeps the browser's bar.
+- **What scrolls has a slim scroll bar over its content,** the page, a wide table, a panel and a block of code alike:
+  no track, shown under the pointer and while one scrolls. It takes no width, so the columns stand in the same place
+  in a short and in a long list.
 - **The footer comes and goes with its job.** A list always has one, for the count and the pager, or the
   count alone when everything fits, without a 0 when it is empty, and settings
   have one for Save. A report has one when it has more than one page. A dashboard and a record at rest have
@@ -113,7 +115,7 @@ Use these sizes everywhere:
 | Weight | 500 for labels and buttons, 600 for titles |
 | Cell padding | 12 on each side |
 | Space in a form | 6 from label to field, 16 between fields, across and down |
-| Corners | 6 on controls and notices, 12 on dialogs, unless the project sets its own |
+| Corners | 4 on controls and notices, 6 on menus and notes, 8 on dialogs, unless the project sets its own |
 | Dialog | 512 wide, 24 inset, its buttons under a line |
 
 **On a wide window** a table's columns grow in step and the name takes what is left. Each column
@@ -121,7 +123,7 @@ keeps a smallest width that fits its longest value. Settings fields use two
 columns, then four once each has 280, never three.
 
 **On a narrow window** the least-needed column leaves first, never the one that tells rows apart, such as Paid
-on a list of invoices. Then the table scrolls sideways in its own area. The name column stays in view, never under
+on a list of invoices, and none that a person chose to see. Then the table scrolls sideways in its own area. The name column stays in view, never under
 240 wide: give the table a smallest width of its other columns plus 240. Staff work at a desk, so a narrow window must not break a page, but build phone layouts only when the
 project asks. `admin.css` has a plain one already.
 
@@ -141,7 +143,7 @@ project asks. `admin.css` has a plain one already.
 | Show a status | plain text, only on rows that differ from the rest of that tab. Where rows move through states and none is the normal one, such as orders, a State column in plain words, on every tab, because a column that comes and goes moves the others | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily. The owner asked to see it on every row: a column, with the usual value in gray |
 | Change a status | the row's menu and the record's page. In a side panel, consider showing the status in gray beside the title | |
 | Show one record | its own page, in the shape [Page types](references/pages.md) gives | there is little to read on it: its name opens the form, and its other actions sit in the row's menu |
-| Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | one press on Undo restores all of it: act at once, and put Undo in the note |
+| Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | one press on Undo restores all of it: act at once, and put Undo in the note. A setting: Save is the confirmation, and its warning shows from then on |
 
 **Where a form opens** is one choice for each kind of record, the same for adding and editing. Closing it with
 changes asks first.
@@ -152,7 +154,7 @@ changes asks first.
 
 Read the page that fits before you build:
 
-- [Page types](references/pages.md): a side panel, a record's page, a dashboard.
+- [Page types](references/pages.md): settings, a side panel, a record's page, a dashboard.
 - [Reports and charts](references/reports.md): anything with a chart, or a table of sums.
 - [Forms](references/forms.md): the order of fields, which control, errors, switches in a list.
 - [Actions](references/actions.md): acting on many rows, Undo or a question, what a delete says, what a save and
@@ -164,15 +166,20 @@ content area, and "none yet" and "no matches" are different sentences.
 
 ## 5. Help and warnings
 
-Pick by what the person risks:
+**Labels, values and buttons carry the screen.** A sentence belongs in five places: an error, a question before
+something happens, a warning, a note that says what happened, and an empty list. Any other needs the owner's word before
+you build it. That goes for help behind a [?] too: "This list shows all your products" is no better there. In your reply,
+list every sentence you put on a screen, so that the owner can strike one.
 
-1. **Nothing,** when the label is clear. This is most fields.
-2. **A [?] beside the label,** when a person would otherwise have to ask someone. It opens on hover and
+Where a person could still go wrong:
+
+1. **Make the label say it.** "Retail shipping" needs no help, and "No end date" in the empty field explains itself.
+2. **Ask the owner for a [?]** when no label can, and propose its words. It stands beside the label, opens on hover and
    on keyboard focus, and Escape closes it. Every tooltip opens above what it explains, centered,
    with a small arrow and lines of about one length, and below only when there is no room. Another side needs a reason, such as names beside a navigation shrunk to icons.
 3. **A tinted notice with an icon,** info, warning or danger, when they must know it before going on: money,
    access, lost data, or something customers will notice. It is for a state that is on now or an effect about
-   to happen; what is always true goes behind a [?].
+   to happen, never what is always true.
 
 - A notice about a setting follows what is saved, not the switch. It can take the free place beside its switch.
 - A warning about a whole record in a side panel goes in the panel's header, where every tab shows it.
@@ -209,6 +216,7 @@ Two traps:
 Name the job of each thing on the screen, and take out what has none:
 
 - a badge that says the same on every row, unless the owner asked to see it
+- a sentence nobody asked for
 - a second title
 - two links to the same place
 - a button carried over from an old admin that nobody presses

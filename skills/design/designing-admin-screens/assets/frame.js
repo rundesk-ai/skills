@@ -1,12 +1,43 @@
 // What every page shares, whatever the project: the open page in the navigation, the phone navigation, help,
 // notes, menus and the question before leaving. Take it as it is, after the file that draws the navigation.
-for (const link of document.querySelectorAll('.side nav a'))  // the link's own text, without a count beside it
-  if ([...link.childNodes].some(n => n.nodeType == 3 && n.data.trim() == document.documentElement.dataset.page)) link.setAttribute('aria-current', 'page');
+const onPhone = matchMedia('(max-width: 860px)');
+
+// Marks the open page. Beside a section's own column, and beside a record's sidebar in a window under 1400, the
+// navigation keeps to its icons. On a phone there is one list: the section's pages stand under it, and the sidebar
+// comes first in the content.
+{
+  const side = document.querySelector('.side:not(.section)'), section = document.querySelector('.side.section'), pages = section?.querySelector('nav'), tight = matchMedia('(max-width: 1399px)');
+  const record = document.querySelector('.sidebar'), glance = document.querySelector('header .state');
+  for (const link of side.querySelectorAll('nav a'))  // the link's own text, without a count beside it
+    if ([...link.childNodes].some(n => n.nodeType == 3 && n.data.trim() == document.documentElement.dataset.page)) link.setAttribute('aria-current', section ? 'true' : 'page');
+  const shrink = () => side.classList.toggle('mini', !onPhone.matches && !!(section || record && tight.matches));
+  const arrange = () => {
+    const on = document.activeElement, phone = onPhone.matches, here = side.querySelector('[aria-current]');
+    if (pages) !phone ? section.append(pages) : here ? here.after(pages) : side.querySelector('nav').append(pages);
+    if (record) phone ? document.querySelector('.content').prepend(record) : document.querySelector('.page').before(record);
+    if (record && glance) phone ? record.before(glance) : document.querySelector('header .crumb').after(glance);
+    if (on != document.activeElement) on.focus({ preventScroll: true });  // moving an element takes its focus
+    requestAnimationFrame(() => { if (document.activeElement != document.body) document.activeElement.scrollIntoView({ block: 'nearest' }); });
+  };
+  shrink(); if (onPhone.matches) arrange();
+  onPhone.addEventListener('change', () => { shrink(); arrange(); name(null); }); tight.addEventListener('change', () => { shrink(); name(null); });
+
+  // The name of an icon stands beside it, because above it would cover the next one.
+  const tip = document.createElement('div'); tip.className = 'beside'; tip.popover = 'manual'; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
+  function name(link) {
+    if (!link || !link.closest('.mini')) return tip.hidePopover();
+    const n = link.querySelector('.n'), b = link.getBoundingClientRect(); tip.textContent = [...link.childNodes].filter(c => c.nodeType == 3).map(c => c.data).join('').trim() + (n ? ', ' + n.textContent : '');
+    tip.showPopover(); tip.style.left = b.right + 6 + 'px'; tip.style.top = b.top + (b.height - tip.offsetHeight) / 2 + 'px';
+  }
+  side.addEventListener('pointerover', e => name(e.target.closest('nav a'))); side.addEventListener('pointerleave', () => name(null));
+  side.addEventListener('focusin', e => name(e.target.matches(':focus-visible') ? e.target.closest('nav a') : null)); side.addEventListener('focusout', () => name(null));
+  document.addEventListener('keydown', e => e.key == 'Escape' && name(null)); side.querySelector('nav').addEventListener('scroll', () => name(null));
+}
 
 // A navigation longer than the window scrolls without a bar, which would make it narrower, and fades where it goes on.
 // The open page is in sight on load.
-{
-  const list = document.querySelector('.side nav'), fade = () => {
+for (const list of document.querySelectorAll('.side nav')) {
+  const fade = () => {
     list.style.setProperty('--above', Math.min(24, list.scrollTop) + 'px');
     list.style.setProperty('--below', Math.min(24, Math.max(0, list.scrollHeight - list.clientHeight - list.scrollTop)) + 'px');
   };
@@ -156,20 +187,31 @@ function listKeys(body, { clear } = {}) {
   let copying = false; body.addEventListener('pointerdown', e => { if (e.button == 2 || e.ctrlKey) copying = !getSelection().isCollapsed && getSelection().containsNode(e.target, true); }, true);
   body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('input, select, textarea') || copying) return; e.preventDefault(); getSelection().removeAllRanges(); menu(r, { x: e.clientX, y: e.clientY }); });
 }
-// What scrolls inside a dialog or a panel has a slim bar over its content: no track, no width of its own, shown under the
-// pointer and while one scrolls. The page's own content keeps the browser's bar.
-// It is drawn for the fields of a dialog, and for anything else with data-slim that is there when the page loads.
-for (const area of document.querySelectorAll('dialog .fields, [data-slim]')) {
-  const bar = document.createElement('div'), thumb = document.createElement('div'); bar.className = 'slim'; bar.append(thumb); area.after(bar); area.classList.add('scrolls'); let quiet;
-  const draw = () => {
-    const all = area.scrollHeight, seen = area.clientHeight, long = Math.max(24, (seen - 4) * seen / all); bar.hidden = all <= seen + 1 || !seen;
-    bar.style.cssText = `top:${area.offsetTop}px; height:${seen}px`; thumb.style.cssText = `height:${long}px; translate:0 ${(seen - 4 - long) * area.scrollTop / Math.max(1, all - seen)}px`;
+// What scrolls has slim bars over its content, down and sideways: no track, shown under the pointer and while one scrolls.
+// They take no width, so the columns of a short and a long list stand in the same place. Drawn for the page's content, the
+// fields of a dialog, and anything else with data-slim that is there when the page loads.
+for (const area of document.querySelectorAll('.content, dialog .fields, [data-slim]')) {
+  const make = side => { const bar = document.createElement('div'); bar.className = 'slim ' + side; bar.append(document.createElement('div')); area.after(bar); return bar; };
+  const down = make('down'), along = make('along'); area.classList.add('scrolls'); let quiet;
+  const one = (bar, all, seen, at, place, long, move) => {
+    bar.hidden = all <= seen + 1 || !seen; if (bar.hidden) return;
+    const size = Math.max(24, (seen - 4) * seen / all); bar.style.cssText = place; bar.firstChild.style.cssText = `${long}:${size}px; translate:${move((seen - 4 - size) * at / (all - seen))}`;
   };
-  area.addEventListener('scroll', () => { draw(); bar.classList.add('on'); clearTimeout(quiet); quiet = setTimeout(() => bar.classList.remove('on'), 600); }, { passive: true });
+  const draw = () => {
+    const { offsetTop: y, offsetLeft: x, clientHeight: h, clientWidth: w } = area;
+    one(down, area.scrollHeight, h, area.scrollTop, `top:${y}px; left:${x + w - 10}px; height:${h}px`, 'height', d => `0 ${d}px`);
+    one(along, area.scrollWidth, w, area.scrollLeft, `top:${y + h - 10}px; left:${x}px; width:${w}px`, 'width', d => `${d}px 0`);
+  };
+  area.addEventListener('scroll', () => { draw(); for (const b of [down, along]) b.classList.add('on'); clearTimeout(quiet); quiet = setTimeout(() => { for (const b of [down, along]) b.classList.remove('on'); }, 600); }, { passive: true });
   const sizes = new ResizeObserver(draw), watch = () => { for (const e of [area, ...area.children]) sizes.observe(e); draw(); }; watch(); new MutationObserver(watch).observe(area, { childList: true });
-  bar.onwheel = e => area.scrollTop += e.deltaY;  // it lies over the area's edge
-  thumb.onpointerdown = e => { if (e.button) return; thumb.setPointerCapture(e.pointerId); const y = e.clientY, from = area.scrollTop; thumb.onpointermove = m => area.scrollTop = from + (m.clientY - y) * area.scrollHeight / area.clientHeight; e.preventDefault(); };
-  thumb.onpointerup = thumb.onpointercancel = () => thumb.onpointermove = null;
+  for (const bar of [down, along]) {
+    const thumb = bar.firstChild, sideways = bar == along; bar.onwheel = e => { area.scrollTop += e.deltaY; area.scrollLeft += e.deltaX; };  // it lies over the area's edge
+    thumb.onpointerdown = e => {
+      if (e.button) return; e.preventDefault(); thumb.setPointerCapture(e.pointerId); const from = sideways ? area.scrollLeft : area.scrollTop, start = sideways ? e.clientX : e.clientY;
+      thumb.onpointermove = m => { if (sideways) area.scrollLeft = from + (m.clientX - start) * area.scrollWidth / area.clientWidth; else area.scrollTop = from + (m.clientY - start) * area.scrollHeight / area.clientHeight; };
+    };
+    thumb.onpointerup = thumb.onpointercancel = () => { thumb.onpointermove = null; };
+  }
 }
 
 // Lets a person make a table's columns wider at the right edge of their heading, from 80 to 800, or to its
@@ -208,23 +250,51 @@ function resizableColumns(table, name) {
   apply(); return apply;
 }
 
-// Lets a person drag the left edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A
-// double click goes back to 800, arrows move it from the keyboard, and the width is remembered under `name`.
-function resizable(panel, name) {
-  panel.insertAdjacentHTML('beforeend', '<div class="edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the panel" aria-valuemin="480"></div>');
-  const edge = panel.lastElementChild, most = () => innerWidth - (document.querySelector('.side')?.offsetWidth || 0), key = 'panel-width:' + name;
+// Lets a person drag the edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A double
+// click goes back to the start, arrows move it from the keyboard, and the width is remembered under `name`. For a
+// record's sidebar it is the right edge: { side: 'right', least: 280, start: 320, most: () => 480 }.
+function resizable(panel, name, { side = 'left', least = 480, start = 800, most = () => innerWidth - document.querySelector('.page').getBoundingClientRect().left, label = 'Width of the panel' } = {}) {
+  panel.insertAdjacentHTML('beforeend', `<div class="edge ${side}" role="separator" tabindex="0" aria-orientation="vertical" aria-label="${label}" aria-valuemin="${least}"></div>`);
+  const edge = panel.lastElementChild, key = 'panel-width:' + name, sign = side == 'left' ? 1 : -1; let held = 0;  // from the pointer to the edge itself
   const set = (width, keep = true) => {
-    width = Math.round(Math.max(480, Math.min(most(), width))); panel.style.setProperty('--panel', width + 'px');
+    width = Math.round(Math.max(least, Math.min(most(), width))); panel.style.setProperty('--panel', width + 'px');
     edge.setAttribute('aria-valuenow', width); edge.setAttribute('aria-valuemax', most());
     if (keep) try { localStorage.setItem(key, width); } catch {}  // a browser can forbid storage
   };
   let stored; try { stored = +localStorage.getItem(key); } catch {}
-  set(stored || 800, false);
-  edge.onpointerdown = e => { edge.setPointerCapture(e.pointerId); edge.classList.add('held'); };
-  edge.onpointermove = e => { if (edge.hasPointerCapture(e.pointerId)) set(innerWidth - e.clientX); };
+  set(stored || start, false);
+  edge.onpointerdown = e => { if (e.button) return; e.preventDefault(); edge.focus({ focusVisible: false }); edge.setPointerCapture(e.pointerId); edge.classList.add('held'); const box = panel.getBoundingClientRect(); held = side == 'left' ? e.clientX - box.left : box.right - e.clientX; };  // or the browser selects the text beside it and ends the pull
+  edge.onpointermove = e => { if (edge.hasPointerCapture(e.pointerId)) { const box = panel.getBoundingClientRect(); set((side == 'left' ? box.right - e.clientX : e.clientX - box.left) + held); } };
   edge.onpointerup = edge.onpointercancel = () => edge.classList.remove('held');
-  edge.ondblclick = () => set(800);
-  edge.onkeydown = e => { const by = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (by) { e.preventDefault(); set(panel.offsetWidth + by * (e.shiftKey ? 4 : 1)); } };
+  edge.ondblclick = () => set(start);
+  edge.onkeydown = e => { const by = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (by) { e.preventDefault(); set(panel.offsetWidth + sign * by * (e.shiftKey ? 4 : 1)); } };
+}
+
+// Sets something up without its transitions, as when the page loads.
+function atOnce(element, set) { element.classList.add('still'); set(); setTimeout(() => element.classList.remove('still'), 100); }
+
+// Sections that open in place, each a button.fold with aria-expanded, its data-fold name, and an .opens after its
+// heading. What a person opened and closed is remembered under `name`, for every record of the kind. On a phone they start closed.
+function folds(root, name) {
+  let kept = {}; try { kept = JSON.parse(localStorage.getItem(name)) || {}; } catch {}
+  for (const button of root.querySelectorAll('button.fold')) {
+    const id = button.dataset.fold, body = button.closest('h2').nextElementSibling, first = button.getAttribute('aria-expanded') == 'true';
+    const show = open => { button.setAttribute('aria-expanded', open); body.classList.toggle('open', open); };
+    const start = () => atOnce(root, () => show(!onPhone.matches && (kept[id] ?? first))); start(); onPhone.addEventListener('change', start);
+    button.onclick = () => { const open = button.getAttribute('aria-expanded') != 'true'; show(open); if (onPhone.matches) return; kept[id] = open; try { localStorage.setItem(name, JSON.stringify(kept)); } catch {} };
+  }
+}
+
+// Collapses a record's sidebar to a strip with its button. The page's header then shows the name that stood in it.
+function collapsible(sidebar, name) {
+  const button = sidebar.querySelector('.collapse'), title = document.querySelector('.page .crumb');
+  const show = open => { sidebar.classList.toggle('closed', !open); button.setAttribute('aria-expanded', open); title.classList.toggle('stands-in', open); };
+  let open = true; try { open = localStorage.getItem(name) != 'closed'; } catch {}
+  atOnce(sidebar, () => show(open));
+  let still; button.onclick = () => {
+    sidebar.classList.add('glides'); clearTimeout(still); still = setTimeout(() => sidebar.classList.remove('glides'), 300);
+    open = !open; show(open); try { localStorage.setItem(name, open ? 'open' : 'closed'); } catch {}
+  };
 }
 
 // A button with data-copy="…" copies that text, and shows a check in its icon's place for two seconds.
@@ -253,7 +323,7 @@ async function working(button, task) {
 addEventListener('beforeunload', e => { if (document.querySelector('#unsaved:not([hidden]), #changed:not(:empty)')) e.preventDefault(); });
 
 // Opens a menu at the button that was pressed, its right edge on the button's, or above it when there
-// is no room below. One menu can serve every row. The browser closes it on Escape or a press outside.
+// is no room below. It has to be in the page before this file loads. One menu can serve every row. The browser closes it on Escape or a press outside.
 let opener, pointer = null;  // pointer: where a right click asked for the menu
 document.addEventListener('click', e => { opener = e.target.closest('[popovertarget]') || opener; }, true);
 for (const menu of document.querySelectorAll('.drop')) {

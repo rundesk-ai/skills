@@ -2,28 +2,34 @@
 <html lang="en" data-page="Settings">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Store settings</title>
+<title>General settings</title>
 <link rel="stylesheet" href="admin.css">
 <div class="app">
+  <div class="side section">
+    <div class="bar"><a href="list.html" class="out" aria-label="Leave settings"><svg><use href="#i-back"/></svg></a>Settings</div>
+    <nav aria-label="Settings">
+      <h2>Store</h2>
+      <a href="#" aria-current="page">General</a><a href="#">Opening hours</a><a href="#">Pickup</a>
+      <h2>Money</h2>
+      <a href="#">Payments</a><a href="#">Taxes</a><a href="#">Gift cards</a>
+      <h2>Administration</h2>
+      <a href="#">Staff</a><a href="#">API keys</a>
+    </nav>
+  </div>
   <form class="page" onsubmit="return false">
-    <header class="bar"><h1>Settings</h1></header>
-    <div class="subbar">
-      <nav class="tabs" aria-label="Settings">
-        <a href="#" aria-current="page">Store</a><a href="#">Payments</a><a href="#">Taxes</a><a href="#">Staff</a><a href="#">API keys</a>
-      </nav>
-    </div>
+    <header class="bar"><h1>General</h1></header>
     <main class="content">
       <section class="group">
         <h2>Ordering</h2>
         <div class="fields">
           <div class="opens open wide" id="paused"><div><p class="notice warning"><svg><use href="#i-warn"/></svg>Checkout is paused. Customers can browse, but nobody can place an order.</p></div></div>
           <label class="toggle">Pause checkout<input type="checkbox" role="switch" id="pause" checked></label>
-          <label class="toggle">Let customers order out-of-stock items<input type="checkbox" role="switch"></label>
+          <label class="toggle">Sell out-of-stock items<input type="checkbox" role="switch"></label>
           <label class="toggle">Ask for a phone number<input type="checkbox" role="switch" checked></label>
         </div>
       </section>
       <section class="group">
-        <h2>Shipping <span class="help"><button type="button" aria-label="About shipping" aria-describedby="h1"><svg><use href="#i-help"/></svg></button><span role="tooltip" id="h1">Retail orders only. Trade orders use the prices under Trade accounts.</span></span></h2>
+        <h2>Retail shipping</h2>
         <div class="fields">
           <div><label for="ship">Standard shipping</label><div class="field"><span class="unit">$</span><input id="ship" value="6.50" inputmode="decimal"></div></div>
           <div><label for="free">Free shipping from</label><div class="field"><span class="unit">$</span><input id="free" value="75.00" inputmode="decimal"></div></div>

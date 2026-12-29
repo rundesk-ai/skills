@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-page="Customers">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Agnes Farrow</title>
+<link rel="stylesheet" href="admin.css">
+<div class="app">
+  <aside class="sidebar" aria-label="Details of Agnes Farrow">
+    <div class="bar"><a href="#" class="out"><svg><use href="#i-back"/></svg>Customers</a></div>
+    <div class="scroll" data-slim>
+      <div class="who">
+        <span class="face" aria-hidden="true">AF</span><h1>Agnes Farrow</h1><p>Beacon, NY 12508</p>
+        <div class="acts"><a class="act" href="mailto:agnes.farrow@example.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a><a class="act" href="tel:5550112" aria-label="Call"><svg><use href="#i-phone"/></svg></a></div>
+      </div>
+      <!-- Drawn only: Edit opens a small dialog with that group's fields. -->
+      <section>
+        <h2><button type="button" class="fold" data-fold="contact" aria-expanded="true">Contact<svg><use href="#i-down"/></svg></button></h2>
+        <div class="opens"><div><dl><dt>Email</dt><dd>agnes.farrow@example.com</dd><dt>Phone</dt><dd>555 0112</dd></dl></div></div>
+        <button type="button" class="link change" aria-label="Edit contact">Edit</button>
+      </section>
+      <section>
+        <h2><button type="button" class="fold" data-fold="address" aria-expanded="true">Address<svg><use href="#i-down"/></svg></button></h2>
+        <div class="opens"><div><dl><dt>Street</dt><dd>117 Mill Street</dd><dt>City</dt><dd>Beacon, NY 12508</dd></dl></div></div>
+        <button type="button" class="link change" aria-label="Edit address">Edit</button>
+      </section>
+      <section>
+        <h2><button type="button" class="fold" data-fold="orders" aria-expanded="true">Orders<span class="n">5</span><svg><use href="#i-down"/></svg></button></h2>
+        <div class="opens"><div><ul id="latest"></ul></div></div>
+      </section>
+      <section>
+        <h2><button type="button" class="fold" data-fold="terms" aria-expanded="false">Trade terms<svg><use href="#i-down"/></svg></button></h2>
+        <div class="opens"><div><dl><dt>Discount</dt><dd>10%</dd><dt>Payment</dt><dd>Within 30 days</dd></dl></div></div>
+        <button type="button" class="link change" aria-label="Edit trade terms">Edit</button>
+      </section>
+    </div>
+    <button type="button" class="bare icon collapse" aria-label="Details"><svg><use href="#i-side"/></svg></button>
+  </aside>
+  <div class="page">
+    <header class="bar">
+      <div class="crumb"><a href="#">Customers</a><svg><use href="#i-right"/></svg><h1>Agnes Farrow</h1></div>
+      <div class="state"><span><b>5 orders</b></span><span>$855.38 spent</span><span>Last order Nov 29, 2026</span></div>
+      <!-- Drawn only -->
+      <button type="button" class="main push"><svg><use href="#i-plus"/></svg>New order</button>
+    </header>
+    <div class="subbar"><nav class="tabs" aria-label="Agnes Farrow"><a href="#activity">Activity</a><a href="#orders">Orders <span>5</span></a></nav></div>
+    <main class="content">
+      <div id="activity">
+        <form class="say"><textarea id="comment" aria-label="Comment" placeholder="Write a comment"></textarea><button>Comment</button></form>
+        <ol class="said" id="said"></ol>
+        <section class="history"><h2>History</h2><ol id="history"></ol></section>
+      </div>
+      <div id="orders" hidden>
+        <table style="min-width:616px">
+          <colgroup><col><col style="--w:160"><col style="--w:160"><col style="--w:136"></colgroup>
+          <thead><tr><th class="name">Order</th><th>Placed</th><th>State</th><th class="num">Total</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="shop.js"></script>
+<script src="frame.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const orders = [['10215', 'Nov 29, 2026', 79.96], ['10031', 'Nov 8, 2026', 338.83], ['10029', 'Nov 8, 2026', 23.51], ['9992', 'Nov 3, 2026', 291.18], ['9986', 'Nov 2, 2026', 121.9]].map(([id, placed, total]) => ({ id, placed, total: total.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) }));
+let said = [['Robin Vale', 'Dec 20, 2026, 3:04 PM', 'Called about the order. Everything arrived whole, and the pots are for the porch.'], ['Edda Marlow', 'Dec 9, 2026, 10:35 AM', 'Asked whether we deliver to the garden club nearby. I sent our price list for clubs.']];
+
+$('latest').innerHTML = orders.slice(0, 3).map(o => `<li><a href="record.html"><b>${o.id}</b><small>Shipped, ${o.placed}</small><span>${o.total}</span></a></li>`).join('');
+$('rows').innerHTML = orders.map(o => `<tr><td class="name"><a href="record.html">${o.id}</a></td><td>${o.placed}</td><td>Shipped</td><td class="num">${o.total}</td></tr>`).join('');
+$('history').innerHTML = orders.flatMap(o => [`${o.id} shipped`, `${o.id} placed on the website`].map(what => `<li><time>${o.placed}</time><span>${what}</span></li>`)).join('');
+const talk = () => $('said').innerHTML = said.map(([who, when, what]) => `<li><b>${esc(who)}</b><time>${when}</time><p>${esc(what)}</p></li>`).join('');
+talk();
+
+document.querySelector('.say').onsubmit = () => {
+  const what = $('comment').value.trim(); $('comment').focus(); if (!what) return false;
+  const now = new Date(), day = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  said = [['Robin Vale', `${day}, ${time}`, what], ...said]; $('comment').value = ''; talk(); return false;
+};
+addEventListener('beforeunload', e => { if ($('comment').value.trim()) e.preventDefault(); });
+
+// Each tab has its own address, and what is typed in one stays while another is open.
+const route = () => {
+  const open = location.hash == '#orders' ? 'orders' : 'activity';
+  for (const a of document.querySelectorAll('.tabs a')) { const on = a.hash == '#' + open; on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); $(a.hash.slice(1)).hidden = !on; }
+};
+addEventListener('hashchange', route); route();
+
+const sidebar = document.querySelector('.sidebar');
+folds(sidebar, 'customer:sections'); collapsible(sidebar, 'customer:sidebar');
+resizable(sidebar, 'customer', { side: 'right', least: 280, start: 320, most: () => 480, label: 'Width of the details' });
+</script>
+</html>

@@ -2,7 +2,7 @@
    this file lacks goes into a file of your own, loaded after it, on the same variables. */
 :root {
   --font: system-ui, sans-serif;
-  --corner: 6px;              /* controls; a dialog's are twice this */
+  --corner: 4px;              /* controls; menus and notes get 2 more, a dialog twice this */
 
   /* Brand. --accent fills the main button, and --on-accent is its text: 4.5:1 between them. On a
      light brand color that text is dark. --accent-ink is the brand as text, icons, ticks, switches
@@ -99,6 +99,32 @@ h1 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01e
 .account small { display: block; font-size: 12px; line-height: 16px; color: var(--nav-quiet); }
 .side button { color: inherit; }
 .side button.bare:hover { background: var(--nav-hover); }
+
+
+/* The navigation shrunk to its icons. frame.js decides when, and shows each name beside its icon. */
+:root:has(.side.mini) { --nav: 56px; }
+.initials { display: none; }
+.mini .bar { justify-content: center; padding: 0; font-size: 0; }
+.mini .account > div, .mini .account button svg { display: none; }
+.mini .account button { margin: 0 !important; width: 28px; height: 28px; border-radius: 50%; background: var(--nav-active); }
+.mini .initials { display: block; font-size: 12px; font-weight: 500; }
+.side.mini nav { padding: 12px 8px; }
+.mini nav a { position: relative; justify-content: center; gap: 0; padding: 0; font-size: 0; }
+.side.mini h2 { height: 1px; margin: 7px 8px; padding: 0; background: var(--nav-line); font-size: 0; line-height: 0; }
+.side.mini nav .n { position: absolute; top: 6px; right: 9px; width: 6px; min-width: 0; height: 6px; margin: 0; padding: 0; border-radius: 50%; background: var(--nav-mark); font-size: 0; }  /* a count is a dot; the name beside it has the number */
+.side.mini nav .n.waits { background: var(--danger); }
+.beside { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; padding: 6px 10px; border-radius: var(--corner); background: var(--ink); color: var(--page); font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none; }
+.beside::before { content: ""; position: absolute; z-index: -1; left: -4px; top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 2px; background: inherit; rotate: 45deg; }
+
+/* A section's own column, after the icons: <div class="side section"> with a bar and a nav. */
+.app:has(> .section) { grid-template-columns: var(--nav) var(--section) minmax(0, 1fr); }
+:root:has(.section) { --section: 200px; }
+.section .bar { gap: 4px; padding: 0 16px 0 12px; font-size: 14px; font-weight: 600; }
+a.out { display: inline-flex; align-items: center; gap: 6px; min-width: 32px; height: 32px; padding: 0 7px; border: 1px solid transparent; border-radius: var(--corner); font-size: 13px; font-weight: 400; color: var(--quiet); }
+a.out:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+.section nav > h2:first-child { padding-top: 8px; }
+.app:has(> .section) .side:not(.section) nav a[aria-current=true] { background: none; }  /* only the open page is filled */
+.app:has(> .section) .side:not(.section) nav a[aria-current=true]:hover { background: var(--nav-hover); }
 
 /* Controls */
 button, .field { font: inherit; font-size: 13px; height: 32px; border-radius: var(--corner); border: 1px solid var(--line); background: var(--page); color: var(--ink); }
@@ -205,7 +231,7 @@ input[type=checkbox]:checked:focus-visible, input[type=checkbox]:indeterminate:f
 .fields label:not(.toggle), .label { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; font-weight: 500; font-size: 13px; }
 .fields .field { height: var(--control); font-size: 14px; margin: 0; }
 .fields .field input, .fields select { font-size: 14px; }
-.fields .unit { color: var(--quiet); }
+.fields .unit { color: var(--quiet); white-space: nowrap; }
 select { appearance: none; width: 100%; height: var(--control); padding: 0 32px 0 10px; border: 1px solid var(--edge); border-radius: var(--corner); font: inherit; color: inherit; cursor: pointer; background: var(--page) right 10px center/16px no-repeat var(--arrow); }
 .field:hover:not(:focus-within), select:hover:not(:focus) { border-color: var(--ink); }
 select:focus { border-color: var(--accent-ink); }
@@ -262,7 +288,7 @@ dialog footer button { height: var(--control); padding: 0 15px; font-size: 14px;
 
 /* A side panel, for a big form over its list: a dialog along the right edge, its bars level with the page's.
    Hide its footer until something changed, unless the record is new or the footer has another job. */
-dialog.panel { width: var(--panel, 800px); max-width: calc(100vw - var(--nav)); height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
+dialog.panel { width: var(--panel, 800px); max-width: calc(100vw - var(--nav) - var(--section, 0px)); height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
 dialog.panel form { container: panel / inline-size; }
 dialog.panel form { height: 100%; max-height: none; overflow: hidden; }
 dialog.panel header { height: var(--bar); flex: none; padding: 0 16px 0 24px; border-bottom: 1px solid var(--line); }
@@ -272,24 +298,81 @@ dialog.panel :is(.steps, .acts) { display: flex; align-items: center; gap: 8px; 
 dialog.panel .acts { margin-left: auto; }
 dialog.panel footer.picked { background: var(--tint); border-color: var(--tint-line); }
 dialog.panel .fields { flex: 1; align-content: start; }
-/* A slim bar over what scrolls in a dialog or a panel, drawn by frame.js. */
-dialog form { position: relative; }
+/* Slim bars over what scrolls, drawn by frame.js. Only the thumb takes a press, so what lies under the bar stays in reach. */
+.page, dialog form { position: relative; }
 .scrolls { scrollbar-width: none; }
-.slim { position: absolute; right: 0; z-index: 2; width: 10px; padding: 2px; opacity: 0; transition: opacity var(--quick) var(--ease); }
+.slim { position: absolute; z-index: 4; padding: 2px; opacity: 0; pointer-events: none; transition: opacity var(--quick) var(--ease); }
+.slim.down { width: 10px; }
+.slim.along { height: 10px; }
 .slim[hidden] { display: none; }
-.scrolls:hover + .slim, .slim:hover, .slim.on { opacity: 1; }
-.slim div { border-radius: 3px; background: var(--off); touch-action: none; }
+.scrolls:hover ~ .slim, .slim:hover, .slim.on { opacity: 1; }
+.slim div { height: 6px; border-radius: 3px; background: var(--off); pointer-events: auto; touch-action: none; }
 .slim div:hover, .slim div:active { background: var(--quiet); }
-@media (forced-colors: active) { .slim div { background: ButtonText; } .help [role=tooltip] { border: 1px solid; } }
+@media (forced-colors: active) { .slim div { background: ButtonText; } :is(.help [role=tooltip], .beside) { border: 1px solid; } .side.mini nav .n { background: ButtonText; } }
 
 /* The edge of a heading, where resizableColumns() in frame.js turned it on. */
 .pull { position: absolute; inset: 0 0 0 auto; width: 8px; cursor: col-resize; touch-action: none; }
 .pull::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 2px; background: var(--accent-ink); opacity: 0; transition: opacity var(--quick) var(--ease); }
 .pull:is(:hover, .held)::after { opacity: 1; }
 
+/* Help beside a label, once the owner approved its words: <span class="help"><button type="button" aria-label="About ..."
+   aria-describedby="id"> with the help icon </button><span role="tooltip" id="id">...</span></span>. */
+
+/* A record's sidebar, between the navigation and the page. Its inset is 16, because it is narrow. */
+.app:has(> .sidebar) { grid-template-columns: var(--nav) auto minmax(0, 1fr); }
+.sidebar { position: relative; display: flex; flex-direction: column; min-height: 0; width: var(--panel, 320px); border-right: 1px solid var(--line); overflow: hidden; font-size: 13px; }
+.sidebar.glides { transition: width var(--slide) var(--ease); }  /* only while it collapses or opens, so a pull never lags */
+.sidebar > :not(.edge, .slim, .collapse) { min-width: 279px; transition: opacity var(--quick) var(--ease), visibility var(--quick); }
+.sidebar .bar { padding: 0 48px 0 8px; }
+.collapse { position: absolute; top: 12px; right: 7px; }
+.sidebar .scroll { flex: 1; min-height: 0; overflow: hidden auto; }
+.sidebar.closed { width: 48px; }
+.sidebar.closed > :not(.collapse) { opacity: 0; visibility: hidden; }
+.who { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; padding: 16px; border-bottom: 1px solid var(--line); }
+.who .face { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--band); border: 1px solid var(--line); font-size: 14px; font-weight: 500; color: var(--quiet); }
+.who h1 { margin-top: -4px; overflow-wrap: anywhere; }
+.who p { color: var(--quiet); }
+.who .act { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: var(--corner); }
+.who .act:hover { background: var(--hover); border-color: var(--line-deep); }
+.who .acts { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 12px; }
+.sidebar section { position: relative; border-bottom: 1px solid var(--line); }
+button.fold { width: 100%; height: 44px; padding: 0 15px; border: 1px solid transparent; border-radius: 0; background: none; font-weight: 600; }
+.fold .n { font-size: 12px; font-weight: 400; color: var(--quiet); }
+.fold svg { margin-left: auto; color: var(--quiet); transition: rotate var(--move) var(--ease); }
+.fold[aria-expanded=true] svg { rotate: 180deg; }
+.sidebar section .change { position: absolute; top: 8px; right: 36px; height: 28px; }
+.sidebar dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; padding: 4px 16px 16px; }
+.sidebar dt { color: var(--quiet); }
+.sidebar dd { margin: 0; overflow-wrap: anywhere; }
+.sidebar .opens ul { padding: 0; list-style: none; }
+.sidebar .opens li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; height: 56px; padding: 0 15px; border: 1px solid transparent; border-top-color: var(--line); }
+.sidebar .opens li:first-child a { border-top-color: transparent; }
+.sidebar .opens li a:hover { background: var(--hover); }
+.sidebar .opens li a b { font-weight: 500; }
+.sidebar .opens li a small { grid-column: 1; font-size: 12px; line-height: 16px; color: var(--quiet); }
+.sidebar .opens li a > span { grid-row: 1 / span 2; grid-column: 2; font-variant-numeric: tabular-nums; }
+.crumb.stands-in { display: none; }  /* the name stands in the sidebar */
+.bar .crumb + .state { margin-left: 16px; }
+.bar .crumb.stands-in + .state { margin-left: 0; }
+.bar .state { min-width: 0; flex-wrap: wrap; gap: 0 24px; height: 20px; overflow: hidden; white-space: nowrap; }  /* a figure without room drops out whole */
+.content > .state { padding: 12px var(--inset); border-bottom: 1px solid var(--line); }
+.said + .history h2 { margin-bottom: 12px; }
+
+/* Comments on a record, over its history. */
+.say { display: grid; gap: 8px; padding: 16px var(--inset) 20px; }
+.say textarea { width: 100%; height: 80px; }
+.say button { justify-self: end; }
+.said { display: grid; gap: 20px; padding: 0 var(--inset) 20px; list-style: none; font-size: 13px; }
+.said time { margin-left: 8px; color: var(--quiet); }
+.said p { overflow-wrap: anywhere; white-space: pre-line; }
+.said + .history { border-top: 1px solid var(--line); }
+
 /* The edge a person can drag, where resizable() in frame.js turned it on. */
 .edge { position: absolute; inset: 0 auto 0 0; width: 8px; cursor: col-resize; touch-action: none; }
 .edge::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--accent-ink); opacity: 0; transition: opacity var(--quick) var(--ease); }
+.edge.right, .edge.right::after { inset: 0 0 0 auto; }
+.edge.right { z-index: 5; width: 6px; }
+.edge.right ~ .slim.down, .sidebar .slim.down { translate: -6px; }  /* beside the edge, so that both can be taken */
 .edge:is(:hover, :focus-visible, .held)::after { opacity: 1; }
 .edge:focus-visible { outline: 1px solid transparent; }
 dialog.panel footer { align-items: center; gap: 16px; height: var(--bar); flex: none; padding: 0 24px; }
@@ -310,7 +393,7 @@ button.red-fill:focus-visible { background: color-mix(in srgb, var(--danger) 85%
 
 /* What just happened, said where it does not cover the page's own actions. */
 .notes { transition: bottom var(--move) var(--ease); position: fixed; right: var(--inset); bottom: var(--inset); z-index: 20; width: min(360px, 100vw - 2 * var(--inset)); }  /* one width, so that a stack has straight edges */
-.toast { position: absolute; right: 0; bottom: 0; width: 100%; min-height: 46px; transform-origin: bottom; transform: translateY(var(--y, 0)) scale(var(--s, 1)); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: var(--ink); font-size: 13px; line-height: 20px; box-shadow: 0 8px 24px rgb(20 24 22 / .2); }
+.toast { position: absolute; right: 0; bottom: 0; width: 100%; min-height: 46px; transform-origin: bottom; transform: translateY(var(--y, 0)) scale(var(--s, 1)); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border: 1px solid var(--line); border-radius: calc(var(--corner) + 2px); background: var(--page); color: var(--ink); font-size: 13px; line-height: 20px; box-shadow: 0 8px 24px rgb(20 24 22 / .2); }
 
 /* A record: what it is made of on the left, the facts about it on the right, one line between. */
 .record { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100%; }
@@ -320,7 +403,7 @@ button.red-fill:focus-visible { background: color-mix(in srgb, var(--danger) 85%
 .record > div > .notice { margin: 16px var(--inset); }  /* what needs action, above the first table */
 .record > div > .notice + .items { border-top: 1px solid var(--line); }
 .items.items > h2 { display: flex; align-items: center; justify-content: space-between; height: 48px; margin: 0; padding: 0 var(--inset); border-bottom: 1px solid var(--line); }  /* a table's name, where a record has several */
-.record .items ~ .items { border-top: 1px solid var(--line); }
+.record .items:has(tfoot) + .items { border-top: 1px solid var(--line); }
 .facts section + section { border-top: 1px solid var(--line); }
 .record h2 { display: flex; align-items: center; justify-content: space-between; height: 20px; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
 .record h2 button { height: 28px; margin-right: -7px; }
@@ -366,16 +449,16 @@ textarea:focus { border-color: var(--accent-ink); }
   .record { display: flex; flex-direction: column; }
   .record > div:first-child { display: contents; }
   .facts { border-left: 0; border-bottom: 1px solid var(--line); }
-  .items table { min-width: 0 !important; }
-  .items .sku { display: none; }  /* leave out what a phone can miss, and size these columns to yours */
-  .items col:not(.name) { width: 80px; }
-  .items col:last-child { width: 104px; }
-  .items :is(th, td):not(:first-child, :last-child) { padding-inline: 6px; }
-  .items :is(th, td):first-child { padding-right: 6px; }
-  .items :is(th, td):last-child { padding-left: 6px; }
-  .items tfoot td { white-space: normal; }
-  .items td.name { padding-block: 8px; white-space: normal; }
-  .items ~ * { order: 1; }  /* on a phone the facts follow the first table */
+  .record .items table { min-width: 0 !important; }
+  .record .items .sku { display: none; }  /* leave out what a phone can miss, and size these columns to yours */
+  .record .items col:not(.name) { width: 80px; }
+  .record .items col:last-child { width: 104px; }
+  .record .items :is(th, td):not(:first-child, :last-child) { padding-inline: 6px; }
+  .record .items :is(th, td):first-child { padding-right: 6px; }
+  .record .items :is(th, td):last-child { padding-left: 6px; }
+  .record .items tfoot td { white-space: normal; }
+  .record .items td.name { padding-block: 8px; white-space: normal; }
+  .record .items ~ * { order: 1; }  /* on a phone the facts follow the first table */
 }
 .toast > svg { flex: none; color: var(--accent-ink); }
 .toast.failed > svg { color: var(--danger); }
@@ -420,8 +503,8 @@ td .field, td select { height: 32px; font-size: 13px; }
 
 /* A report's filters open from one button, and what is on stands beside it in words. */
 .pick { width: 320px; padding: 16px 16px 20px; }
-.pick label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 500; }
-.pick label:not(:first-child) { margin-top: 16px; }
+.pick label:not(:has(input)) { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 500; }
+.pick label:not(:first-child, :has(input)) { margin-top: 16px; }
 button.on-show { border-color: var(--tint-line); background: var(--tint); }
 
 /* Motion. A thing comes in from where it belongs and goes back the same way. --quick is for color, hover, help,
@@ -442,7 +525,7 @@ dialog.panel[open] { transform: none; }
 dialog::backdrop { opacity: 0; transition: opacity var(--quick) var(--ease), overlay var(--quick) allow-discrete, display var(--quick) allow-discrete; }
 dialog[open]::backdrop { opacity: 1; transition-duration: var(--move); }
 dialog.panel::backdrop { transition-duration: var(--slide); }
-.still, .still::backdrop { transition: none !important; }  /* open already when the page loads */
+.still, .still *, .still::backdrop { transition: none !important; }  /* open already when the page loads */
 dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }  /* while it leaves, a press reaches the page */
 @starting-style {
   dialog[open] { opacity: 0; transform: translateY(8px); }
@@ -506,7 +589,7 @@ tr.fold > td { height: 0; padding: 0; border: 0; overflow: visible; }
   .toast { transition-property: opacity; }
   dialog.panel:not([open]) { opacity: 0; }
   @starting-style { dialog.panel[open] { opacity: 0; } }
-  .comes, .opens, .fields, .unfold svg, .parent svg, input[role=switch]::before { transition: none !important; }
+  .sidebar, .fold svg, .comes, .opens, .fields, .unfold svg, .parent svg, input[role=switch]::before { transition: none !important; }
 }
 
 /* What people press is not text to select. What they copy is: names, numbers, addresses, the title of a record. */
@@ -542,10 +625,28 @@ input[type=checkbox]:disabled, select:disabled, textarea:disabled, .field:has(:d
 /* A panel dragged narrow, and a second bar on a low-resolution screen. */
 @container panel (max-width: 640px) { dialog.panel footer { height: auto; min-height: var(--bar); flex-wrap: wrap; gap: 8px; padding-block: 10px; } }
 @media (max-width: 1100px) { .subbar .tabs { gap: 16px; } .subbar select { max-width: 120px; } }
+@media (max-width: 960px) {
+  .subbar:has(> .field) { height: auto; flex-wrap: wrap; padding-bottom: 8px; }
+  .subbar:has(> .field) .tabs { flex-basis: 100%; height: 47px; }
+  .subbar > .field { flex: 1; margin-left: 0; }
+}
 
 @media (max-width: 860px) {
   :root { --inset: 16px; }
-  .app { grid-template-columns: minmax(0, 1fr); }
+  .app, .app:has(> .section), .app:has(.sidebar) { grid-template-columns: minmax(0, 1fr); }
+  .app > .section { display: none; }  /* its pages stand under it, in the one navigation */
+  .side nav nav { flex: none; padding: 0; overflow: visible; mask: none; }
+  .side nav nav h2 { padding: 12px 12px 4px 38px; }
+  .side nav nav a { padding-left: 37px; }
+  .side nav a[aria-current=true] { font-weight: 600; }
+  .sidebar { width: auto; border-right: 0; }
+  .sidebar .bar, .collapse { display: none; }
+  .sidebar.closed { width: auto; }
+  .sidebar.closed > :not(.collapse) { opacity: 1; visibility: visible; }
+  .sidebar .scroll { overflow: visible; }
+  .crumb.stands-in { display: flex; }
+  .content > .state { flex-wrap: wrap; gap: 4px 16px; }
+  .sidebar h1 { display: none; }
   .side { position: fixed; inset: 0 auto 0 0; z-index: 10; width: var(--nav); transform: translateX(-100%); visibility: hidden; box-shadow: 0 0 0 100vmax transparent; transition: transform var(--slide) var(--ease), box-shadow var(--slide) var(--ease), visibility 0s var(--slide); }
   .nav-open .page { pointer-events: none; }  /* a press beside the navigation closes it, and nothing more */
   .nav-open .side { transform: none; visibility: visible; box-shadow: 0 0 0 100vmax var(--shade); transition-delay: 0s; }

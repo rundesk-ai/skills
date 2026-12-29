@@ -14,6 +14,7 @@ the same rows.
   because filters that nobody is using take the space the numbers need. What is on stands beside the button in
   words, each with a cross that takes it off. Keep all of it in the address. Where people
   need And and Or, the same button opens rows of conditions, with the count they would give and Apply.
+  A count on its way keeps the old number in gray, with a spinner beside it.
 - **The chart stands above, the table below.** The chart goes from inset to inset, the table from edge to edge. Draw
   both from the same rows, so that they can't disagree.
 - **With only one period** the bar says it in words, such as "2026 beside 2025".

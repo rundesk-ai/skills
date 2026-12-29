@@ -10,7 +10,7 @@ Open [nav.png](../assets/nav.png): the three sizes and both kinds of layer, side
 | Items | 32 high, icon and name | 28 high, icon and name | 32 high, icon only |
 | Groups | a name at 12 in weight 600 and full ink, 20 above it and 4 below | the same, 16 above it | a short line |
 | Account | name and role | name and role | initials in a circle of 28 |
-| Use it for | every admin, at first | many sections people know well | people who work in one or two sections all day and want the width; any admin while a section's own column is open |
+| Use it for | every admin, at first | many sections people know well | people who work in one or two sections all day and want the width; any admin while a section's own column is open, or beside a record's sidebar in a window under 1400 |
 | Who chooses | the default | the project | the project or the person, remembered for that person |
 
 The brand bar and the account bar stay 56 in every size, so the lines still meet the header's and, where
@@ -21,7 +21,8 @@ Let its edge fade over 24 where the list goes on, and have the open page in sigh
 
 In mini, show each name in a tooltip on the right, because above it would cover the next icon, on hover and on keyboard focus, and give each link its
 name for assistive technology. Draw the tooltip outside the scrolling list, which would cut it off. A
-count becomes a dot, and the tooltip holds the number.
+count becomes a dot. A project can choose the number instead, cut off at 9+ or 99+, gray, or red where an approval
+waits. Either way the tooltip holds the whole number.
 
 ## Layers
 
@@ -32,7 +33,7 @@ between, and count the pages first.
 |---|---|
 | 2 to 6 views of one thing, such as orders by status | tabs in the second bar, no layer |
 | up to about 7 pages of its own | children in place, under the section |
-| more than that, or groups of its own | a second column |
+| more than that, groups of its own, or it is Settings with more than one page | a second column |
 
 - **Children in place** are as high as their parent, with no icons, and their names line up with the
   parent's name. Open the section the person is in, and keep the others as they left them; on
