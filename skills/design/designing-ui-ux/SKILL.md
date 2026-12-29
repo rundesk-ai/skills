@@ -78,8 +78,8 @@ pointer and keyboard states, touch targets, gestures, or mixed-input behavior.
   when the project has no component for it, because an unstyled native control stands out on a
   styled screen.
 - Keep an action in the same place on every step of a flow. Keep a dialog's body short enough to fit
-  a laptop window without scrolling. Move a form that does not fit to a page or a side panel, one
-  of the two for the whole app, and open adding and editing the same way.
+  a laptop window without scrolling. Move a form that does not fit to a page or a side panel.
+  Make one choice for each kind of record, and open adding and editing it the same way.
 - On a list or dashboard, show the content first, and open filters and secondary detail on demand.
 - Use color to reinforce hierarchy and state, never as the only carrier of meaning. Do not rely on
   size alone for heading hierarchy.
