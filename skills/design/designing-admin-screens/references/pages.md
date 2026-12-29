@@ -3,6 +3,27 @@
 Each page here uses the frame, the inset and the sizes every other page uses. None has a footer until it
 needs one, such as a report with more than one page.
 
+## A side panel
+
+Open [panel.png](../assets/panel.png) and use [panel.html](../assets/panel.html): change a field, then
+press next, then the browser's Back.
+
+- **At rest** the footer holds previous, next and "3 of 22" at the left, and nothing else. A panel without
+  previous and next has no footer at rest.
+- **With a change** the footer takes the unsaved tint, the count of changes stands beside "3 of 22", and
+  Cancel, "Save and next" and "Save changes" come in at the right. Previous and next keep their place.
+- **"Save changes"** is the main button and closes the panel. "Save and next" is an ordinary button that
+  saves and opens the next record on the same tab. On the last record both next and "Save and next" are
+  disabled.
+- **The order and the count** are the list's as it stood when the panel opened, with its tab, search and
+  filters. A saved record that no longer fits the filter changes them only once the panel closes.
+- **A new record** has no previous, next or count: only Cancel and the add button, from the start.
+- **Every way out asks when something changed:** Cancel, the cross, Escape, Back, previous and next. Ask in
+  the footer, and send them all through one check.
+- **Each record has its own address,** with its tab. Back closes the panel.
+- **On a phone** the panel fills the window and its footer wraps: previous, next and the counts first, the
+  buttons under them.
+
 ## A record
 
 Open [record.png](../assets/record.png) and [record.html](../assets/record.html) beside this.

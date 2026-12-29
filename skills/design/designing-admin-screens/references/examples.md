@@ -54,6 +54,16 @@ Weak: [dialog-weak.png](../assets/dialog-weak.png).
 Then open a row's menu in [dialog.html](../assets/dialog.html) and press Delete. The question names the
 discount and says what happens to the orders that used it.
 
+## A bigger form over its list
+
+[panel.png](../assets/panel.png), built by [panel.html](../assets/panel.html). It has no weak version.
+Look at these:
+
+- The panel's header, tabs and footer are level with the page's own bars.
+- The footer fills when something changes, and no field moves.
+- The place in the list and the count of changes stand at the left, the buttons at the right.
+- An error stands under its field, with a dot on its tab.
+
 ## One record
 
 [record.png](../assets/record.png), built by [record.html](../assets/record.html). It has no weak

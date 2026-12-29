@@ -39,7 +39,7 @@ document.querySelector('.app').insertAdjacentHTML('afterbegin', `
       <h2>Catalog</h2>
       <a href="list.html"><svg><use href="#i-box"/></svg>Products</a>
       <a href="#"><svg><use href="#i-folder"/></svg>Categories</a>
-      <a href="#"><svg><use href="#i-truck"/></svg>Suppliers</a>
+      <a href="panel.html"><svg><use href="#i-truck"/></svg>Suppliers</a>
       <a href="#"><svg><use href="#i-count"/></svg>Stock counts</a>
       <h2>Business</h2>
       <a href="#"><svg><use href="#i-chart"/></svg>Reports</a>
