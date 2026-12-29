@@ -55,11 +55,9 @@
         </aside>
       </div>
     </main>
-    <footer class="bar foot">
-      <span id="paging" class="quiet">3 of 18 ready to pack</span>
-      <button type="button" class="icon" data-paging aria-label="Previous order"><svg><use href="#i-left"/></svg></button><button type="button" class="icon" data-paging aria-label="Next order"><svg><use href="#i-right"/></svg></button>
-      <span id="unsaved" role="status" hidden>1 unsaved change</span>
-      <button type="button" class="push" id="discard" hidden>Discard</button><button class="main" hidden>Save changes</button>
+    <footer class="bar foot picked" id="unsaved" hidden>
+      <span role="status">1 unsaved change</span>
+      <button type="button" class="push" id="discard">Discard</button><button class="main">Save changes</button>
     </footer>
   </form>
 </div>
@@ -76,16 +74,11 @@
 </dialog>
 <script src="frame.js"></script>
 <script>
-// Save appears in the footer once the note differs from what is stored, so the page has one main
-// button at rest. The way to the next order gives its place to the count of unsaved changes.
-const note = document.getElementById('note'), foot = document.querySelector('.page .foot'); let saved = note.value;
-const draw = () => {
-  const open = note.value != saved;
-  foot.classList.toggle('picked', open);
-  for (const e of foot.querySelectorAll('#paging, [data-paging]')) e.hidden = open;
-  for (const e of foot.querySelectorAll('#unsaved, #discard, .main')) e.hidden = !open;
-};
-draw(); note.oninput = draw;
+// At rest the page has no footer. Once the note differs from what is stored, the footer comes in and
+// takes its height from the scrolling area, so nothing above it moves.
+const note = document.getElementById('note'); let saved = note.value;
+const draw = () => document.getElementById('unsaved').hidden = note.value == saved;
+note.oninput = draw;
 document.getElementById('discard').onclick = () => { note.value = saved; draw(); };
 document.getElementById('cancel').onclick = () => document.getElementById('confirm').showModal();
 document.querySelector('.page').onsubmit = () => { saved = note.value; draw(); toast('Note saved'); return false; };

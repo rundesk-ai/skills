@@ -41,7 +41,7 @@ Weak: [dialog-weak.png](../assets/dialog-weak.png).
 
 | Weak | Good | Why |
 |---|---|---|
-| Editing slides in from the side, over another page's list | One dialog over its own list, the same for adding | What a person learns once works both times |
+| A form of seven fields slides in from the side, over another page's list | A dialog over its own list, the same for adding | A small form needs no panel, and what a person learns once works both times |
 | Four field widths, one field to a row | Two columns; related fields side by side | Type and Amount read as one thing |
 | A thick ring around the field | The field's border changes color | The border alone shows where typing goes |
 | Badges in the title | "Edit" and the record's name | The form already holds the rest |
@@ -57,8 +57,8 @@ version. Look at these:
 - One line divides what the order is made of from the facts about it, and no part sits in a card.
 - The totals line up under the Total column, because they are rows of the same table.
 - Manage opens a menu with "Cancel order" last, in red, and its confirmation says what will happen.
-- The page has one main button at rest. Typing in the staff note brings Save, Discard and the count of
-  unsaved changes into the footer.
+- The page has one main button and no footer at rest. Typing in the staff note brings in the footer, with
+  the count of unsaved changes, Discard and Save.
 
 ## Another project's theme
 

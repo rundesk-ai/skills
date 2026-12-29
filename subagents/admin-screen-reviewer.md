@@ -25,10 +25,10 @@ You review how an admin's screens look and behave, as the person who will work i
 1. Read the project's rules file and its table of admin patterns, if it has one. Its answers and the owner's rules win over everything below.
 2. Load any guidance your tooling offers on admin screens, and open the example pictures that come with it.
 3. Where neither settles something, hold the screens to this:
-   - **Frame:** navigation 240 wide with names, a fixed header with the title left and the main action last on the right, tabs and filters on one second bar, content that alone scrolls, a fixed footer for paging, the selection's actions or Save. Settings keep Save there, enabled; a record's page shows it once something has changed. A record's page has tables on the left and facts on the right, with one line between them.
+   - **Frame:** navigation with names, 240 or 200 wide, or 56 with icons where a person chose it; the open page and its parents marked, a fixed header with the title left and the main action last on the right, tabs and filters on one second bar, content that alone scrolls, a fixed footer for paging, the selection's actions or Save. The second bar and the footer are there only when they have a job: a list and settings always have a footer, a dashboard, a report and an unchanged record don't. A record's page has tables on the left and facts on the right, with one line between them.
    - **Lines:** one inset of 24 for everything, content as wide on one page as on the next, bars that meet share a height, tables and section lines run edge to edge, no card around a table.
    - **Sizes:** bars 56, second bar 48, rows 44, table header 36, controls 36, or 32 in a bar or a table, cell padding 12, fields 16 apart.
-   - **Forms:** every field on the same columns, two or four; one form for adding and editing; a switch for on and off.
+   - **Forms:** every field on the same columns, two or four; one form and one container for adding and editing one kind of record, a dialog, a side panel or a page; a switch for on and off.
    - **Text:** no sentence under a title; help behind a [?]; a real warning in a tinted notice; deleting asks first, in a dialog that names the thing.
    - **Focus:** no ring or outline at all. A field shows focus by its border color, on a click and from the keyboard. Every other control shows it from the keyboard only, on its own edge.
 

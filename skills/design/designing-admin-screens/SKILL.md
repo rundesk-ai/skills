@@ -66,10 +66,10 @@ deeper shade of the brand for links, ticks, switches and focus edges.
 | Part | Size | What goes in it |
 |---|---|---|
 | Navigation | 240 wide | the brand in a 56 bar at the top, items 32 high under group names, one active item, the account in a 56 bar at the foot |
-| Header | 56, fixed | the title on the left; the page's actions on the right, the main one last |
+| Header | 56, fixed, on every page | the title on the left; the page's actions on the right, the main one last |
 | Second bar | 48, fixed | tabs on the left, with search and filters on the right, or a record's state in plain words. Leave it out when a page has none of these |
 | Content | the rest | the only part that scrolls |
-| Footer | 56, fixed | what acts on the whole page: paging, the selection's actions, or Save. It stays on every page, even an empty one, so the frame never changes |
+| Footer | 56, fixed | what acts on the whole page: paging, the selection's actions, or Save. Leave it out when it has no job, and let the content run to the bottom |
 
 - **One inset, 24.** The title, first tab, first cell and footer text start on one line. The main
   button, last filter, last cell and last footer button end on another.
@@ -81,6 +81,21 @@ deeper shade of the brand for links, ticks, switches and focus edges.
   Give the new thing a place that was reserved for it, such as the footer. Two things may push content
   down, because they answer what the person just did: an error under its field, and a notice that
   appears once a setting is saved. A dialog opens in the middle and then keeps its top edge.
+
+**Which pages have a footer.** A list always does: the count and the pager, or the count alone when
+everything fits. Settings do, for Save. A dashboard, a report and a record at rest don't. When something
+on a record changes, the footer comes in and takes its height from the scrolling area, so nothing above
+it moves.
+
+**Navigation comes in three sizes and up to two layers.** Read
+[Navigation](references/navigation.md) before choosing anything but the default.
+
+- Full is the default. Compact, 200 wide, suits many sections that people know well, or a second column
+  beside it. Mini, 56 wide with icons only, is for a project or a person to choose, and is remembered for
+  that person. Never start with mini: people don't know an app's icons on the first day.
+- Give a section children in place for up to about seven pages, and a second column for more. Use tabs
+  when the pages are views of one thing.
+- Mark the open page and each parent above it, at every layer and in every size.
 
 Use these sizes everywhere:
 
@@ -111,7 +126,7 @@ header, and fields stack.
 
 | Job | Default | Choose otherwise when |
 |---|---|---|
-| Add and edit a record | one form in one dialog, for both | the form has more than about eight fields, tabs or uploads: then a page, for both. Either way, closing it with changes asks first |
+| Add and edit a record | one form for both, in the container its size and use call for, as below | never two containers for one kind of record |
 | A page's main action | last in the header | never: a button above the table is a second place to look |
 | Act on several rows | the footer turns into the selection's bar, in the tint of the selected rows. It covers the rows on this page until the person presses "Select all 248"; a new page, search, filter or tab clears it | never |
 | Sort | press a column heading; an arrow shows the direction | the order means something of its own, such as a queue |
@@ -122,27 +137,25 @@ header, and fields stack.
 | Delete, or anything that can't be undone | a dialog that names the thing and says what will happen, its red button repeating the verb | one press on Undo restores all of it: act at once, and put Undo in the note |
 | Show a status | plain text, only on rows that differ from the rest of that tab | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily |
 | Change a status | the row's menu and the record's page | |
-| Show one record | its own page, as below | editing is all anyone does with it: open the dialog |
+| Show one record | its own page, in the shape [Page types](references/pages.md) gives | editing is all anyone does with it: open the dialog |
+
+**Where a form opens** depends on how big it is and how people use it. Choose once for each kind of
+record, and use the choice for both adding and editing.
+
+- **A dialog** for a small form: up to about eight fields, with no tabs or uploads.
+- **A side panel over the list** for a bigger form that staff open one after another, such as products.
+  The list stays where it was, so the next one is a click away. Make it 720 wide with tabs for its parts,
+  a fixed footer with the main button first on the left, and an address of its own.
+- **A page** for a record that people read and act on, such as an order.
+
+Closing any of them with changes asks first.
 
 **A switch may sit in a list row** only when flipping it back undoes everything, it changes that row
 alone, and no customer sees, pays or receives anything because of it. Otherwise it belongs in the
 dialog or on the record's page, behind Save.
 
-**A record's page** has a breadcrumb title, its state in plain words in the second bar, and two parts
-with one line between them from top to bottom.
-
-- The header holds one main action when the record's state calls for one, and the rest in a Manage menu.
-- The wide part on the left holds what the record is made of: tables such as items, payments and
-  history, each under its name. Totals are the table's own last rows, 32 high, under their column.
-- The part on the right is 360 wide and holds the facts about it, such as customer and delivery, in
-  named groups with a line between them. The names in every group share one width, 96 or as wide as the
-  longest one needs.
-- What needs action, such as a refused order, is a notice at the top of the wide part.
-- On a phone the facts come after the first table, and the other tables after the facts.
-- A field on the page, such as a staff note, has no Save of its own. Once it differs from what is
-  stored, the footer shows the count, Discard and Save, as in settings. Until then the footer can move
-  through the list the person came from, and the page keeps its one main button in the header.
-- A larger change, such as the delivery address, opens a dialog from a button beside its group's name.
+**A record's page, a dashboard and a report** each have a set shape in the same frame. Read
+[Page types](references/pages.md) before building one.
 
 **Say what was saved.** While it saves, the control keeps its label and takes no second press. Then a
 short note above the footer names what changed. When saving fails, put the control back, keep what

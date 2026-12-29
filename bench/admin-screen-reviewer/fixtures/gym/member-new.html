@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" data-page="Members">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Add member</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><form class="page" onsubmit="location.href='members.html'; return false">
+<header class="bar"><div class="crumb"><a href="members.html">Members</a><svg><use href="#i-right"/></svg><h1>Add member</h1></div></header>
+<main class="content"><section class="group"><h2>Member</h2><div class="fields"><div class="wide"><label for="name">Name</label><div class="field"><input id="name"></div></div>
+<div><label for="email">Email</label><div class="field"><input id="email"></div></div><div><label for="phone">Phone</label><div class="field"><input id="phone"></div></div>
+<div><label for="plan">Plan</label><select id="plan"><option>Monthly</option><option>Yearly</option><option>Off-peak</option></select></div><div><label for="since">Member since</label><div class="field"><input id="since"></div></div></div></section></main>
+<footer class="bar foot"><button type="button" class="push" onclick="location.href='members.html'">Cancel</button><button class="main">Add member</button></footer>
+</form></div><script src="app.js"></script></html>

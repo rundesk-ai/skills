@@ -6,7 +6,9 @@ Accessed December 29, 2026.
 
 The sizes come from working admin interfaces measured in December 2026: two click-through prototypes
 and one desktop app that their owner judged pleasant to work in, set beside a web admin the same owner
-rejected. Rendered pages were measured in a headless browser at 1440 by 900, the others from their
+rejected. A second web admin the owner likes was read from its source only: it opens all 16 of its forms
+in a side panel, 400 to 700 wide, with tabs in the three biggest, and gives every report the same
+filters, totals and export. Rendered pages were measured in a headless browser at 1440 by 900, the others from their
 stylesheets.
 
 | Measure | Pleasant | Rejected |
