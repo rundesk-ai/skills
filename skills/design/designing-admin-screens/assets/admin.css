@@ -1,4 +1,5 @@
-/* What a project chooses. A new theme changes this block and nothing below it. */
+/* What a project chooses. A new theme changes this block and nothing below it. A part your screens need and
+   this file lacks goes into a file of your own, loaded after it, on the same variables. */
 :root {
   --font: system-ui, sans-serif;
   --corner: 6px;              /* controls; a dialog's are twice this */
@@ -134,13 +135,12 @@ input[type=checkbox]:not([role=switch]):indeterminate::before { mask: url("data:
 /* Table: edge to edge, horizontal lines only, widths fixed so no state can move a column.
    A column's --w is its width in a content area of --base, 1200px, and enough for its longest value. It never
    gets narrower. In a wider area every column grows in step, and the name takes what is left; in a
-   narrower one the .spare column leaves first, then the table scrolls. Set the width where it
-   leaves for each table: the point where the name would drop under 240px. */
+   narrower one the least-needed column leaves first, then the table scrolls. Each page sets where its own
+   column leaves, as list.html does: the point where the name would drop under 240px. */
 col { width: max(var(--w) * 1px, var(--w) / var(--base, 1200) * 100cqw); }
 col.name { width: auto; }
 col.tick { width: 52px; }
 col.menu-col { width: 60px; }
-@container page (max-width: 1120px) { .spare { display: none; } }
 table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13px; }
 th, td { padding: 0 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 th:first-child, td:first-child { padding-left: var(--inset); }

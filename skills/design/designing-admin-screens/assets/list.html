@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width">
 <title>Products</title>
 <link rel="stylesheet" href="admin.css">
+<style>@container page (max-width: 1120px) { .spare { display: none; } }  /* where this table's name would drop under 240 */</style>
 <div class="app">
 
   <div class="page">
@@ -48,6 +49,7 @@
 </div>
 
 <div class="drop" id="row" popover><button>Edit</button><button>Duplicate</button><button>View in store</button><hr><button id="archive-one">Archive</button></div>
+<script src="shop.js"></script>
 <script src="frame.js"></script>
 <script>
 // Fifty rows, so the screen is judged full: long names, a missing supplier, low and empty stock.

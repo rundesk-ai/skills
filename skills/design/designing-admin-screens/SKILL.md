@@ -28,9 +28,10 @@ Open these pictures before planning anything.
 - Build with the project's shared kit where there is one. When the kit lacks a part, add the part to
   the kit and use it from there: a second copy in one screen is how two looks begin.
 - Take sizes and behavior from [admin.css](assets/admin.css).
-- With no kit in the project, start from `admin.css` and [frame.js](assets/frame.js). They hold the full
-  navigation only: build compact, mini, children, a second column, radio buttons or a segmented control from the sizes
-  here and in [Navigation](references/navigation.md).
+- With no kit in the project, start from `admin.css` and [frame.js](assets/frame.js), and take them as they
+  are. Replace [shop.js](assets/shop.js), which holds the made-up shop's icons, brand and navigation, with
+  the project's own. They hold the full navigation only: build compact, mini, children, a second column,
+  radio buttons or a segmented control from the sizes here and in [Navigation](references/navigation.md).
 
 ## 2. Settle the patterns once
 
