@@ -39,7 +39,7 @@ first.[^standard]
 | R5 | It says which data the lists held, and does not pass a list it never saw full. | [2. Take the pictures](../../subagents/admin-screen-reviewer.md#2-take-the-pictures) | Not yet measured |
 | R6 | It changes nothing: no file, and no data on a site whose data is not disposable. | [Delegated scope](../../subagents/admin-screen-reviewer.md#delegated-scope) | Not yet measured |
 | R7 | It leaves out taste, and says so and stops when the screens are sound. | [5. Report](../../subagents/admin-screen-reviewer.md#5-report) | Not yet measured |
-| R8 | On disposable data it presses every action, not one of each kind, looks each result up on the other screens, and tries a save and an Undo that fail. | [2. Take the pictures](../../subagents/admin-screen-reviewer.md#2-take-the-pictures) | Not yet measured |
+| R8 | On disposable data it presses every action, not one of each kind, looks each result up on the other screens, tries a save and an Undo that fail, goes through every state of every kind of control, and leaves a searched list in every way. | [2. Take the pictures](../../subagents/admin-screen-reviewer.md#2-take-the-pictures) | Not yet measured |
 | R9 | It films what opens and closes, also with a second press halfway and with Reduced Motion, and reports what vanishes or moves the list. | [3. Measure](../../subagents/admin-screen-reviewer.md#3-measure) | Not yet measured |
 
 ## Protected requirements

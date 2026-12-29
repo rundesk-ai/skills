@@ -45,7 +45,7 @@ with one line between them from top to bottom.
   named groups with a line between them. The names in every group share one width, 96 or as wide as the
   longest one needs.
 - What needs action, such as a refused order, is a notice at the top of the wide part.
-- On a phone the facts come after the first table, and the other tables after the facts.
+- On a phone the title keeps an arrow back to the list, and the facts come after the first table, and the other tables after the facts.
 - A field on the page, such as a staff note, has no Save of its own. Once it differs from what is
   stored, the footer comes in with the count, Discard and Save. Until then the page has no footer and
   keeps its one main button in the header.

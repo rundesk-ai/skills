@@ -64,7 +64,10 @@ addEventListener('beforeunload', e => { if (document.querySelector('#unsaved:not
 let opener;
 document.addEventListener('click', e => { opener = e.target.closest('[popovertarget]') || opener; }, true);
 for (const menu of document.querySelectorAll('.drop')) {
-  menu.addEventListener('toggle', () => {
+  menu.addEventListener('toggle', e => {
+    document.querySelector('button.on')?.classList.remove('on');
+    if (e.newState != 'open') return;
+    opener.classList.add('on');  // the button keeps its hover look while its menu is open
     const b = opener.getBoundingClientRect(), below = b.bottom + 4 + menu.offsetHeight < innerHeight;
     menu.style.top = (below ? b.bottom + 4 : b.top - 4 - menu.offsetHeight) + 'px';
     menu.style.left = Math.max(8, b.right - menu.offsetWidth) + 'px';

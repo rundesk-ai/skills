@@ -69,6 +69,8 @@ accessibility for any interface.[^ui-ux]
 | R29 | A button at work shows a spinner in place of its icon or its label, with its width unchanged, and takes no second press. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | Not yet measured |
 | R30 | With no kit in the project, a part starts from shadcn/ui's version where the project can use it, and a part of one's own needs a reason. | [1. Look at the target](../../skills/design/designing-admin-screens/SKILL.md#1-look-at-the-target) | Not yet measured |
 | R31 | A row that sums up others opens in place, with each figure under its sum. | [pages.md, A report](../../skills/design/designing-admin-screens/references/pages.md#a-report) | Not yet measured |
+| R32 | A button shows hover, pressed, disabled, open and at work, each in one way on every kind of button. | [6. Show what each thing does](../../skills/design/designing-admin-screens/SKILL.md#6-show-what-each-thing-does) | Not yet measured |
+| R33 | The search box and the filters always say what the list shows, and a pair of fields that can't be is refused. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | Not yet measured |
 
 ## Protected requirements
 
