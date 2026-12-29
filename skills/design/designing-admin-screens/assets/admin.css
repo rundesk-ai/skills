@@ -30,7 +30,7 @@
   /* Navigation, light or dark. */
   --nav-page: #f7f8f7;
   --nav-line: #e3e6e4;
-  --nav-ink: #3c4440;
+  --nav-ink: #515955;         /* the options; softer than the names of their groups */
   --nav-quiet: #626a66;
   --nav-hover: #eceeed;
   --nav-active: #e4e8e6;
@@ -83,7 +83,7 @@ h1 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01e
 .brand svg { width: 20px; height: 20px; color: var(--nav-mark); }
 .side nav { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; }
 .side nav > * { flex: none; }  /* in a short window the list scrolls; its items keep their height */
-.side h2 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--nav-quiet); padding: 16px 12px 6px; }
+.side h2 { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--nav-active-ink); padding: 20px 12px 4px; cursor: default; }  /* a heading, not one more option */
 .side nav a { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 11px; border: 1px solid transparent; border-radius: var(--corner); font-size: 13px; color: var(--nav-ink); }
 .side nav a svg { color: var(--nav-quiet); }
 .side nav a:hover { background: var(--nav-hover); }

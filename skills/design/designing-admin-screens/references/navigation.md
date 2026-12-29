@@ -8,7 +8,7 @@ Open [nav.png](../assets/nav.png): the three sizes and both kinds of layer, side
 |---|---|---|---|
 | Width | 240 | 200 | 56 |
 | Items | 32 high, icon and name | 28 high, icon and name | 32 high, icon only |
-| Groups | a name, 16 above it and 6 below | a name, 12 above it and 6 below | a short line |
+| Groups | a name at 12 in weight 600 and full ink, 20 above it and 4 below | the same, 16 above it | a short line |
 | Account | name and role | name and role | initials in a circle of 28 |
 | Use it for | every admin, at first | many sections people know well, or a second column beside it | people who work in one or two sections all day and want the width |
 | Who chooses | the default | the project | the project or the person, remembered for that person |

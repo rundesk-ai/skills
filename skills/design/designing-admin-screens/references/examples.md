@@ -12,7 +12,7 @@ Weak: [list-weak.png](../assets/list-weak.png).
 |---|---|---|
 | The selection's buttons replace the column headings | The footer turns into the selection's bar | The headings stay readable and no column resizes |
 | 65 high rows in a boxed table on gray | 44 high rows, edge to edge | 16 rows in view instead of 10 |
-| Icons with no names | Names, in groups | Nobody has to learn ten icons |
+| Icons with no names | Names, in groups whose headings stand out from the options | Nobody has to learn ten icons, and the groups can be found at a glance |
 | "New product" above the table, search in the header | Main action in the header, search on the second bar | One place to look, on every page |
 | A sentence under the title | Nothing | The column headings already show what the page holds |
 | "Active" on every row | "Draft" on the one row that differs | A word on every row tells nothing |

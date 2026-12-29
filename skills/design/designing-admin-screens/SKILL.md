@@ -68,7 +68,7 @@ faults.
 
 | Part | Size | What goes in it |
 |---|---|---|
-| Navigation | 240 wide | the brand in a 56 bar at the top, items 32 high under group names, one active item, the account in a 56 bar at the foot |
+| Navigation | 240 wide | the brand in a 56 bar at the top, items 32 high in a softer ink at weight 400, under group names at 12 in weight 600 and full ink, one active item in weight 600 on its gray, the account in a 56 bar at the foot |
 | Header | 56, fixed, on every page | the title on the left; the page's actions on the right, the main one last |
 | Second bar | 48, fixed | tabs on the left, with search and filters on the right, or a record's state in plain words. Leave it out when a page has none of these |
 | Content | the rest | the only part that scrolls |
