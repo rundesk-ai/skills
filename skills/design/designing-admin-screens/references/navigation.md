@@ -45,6 +45,7 @@ between, and count the pages first.
 - The open page has the filled background, in whichever layer it sits.
 - A parent with its children showing has its name in weight 600 and its icon in the brand color, with no
   fill, so only one item looks open.
+- When its children close, the parent takes the fill as they shrink away.
 - A section whose pages stand in the second column keeps the fill in the first, because the two columns
   are read apart. In mini, the open section keeps the fill too.
 

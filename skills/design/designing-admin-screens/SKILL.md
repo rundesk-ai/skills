@@ -229,6 +229,12 @@ text.
   press Tab through the whole page, because a part with colors of its own, such as the navigation, can
   hide the signal.
 
+**Let what opens, closes or changes place move,** out as well as in: a panel slides in from its edge and
+back, a menu drops from its button, a fold grows and shrinks. Use the three speeds and the one curve in
+`admin.css`. The list behind, headings and columns stay still, nothing moves when a page loads, and nobody
+waits: a second press turns the movement around. Read [Motion](references/motion.md) before building
+anything that opens.
+
 Two traps:
 
 - **A ring appears around a field on a mouse click.** Browsers count a clicked text field as
@@ -258,8 +264,10 @@ You can't see a crooked line or a moving column in the code, so open the screens
    a reason.
 4. Measure the bar heights, both insets and the row heights against section 3. A few pixels are easy
    to miss by eye.
-5. Select rows, open help, save, and compare again: nothing may have moved.
-6. Have an agent that did not build the screens review the pictures, or say in your reply that nobody
+5. Select rows, open help, save, and compare again: nothing may have moved for good.
+6. Open and close everything that opens, and press again halfway. Look at the frames between, as
+   [Motion](references/motion.md) says.
+7. Have an agent that did not build the screens review the pictures, or say in your reply that nobody
    has.
 
 Read [Sources](references/sources.md) when auditing or changing a rule here.

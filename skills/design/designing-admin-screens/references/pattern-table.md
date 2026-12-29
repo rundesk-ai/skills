@@ -33,6 +33,7 @@ that needs a different answer changes the table first, and then every screen tha
 | Status | plain text, only on rows that differ; a State column on (name the lists whose rows move through states); tabs with counts where people work by status | |
 | Help | [?] beside the label | |
 | Warnings | tinted notice: info, warning, danger | |
+| Motion | what opens slides, drops or grows in, and goes back the same way; 120, 180 and 240 ms on one curve | |
 | Saved, failed | a note above the footer; a failure stays until closed | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |
 | Dates, money, empty value | (formats), and a dash | |

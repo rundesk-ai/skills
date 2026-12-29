@@ -30,6 +30,7 @@ You review how an admin's screens look and behave, as the person who will work i
    - **Sizes:** bars 56, second bar 48, rows 44, or 56 with a second line, table header 36, controls 36, or 32 in a bar or a table, cell padding 12, fields 16 apart, and on a phone 16 for the text in fields.
    - **Forms:** every field on the same columns, two or four; one form and one container for adding and editing one kind of record, a dialog, a side panel or a page; fields that belong together, such as starts and ends, on one row, and none for what the system already knows; a switch for on and off. A side panel has a footer only for a change, a new record or going through a list one by one, never two Save buttons, and its open row is marked in the list behind.
    - **Text:** no sentence under a title; help behind a [?]; a real warning in a tinted notice; deleting asks first, in a dialog that names the thing and what happens to what depends on it, unless one press on Undo restores all of it. An action on many rows has Undo too, or asks and says how many will really change. What charges, sends or prints always asks, because Undo can't take it back. A notice about a setting stays until the change is saved, and an error shows once, under its field.
+   - **Motion:** what opens, closes or changes place moves there and back the same way: a panel slides from its edge, a menu drops from its button, a dialog and a note fade and rise, a fold grows and shrinks. 120 ms for small things, 180 for dialogs, notes and folds, 240 for a panel. The list behind stays still, nothing moves when a page loads, focus shows at once, and a second press turns it around.
    - **Focus:** no ring or outline at all. A field shows focus by its border color, on a click and from the keyboard. Every other control shows it from the keyboard only, on its own edge, and a tab or a row's name by an underline in the accent color.
 
 ## 2. Take the pictures
@@ -68,6 +69,23 @@ Run this in the page on each screen at 1440 wide, and once more after selecting 
 ```
 
 The numbers in brackets count how often a value appears, so a value that appears once beside one that appears forty times is where to look. `headings` gives each heading's left, top and width. Compare all three before and after selecting rows. A bar that comes in above the table and pushes it down changes only the top, so unchanged widths don't prove that nothing moved.
+
+A still picture misses motion, so film it too. Run this with a selector for the thing that opens and for what opens it, once for opening, once for closing, and once with `again` to press the closing control 90 ms in:
+
+```js
+async ([thing, press, again]) => {
+  const rows = () => [...document.querySelectorAll('h1, th, tbody tr')].map(e => { const r = e.getBoundingClientRect(); return r.x + ',' + r.y; }).join(), before = rows(), frames = [];
+  let start, listMoved = false, pressed = !again;
+  document.querySelector(press).click();
+  await new Promise(done => { const look = t => { start ??= t; const e = document.querySelector(thing), c = e && getComputedStyle(e), r = e && e.getBoundingClientRect();
+    frames.push(!e || c.display == 'none' || c.visibility == 'hidden' ? `${Math.round(t - start)} ms: gone` : `${Math.round(t - start)} ms: ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.height)} high, ${Math.round(c.opacity * 100)}%`);
+    if (rows() != before) listMoved = true; if (!pressed && t - start > 90) { pressed = true; document.querySelector(again).click(); }
+    t - start < 450 ? requestAnimationFrame(look) : done(); }; requestAnimationFrame(look); });
+  return { frames, listMoved };
+}
+```
+
+A thing that is closed in one frame and fully open in the next does not move. Closing gets the same look as opening: most faults are there. Do it once more with Reduced Motion on, where nothing may travel.
 
 ## 4. Compare
 

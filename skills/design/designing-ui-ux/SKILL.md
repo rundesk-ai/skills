@@ -92,6 +92,9 @@ pointer and keyboard states, touch targets, gestures, or mixed-input behavior.
   ornamental icon rows, and decorative gradients that dilute the primary task.
 - Let structure encode real meaning: numbering for order, dividers for grouping, and motion for
   continuity or state change.
+- Give what opens, closes or changes place a short transition, out as well as in: 120 to 250 ms with
+  `ease`, from where it belongs and back. Keep everything else still, move nothing when a page loads,
+  let a second press turn it around at once, and use a fade or nothing under Reduced Motion.
 - Spend boldness in one place. Remove any decoration that does not clarify content, brand, state, or
   action.
 
