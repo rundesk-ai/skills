@@ -66,6 +66,6 @@ const draw = () => {
 };
 form.oninput = draw; draw();
 form.onsubmit = () => { if (!document.getElementById('changed').textContent) { toast('Nothing to save'); return false; } saved = inputs.map(value); draw(); toast('Settings saved'); return false; };
-document.getElementById('discard').onclick = () => { inputs.forEach((i, k) => i.type == 'checkbox' ? i.checked = saved[k] : i.value = saved[k]); draw(); };
+document.getElementById('discard').onclick = () => { inputs.forEach((i, k) => i.type == 'checkbox' ? i.checked = saved[k] : i.value = saved[k]); draw(); foot.querySelector('.main').focus(); };
 </script>
 </html>

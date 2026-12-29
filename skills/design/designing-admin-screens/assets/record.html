@@ -17,7 +17,7 @@
         <div>
           <div class="items"><table style="min-width:640px">
             <colgroup><col class="name"><col class="sku" style="--w:112"><col style="--w:88"><col style="--w:96"><col style="--w:120"></colgroup>
-            <thead><tr><th>Item</th><th class="sku">SKU</th><th class="num">Quantity</th><th class="num">Price</th><th class="num">Total</th></tr></thead>
+            <thead><tr><th class="name">Item</th><th class="sku">SKU</th><th class="num">Quantity</th><th class="num">Price</th><th class="num">Total</th></tr></thead>
             <tbody>
               <tr><td class="name"><a href="#">Anvil pruners, bypass blade</a></td><td class="quiet sku">PRN-0142</td><td class="num">1</td><td class="num">$38.00</td><td class="num">$38.00</td></tr>
               <tr><td class="name"><a href="#">Glazed pot, celadon, 32 cm</a></td><td class="quiet sku">POT-0262</td><td class="num">2</td><td class="num">$44.00</td><td class="num">$88.00</td></tr>
@@ -79,8 +79,9 @@
 const note = document.getElementById('note'); let saved = note.value;
 const draw = () => document.getElementById('unsaved').hidden = note.value == saved;
 note.oninput = draw;
-document.getElementById('discard').onclick = () => { note.value = saved; draw(); };
+document.getElementById('discard').onclick = () => { note.value = saved; draw(); note.focus(); };
 document.getElementById('cancel').onclick = () => document.getElementById('confirm').showModal();
-document.querySelector('.page').onsubmit = () => { saved = note.value; draw(); toast('Note saved'); return false; };
+document.getElementById('confirm').onclose = () => document.querySelector('[popovertarget=manage]').focus();  // the menu it came from is closed
+document.querySelector('.page').onsubmit = () => { saved = note.value; draw(); note.focus(); toast('Note saved'); return false; };
 </script>
 </html>

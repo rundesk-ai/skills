@@ -48,14 +48,23 @@ document.querySelector('.app').insertAdjacentHTML('afterbegin', `
     <div class="bar foot account"><div>Robin Vale<small>Store manager</small></div><button class="bare icon push" style="margin-right:-8px" aria-label="Account menu"><svg><use href="#i-updown"/></svg></button></div>
   </div>
 `);
-for (const link of document.querySelectorAll('.side nav a'))
-  if (link.childNodes[1].textContent == document.documentElement.dataset.page) link.setAttribute('aria-current', 'page');
+for (const link of document.querySelectorAll('.side nav a'))  // the link's own text, without a count beside it
+  if ([...link.childNodes].some(n => n.nodeType == 3 && n.data.trim() == document.documentElement.dataset.page)) link.setAttribute('aria-current', 'page');
+
+// Text from data goes through esc() before it is put into a page's HTML.
+const esc = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 // On a narrow window a button in the header opens the navigation; a press outside it or Escape closes it.
 const app = document.querySelector('.app');
-app.querySelector('header').insertAdjacentHTML('afterbegin', '<button type="button" class="bare icon menu" aria-label="Open navigation"><svg><use href="#i-menu"/></svg></button>');
-app.addEventListener('click', e => app.classList.toggle('nav-open', !!e.target.closest('.menu') || (app.classList.contains('nav-open') && !!e.target.closest('.side'))));
-app.addEventListener('keydown', e => e.key == 'Escape' && app.classList.remove('nav-open'));
+app.querySelector('header').insertAdjacentHTML('afterbegin', '<button type="button" class="bare icon menu" aria-expanded="false" aria-label="Navigation"><svg><use href="#i-menu"/></svg></button>');
+function navigation(open) {
+  if (open == app.classList.contains('nav-open')) return;
+  app.classList.toggle('nav-open', open);
+  const button = app.querySelector('.menu'); button.setAttribute('aria-expanded', open);
+  (open ? app.querySelector('.side nav a') : button).focus();
+}
+app.addEventListener('click', e => navigation(!!e.target.closest('.menu') || (app.classList.contains('nav-open') && !!e.target.closest('.side'))));
+app.addEventListener('keydown', e => e.key == 'Escape' && navigation(false));
 
 // Escape closes an open [?]; leaving it lets it open again.
 document.addEventListener('keydown', e => e.key == 'Escape' && document.querySelectorAll('.help:is(:hover, :focus-within)').forEach(h => h.classList.add('shut')));
@@ -65,7 +74,7 @@ for (const help of document.querySelectorAll('.help'))
 // Says what happened. A success leaves after five seconds; a failure stays until it is closed.
 function toast(text, failed = false) {
   document.querySelector('.toast')?.remove();
-  const place = document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
+  const place = document.activeElement.closest('dialog[open]') || document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
   place.insertAdjacentHTML('beforeend', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}"><span></span></div>`);
   const note = document.querySelector('.toast'), foot = document.querySelector('.page .foot:not([hidden])');
   note.firstChild.textContent = text; note.style.bottom = (foot ? foot.offsetHeight : 0) + 16 + 'px';

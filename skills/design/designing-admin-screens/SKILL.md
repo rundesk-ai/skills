@@ -80,9 +80,9 @@ deeper shade of the brand for links, ticks, switches and focus edges.
 - **Edge to edge.** Tables, bars and the lines between sections reach both sides at any window width:
   no card around a table, no gray margin, no vertical lines.
 - **Nothing moves.** Selecting, hovering, saving or opening help never shifts what is already there.
-  Give the new thing a place that was reserved for it, such as the footer. Two things may push content
-  down, because they answer what the person just did: an error under its field, and a notice that
-  appears once a setting is saved. A dialog opens in the middle and then keeps its top edge.
+  Give the new thing a place that was reserved for it, such as the footer. Only what answers the person's
+  own press may push content down: an error under its field, a notice once a setting is saved, or a row
+  that opens in place. A dialog opens in the middle and then keeps its top edge.
 
 **Which pages have a footer.** A list always does: the count and the pager, or the count alone when
 everything fits. Settings do, for Save. A report does only when it has more than one page. A dashboard
@@ -122,8 +122,8 @@ its last places empty; order it so that related fields share a row, and stretch 
 A switch among fields lines up with the fields themselves, not with their labels, and its label is short
 enough for one line.
 
-**On a narrow window** the least-needed column leaves first, then the table scrolls sideways in its
-own area while each row keeps its name in view. On a phone the navigation opens from a button in the
+**On a narrow window** the least-needed column leaves first, then the table stops shrinking and scrolls
+sideways in its own area, while each row keeps its name in view. On a phone the navigation opens from a button in the
 header, and fields stack.
 
 ## 4. Choose each pattern
@@ -138,8 +138,8 @@ header, and fields stack.
 | Turn a setting on or off | a switch, in a frame the size of a field | the person picks items from a set: checkboxes |
 | Pick one | a select | two or three short choices worth comparing: a segmented control |
 | Save settings | Save in the footer, always enabled, with a count of unsaved changes and a question before leaving with some. With none, pressing Save says there is nothing to save | a switch in a list row, which saves as it flips |
-| Delete, or anything that can't be undone | a dialog that names the thing and says what will happen, its red button repeating the verb | one press on Undo restores all of it: act at once, and put Undo in the note |
-| Show a status | plain text, only on rows that differ from the rest of that tab | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily |
+| Delete, or anything that can't be undone | a dialog that names the thing and says what will happen, its red button repeating the verb. When it needs an amount or a reason, the fields go in the same dialog, and the button says the amount | one press on Undo restores all of it: act at once, and put Undo in the note |
+| Show a status | plain text, only on rows that differ from the rest of that tab | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily. The owner asked to see it on every row: a column, with the usual value in gray |
 | Change a status | the row's menu and the record's page | |
 | Show one record | its own page, in the shape [Page types](references/pages.md) gives | there is little to read on it: its name opens the form, and its other actions sit in the row's menu |
 | Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | |
@@ -149,8 +149,9 @@ record, and use the choice for both adding and editing.
 
 - **A dialog** for a small form: up to about eight fields, with no tabs or uploads.
 - **A side panel over the list** for a bigger form that staff open one after another, such as products.
-  The list stays where it was, so the next one is a click away. Make it 800 wide with tabs for its parts,
-  a fixed footer with its buttons at the right and the main one last, and an address of its own.
+  The list stays where it was. Make the panel 800 wide with tabs for its parts, a fixed footer with its
+  buttons at the right and the main one last, and an address of its own. When staff go through many
+  records, add previous, next and "Save and next" to that footer.
 - **A page** for a record that people read and act on, such as an order.
 
 Closing any of them with changes asks first.
@@ -181,7 +182,8 @@ Pick by what the person risks:
    on keyboard focus, and Escape closes it.
 3. **A tinted notice with an icon,** when they must know it before going on: money, access, lost data,
    or something customers will notice. Use info, warning or danger. A warning about one switch can take
-   the free place beside it, where it moves nothing when it appears.
+   the free place beside it, where it moves nothing when it appears. A warning about a whole record in a
+   side panel goes in the panel's header, where every tab shows it.
 
 What is always true, such as which orders a price applies to, goes behind a [?]. A notice is for a
 state that is on now or an effect about to happen.

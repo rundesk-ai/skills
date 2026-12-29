@@ -28,8 +28,8 @@
         <colgroup><col class="tick"><col class="name"><col style="--w:112"><col style="--w:152"><col style="--w:152"><col style="--w:112"><col style="--w:96"><col class="spare" style="--w:120"><col class="menu-col"></colgroup>
         <thead><tr>
           <th><input type="checkbox" id="all" aria-label="Select all 50 on this page"></th>
-          <th class="name" aria-sort="ascending">Product <svg><use href="#i-up"/></svg></th><th>SKU</th><th>Category</th><th>Supplier</th>
-          <th class="num">In stock</th><th class="num">Price</th><th class="spare">Updated</th><th><span hidden>Actions</span></th>
+          <th class="name" aria-sort="ascending"><button>Product <svg><use href="#i-up"/></svg></button></th><th><button>SKU</button></th><th><button>Category</button></th><th><button>Supplier</button></th>
+          <th class="num"><button>In stock</button></th><th class="num"><button>Price</button></th><th class="spare"><button>Updated</button></th><th><span hidden>Actions</span></th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -90,10 +90,10 @@ const icon = id => `<svg><use href="#i-${id}"/></svg>`;
 document.querySelector('tbody').innerHTML = [...rows, ...more].map(([name, sku, cat, s, n, price], i) => {
   const stock = n == 0 ? '<span class="out">Out of stock</span>' : n < 10 ? `<span class="low">${n} left</span>` : n;
   const draft = i % 11 == 6, day = 28 - (i * 7) % 26;
-  return `<tr><td><input type="checkbox" aria-label="Select ${name}"></td><td class="name"><a href="#" title="${name}">${name}</a>${draft ? '<span class="quiet">Draft</span>' : ''}</td>
-    <td class="quiet">${sku}</td><td>${cat}</td><td>${S[s] || '<span class="quiet">–</span>'}</td><td class="num">${stock}</td>
-    <td class="num">$${price}</td><td class="quiet spare">Nov ${day}, 2026</td>
-    <td><button class="bare icon" popovertarget="row" aria-label="Actions for ${name}">${icon('dots')}</button></td></tr>`;
+  return `<tr><td><input type="checkbox" aria-label="Select ${esc(name)}"></td><td class="name"><a href="#" title="${esc(name)}">${esc(name)}</a>${draft ? '<span class="quiet">Draft</span>' : ''}</td>
+    <td class="quiet">${esc(sku)}</td><td>${esc(cat)}</td><td>${esc(S[s]) || '<span class="quiet">–</span>'}</td><td class="num">${stock}</td>
+    <td class="num">$${esc(price)}</td><td class="quiet spare">Nov ${day}, 2026</td>
+    <td><button class="bare icon" popovertarget="row" aria-label="Actions for ${esc(name)}">${icon('dots')}</button></td></tr>`;
 }).join('');
 
 const all = document.getElementById('all'), boxes = [...document.querySelectorAll('tbody input')];
@@ -105,7 +105,7 @@ const draw = () => {
 };
 all.onchange = () => { boxes.forEach(b => b.checked = all.checked); draw(); };
 boxes.forEach(b => b.onchange = draw);
-document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); draw(); };
+document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); draw(); all.focus(); };
 if (location.hash == '#selected') { [1, 4, 5].forEach(i => boxes[i].checked = true); draw(); }
 </script>
 </html>

@@ -60,7 +60,7 @@
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 body { font: 14px/20px var(--font); color: var(--ink); background: var(--page); }
-svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+svg:where(:has(> use)) { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 a { color: inherit; text-decoration: none; }
 
 /* Frame: only .content scrolls. */
@@ -98,13 +98,14 @@ button, .field { font: inherit; font-size: 13px; height: 32px; border-radius: va
 button { display: inline-flex; align-items: center; gap: 6px; padding: 0 11px; font-weight: 500; cursor: pointer; white-space: nowrap; }
 button:hover { background: var(--hover); border-color: var(--line-deep); }
 button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-button.main:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+button.main:hover:enabled { background: var(--accent-deep); border-color: var(--accent-deep); }
 button.bare { border-color: transparent; background: none; }
 button.bare:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 button.link { border-color: transparent; background: none; color: var(--accent-ink); padding: 0 7px; }
 button.link:hover { text-decoration: underline; }
 button.icon { width: 32px; padding: 0; justify-content: center; }
 button:disabled { color: var(--off); cursor: not-allowed; background: none; border-color: var(--line); }
+button.bare:disabled { border-color: transparent; }
 button svg.chev { width: 14px; height: 14px; color: var(--quiet); margin-right: -3px; }
 .field { display: flex; align-items: center; gap: 8px; padding: 0 10px; border-color: var(--edge); }
 .field svg { color: var(--quiet); }
@@ -149,6 +150,8 @@ td { height: var(--row); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 th[aria-sort] { color: var(--ink); }
 th svg { width: 12px; height: 12px; vertical-align: -2px; }
+/* A heading that sorts is a button, so a keyboard can press it too. */
+th button { height: 24px; margin: 0 -7px; padding: 0 6px; gap: 3px; border-color: transparent; background: none; font: inherit; color: inherit; }
 td.name { font-weight: 500; }
 td.name span { margin-left: 8px; font-weight: 400; }
 td.name a:hover { text-decoration: underline; }
@@ -228,6 +231,8 @@ input[role=switch]:focus-visible { box-shadow: inset 0 0 0 1px var(--page); bord
 .help button:hover { color: var(--ink); background: none; }
 .help button:focus-visible { border-color: var(--accent-ink); background: var(--tint); color: var(--accent-ink); }
 .help [role=tooltip] { position: absolute; z-index: 5; top: 26px; left: -8px; width: max-content; max-width: 280px; padding: 6px 10px; border-radius: var(--corner); background: var(--ink); color: var(--page); font-size: 12px; line-height: 16px; font-weight: 400; visibility: hidden; }
+.help [role=tooltip]::before { content: ""; position: absolute; inset: -8px; z-index: -1; }  /* lets the pointer cross onto the text */
+th:has(.help) { overflow: visible; }
 .help:hover [role=tooltip], .help button:focus-visible + [role=tooltip] { visibility: visible; }
 .help.shut [role=tooltip] { visibility: hidden !important; }
 .fields .help [role=tooltip] { top: auto; bottom: -2px; left: 24px; max-width: 160px; }  /* over the free end of the label, clear of its field */
@@ -247,33 +252,6 @@ dialog .fields { padding: 16px 24px 20px; overflow: auto; }
 dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 24px; border-top: 1px solid var(--line); }
 dialog footer span { margin-right: auto; align-self: center; }
 dialog footer button { height: var(--control); padding: 0 15px; font-size: 14px; }
-
-/* A narrow window: the navigation opens over the page, the second bar wraps, fields stack and a
-   table scrolls sideways inside the content area. */
-.menu { display: none; }
-@media (max-width: 860px) {
-  :root { --inset: 16px; }
-  .app { grid-template-columns: minmax(0, 1fr); }
-  .side { position: fixed; inset: 0 auto 0 0; z-index: 10; width: var(--nav); transform: translateX(-100%); visibility: hidden; }
-  .nav-open .side { transform: none; visibility: visible; box-shadow: 0 0 0 100vmax var(--shade); }
-  button.menu { display: inline-flex; margin-left: -8px; }
-  .subbar { height: auto; flex-wrap: wrap; padding-bottom: 8px; }
-  .subbar:not(:has(.tabs + *)) { padding-bottom: 0; }
-  th.name, td.name { position: sticky; left: 0; z-index: 1; background: inherit; }  /* a row keeps its name while the rest scrolls */
-  th.name { z-index: 2; background: var(--band); }
-  .subbar.state { gap: 4px 16px; padding-block: 12px; align-content: center; }
-  .crumb a, .crumb svg { display: none; }
-  .tabs { flex-basis: 100%; height: 47px; overflow-x: auto; margin: 0; }
-  .tabs a { margin-bottom: 0; white-space: nowrap; }
-  .subbar .field { flex: 1; margin-left: 0; }
-  .group, .fields { grid-template-columns: minmax(0, 1fr); }
-  .group { row-gap: 12px; }
-  .figures { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
-  .figures > div { border-top: 1px solid var(--line); }
-  .halves { grid-template-columns: minmax(0, 1fr); }
-  dialog.panel { max-width: 100vw; }
-  .foot.picked { height: auto; min-height: var(--bar); flex-wrap: wrap; padding-block: 11px; }
-}
 
 /* A side panel, for a big form over its list: a dialog along the right edge, its bars level with the page's. */
 dialog.panel { width: 800px; max-width: calc(100vw - var(--nav)); height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
@@ -352,7 +330,7 @@ textarea:focus { border-color: var(--accent-ink); }
   .items table { min-width: 0 !important; }
   .items .sku { display: none; }  /* leave out what a phone can miss, and size these columns to yours */
   .items col:not(.name) { width: 80px; }
-  .items col:last-child { width: 88px; }
+  .items col:last-child { width: 104px; }
   .items :is(th, td):not(:first-child, :last-child) { padding-inline: 6px; }
   .items :is(th, td):first-child { padding-right: 6px; }
   .items :is(th, td):last-child { padding-left: 6px; }
@@ -368,3 +346,35 @@ td .field, td select { height: 32px; font-size: 13px; }
 
 /* The browser's own date and time icons, as quiet as the rest. */
 ::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; }
+.toast button:focus-visible { border-color: currentColor; }
+
+/* What can't be used now is paler, whichever control it is. */
+input[type=checkbox]:disabled, select:disabled, textarea:disabled, .field:has(:disabled), .toggle:has(:disabled) { opacity: .5; cursor: not-allowed; }
+
+/* Last, so that it wins over everything above. A narrow window: the navigation opens over the page, the second bar wraps, fields stack and a
+   table scrolls sideways inside the content area. */
+.menu { display: none; }
+@media (max-width: 860px) {
+  :root { --inset: 16px; }
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { position: fixed; inset: 0 auto 0 0; z-index: 10; width: var(--nav); transform: translateX(-100%); visibility: hidden; }
+  .nav-open .page { pointer-events: none; }  /* a press beside the navigation closes it, and nothing more */
+  .nav-open .side { transform: none; visibility: visible; box-shadow: 0 0 0 100vmax var(--shade); }
+  button.menu { display: inline-flex; margin-left: -8px; }
+  .subbar { height: auto; flex-wrap: wrap; padding-bottom: 8px; }
+  .subbar:has(> .tabs:only-child) { padding-bottom: 0; }
+  th.name, td.name { position: sticky; left: 0; z-index: 1; background: inherit; }  /* a row keeps its name while the rest scrolls */
+  th.name { z-index: 2; background: var(--band); }
+  .subbar.state { gap: 4px 16px; padding-block: 12px; align-content: center; }
+  .crumb a, .crumb svg { display: none; }
+  .tabs { flex-basis: 100%; height: 47px; overflow-x: auto; margin: 0; }
+  .tabs a { margin-bottom: 0; white-space: nowrap; }
+  .subbar .field { flex: 1; margin-left: 0; }
+  .group, .fields { grid-template-columns: minmax(0, 1fr); }
+  .group { row-gap: 12px; }
+  .figures { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .figures > div { border-top: 1px solid var(--line); }
+  .halves { grid-template-columns: minmax(0, 1fr); }
+  dialog.panel { max-width: 100vw; }
+  .foot.picked { height: auto; min-height: var(--bar); flex-wrap: wrap; padding-block: 11px; }
+}

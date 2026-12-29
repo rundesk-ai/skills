@@ -47,4 +47,4 @@ A report is a table people check and take away.
 - Totals stand in the table's last row, in weight 600, and cover every row the filters match, not just
   this page.
 - A row that sums up others opens in place to show what its figure is made of.
-- Export gives every row the filters match, not just this page.
+- Export gives every row the filters match, not just this page. It is an ordinary button, not a filled one.

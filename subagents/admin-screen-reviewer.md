@@ -26,7 +26,7 @@ You review how an admin's screens look and behave, as the person who will work i
 2. Load any guidance your tooling offers on admin screens, and open the example pictures that come with it.
 3. Where neither settles something, hold the screens to this:
    - **Frame:** navigation with names, 240 or 200 wide, or 56 with icons where the project or a person chose it; the open page and its parents marked, a fixed header with the title left and the main action last on the right, tabs and filters on one second bar, content that alone scrolls, a fixed footer for paging, the selection's actions or Save. The second bar and the footer are there only when they have a job: a list and settings always have a footer, a dashboard and an unchanged record don't, and a report does only when it has more than one page. A record's page has tables on the left and facts on the right, with one line between them.
-   - **Lines:** one inset of 24 for everything, content as wide on one page as on the next, bars that meet share a height, tables and section lines run edge to edge, no card around a table.
+   - **Lines:** one inset of 24 for everything, content as wide on one page as on the next, bars that meet share a height, tables and section lines run edge to edge, no card around a table or a figure. A dashboard's figures stand in one band with lines between them. Numbers and money stand at the right of their column, and an empty value is a dash.
    - **Sizes:** bars 56, second bar 48, rows 44, or 56 with a second line, table header 36, controls 36, or 32 in a bar or a table, cell padding 12, fields 16 apart.
    - **Forms:** every field on the same columns, two or four; one form and one container for adding and editing one kind of record, a dialog, a side panel or a page; a switch for on and off.
    - **Text:** no sentence under a title; help behind a [?]; a real warning in a tinted notice; deleting asks first, in a dialog that names the thing, unless one press on Undo restores all of it.
@@ -52,11 +52,12 @@ Run this in the page on each screen at 1440 wide, and once more after selecting 
   const tally = a => Object.entries(a.reduce((m, v) => (m[v] = (m[v] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([v, n]) => `${v} (${n})`).join(', ');
   const heights = q => tally(all.filter(e => e.matches(q)).map(e => px(e.getBoundingClientRect().height)));
   const text = all.filter(e => [...e.childNodes].some(n => n.nodeType == 3 && n.data.trim())).map(e => { const r = document.createRange(); r.selectNodeContents(e); return [e, r.getBoundingClientRect()]; });
+  const box = e => [e, e.parentElement, e.parentElement.parentElement].find(x => x && parseFloat(getComputedStyle(x).borderTopWidth)) || e;  // a field's border may sit on the element around it
   const lines = new Set();
-  for (const e of all) { const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (r.width < innerWidth * .15 || e.closest('tbody')) continue;
+  for (const e of all) { const r = (e.matches('th, td') ? e.parentElement : e).getBoundingClientRect(), c = getComputedStyle(e); if (r.width < innerWidth * .15 || e.closest('tbody')) continue;
     if (parseFloat(c.borderTopWidth)) lines.add(`${px(r.top)}: ${px(r.left)} to ${px(r.right)}`); if (parseFloat(c.borderBottomWidth)) lines.add(`${px(r.bottom)}: ${px(r.left)} to ${px(r.right)}`); }
   return { lines: [...lines].sort((a, b) => parseInt(a) - parseInt(b)).slice(0, 40), rows: heights('tbody tr'), tableHead: heights('thead tr'), buttons: heights('button, [role=button]'),
-    fields: heights('input:not([type=checkbox], [type=radio]), select, textarea, [role=combobox]'), textSizes: tally(text.map(([e]) => getComputedStyle(e).fontSize)),
+    fields: tally(all.filter(e => e.matches('input:not([type=checkbox], [type=radio]), select, textarea, [role=combobox]')).map(e => px(box(e).getBoundingClientRect().height))), textSizes: tally(text.map(([e]) => getComputedStyle(e).fontSize)),
     textStarts: tally(text.map(([, r]) => px(r.left))), buttonEnds: tally(all.filter(e => e.matches('button, a')).map(e => px(e.getBoundingClientRect().right))),
     headings: all.filter(e => e.matches('h1, th')).map(e => { const r = e.getBoundingClientRect(); return `${e.textContent.trim().slice(0, 20)} ${px(r.left)},${px(r.top)} ${px(r.width)}`; }),
     cutOff: all.filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX == 'hidden').map(e => e.textContent.trim().slice(0, 40)).slice(0, 10), pageScrollsSideways: document.documentElement.scrollWidth > innerWidth };
@@ -73,9 +74,11 @@ The numbers in brackets count how often a value appears, so a value that appears
 4. **Each thing on the screen.** Name its job. Report what has none, such as a badge that reads the same on every row.
 5. **What each control tells the person.** What can be clicked, what is selected, unsaved, saving, dangerous, or needs attention.
 
+6. **The standard, line by line.** Go through every bullet of the standard for each screen, and note whether it holds. Do this last: it catches the fault that is the same on every row, which the eye stops seeing.
+
 ## 5. Report
 
-Report what a person would notice while working, ranked by how often they would meet it. Leave out taste: a finding names the rule, the other screen or the example it breaks. A clean review is a good result; say so and stop.
+Report what a person would notice while working, ranked by how often they would meet it. A button, tab or search that does nothing because no server stands behind it yet, and made-up data that contradicts itself, go under Not looked at. Leave out taste: a finding names the rule, the other screen or the example it breaks. A clean review is a good result; say so and stop.
 
 ```
 ## Admin screens review: <screens>

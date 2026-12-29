@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-page="Students">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Students</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><div class="page">
+<header class="bar"><h1>Students</h1><button class="main push"><svg class=""><use href="#i-plus"/></svg>Add student</button></header>
+<div class="subbar"><label class="field" style="width:256px"><svg class=""><use href="#i-search"/></svg><input type="search" placeholder="Search name or email" aria-label="Search name or email"></label></div>
+<main class="content"><h2 class="again">All students</h2><div class="box"><table class="roomy" style="min-width:800px"><colgroup><col class="name"><col style="--w:280"><col style="--w:140"><col style="--w:130"></colgroup>
+<thead><tr><th>Name</th><th>Email</th><th>Joined</th><th class="num">Classes</th></tr></thead><tbody></tbody></table></div></main>
+<footer class="bar foot"><span class="quiet">44 students</span></footer>
+</div></div><script src="app.js"></script><script>
+const first = 'Alma Bodil Ciro Dunja Esben Fleur Gita Hiro Ilka Jarle'.split(' '), last = 'Abbott Brisco Cole Dahl Everly Frost Grange'.split(' ');
+const who = i => first[i % 10] + ' ' + last[(i * 3 + (i / 10 | 0)) % 7];
+const $ = id => document.getElementById(id);
+document.querySelector('tbody').innerHTML = Array.from({ length: 44 }, (_, i) => `<tr><td class="name"><a href="#">${who(i)}</a></td><td>${who(i).toLowerCase().replace(' ', '.')}@example.com</td><td>${String(1 + i % 12).padStart(2, '0')}/${String(3 + i % 25).padStart(2, '0')}/2026</td><td class="num">${1 + i * 5 % 14}</td></tr>`).join('');
+</script></html>
