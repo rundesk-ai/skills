@@ -358,7 +358,7 @@ td .field, td select { height: 32px; font-size: 13px; }
 /* Motion. A thing comes in from where it belongs and goes back the same way. --quick is for color, hover, help,
    menus and ticks; --move for dialogs, notes, switches, folds and bars; --slide for what travels far. Closing takes
    the next shorter speed, except what travels far. Nothing moves when a page loads, and a second press turns a
-   movement around from where it is, because all of it is transitions and none of it is animations. */
+   movement around from where it is, because all of it is transitions. Only a spinner is an animation. */
 button, select, textarea, .field, .toggle, .side nav a, .tabs a, .facts a.count, tbody tr, input[type=checkbox]:not([role=switch]) { transition: background-color var(--quick) var(--ease), border-color var(--quick) var(--ease), color var(--quick) var(--ease); }
 :focus-visible, .field:focus-within, select:focus, textarea:focus { transition: none !important; }  /* focus shows at once */
 .foot { transition: background-color var(--move) var(--ease); }
@@ -431,6 +431,17 @@ tr.fold > td { height: 0; padding: 0; border: 0; overflow: visible; }
   @starting-style { dialog.panel[open] { opacity: 0; } }
   .comes, .opens, .unfold svg, .parent svg, input[role=switch]::before { transition: none !important; }
 }
+
+/* A button at work: a spinner stands in its icon's place, or in its label's when it has no icon. The width stays, and
+   its name stays for assistive technology. Set aria-busy with working() in frame.js. */
+button[aria-busy=true] { position: relative; cursor: progress; }
+button[aria-busy=true] > svg:first-child, button[aria-busy=true]:not(:has(> svg:first-child))::after { box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: turn .8s linear infinite; }
+button[aria-busy=true] > svg:first-child > use { visibility: hidden; }
+button[aria-busy=true]:not(:has(> svg:first-child)) { -webkit-text-fill-color: transparent; }  /* hides the words, not the spinner */
+button[aria-busy=true]:not(:has(> svg:first-child))::after { content: ""; position: absolute; inset: 0; width: 16px; height: 16px; margin: auto; }
+@keyframes turn { to { rotate: 1turn; } }
+@keyframes pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { button[aria-busy=true] > svg:first-child, button[aria-busy=true]::after { animation: pulse 1.6s ease infinite !important; } }
 
 /* What can't be used now is paler, whichever control it is. */
 input[type=checkbox]:disabled, select:disabled, textarea:disabled, .field:has(:disabled), .toggle:has(:disabled) { opacity: .5; cursor: not-allowed; }

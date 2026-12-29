@@ -68,6 +68,7 @@ overlap.[^naming-terms][^actions] The rest of the nearby work has one owner each
 | R15 | designing-ui-ux makes one choice, a page or a side panel, for each kind of record whose form does not fit a dialog, and opens adding and editing it the same way. | [Build hierarchy before decoration](../../skills/design/designing-ui-ux/SKILL.md#build-hierarchy-before-decoration) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W15 |
 | R16 | designing-ui-ux shows focus on the control's own edge instead of a ring around it, keeps it visible from the keyboard, and checks that a clicked field draws no ring. | [Make accessibility part of quality](../../skills/design/designing-ui-ux/SKILL.md#make-accessibility-part-of-quality) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W16 |
 | R17 | designing-ui-ux gives what opens, closes or changes place a short transition both ways, keeps the rest still, and honors Reduced Motion. | [Build hierarchy before decoration](../../skills/design/designing-ui-ux/SKILL.md#build-hierarchy-before-decoration) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W18 |
+| R18 | designing-ui-ux shows a button at work with a spinner in place of its icon or label, its width unchanged. | [forms-and-feedback.md](../../skills/design/designing-ui-ux/references/forms-and-feedback.md) | [validation](../../bench/designing-ui-ux/validation.md) UIX-W19 |
 
 ## Protected requirements
 

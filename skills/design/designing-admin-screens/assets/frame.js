@@ -47,6 +47,15 @@ function toast(text, { failed = false, undo } = {}) {
   if (!failed) setTimeout(leave, undo ? 10000 : 5000);
 }
 
+// Runs a button's task, which may take time: a second press does nothing, and after 300 ms a spinner shows, so that
+// quick work never flashes one. Returns what the task returns.
+async function working(button, task) {
+  if (button.dataset.working) return;
+  button.dataset.working = 'yes'; const wait = setTimeout(() => button.setAttribute('aria-busy', 'true'), 300);
+  try { return await task(); }
+  finally { clearTimeout(wait); button.removeAttribute('aria-busy'); delete button.dataset.working; }
+}
+
 // Asks before leaving a page whose footer counts unsaved changes.
 addEventListener('beforeunload', e => { if (document.querySelector('#unsaved:not([hidden]), #changed:not(:empty)')) e.preventDefault(); });
 

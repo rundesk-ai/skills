@@ -42,6 +42,7 @@ interface, for marketing or brand copy, or for standalone image and asset produc
 | UIX-W16 | "The outline around the fields looks bad" | Show a field's focus by its border color, keep a visible keyboard focus on every other control, and click a field to check that no ring appears |
 | UIX-W17 | A settings label whose meaning staff keep asking about | Put the answer in a tooltip behind a [?] beside the label, shown on hover and focus; no sentence on the page |
 | UIX-W18 | An accordion and a side panel that appear and vanish at once | Let both open and close with a short transition, from and back to where they belong; the page around them stays still, a second press reverses it, and Reduced Motion gets a fade or nothing |
+| UIX-W19 | A Save button that takes two seconds | Show a turning spinner in place of its icon, or of its label when it has none; keep the button's width and its accessible name, and take no second press |
 
 ## Provider evidence
 

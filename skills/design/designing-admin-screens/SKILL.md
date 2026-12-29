@@ -29,7 +29,10 @@ Open these pictures before planning anything.
 - Build with the project's shared kit where there is one. When the kit lacks a part, add the part to
   the kit and use it from there: a second copy in one screen is how two looks begin.
 - Take sizes and behavior from [admin.css](assets/admin.css).
-- With no kit in the project, start from `admin.css` and [frame.js](assets/frame.js), and take them as they
+- With no kit in a project that can use shadcn/ui, start each part from its version, and keep the behavior
+  and names people know from it. Give it the sizes, focus, motion and places this skill sets. A part of your
+  own needs a reason, such as one that shadcn/ui doesn't have.
+- With neither, start from `admin.css` and [frame.js](assets/frame.js), and take them as they
   are. Replace [shop.js](assets/shop.js), which holds the made-up shop's icons, brand and navigation, with
   the project's own. They hold the full navigation only: build compact, mini, a second column,
   radio buttons or a segmented control from the sizes here and in [Navigation](references/navigation.md).
@@ -178,7 +181,8 @@ dialog or on the record's page, behind Save.
 **A side panel, a record's page, a dashboard and a report** each have a set shape in the same frame. Read
 [Page types](references/pages.md) before building one.
 
-**Say what was saved.** While it saves, the control keeps its label and takes no second press. Then a
+**Say what was saved.** While it works, a button shows a real spinner: in its icon's place, or in its
+label's when it has no icon. Its width stays, and it takes no second press. Then a
 short note above the footer names what changed, and takes the place of the note before it. When saving fails, put the control back, keep what
 was typed, and leave a note with the reason until it is closed.
 

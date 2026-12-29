@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="admin.css">
 <div class="app">
   <div class="page">
-    <header class="bar"><h1>Sales by day</h1><button class="push">Export</button></header>
+    <header class="bar"><h1>Sales by day</h1><button class="push" id="export">Export</button></header>
     <div class="subbar">
       <select aria-label="Period"><option>December 2026</option><option>November 2026</option></select>
       <select aria-label="Sold through"><option>Website and store</option><option>Website</option><option>Store</option></select>
@@ -45,5 +45,9 @@ document.getElementById('days').onclick = e => {
   const open = button.getAttribute('aria-expanded') == 'false';
   button.setAttribute('aria-expanded', open); document.getElementById(button.getAttribute('aria-controls')).classList.toggle('open', open);
 };
+document.getElementById('export').onclick = e => working(e.currentTarget, async () => {
+  await new Promise(done => setTimeout(done, 1500));  // drawn only: your server makes the file here
+  toast('Sales by day exported');
+});
 </script>
 </html>

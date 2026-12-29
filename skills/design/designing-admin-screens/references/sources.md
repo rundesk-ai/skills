@@ -52,3 +52,6 @@ and open.
 - [ARIA Authoring Practices, Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) keeps a switch
   for two states and says to choose the role that fits the design and meaning. Using a switch for a
   setting and a checkbox for picking from a set is this skill's choice within that.
+- [shadcn/ui, introduction](https://ui.shadcn.com/docs), read 29 December 2026, calls itself "not a component library"
+  but "how you build your component library": its parts are copied into the project and changed there. That
+  is why this skill can start from them and still set its own sizes, focus and motion.
