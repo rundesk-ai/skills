@@ -37,10 +37,13 @@ app.addEventListener('keydown', e => e.key == 'Escape' && navigation(false));
     if (on == helped) return;
     helped?.querySelector('[role=tooltip]').hidePopover(); helped = on; if (!on) return;
     const tip = on.querySelector('[role=tooltip]'), b = on.querySelector('button').getBoundingClientRect();
-    tip.popover = 'manual'; tip.showPopover();
-    const above = b.top - tip.offsetHeight - 4;
-    tip.style.top = (above < 8 ? b.bottom + 4 : above) + 'px';
-    tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, b.left + (b.width - tip.offsetWidth) / 2)) + 'px';
+    tip.popover = 'manual'; tip.style.width = ''; tip.showPopover();
+    // CSS evens the lines out but leaves the box as wide as before, so the lines are measured.
+    const words = document.createRange(); words.selectNodeContents(tip); const lines = [...words.getClientRects()], room = getComputedStyle(tip);
+    tip.style.width = Math.ceil(Math.max(...lines.map(l => l.right)) - Math.min(...lines.map(l => l.left)) + parseFloat(room.paddingLeft) + parseFloat(room.paddingRight)) + 'px';
+    const above = b.top - tip.offsetHeight - 6, middle = b.left + b.width / 2, left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, middle - tip.offsetWidth / 2));
+    tip.classList.toggle('under', above < 8); tip.style.top = (above < 8 ? b.bottom + 6 : above) + 'px'; tip.style.left = left + 'px';
+    tip.style.setProperty('--middle', middle - left + 'px');  // its arrow points at the [?], also near an edge
   };
   document.addEventListener('pointerover', e => {
     const on = e.target.closest('.help'); if (on != shut) shut = null;
@@ -153,6 +156,58 @@ function listKeys(body, { clear } = {}) {
   let copying = false; body.addEventListener('pointerdown', e => { if (e.button == 2 || e.ctrlKey) copying = !getSelection().isCollapsed && getSelection().containsNode(e.target, true); }, true);
   body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('input, select, textarea') || copying) return; e.preventDefault(); getSelection().removeAllRanges(); menu(r, { x: e.clientX, y: e.clientY }); });
 }
+// What scrolls inside a dialog or a panel has a slim bar over its content: no track, no width of its own, shown under the
+// pointer and while one scrolls. The page's own content keeps the browser's bar.
+// It is drawn for the fields of a dialog, and for anything else with data-slim that is there when the page loads.
+for (const area of document.querySelectorAll('dialog .fields, [data-slim]')) {
+  const bar = document.createElement('div'), thumb = document.createElement('div'); bar.className = 'slim'; bar.append(thumb); area.after(bar); area.classList.add('scrolls'); let quiet;
+  const draw = () => {
+    const all = area.scrollHeight, seen = area.clientHeight, long = Math.max(24, (seen - 4) * seen / all); bar.hidden = all <= seen + 1 || !seen;
+    bar.style.cssText = `top:${area.offsetTop}px; height:${seen}px`; thumb.style.cssText = `height:${long}px; translate:0 ${(seen - 4 - long) * area.scrollTop / Math.max(1, all - seen)}px`;
+  };
+  area.addEventListener('scroll', () => { draw(); bar.classList.add('on'); clearTimeout(quiet); quiet = setTimeout(() => bar.classList.remove('on'), 600); }, { passive: true });
+  const sizes = new ResizeObserver(draw), watch = () => { for (const e of [area, ...area.children]) sizes.observe(e); draw(); }; watch(); new MutationObserver(watch).observe(area, { childList: true });
+  bar.onwheel = e => area.scrollTop += e.deltaY;  // it lies over the area's edge
+  thumb.onpointerdown = e => { if (e.button) return; thumb.setPointerCapture(e.pointerId); const y = e.clientY, from = area.scrollTop; thumb.onpointermove = m => area.scrollTop = from + (m.clientY - y) * area.scrollHeight / area.clientHeight; e.preventDefault(); };
+  thumb.onpointerup = thumb.onpointercancel = () => thumb.onpointermove = null;
+}
+
+// Lets a person make a table's columns wider at the right edge of their heading, from 80 to 800, or to its
+// own width where that is more. The other columns keep theirs, so the table gets wider and scrolls; the last one takes what
+// is left and has no edge. A double click goes back; from the keyboard it is Shift with an arrow on the heading. The widths
+// are remembered under `name`. Not on a phone. Returns a function to call after a column was shown or hidden.
+function resizableColumns(table, name) {
+  const heads = [...table.tHead.rows[0].cells], cols = [...table.querySelectorAll('col')], first = table.style.minWidth, key = i => heads[i].querySelector('[data-sort]')?.dataset.sort || String(i);
+  let kept = {}; try { kept = JSON.parse(localStorage.getItem(name)) || {}; } catch {}  // a browser can forbid storage
+  const keep = () => { try { localStorage.setItem(name, JSON.stringify(kept)); } catch {} };
+  const pulled = heads.map((_, i) => i).filter(i => i < cols.length - 1 && !cols[i].matches('.tick, .menu-col')), last = cols.length - 1, box = table.parentElement;
+  const own = [];  // each column's width before anyone pulled it
+  function apply() {
+    if (!table.offsetWidth) return;  // hidden, so there is nothing to measure
+    const along = box.scrollLeft; cols.forEach(c => c.style.width = ''); table.style.minWidth = first;
+    heads.forEach((h, i) => own[i] = h.getBoundingClientRect().width);
+    if (innerWidth > 860 && pulled.some(i => kept[key(i)] >= 80)) set();
+    box.scrollLeft = along;  // measuring made the table narrow for a moment
+  }
+  function set() {
+    const wide = [...own]; for (const i of pulled) if (wide[i] && kept[key(i)] >= 80) wide[i] = Math.min(Math.max(800, own[i]), kept[key(i)]);
+    cols.forEach((c, i) => c.style.width = i == last ? 'auto' : wide[i] + 'px');  // the last one takes what is left, so that lines still reach the edge
+    table.style.minWidth = wide.reduce((a, b) => a + b, 0) + 'px';
+  }
+  const pull = (i, width) => { kept[key(i)] = Math.round(Math.max(80, Math.min(Math.max(800, own[i]), width))); apply(); };
+  for (const i of pulled) {
+    const head = heads[i]; head.insertAdjacentHTML('beforeend', '<div class="pull" aria-hidden="true"></div>'); const edge = head.lastElementChild;
+    edge.onpointerdown = e => { if (e.button) return; edge.setPointerCapture(e.pointerId); edge.classList.add('held'); const x = e.clientX, from = head.getBoundingClientRect().width; edge.onpointermove = m => pull(i, from + m.clientX - x); e.preventDefault(); };
+    edge.onpointerup = edge.onpointercancel = () => { edge.onpointermove = null; edge.classList.remove('held'); keep(); };
+    edge.ondblclick = () => { delete kept[key(i)]; apply(); keep(); };
+    const button = head.querySelector('button'); if (!button) continue;
+    button.setAttribute('aria-keyshortcuts', 'Shift+ArrowLeft Shift+ArrowRight');
+    button.addEventListener('keydown', e => { const by = { ArrowLeft: -16, ArrowRight: 16 }[e.key]; if (by && e.shiftKey && innerWidth > 860) { e.preventDefault(); pull(i, head.getBoundingClientRect().width + by); keep(); head.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } });
+  }
+  let seen = 0; new ResizeObserver(([{ contentRect: { width } }]) => { if (Math.round(width) != seen) { seen = Math.round(width); apply(); } }).observe(box);
+  apply(); return apply;
+}
+
 // Lets a person drag the left edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A
 // double click goes back to 800, arrows move it from the keyboard, and the width is remembered under `name`.
 function resizable(panel, name) {
