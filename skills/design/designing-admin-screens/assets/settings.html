@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-page="Settings">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Store settings</title>
+<link rel="stylesheet" href="admin.css">
+<div class="app">
+  <form class="page" onsubmit="return false">
+    <header class="bar"><h1>Settings</h1></header>
+    <div class="subbar">
+      <nav class="tabs" aria-label="Settings">
+        <a href="#" aria-current="page">Store</a><a href="#">Payments</a><a href="#">Taxes</a><a href="#">Staff</a><a href="#">API keys</a>
+      </nav>
+    </div>
+    <main class="content">
+      <section class="group">
+        <h2>Ordering</h2>
+        <div class="fields">
+          <p class="notice warning wide"><svg><use href="#i-warn"/></svg>Checkout is paused. Customers can browse, but nobody can place an order.</p>
+          <label class="toggle">Pause checkout<input type="checkbox" role="switch" checked></label>
+          <label class="toggle">Let customers order out-of-stock items<input type="checkbox" role="switch"></label>
+          <label class="toggle">Ask for a phone number<input type="checkbox" role="switch" checked></label>
+        </div>
+      </section>
+      <section class="group">
+        <h2>Shipping <span class="help"><button type="button" aria-label="About shipping" aria-describedby="h1"><svg><use href="#i-help"/></svg></button><span role="tooltip" id="h1">Retail orders only. Trade orders use the prices under Trade accounts.</span></span></h2>
+        <div class="fields">
+          <div><label for="ship">Standard shipping</label><div class="field"><span class="unit">$</span><input id="ship" value="6.50" inputmode="decimal"></div></div>
+          <div><label for="free">Free shipping from</label><div class="field"><span class="unit">$</span><input id="free" value="75.00" inputmode="decimal"></div></div>
+          <div><label for="from">Ships from</label><select id="from"><option>Main warehouse</option><option>Shop floor</option></select></div>
+          <div><label for="days">Packing time</label><select id="days"><option>2 working days</option><option>1 working day</option></select></div>
+        </div>
+      </section>
+      <section class="group">
+        <h2>Trade accounts</h2>
+        <div class="fields">
+          <div><label for="disc">Discount</label><div class="field"><input id="disc" value="20" inputmode="numeric"><span class="unit">%</span></div></div>
+          <div><label for="min">Order minimum</label><div class="field"><span class="unit">$</span><input id="min" value="250.00" inputmode="decimal"></div></div>
+          <div><label for="tship">Shipping</label><div class="field"><span class="unit">$</span><input id="tship" value="12.00" inputmode="decimal"></div></div>
+          <div><label for="tfree">Free shipping from</label><div class="field"><span class="unit">$</span><input id="tfree" value="500.00" inputmode="decimal"></div></div>
+        </div>
+      </section>
+      <section class="group">
+        <h2>Emails to staff</h2>
+        <div class="fields">
+          <label class="toggle">New order<input type="checkbox" role="switch" checked></label>
+          <label class="toggle">Product low in stock<input type="checkbox" role="switch" checked></label>
+          <label class="toggle">Weekly sales summary<input type="checkbox" role="switch"></label>
+        </div>
+      </section>
+    </main>
+    <footer class="bar foot"><span id="changed" role="status"></span><button type="button" class="push" id="discard" hidden>Discard</button><button class="main">Save changes</button></footer>
+  </form>
+</div>
+<script src="frame.js"></script>
+<script>
+// The footer counts what is unsaved, in the tint a selection uses: both are work still in hand.
+const form = document.querySelector('form'), foot = document.querySelector('.page .foot'), inputs = [...form.querySelectorAll('input, select')];
+const value = i => i.type == 'checkbox' ? i.checked : i.value;
+let saved = inputs.map(value);
+const draw = () => {
+  const n = inputs.filter((i, k) => value(i) != saved[k]).length;
+  document.getElementById('changed').textContent = n ? `${n} unsaved ${n == 1 ? 'change' : 'changes'}` : '';
+  document.getElementById('discard').hidden = !n; foot.classList.toggle('picked', !!n);
+  foot.querySelector('.main').classList.toggle('push', !n);
+};
+form.oninput = draw; draw();
+form.onsubmit = () => { if (!document.getElementById('changed').textContent) { toast('Nothing to save'); return false; } saved = inputs.map(value); draw(); toast('Settings saved'); return false; };
+document.getElementById('discard').onclick = () => { inputs.forEach((i, k) => i.type == 'checkbox' ? i.checked = saved[k] : i.value = saved[k]); draw(); };
+</script>
+</html>

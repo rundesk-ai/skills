@@ -1,0 +1,68 @@
+# Examples
+
+Open both pictures of each pair. The weak versions are pictures only, so that no code from them is
+copied.
+
+## A list with rows selected
+
+Good: [list.png](../assets/list.png), built by [list.html](../assets/list.html).
+Weak: [list-weak.png](../assets/list-weak.png).
+
+| Weak | Good | Why |
+|---|---|---|
+| The selection's buttons replace the column headings | The footer turns into the selection's bar | The headings stay readable and no column resizes |
+| 65 high rows in a boxed table on gray | 44 high rows, edge to edge | 16 rows in view instead of 10 |
+| Icons with no names | Names, in groups | Nobody has to learn ten icons |
+| "New product" above the table, search in the header | Main action in the header, search on the second bar | One place to look, on every page |
+| A sentence under the title | Nothing | The column headings already show what the page holds |
+| "Active" on every row | "Draft" on the one row that differs | A word on every row tells nothing |
+| Numbers on the left of their column | Numbers on the right | Digits line up, so sizes compare |
+| 0 in stock looks like 340 | "Out of stock" in red, "9 left" in amber | The rows that need work stand out |
+| An empty supplier | A dash | A blank looks like a fault |
+
+## Settings
+
+Good: [settings.png](../assets/settings.png), built by [settings.html](../assets/settings.html).
+Weak: [settings-weak.png](../assets/settings-weak.png).
+
+| Weak | Good | Why |
+|---|---|---|
+| A narrow stack of cards in the middle | Groups from edge to edge, the same on every settings page | Changing tabs moves nothing |
+| A checkbox pauses checkout, with its effect in gray | A switch, and a warning notice while it is on | Customers can't order, and that must not be missed |
+| Fields of three widths, three of them alone on their rows | Every field on the same columns | The eye goes straight down |
+| Gray sentences under titles, fields and the checkbox | A [?] on the one group that needs it | Help is there when wanted, out of the way when not |
+| Tabs where the page's actions belong | Tabs on the second bar | The header keeps its place for actions |
+| Save at the end of the form | Save in the footer, counting unsaved changes | It is always in view, and says what it will save |
+
+## Adding and editing
+
+Good: [dialog.png](../assets/dialog.png), built by [dialog.html](../assets/dialog.html).
+Weak: [dialog-weak.png](../assets/dialog-weak.png).
+
+| Weak | Good | Why |
+|---|---|---|
+| Editing slides in from the side, over another page's list | One dialog over its own list, the same for adding | What a person learns once works both times |
+| Four field widths, one field to a row | Two columns; related fields side by side | Type and Amount read as one thing |
+| A thick ring around the field | The field's border changes color | The border alone shows where typing goes |
+| Badges in the title | "Edit" and the record's name | The form already holds the rest |
+| Dates as 2026-12-01 | Dec 1, 2026 | People say dates this way |
+| Buttons at the left, one of them bare text | Cancel, then the main button, at the right | The same end as every other bar |
+
+## One record
+
+[record.png](../assets/record.png), built by [record.html](../assets/record.html). It has no weak
+version. Look at these:
+
+- The state reads in plain words in the second bar, with no badges.
+- One line divides what the order is made of from the facts about it, and no part sits in a card.
+- The totals line up under the Total column, because they are rows of the same table.
+- Manage opens a menu with "Cancel order" last, in red, and its confirmation says what will happen.
+- The page has one main button at rest. Typing in the staff note brings Save, Discard and the count of
+  unsaved changes into the footer.
+
+## Another project's theme
+
+[theme.png](../assets/theme.png) is the list with dark navigation, a light blue brand color, another font
+and tighter corners. Only the first block of variables in [admin.css](../assets/admin.css) changed. The
+brand color is too light for white text, so its main button has dark text, and a deeper blue draws the
+ticks, the links and the active tab.

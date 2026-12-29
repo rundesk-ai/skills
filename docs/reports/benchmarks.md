@@ -33,6 +33,7 @@ record.
 | Name | Date | Agents | Compared | Headline |
 |---|---|---|---|---|
 | [debugging-code](#debugging-code) | [2026-12-21](../../bench/results/debugging-code/2026-12-21b.json) | Claude | new wording vs current | Score 0.0; asking for common cases in place of boundary cases scored lower in both rounds and was dropped |
+| [designing-admin-screens](#designing-admin-screens) | [2026-12-29](../../bench/results/designing-admin-screens/2026-12-29.json) | Claude | draft with vs without | 8.5 of 9 (Sonnet) and 9 of 9 (Opus) with, 3.5 without (Opus), one run each |
 | [designing-apis](#designing-apis) | No result recorded | None | None | No benchmark result recorded |
 | [designing-assets](#designing-assets) | No result recorded | None | None | No benchmark result recorded |
 | [designing-databases](#designing-databases) | No result recorded | None | None | No benchmark result recorded |
@@ -110,6 +111,7 @@ record.
 | [writing-skills](#writing-skills) | [2026-12-05b](../../bench/results/writing-skills/2026-12-05b.json) | Claude | with vs without, writer stage of three cases | Score 0.33; q04-offer-script 0.417 and 0.417 with against 0.167 without, q03-tighten 0.833 and 0.75 against 0.833, q01-clubroll 0.955 and 0.955 against 1.0 |
 | [writing-social-content](#writing-social-content) | No result recorded | None | None | No benchmark result recorded |
 | [writing-task-tickets](#writing-task-tickets) | [2026-12-02f](../../bench/results/writing-task-tickets/2026-12-02f.json) | Claude | skilled arm on four cases | Better than the control on all four; the full set, 2026-12-02e.json, routing 3 of 4 |
+| [admin-screen-reviewer](#admin-screen-reviewer) | [2026-12-29](../../bench/results/admin-screen-reviewer/2026-12-29.json) | Claude | two drafts vs none | Faults found of 11: 11, 10 and 8.5, one run each |
 | [change-analyst](#change-analyst) | [2026-11-29](../../bench/results/change-analyst/2026-11-29b.json) | Claude | the merge-base rule, read by hand | c02-branch compared from the merge base in 2 of 2 runs; the full comparison, 2026-11-29.json, scored c01-release 0.917 against 0.771 and c02-branch 1.0 against 0.667 |
 | [code-quality-reviewer](#code-quality-reviewer) | [2026-12-21](../../bench/results/code-quality-reviewer/2026-12-21c.json) | Claude | narrower workflow wording vs old (in use) vs none, six held-out cases | Score 0.0; serious items found 51/51 in both arms and 50/51 none, noise per run 0 in both and 0.39 none |
 | [dry-simplicity-reviewer](#dry-simplicity-reviewer) | [2026-12-21](../../bench/results/dry-simplicity-reviewer/2026-12-21.json) | Claude | short and workflow wordings vs old (in use) vs none | Score -0.02; recall 0.929 old, 0.958 short, 0.959 workflow and 0.886 none; noise per run 0.36, 0.24, 0.38 and 0.52 |
@@ -128,6 +130,15 @@ debugging-code's requirements are on [debugging-code](../skills/debugging-code.m
 | 2026-12-21 (second run) | a new wording of the line on checking a fix, common cases in place of boundary cases, vs the current text (skill hash `738393f37655c2a8`), on q01-easy, q02-medium and q03-complex | Claude Code 2.1.354, claude-sonnet-5-6, 3 runs per arm in each of two rounds, then 14 more runs on q03-complex; blind claude-opus-5-6 judge; Codex and Grok not run | Score 0.0; the new wording was dropped. New, current: round 1 0.895, 0.912; round 2 0.885, 0.923; q03-complex over the runs that loaded the skill 0.812, 0.863 | [2026-12-21b.json](../../bench/results/debugging-code/2026-12-21b.json) |
 | 2026-12-21 | loading only, skill hash `738393f37655c2a8`, on the four routing cases and the three quality prompts, with the seven development skills deployed; then a clause added to the description against the current one | Claude Code 2.1.354, claude-sonnet-5-6 and claude-opus-5-6, 5 runs per case per model; Codex and Grok not run | Loaded in 5/5 runs on every case that should load it, on both models, except q03-complex on claude-sonnet-5-6, 3/5; near misses 0/5. In a fresh round on q03-complex with claude-sonnet-5-6, the current description loaded in 5/5 and the one with the added clause in 4/5, so the description stays | [2026-12-21.json](../../bench/results/debugging-code/2026-12-21.json) |
 | 2026-11-29 | with vs without the skill (skill hash `295e444c0d6530f0`), first benchmark of the skill with cases, cases version 1, on q01-easy, q02-medium, q03-complex and four routing cases; Codex loaded the runner's own global skills in both arms | Claude Code 2.1.332, claude-sonnet-5-5; Codex 0.172.0, default model; 3 runs per arm; blind claude-opus-5-5 judge; Grok out of credits | Score 0.83. Claude: routing 3/4, better 3, same 0, worse 0, score 1.0; fired 2/3, 3/3 and 0/3; q01-easy 0.883 with, 0.767 without; q02-medium 0.666, 0.606; q03-complex 0.8, 0.767. Codex: routing 4/4, better 2, same 1, worse 0, score 0.67; fired 3/3 on each; q01-easy 0.983, 0.967; q02-medium 0.788, 0.697; q03-complex 0.683, 0.567 | [2026-11-29.json](../../bench/results/debugging-code/2026-11-29.json) |
+
+### designing-admin-screens
+
+designing-admin-screens' requirements are on
+[designing-admin-screens](../skills/designing-admin-screens.md).
+
+| Date | Compared | Agents and models | Result | Record |
+|---|---|---|---|---|
+| 2026-12-29 | the draft skill vs none on q01-music-school, the skill alone on q02-kennel, and routing; the skill was corrected after the runs | Claude, claude-sonnet-5-6 and claude-opus-5-6, 1 run per arm, graded by the author from pictures and measurements | q01: 8.5 of 9 with (Sonnet), 9 with (Opus), 3.5 without (Opus); q02: 7 of 7 with (Sonnet); routing 7 of 8, then 9 of 9 with the committed description | [2026-12-29.json](../../bench/results/designing-admin-screens/2026-12-29.json) |
 
 ### designing-apis
 
@@ -684,6 +695,14 @@ writing-task-tickets' requirements are on [writing-task-tickets](../skills/writi
 A subagent's rows report the figures its record gives, such as recall, noise per run, precision,
 clean verdicts or must items found.[^subagent-key][^must-items] A row says so where a record was
 counted by hand or its answer key was written after the runs.[^key-after]
+
+### admin-screen-reviewer
+
+admin-screen-reviewer's requirements are on [admin-screen-reviewer](../subagents/admin-screen-reviewer.md).
+
+| Date | Compared | Agents and models | Result | Record |
+|---|---|---|---|---|
+| 2026-12-29 | the subagent file vs its first draft vs none, on a01-garden-shop; the second draft was written after reading the first one's report | Claude, claude-sonnet-5-6, 1 run per arm, graded by the author against the key | Planted faults found of 11: 11, 10 and 8.5 | [2026-12-29.json](../../bench/results/admin-screen-reviewer/2026-12-29.json) |
 
 ### change-analyst
 

@@ -9,6 +9,10 @@
       "path": "skills/development/debugging-code"
     },
     {
+      "name": "designing-admin-screens",
+      "path": "skills/design/designing-admin-screens"
+    },
+    {
       "name": "designing-apis",
       "path": "skills/design/designing-apis"
     },
@@ -318,6 +322,10 @@
     }
   ],
   "subagents": [
+    {
+      "name": "admin-screen-reviewer",
+      "path": "subagents/admin-screen-reviewer.md"
+    },
     {
       "name": "change-analyst",
       "path": "subagents/change-analyst.md"

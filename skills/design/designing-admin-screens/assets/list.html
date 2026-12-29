@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-page="Products">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Products</title>
+<link rel="stylesheet" href="admin.css">
+<div class="app">
+
+  <div class="page">
+    <header class="bar">
+      <h1>Products</h1>
+      <button class="push">Export</button>
+      <button class="main"><svg><use href="#i-plus"/></svg>Add product</button>
+    </header>
+    <div class="subbar">
+      <nav class="tabs" aria-label="Product status">
+        <a href="#" aria-current="page">All <span>248</span></a>
+        <a href="#">Active <span>211</span></a>
+        <a href="#">Draft <span>25</span></a>
+        <a href="#">Archived <span>12</span></a>
+      </nav>
+      <label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search name or SKU" aria-label="Search name or SKU"></label>
+      <button>Category<svg class="chev"><use href="#i-down"/></svg></button>
+      <button>Supplier<svg class="chev"><use href="#i-down"/></svg></button>
+    </div>
+    <main class="content">
+      <table style="min-width:976px">
+        <colgroup><col class="tick"><col class="name"><col style="--w:112"><col style="--w:152"><col style="--w:152"><col style="--w:112"><col style="--w:96"><col class="spare" style="--w:120"><col class="menu-col"></colgroup>
+        <thead><tr>
+          <th><input type="checkbox" id="all" aria-label="Select all 50 on this page"></th>
+          <th class="name" aria-sort="ascending">Product <svg><use href="#i-up"/></svg></th><th>SKU</th><th>Category</th><th>Supplier</th>
+          <th class="num">In stock</th><th class="num">Price</th><th class="spare">Updated</th><th><span hidden>Actions</span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </main>
+    <footer class="bar foot" id="paging">
+      <span class="quiet">Rows</span><button>50<svg class="chev"><use href="#i-down"/></svg></button>
+      <span class="push quiet" style="margin-right:8px">1–50 of 248</span>
+      <button class="icon" disabled aria-label="Previous page"><svg><use href="#i-left"/></svg></button>
+      <button class="icon" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
+    </footer>
+    <footer class="bar foot picked" id="picked" aria-live="polite" hidden>
+      <span><b id="n">0</b> selected</span><button class="link">Select all 248</button><button class="link" id="clear">Clear</button>
+      <button class="push">Change price</button><button>Move to category</button><button>Archive</button>
+    </footer>
+  </div>
+</div>
+
+<script src="frame.js"></script>
+<script>
+// Fifty rows, so the screen is judged full: long names, a missing supplier, low and empty stock.
+const S = ['Brook & Son', 'Oakridge Tools', 'Tallow Seed Co.', 'Penhale Ceramics', ''];
+const rows = `Anvil pruners, bypass blade|PRN-0142|Pruning|1|64|38.00
+Bamboo canes, 180 cm, pack of 20|SUP-0310|Plant supports|0|212|14.50
+Basket liner, coir, 35 cm|POT-0227|Pots and planters|0|9|6.25
+Beetroot seed, Boltardy|SED-1108|Seeds|2|340|2.95
+Border fork, stainless steel, long handle|DIG-0051|Digging|1|27|54.00
+Broad bean seed, Aquadulce Claudia|SED-1121|Seeds|2|186|3.45
+Bulb planter with depth marks|DIG-0077|Digging|1|0|19.00
+Cloche tunnel, fleece, 3 m|PRO-0033|Crop protection|0|48|22.00
+Coir compost brick, 9 liter|SOI-0008|Soil and feed|4|415|4.75
+Cold frame, cedar, two lights|PRO-0040|Crop protection|1|6|189.00
+Copper plant labels, pack of 25|ACC-0119|Accessories|3|73|16.50
+Dibber, ash handle|DIG-0082|Digging|1|91|12.00
+Garden twine, natural jute, 200 m|ACC-0104|Accessories|0|528|5.50
+Glazed pot, celadon, 24 cm|POT-0261|Pots and planters|3|34|29.00
+Glazed pot, celadon, 32 cm|POT-0262|Pots and planters|3|11|44.00
+Grafting knife, folding|PRN-0160|Pruning|1|0|31.50
+Hand trowel, narrow, stainless steel|DIG-0063|Digging|1|140|17.00
+Hedge shears, wavy blade|PRN-0151|Pruning|1|38|46.00
+Horticultural fleece, 2 × 10 m|PRO-0021|Crop protection|0|77|11.95
+Kale seed, Nero di Toscana|SED-1140|Seeds|2|265|2.95
+Kneeling pad, waxed canvas|ACC-0131|Accessories|4|52|24.00
+Leaf mold, screened, 40 liter|SOI-0014|Soil and feed|0|18|9.80
+Leather gauntlet gloves, medium|ACC-0140|Accessories|1|45|34.00
+Liquid seaweed feed, 1 liter|SOI-0022|Soil and feed|0|160|8.90
+Long-reach watering can, 9 liter|WAT-0009|Watering|1|22|42.00
+Mister, brass, 300 ml|WAT-0015|Watering|3|4|27.50
+Net, bird, 4 × 6 m|PRO-0027|Crop protection|0|88|13.25
+Obelisk, willow, 150 cm|SUP-0322|Plant supports|0|14|36.00
+Parsnip seed, Tender and True|SED-1156|Seeds|2|97|2.95
+Pea sticks, hazel, bundle of 25|SUP-0318|Plant supports|0|31|12.50
+Potato sacks, jute, pair|ACC-0152|Accessories|0|60|10.00
+Potting bench tray, zinc|ACC-0155|Accessories|4|19|48.00
+Pruning saw, curved, 270 mm|PRN-0155|Pruning|1|41|39.50`.split('\n').map(r => r.split('|'));
+const more = rows.slice(0, 17).map(r => ['Seasonal set: ' + r[0].toLowerCase(), r[1].replace('-', '-9'), ...r.slice(2)]);
+const icon = id => `<svg><use href="#i-${id}"/></svg>`;
+document.querySelector('tbody').innerHTML = [...rows, ...more].map(([name, sku, cat, s, n, price], i) => {
+  const stock = n == 0 ? '<span class="out">Out of stock</span>' : n < 10 ? `<span class="low">${n} left</span>` : n;
+  const draft = i % 11 == 6, day = 28 - (i * 7) % 26;
+  return `<tr><td><input type="checkbox" aria-label="Select ${name}"></td><td class="name"><a href="#" title="${name}">${name}</a>${draft ? '<span class="quiet">Draft</span>' : ''}</td>
+    <td class="quiet">${sku}</td><td>${cat}</td><td>${S[s] || '<span class="quiet">–</span>'}</td><td class="num">${stock}</td>
+    <td class="num">$${price}</td><td class="quiet spare">Nov ${day}, 2026</td>
+    <td><button class="bare icon" aria-label="Actions for ${name}">${icon('dots')}</button></td></tr>`;
+}).join('');
+
+const all = document.getElementById('all'), boxes = [...document.querySelectorAll('tbody input')];
+const draw = () => {
+  const n = boxes.filter(b => b.checked).length;
+  all.checked = n == boxes.length; all.indeterminate = n > 0 && !all.checked;
+  document.getElementById('n').textContent = n;
+  document.getElementById('picked').hidden = !n; document.getElementById('paging').hidden = !!n;
+};
+all.onchange = () => { boxes.forEach(b => b.checked = all.checked); draw(); };
+boxes.forEach(b => b.onchange = draw);
+document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); draw(); };
+if (location.hash == '#selected') { [1, 4, 5].forEach(i => boxes[i].checked = true); draw(); }
+</script>
+</html>

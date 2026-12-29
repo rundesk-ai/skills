@@ -37,6 +37,7 @@ Start with what you want to accomplish:
 | Add useful tests or improve a test suite | [Testing code](skills/development/testing-code/) |
 | Review changes before shipping | [Reviewing code](skills/development/reviewing-code/) |
 | Design a usable interface | [UI and UX](skills/design/designing-ui-ux/) |
+| Build an admin or back office | [Admin screens](skills/design/designing-admin-screens/) |
 | Build a landing page | [Landing pages](skills/design/designing-landing-pages/) |
 | Understand an audience or market | [Customer research](skills/research/researching-customers/) · [Market research](skills/research/researching-markets/) |
 | Make a game | [Game design](skills/games/game-design/) · [Player experience](skills/games/game-player-experience/) |
@@ -113,8 +114,9 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 </details>
 
 <details>
-<summary><strong>Design · 6 skills</strong> — Shape interfaces, visual assets, documents, APIs, and data models.</summary>
+<summary><strong>Design · 7 skills</strong> — Shape interfaces, admin screens, visual assets, documents, APIs, and data models.</summary>
 
+- [Admin screens](skills/design/designing-admin-screens/)
 - [APIs](skills/design/designing-apis/)
 - [Visual assets](skills/design/designing-assets/)
 - [Databases](skills/design/designing-databases/)
@@ -210,12 +212,13 @@ Expand a category to browse its skills. Each link opens the skill's instructions
 
 ## Subagents
 
-The catalog also includes six focused subagents: four reviewers, an auditor that finds test gaps,
+The catalog also includes seven focused subagents: five reviewers, an auditor that finds test gaps,
 and an analyst that investigates what changed. Skills guide an agent's work; subagents define a separate agent you can delegate a task to
 in an agent CLI that supports them.
 
 | Subagent | Used for |
 |---|---|
+| [Admin screen reviewer](subagents/admin-screen-reviewer.md) | Judging how an admin's screens look and behave, in a browser, compared with each other and a standard. |
 | [Change analyst](subagents/change-analyst.md) | Finding what actually changed between two tags, branches or commits, and what people using the product will notice. |
 | [Code quality reviewer](subagents/code-quality-reviewer.md) | Auditing existing code for bugs, convention violations, and improvements worth making. |
 | [Simplicity reviewer](subagents/dry-simplicity-reviewer.md) | Finding duplication, redundant logic, and unnecessary complexity. |
@@ -230,7 +233,8 @@ subagent format and configuration instructions.
 ## How the catalog is organized
 
 Each skill lives in `skills/<category>/<name>/`. Its `SKILL.md` describes when to use it and the
-workflow to follow; `references/` contains supporting guidance and sources.
+workflow to follow; `references/` contains supporting guidance and sources, and `assets/` holds example
+screens where a skill ships them.
 
 [`manifest.json`](manifest.json) is the package index used by the Rundesk app and Rundesk CLI.
 It lists every skill and subagent in the catalog.

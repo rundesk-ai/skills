@@ -1,0 +1,46 @@
+# Sources
+
+Accessed December 29, 2026.
+
+## Measured screens
+
+The sizes come from working admin interfaces measured in December 2026: two click-through prototypes
+and one desktop app that their owner judged pleasant to work in, set beside a web admin the same owner
+rejected. Rendered pages were measured in a headless browser at 1440 by 900, the others from their
+stylesheets.
+
+| Measure | Pleasant | Rejected |
+|---|---|---|
+| Table row | 44 | 57 to 65 |
+| Table header | 32 to 37 | 48 |
+| Cell padding | 12 | 16 |
+| Navigation | about 230 to 240, with names | 64, icons only |
+| Widths of settings pages | one | four |
+| Focus on a field | the border's color | an outline 2 wide, 2 away |
+
+They support the frame, the spacing and the focus treatment as one owner's judgment of real screens.
+They are not a usability study, and the limit for four columns, 280 for each in a
+window about 1728 wide, was chosen by drawing the settings page at each width. The structure of a
+record's page was agreed with the design of a real order page that has payments, refunds and shipping. The rejected admin had a switch, a tooltip, a dialog and a side panel
+among its components, and used each inconsistently, which is why the patterns are written down first.
+
+## Standards
+
+- [CSS UI 4, accent-color](https://www.w3.org/TR/css-ui-4/#widget-accent) requires the browser to
+  keep a control legible and lets it substitute colors in other parts of the control. A headless
+  Chrome drew black marks on a light pink accent, which is the trap in the skill.
+- [MDN, :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible) says focus is
+  indicated on a text box that needs typing, and generally not on a clicked button. A shared
+  `:focus-visible` ring therefore shows when a field is clicked.
+- [WCAG 2.2, Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) asks for a
+  visible indicator and names a border as one way. It does not require a ring.
+- [WCAG 2.2, Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+  asks for 3:1 for a control's edge and its focus indicator, and warns that a focus change made only of
+  a background color fails. The edge changes as well as the tint for that reason.
+- [WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+  asks for 4.5:1 for normal text.
+- [WCAG 2.2, Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
+  asks that a tooltip can be dismissed, pointed at, and stays until the person leaves it.
+- [ARIA Authoring Practices, Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) keeps a switch
+  for two states and says to choose the role that fits the design and meaning. Using a switch for a
+  setting and a checkbox for picking from a set is this skill's choice within that.

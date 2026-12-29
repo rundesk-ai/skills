@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-29",
+  "subject": "designing-admin-screens",
+  "kind": "skill",
+  "skill_hash": "draft: the text and stylesheet were corrected after every run below, so a run on the committed version is due",
+  "compared": {
+    "with": "the draft skill, copied into the project",
+    "without": "no skill for interfaces"
+  },
+  "cases_run": [
+    "q01-music-school",
+    "q02-kennel, with the skill only",
+    "routing: r01 to r05, 3 more requests, then 9 new ones after the description changed"
+  ],
+  "agents": {
+    "claude": {
+      "q01-music-school": {
+        "with, claude-sonnet-5-6": {
+          "runs": 1,
+          "result": "8.5 of 9",
+          "missed": "keyboard focus did not show on the current navigation link, a fault of the example stylesheet"
+        },
+        "with, claude-opus-5-6": {
+          "runs": 1,
+          "result": "9 of 9 as graded from its pictures",
+          "note": "it repaired the same focus fault in its copy"
+        },
+        "without, claude-opus-5-6": {
+          "runs": 1,
+          "result": "3.5 of 9",
+          "missed": "no footer and bars of different heights on the two pages, rows of 38 in a 28 inset, settings on one narrow column, checkboxes for every setting, the effect of stopping lessons in gray text, an outline on clicked fields"
+        }
+      },
+      "q02-kennel": {
+        "with, claude-sonnet-5-6": {
+          "runs": 1,
+          "result": "7 of 7",
+          "note": "result.6 left out: the rule for when Save shows changed after the run"
+        }
+      },
+      "routing, claude-sonnet-5-6": {
+        "first description": "7 of 8; missed 'Our settings pages are all different widths'",
+        "description as committed": "9 of 9, the missed request and 8 new ones"
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "One run per arm in scratch folders outside the repository. Results graded by the skill's author from pictures, page measurements and the reports of admin-screen-reviewer, not blind. result.10 of q01 was added after the runs and is not counted. Routing was asked of one session holding every description in the catalog, not of a fresh session per request.",
+  "notes": "The builders listed more than thirty faults and gaps in the draft. Those in the skill's own files were fixed before the commit: icon ids that collided with a page's own, colors written outside the theme block, keyboard focus hidden in the navigation and the selection bar, a dialog that dropped typed text, missing menu, danger notice and confirm button, and no rule for what clears a selection. No run has measured the skill with those fixes. The control's list page was good without the skill; the difference was in its settings page and in the frame."
+}
