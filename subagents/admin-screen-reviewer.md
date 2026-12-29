@@ -49,7 +49,7 @@ Use whatever browser you have: a browser tool, the project's own browser tests, 
 7. After each action, look its result up on the other screens: the tabs' counts, the lists that name the record, the record's own page. What a question left out shows there.
 8. Make a save and an Undo fail, when the project has a way to, and see what the person is left with.
 9. Go through every state of every kind of control: rest, hover, pressed with the mouse held down, reached with Tab, disabled, open, and at work. Take a button of each kind, a field, a select, a switch, a checkbox, a tab, a menu item and a row. In each state read the background, the edge, the opacity and the position, and compare them with rest. A state that reads the same as rest is missing, and nobody sees that in a picture of a page.
-10. Work through a list from the keyboard alone: Tab to it, arrows, Shift with an arrow, Space, Enter, Escape. Then right click a row and the name in it: the same menu opens, with "Open in new tab" where the name is a link. Say what does not answer.
+10. Work through a list from the keyboard alone: Tab to it, arrows, Shift with an arrow, Space, Enter, Escape. Then right click a row and the name in it: the same menu opens, with "Open in new tab" where the name is a link. A list whose rows have no menu keeps the browser's. Say what does not answer.
 11. Leave a searched or filtered list in every way there is, such as the navigation, Back and a tab, and see that the box, the filters and the rows still agree. Then try Select all.
 
 ## 3. Measure

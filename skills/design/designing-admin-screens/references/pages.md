@@ -14,9 +14,9 @@ press the browser's Back.
 - **A new record** has the footer from the start, with Cancel and the add button.
 - **The open row is marked in the list behind** with the gray of the open navigation item, not with the
   selection's tint. The mark stays after closing, until another row opens.
-- **Every way out asks when something changed:** Cancel, the cross, Escape and Back. Ask in the footer, and
-  send them all through one check, before the address changes.
-- **Each record has its own address,** with its tab. Back closes the panel.
+- **Every way out goes through one check** before the address changes: Cancel, the cross, Escape and Back. It asks in
+  the footer.
+- **Each record has its own address,** with its tab. One Back closes the panel, also after several records.
 - **On a phone** the panel fills the window, and its footer wraps when it has to.
 - **Its edge can be dragged** where more room helps, such as for a table or long text in the panel. It starts at
   800 and goes from 480 until only the navigation is free. A double click goes back to 800, arrows move it from

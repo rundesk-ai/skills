@@ -12,7 +12,8 @@ the same rows.
   views only when the project asks for them.
 - **The second bar holds the period** at the left. Every other filter opens from one Filter button at the right,
   because filters that nobody is using take the space the numbers need. What is on stands beside the button in
-  words, each with a cross that takes it off. Keep all of it in the address.
+  words, each with a cross that takes it off. Keep all of it in the address. Where people
+  need And and Or, the same button opens rows of conditions, with the count they would give and Apply.
 - **The chart stands above, the table below.** The chart goes from inset to inset, the table from edge to edge. Draw
   both from the same rows, so that they can't disagree.
 - **With only one period** the bar says it in words, such as "2026 beside 2025".
@@ -42,7 +43,7 @@ Use the charts of the project's kit, or its chart library, such as shadcn/ui's c
 - **It answers the pointer.** Pointing anywhere marks the nearest point and shows its name and full numbers beside
   it. From the keyboard the arrow keys do the same, and a screen reader hears it.
 - **It fills its space:** 240 high, with no box around it and no empty margin.
-- **Zero is on the axis,** with about four round steps, short and with their unit, such as $1.2K. The full number is under the pointer.
+- **Zero is on the axis,** with about four round steps, short and with their unit, such as $1.2K or 40%. The full number is under the pointer.
   Only light horizontal lines stand behind.
 - **The line goes through every point and never past one.** A soft curve may not rise above or sink below the two points
   it joins, or it shows values nobody had. When your library can't promise that, draw it straight.

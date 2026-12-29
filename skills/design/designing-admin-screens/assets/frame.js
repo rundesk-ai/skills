@@ -124,7 +124,7 @@ function listKeys(body, { clear } = {}) {
   // Only what a key replaces leaves the Tab order: the tick, the name and the menu. A field, a switch or a link in an opened row stays.
   const ready = () => { rows().forEach(r => { r.querySelectorAll('td:first-child input[type=checkbox], td.name a, td.name button, [popovertarget]').forEach(e => e.tabIndex = -1); if (!r.hasAttribute('tabindex')) r.tabIndex = -1; });
     const all = rows(); if (all[0] && !all.some(r => r.tabIndex == 0)) at(all[0]);
-    if (held >= 0 && document.activeElement == document.body) all[Math.min(held, all.length - 1)]?.focus(); };
+    if (held >= 0 && document.activeElement == document.body) all[Math.min(held, all.length - 1)]?.focus({ preventScroll: true }); };
   let held = -1;  // the row the focus is on, so that drawing the rows anew doesn't lose it
   for (const e of ['focusin', 'pointerdown']) document.addEventListener(e, e => held = rows().indexOf(e.target.closest?.('tr')));
   const range = (a, b) => { const all = rows(), [i, j] = [all.indexOf(a), all.indexOf(b)].sort((x, y) => x - y); all.forEach((r, k) => tick(r, k >= i && k <= j)); };
@@ -147,9 +147,11 @@ function listKeys(body, { clear } = {}) {
   });
   let last = null;  // a click with Shift ticks everything between
   body.addEventListener('click', e => { const b = e.target.closest('td:first-child input[type=checkbox]'); if (!b) return; const r = b.closest('tr'), all = rows(); if (e.shiftKey && last && all.includes(last)) { const [i, j] = [all.indexOf(last), all.indexOf(r)].sort((x, y) => x - y); for (let k = i; k <= j; k++) tick(all[k], b.checked); } last = r; });
-  // A right click anywhere in the row opens its menu, which has "Open in new tab" for a row with a link. On text someone
-  // has selected the browser keeps its own, for copying.
-  body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('input, select, textarea') || !getSelection().isCollapsed) return; e.preventDefault(); menu(r, { x: e.clientX, y: e.clientY }); });
+  // A right click anywhere in the row opens its menu, which has "Open in new tab" for a row with a link. On text someone had
+  // selected before, the browser keeps its own, for copying. A Mac selects the word under a right click by itself: that
+  // doesn't count, so what was selected is read as the button goes down, and the word is let go again.
+  let copying = false; body.addEventListener('pointerdown', e => { if (e.button == 2 || e.ctrlKey) copying = !getSelection().isCollapsed && getSelection().containsNode(e.target, true); }, true);
+  body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('input, select, textarea') || copying) return; e.preventDefault(); getSelection().removeAllRanges(); menu(r, { x: e.clientX, y: e.clientY }); });
 }
 // Lets a person drag the left edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A
 // double click goes back to 800, arrows move it from the keyboard, and the width is remembered under `name`.
@@ -207,7 +209,7 @@ for (const menu of document.querySelectorAll('.drop')) {
     const b = pointer ? { left: pointer.x, right: pointer.x + menu.offsetWidth, top: pointer.y, bottom: pointer.y - 4 } : opener.getBoundingClientRect(); pointer = null;
     const below = b.bottom + 4 + menu.offsetHeight < innerHeight;
     menu.style.top = (below ? b.bottom + 4 : b.top - 4 - menu.offsetHeight) + 'px';
-    menu.style.left = Math.max(8, b.right - menu.offsetWidth) + 'px';
+    menu.style.left = Math.max(8, Math.min(innerWidth - menu.offsetWidth - 8, b.right - menu.offsetWidth)) + 'px';
   });
   if (!menu.matches('.pick')) menu.addEventListener('click', () => menu.hidePopover());
 }

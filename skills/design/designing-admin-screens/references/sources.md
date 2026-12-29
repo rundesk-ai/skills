@@ -44,7 +44,10 @@ and open.
   visible indicator and names a border as one way. It does not require a ring.
 - [WCAG 2.2, Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
   asks for 3:1 for a control's edge and its focus indicator, and warns that a focus change made only of
-  a background color fails. The edge changes as well as the tint for that reason.
+  a background color fails. The edge changes as well as the tint for that reason. A field's edge at rest is about
+  1.7:1 here, below what this asks for: a softer edge is the owner's choice. Labels that are always in view, and strong
+  edges on hover, focus and errors, have to make up for it. A project that must meet WCAG 2.2 AA sets `--edge` and
+  `--edge-box` darker.
 - [WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
   asks for 4.5:1 for normal text.
 - [WCAG 2.2, Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)

@@ -12,7 +12,7 @@
       <label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search code" aria-label="Search code"></label>
     </div>
     <main class="content">
-      <table style="min-width:1040px">
+      <table style="min-width:1108px">
         <colgroup><col class="name"><col style="--w:136"><col style="--w:232"><col style="--w:136"><col style="--w:152"><col style="--w:152"><col class="menu-col"></colgroup>
         <thead><tr><th class="name">Code</th><th class="num"><button>Discount</button></th><th><button>Applies to</button></th><th class="num"><button>Used</button></th><th aria-sort="descending"><button>Starts <svg><use href="#i-desc"/></svg></button></th><th><button>Ends</button></th><th><span hidden>Actions</span></th></tr></thead>
         <tbody></tbody>
@@ -32,7 +32,7 @@
       <div class="wide"><label for="scope">Applies to</label><select id="scope"><option>All products</option><option>Seeds</option><option>Pots and planters</option><option>Digging</option><option>Pruning</option><option>Trade accounts</option></select></div>
       <!-- Drawn only: use the project's date picker here, or a field of type "date". -->
       <div><label for="starts">Starts</label><div class="field"><input id="starts"><svg><use href="#i-date"/></svg></div></div>
-      <div><label for="ends"><span id="ends-name">Ends</span> <span class="help"><button type="button" aria-label="About the end date" aria-describedby="h2"><svg><use href="#i-help"/></svg></button><span role="tooltip" id="h2">Leave blank to keep it running.</span></span></label><div class="field"><input id="ends" aria-labelledby="ends-name"><svg><use href="#i-date"/></svg></div></div>
+      <div><label for="ends"><span id="ends-name">Ends</span> <span class="help"><button type="button" aria-label="About the end date" aria-describedby="h2"><svg><use href="#i-help"/></svg></button><span role="tooltip" id="h2">Leave blank to keep it running.</span></span></label><div class="field"><input id="ends" aria-labelledby="ends-name" aria-describedby="ends-error"><svg><use href="#i-date"/></svg></div><p class="error" id="ends-error" hidden></p></div>
       <label class="toggle wide">Active<input type="checkbox" role="switch" id="on"></label>
     </div>
     <footer id="actions"><button type="button" data-close>Cancel</button><button class="main" id="submit"></button></footer>
@@ -98,11 +98,12 @@ function open(row) {
   const [code, n, u, scope, , from, to, on] = row || ['', '', '%', 'All products', '', 'Dec 29, 2026', '', 1];
   $('title').textContent = row ? `Edit ${code}` : 'Add discount'; $('submit').textContent = row ? 'Save changes' : 'Add discount';
   $('code').value = code; $('amount').value = n; $('type').value = u == '%' ? 'Percent off' : 'Amount off'; $('scope').value = scope;
-  $('starts').value = from; $('ends').value = to; $('on').checked = on == 1; unit(); refuse(false);
+  $('starts').value = from; $('ends').value = to; $('on').checked = on == 1; unit(); refuse();
   opened = typed(); dialog.style.marginTop = ''; dialog.showModal(); ask(false);
   dialog.style.marginTop = dialog.offsetTop + 'px';  // an error that appears later moves no field above it
 }
-function refuse(yes) { $('code').setAttribute('aria-invalid', yes); $('code-error').hidden = !yes; if (yes) $('code').focus(); }
+// Says what is wrong under the one field it is about, and goes there.
+function refuse(id, why) { for (const f of ['code', 'ends']) { const on = f === id; $(f).setAttribute('aria-invalid', on); $(f + '-error').hidden = !on; if (on) { $(f + '-error').textContent = why; $(f).focus(); } } }
 $('type').onchange = unit;
 $('add').onclick = () => open();
 // Closing a form with changes asks first, in the footer, whether by Cancel, the cross or Escape.
@@ -118,9 +119,11 @@ addEventListener('beforeunload', e => { if (dialog.open && typed() != opened) e.
 addEventListener('resize', () => dialog.style.marginTop = '');  // a lower window centers it again, so its buttons stay in view
 $('keep').onclick = () => ask(false);
 $('drop').onclick = () => dialog.close();
-dialog.querySelector('form').onsubmit = e => { e.preventDefault(); 
-  if (!$('code').value) return refuse(true);
-  const row = [$('code').value, $('amount').value || '0', $('unit').textContent, $('scope').value, editing ? editing[4] : '0', $('starts').value, $('ends').value, $('on').checked ? '1' : '0'];
+dialog.querySelector('form').onsubmit = e => { e.preventDefault(); const code = $('code').value.trim();
+  if (!code) return refuse('code', 'Enter the code customers will type.');
+  if (rows.some(r => r != editing && r[0].toLowerCase() == code.toLowerCase())) return refuse('code', `${code} already exists.`);
+  if (Date.parse($('ends').value) < Date.parse($('starts').value)) return refuse('ends', 'Choose a day after the start.');
+  const row = [code, $('amount').value || '0', $('unit').textContent, $('scope').value, editing ? editing[4] : '0', $('starts').value, $('ends').value, $('on').checked ? '1' : '0'];
   editing ? rows.splice(rows.indexOf(editing), 1, row) : rows.unshift(row);
   list(); dialog.close(); document.querySelector(`[data-edit="${rows.indexOf(row)}"]`).closest('tr').focus(); toast(`${row[0]} saved`);
 };

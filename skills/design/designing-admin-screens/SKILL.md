@@ -101,7 +101,7 @@ Use these sizes everywhere:
 | Thing | Size |
 |---|---|
 | Table row; table header | a row is 44, or 56 when it holds a second line; the header is 36 |
-| Buttons and fields | 36 in a form or dialog, 32 in a bar or a table. A field in a table keeps the edge it has in a form; only in a bar is the edge lighter. An empty field is found by its edge, so it is always darker than a line between rows |
+| Buttons and fields | 36 in a form or dialog, 32 in a bar or a table. A field in a table keeps the edge it has in a form; only in a bar is the edge lighter. In a form or a table an empty field is found by its edge, so there it is darker than a line between rows |
 | Text | 13 in tables, navigation and field labels, 14 in a form's fields and 13 in those of a bar or a table, 12 for table headers and help |
 | Titles | 20 for the page, 16 for a dialog, 14 for a group |
 | Weight | 500 for labels and buttons, 600 for titles |
@@ -125,7 +125,7 @@ project asks. `admin.css` has a plain one already.
 |---|---|---|
 | Add and edit a record | one form for both, in the container its size and use call for, as below | never two containers for one kind of record |
 | A page's main action | last in the header | never: a button above the table is a second place to look |
-| Act on several rows | the footer turns into the selection's bar, in the tint of the selected rows. It covers the rows on this page until the person presses "Select all 248"; a new page, search, filter or tab clears it | never |
+| Act on several rows | the footer turns into the selection's bar, in the tint of the selected rows. It covers the rows on this page until the person presses "Select all 248"; a new page, search, filter, order or tab clears it | never |
 | Sort | press a column heading; an arrow shows the direction | the order means something of its own, such as a queue |
 | Act on one row | the name opens the record; the rest sits in one ⋯ menu, the dangerous one last. With nothing else to do, leave the menu out | one or two actions are used on most rows, such as Decline and Approve: show them as ordinary buttons, the agreeing one last |
 | Turn a setting on or off | a switch, in a frame the size of a field | the person picks items from a set: checkboxes |

@@ -12,7 +12,7 @@ Use [list.html](../assets/list.html): tick three rows, press Archive, then Undo.
 | It deletes or loses something for good, and Undo can't restore it | ask first, with a red button |
 | Customers notice it, and it can be reversed but not undone in one press | ask first, and say what they will notice; the main button keeps the brand color |
 
-What is red always asks. An action with Undo is not red. Every action on many rows has Undo or asks first, whatever
+Every action on many rows has Undo or asks first, whatever
 it does: six hundred wrong rows are hard to find again.
 
 - **A question about many rows gives the number that will really change:** "Ship 18 orders?" when 640 are
@@ -75,15 +75,19 @@ People who work in a list all day expect it to answer like a desktop app. `listK
 
 - The keys work on the rows only while the list has the focus, never while someone types.
 - The menu is the same behind ⋯, a right click and every part of the row, its name included. It has the same order on
-  every list: Open, "Open in new tab" where the row has a link, the rest, a line, and what takes the record away.
-- On text someone has selected, and in a field, the browser keeps its own menu.
+  every list: Open and "Open in new tab", or Edit where the name opens a form, then the rest, a line, and what takes
+  the record away. A list whose rows have no menu keeps the browser's.
+- On text someone had selected, and in a field, the browser keeps its own menu. A Mac selects the word under a right
+  click by itself, which doesn't count.
 - What people press is not text to select: buttons, tabs, bars, headings of columns, the navigation. What they
   copy is: cells, facts, and the title of a record.
 
 ## Widths, order and files
 
-- **A column gets wider at the edge of its heading.** A double click goes back.
-- **What a person set stays, for each list.** Column widths, the order and the rows per page stay for good. The tab, the
+- **A column gets wider at the edge of its heading,** where the project's table component can do it. A double click
+  goes back. The example pages don't have it.
+- **What a person set stays, for each list.** Column widths, the order, the rows per page and folded
+  sections stay for good. The tab, the
   filters and opened rows stay while the browser's tab lives. The search word never does. An address that says
   something wins, or a shared link would show each person something else. Back returns to the same scroll position.
 - **Rows that have an order are dragged by a grip,** with a line where they will land. The keyboard can move them too.
@@ -99,6 +103,6 @@ A copy button shows a check in its icon's place for two seconds, and no note. `d
 ## The search box tells the truth
 
 The box and the filters always say what the list shows. [list.html](../assets/list.html) keeps the tab, search, filters,
-order and page in the address and nowhere else, and draws everything from it. Do the same, so that a link or Back changes
+order and page in the address, and draws everything from it. Do the same, so that a link or Back changes
 them together. Where a list has tabs, say in the
 empty state which tab was searched, and consider a button that searches all of them. A box that still says "fork" over all 177 rows lets someone archive the lot.

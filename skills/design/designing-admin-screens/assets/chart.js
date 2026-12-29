@@ -1,7 +1,7 @@
 // A line chart for a project that has no chart library: one line, or a few to compare, drawn in real pixels so that text
 // and lines keep their size at any width. Colors come from --chart-1 to --chart-5 in admin.css; a quiet series is gray.
 // Give a series its own `color`, 1 to 5, when a filter can take others away, or the rest change color.
-// `unit` stands before each number on the axis, such as $.
+// `unit` stands before each number on the axis, such as $, and `after` behind it, such as %.
 // `points` is [{ name, values: [number or null, one for each series] }]. Pointer and arrow keys read a point in full.
 const lineChart = (() => {
   const box = (tag, attributes, inside = '') => `<${tag} ${Object.entries(attributes).map(([k, v]) => `${k}="${v}"`).join(' ')}>${inside}</${tag}>`;
@@ -17,7 +17,7 @@ const lineChart = (() => {
     const slope = p.slice(1).map((b, i) => (b[1] - p[i][1]) / (b[0] - p[i][0])), at = p.map((_, i) => !i ? slope[0] : i == p.length - 1 ? slope[i - 1] : slope[i - 1] * slope[i] <= 0 ? 0 : 2 * slope[i - 1] * slope[i] / (slope[i - 1] + slope[i]));
     return p.map(([x, y], i) => { if (!i) return `M${x},${y}`; const [a, b] = p[i - 1], third = (x - a) / 3; return `C${a + third},${b + at[i - 1] * third} ${x - third},${y - at[i] * third} ${x},${y}`; }).join('');
   }
-  return function lineChart(place, { label, series, points, format, unit = '', empty }) {
+  return function lineChart(place, { label, series, points, format, unit = '', after = '', empty }) {
     const color = i => series[i].quiet ? 'var(--off)' : `var(--chart-${series[i].color ?? series.slice(0, i + 1).filter(s => !s.quiet).length})`, height = 240, order = series.map((_, i) => i).sort((a, b) => !!series[b].quiet - !!series[a].quiet);  // gray lies under the others
     const had = place.contains(document.activeElement); place.watch?.disconnect();
     if (!points.length) { place.innerHTML = '<p class="empty" tabindex="-1"></p>'; if (had) place.firstChild.focus(); place.firstChild.textContent = empty; return; }
@@ -27,7 +27,7 @@ const lineChart = (() => {
     const draw = () => {
       const width = chart.clientWidth, marks = steps(points.flatMap(p => p.values).filter(v => v != null)), step = marks[1] - marks[0];
       const brief = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: step < 1 ? 1 - Math.floor(Math.log10(step)) : 1 });  // or 0.25 would read 0.3
-      const short = m => (m < 0 ? '\u2212' : '') + unit + brief.format(Math.abs(m));
+      const short = m => (m < 0 ? '\u2212' : '') + unit + brief.format(Math.abs(m)) + after;
       pen.font = '12px ' + getComputedStyle(chart).fontFamily; const wide = text => pen.measureText(text).width * 1.08,  // digits of one width run a little longer
         left = 10 + Math.max(...marks.map(m => wide(short(m)))), foot = height - 24;
       x = i => left + (points.length > 1 ? i * (width - left - 5) / (points.length - 1) : (width - left) / 2); y = v => foot - (v - marks[0]) / (marks.at(-1) - marks[0]) * (foot - 8);

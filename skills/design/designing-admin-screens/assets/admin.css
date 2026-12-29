@@ -24,7 +24,7 @@
   --line-deep: #cfd4d1;
   --edge: #bec7c2;            /* a field: darker than a line, so an empty one is found */
   --edge-box: #a8b0ac;        /* a tick box, which has nothing but its edge */
-  --edge-deep: #858d89;       /* a field under the pointer */
+  --edge-deep: #858d89;       /* a switch that is off */
   --hover: #f2f4f3;
   --shade: rgb(27 31 29 / .4);
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23626a66' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");  /* a select's arrow, in the color of --quiet */
@@ -75,6 +75,8 @@ a { color: inherit; text-decoration: none; }
 .bar { height: var(--bar); flex: none; display: flex; align-items: center; gap: 8px; padding: 0 var(--inset); border-bottom: 1px solid var(--line); }
 .bar.foot { border-bottom: 0; border-top: 1px solid var(--line); }
 .subbar { height: var(--subbar); flex: none; display: flex; align-items: center; gap: 8px; padding: 0 var(--inset); border-bottom: 1px solid var(--line); }
+.content:has(table) { scroll-padding-top: 36px; }  /* so that a row with the focus isn't under the headings, or the totals */
+.content:has(> .sum) { scroll-padding-bottom: 44px; }
 .content { flex: 1; min-height: 0; overflow: auto; container: page / inline-size; }
 .push { margin-left: auto; }
 h2 { font-size: 14px; line-height: 20px; font-weight: 600; }
@@ -121,7 +123,7 @@ input[type=checkbox]:is(:checked, :indeterminate) { background: var(--accent-ink
 input[type=checkbox]:not([role=switch]):is(:checked, :indeterminate)::before { content: ""; width: 12px; height: 12px; background: var(--page); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5'/%3E%3C/svg%3E"); }
 input[type=checkbox]:not([role=switch]):indeterminate::before { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6h6'/%3E%3C/svg%3E"); }
 
-.subbar .field { min-width: 128px; border-color: var(--line); }  /* a darker edge here looks focused */
+.subbar .field { flex: 0 1 auto; min-width: 128px; border-color: var(--line); }  /* a darker edge here looks focused */
 .subbar .field:hover { border-color: var(--line-deep); }
 .subbar .field:focus-within { border-color: var(--accent-ink); }
 
@@ -213,7 +215,7 @@ select:focus { border-color: var(--accent-ink); }
 /* A switch is an on/off setting; its whole row turns it. A checkbox picks items from a set. */
 .toggle { display: flex; align-self: end; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: var(--control); padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--corner); font-size: 14px; cursor: pointer; }
 .toggle:hover { background: var(--hover); }
-input[role=switch] { place-items: center start; flex: none; width: 36px; height: 20px; padding: 2px; border: 1px solid transparent; border-radius: 10px; background: var(--edge); cursor: pointer; transition: background-color var(--move) var(--ease); }
+input[role=switch] { place-items: center start; flex: none; width: 36px; height: 20px; padding: 2px; border: 1px solid transparent; border-radius: 10px; background: var(--edge-deep); cursor: pointer; transition: background-color var(--move) var(--ease); }
 input[role=switch]::before { content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--page); transition: transform var(--move) var(--ease); }
 input[role=switch]:checked { background: var(--accent-ink); }
 input[role=switch]:checked::before { transform: translateX(16px); }
@@ -259,6 +261,7 @@ dialog footer button { height: var(--control); padding: 0 15px; font-size: 14px;
 /* A side panel, for a big form over its list: a dialog along the right edge, its bars level with the page's.
    Hide its footer until something changed, unless the record is new or the footer has another job. */
 dialog.panel { width: var(--panel, 800px); max-width: calc(100vw - var(--nav)); height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
+dialog.panel form { container: panel / inline-size; }
 dialog.panel form { height: 100%; max-height: none; overflow: hidden; }
 dialog.panel header { height: var(--bar); flex: none; padding: 0 16px 0 24px; border-bottom: 1px solid var(--line); }
 dialog.panel .tabs { flex: none; height: 48px; margin: 0; padding: 0 24px; border-bottom: 1px solid var(--line); }
@@ -307,7 +310,8 @@ button.red-fill:focus-visible { background: color-mix(in srgb, var(--danger) 85%
 .facts dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; font-size: 13px; }
 .facts dt { color: var(--quiet); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
-td:has(> .copy) { position: relative; padding-right: 40px; }
+td:has(> .copy) { padding-right: 40px; }
+td:not(.name):has(> .copy) { position: relative; }
 td > .copy { position: absolute; top: 50%; right: 8px; width: 24px; height: 24px; margin-top: -12px; }
 .facts dd:has(.copy) { position: relative; margin-right: -4px; padding-right: 28px; }  /* a place kept at the right edge, whatever the value's length */
 .facts .copy { position: absolute; top: -2px; right: 0; width: 24px; height: 24px; color: var(--quiet); }
@@ -375,7 +379,8 @@ td .field, td select { height: 32px; font-size: 13px; }
 .sum figcaption b { margin-right: auto; font-size: 14px; font-weight: 600; color: var(--ink); }
 .sum i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
 .sum + table thead th { border-top: 0; }
-.sum + table > tfoot td { position: sticky; bottom: 0; z-index: 2; height: 44px; padding-block: 0; border-top: 1px solid var(--line); border-bottom: 0; background: var(--page); }  /* totals stay in view under a long table */
+.sum + table > tfoot td { position: sticky; bottom: 0; z-index: 2; height: 44px; padding-block: 0; border: 0; box-shadow: 0 -1px var(--line); background: var(--page); }  /* totals stay in view under a long table */
+.sum + table > tfoot td.name { z-index: 3; font-weight: 600; }
 .chart line { stroke: var(--line); }
 .chart { position: relative; min-height: 240px; touch-action: pan-y; }
 .chart:focus-visible { outline: 1px solid transparent; }
@@ -453,7 +458,7 @@ dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }  /* w
 /* A fold: a part that opens in place grows to its height, and shrinks back. Its one child holds the content. */
 .opens { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows var(--quick) var(--ease), opacity var(--quick) var(--ease), visibility var(--quick); }
 .opens.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-duration: var(--move); }
-.opens > * { min-height: 0; overflow: hidden; }
+.opens > * { min-height: 0; overflow: clip; }  /* clip, not hidden, or the names in it stop staying in view */
 .fields { transition: margin-top var(--move) var(--ease); }
 .fields:has(> .opens:first-child:not(.open)) { margin-top: -16px; transition-duration: var(--quick); }  /* a fold that stands first takes the gap under it along */
 
@@ -517,6 +522,10 @@ input[type=checkbox]:disabled, select:disabled, textarea:disabled, .field:has(:d
 /* Last, so that it wins over everything above. A narrow window: the navigation opens over the page, the second bar wraps, fields stack and a
    table scrolls sideways inside the content area. */
 .menu { display: none; }
+/* A panel dragged narrow, and a second bar on a low-resolution screen. */
+@container panel (max-width: 640px) { dialog.panel footer { height: auto; min-height: var(--bar); flex-wrap: wrap; gap: 8px; padding-block: 10px; } }
+@media (max-width: 1100px) { .subbar .tabs { gap: 16px; } .subbar select { max-width: 120px; } }
+
 @media (max-width: 860px) {
   :root { --inset: 16px; }
   .app { grid-template-columns: minmax(0, 1fr); }

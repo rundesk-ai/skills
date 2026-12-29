@@ -9,7 +9,7 @@
     <header class="bar"><h1>Suppliers</h1><button class="main push" id="add"><svg><use href="#i-plus"/></svg>Add supplier</button></header>
     <div class="subbar"><label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search supplier or contact" aria-label="Search supplier or contact"></label></div>
     <main class="content">
-      <table style="min-width:960px">
+      <table style="min-width:1000px">
         <colgroup><col class="name"><col style="--w:176"><col style="--w:176"><col style="--w:120"><col style="--w:152"><col style="--w:136"></colgroup>
         <thead><tr><th class="name" aria-sort="ascending"><button>Supplier <svg><use href="#i-up"/></svg></button></th><th><button>Contact</button></th><th><button>Delivers</button></th><th class="num"><button>Products</button></th><th><button>Prices agreed</button></th><th class="num"><button>Order minimum</button></th></tr></thead>
         <tbody></tbody>
@@ -78,7 +78,8 @@ const walking = new URLSearchParams(location.search).has('walking'), last = () =
 const typed = () => ids.map(id => $(id).type == 'checkbox' ? $(id).checked : $(id).value);
 const changes = () => dialog.open ? typed().filter((v, i) => v !== opened[i]).length : 0;
 const asks = address => address.split('/')[0] != here && changes() > 0 && (wanted = address, ask(true), true);
-const to = address => { if (asks(address)) return; history.pushState(null, '', '#' + address); route(); };
+// Opening is a step in the browser's history, and what follows takes its place, so one Back always leads to the list.
+const to = address => { if (asks(address)) return; history[here ? 'replaceState' : 'pushState'](null, '', '#' + address); route(); };
 function route() {
   const [id, part = 'details'] = location.hash.slice(1).split('/');
   if (id != here) id == 'new' || rows[id] ? open(id) : close();
@@ -95,6 +96,7 @@ function open(id) {
   const first = !dialog.open; $('foot').classList.toggle('still', first);  // it comes in with the panel, and slides only later
   if (first) dialog.showModal();
   ask(false); draw(); setTimeout(() => $('foot').classList.remove('still'), 50);
+  const on = document.activeElement; if (!first && (on.disabled || !on.checkVisibility() || !dialog.contains(on))) field().focus();  // the button that was pressed can be gone
 }
 // The open row is marked in the list behind, and stays so after closing, to show where one was.
 const row = id => document.querySelector(`tbody a[href="#${id}"]`);
@@ -129,7 +131,8 @@ $('add').onclick = () => to('new');
 dialog.querySelectorAll('[data-tab]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', `#${here}/${a.dataset.tab}`); show(a.dataset.tab); });
 dialog.querySelectorAll('[data-close]').forEach(b => b.onclick = () => to(''));
 $('before').onclick = () => to(`${+here - 1}/${tab}`); $('after').onclick = () => to(`${+here + 1}/${tab}`);
-$('keep').onclick = () => { ask(false); $(tab == 'details' ? 'name' : tab == 'terms' ? 'agreed' : 'back').focus(); };
+const field = () => $(tab == 'details' ? 'name' : tab == 'terms' ? 'agreed' : 'back');
+$('keep').onclick = () => { ask(false); field().focus(); };
 $('drop').onclick = () => { opened = typed(); ask(false); to(wanted); };
 dialog.oninput = () => { if ($('name').value) wrong(false); draw(); };
 dialog.querySelector('form').onsubmit = e => { e.preventDefault(); save(''); };

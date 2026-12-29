@@ -95,21 +95,25 @@ const products = ['', 'Seasonal set: ', 'Trade pack: ', 'Trial size: ', 'Twin pa
   .flatMap((set, k) => rows.map(([name, sku, cat, s, stock, price]) => ({ name: set ? set + name.toLowerCase() : name, sku: k ? sku.replace('-', '-' + (10 - k)) : sku, cat, supplier: S[s], stock: +stock, price: +price })))
   .slice(0, 248).map((p, id) => ({ ...p, id, updated: 28 - (id * 7) % 26, state: id > 50 && id % 16 == 15 ? 'Archived' : id % 11 == 6 || [70, 110, 150, 190].includes(id) ? 'Draft' : 'Active' }));
 
-// What the list shows is kept in the address and nowhere else, so a link, Back and a reload all show the same rows, and
-// the search box and the filters always say what they are. Only what differs from the start is written.
+// Everything the list shows is drawn from the address, so a link, Back and a reload all show the same rows, and the search
+// box and the filters always say what they are. The tab is always written, the rest only where it differs from the start.
 const START = { tab: '', q: '', cat: '', supplier: '', sort: 'name', down: '', size: '50', page: '1' };
 let view = START; const picked = new Set();
-const address = change => { const next = { ...view, page: '1', ...change }, p = new URLSearchParams(); for (const k in START) if (next[k] != START[k]) p.set(k, next[k]); return '#' + p; };
+const address = change => { const next = { ...view, page: '1', ...change }, p = new URLSearchParams(); for (const k in START) if (k == 'tab' || next[k] != START[k]) p.set(k, next[k]); return '#' + p; };
 const go = change => {
   const to = address(change); for (const k in change) if (KEEP[k]) store(KEEP[k], k, change[k]);
-  if (to != (location.hash || '#')) { place(); history.pushState({}, '', to); } read();
+  place(); if (to != location.hash) history.pushState({}, '', to); read();
 };
 // What a person chose stays: the order and the rows per page for good, the tab and the filters while the browser's tab
 // lives, the search never. An address that says something wins, so a shared link shows everyone the same.
 const KEEP = { sort: 'localStorage', down: 'localStorage', size: 'localStorage', tab: 'sessionStorage', cat: 'sessionStorage', supplier: 'sessionStorage' };
-const store = (where, key, value) => { try { if (value == null) return window[where].getItem('products:' + key); window[where].setItem('products:' + key, value); } catch {} };  // a browser can forbid storage
-const content = document.querySelector('.content'), place = () => history.replaceState({ ...history.state, top: content.scrollTop }, '');
+const LIST = 'products:';  // each list needs a name of its own here, or two lists share what they remember
+const store = (where, key, value) => { try { if (value == null) return window[where].getItem(LIST + key); window[where].setItem(LIST + key, value); } catch {} };  // a browser can forbid storage
+// The place in the list is kept with each step of the browser's history, as soon as the scrolling rests.
+let resting; const content = document.querySelector('.content'), place = () => { clearTimeout(resting); history.replaceState({ ...history.state, top: content.scrollTop }, ''); };
+content.addEventListener('scroll', () => { clearTimeout(resting); resting = setTimeout(place, 120); }, { passive: true });
 function arrive() {
+  clearTimeout(resting);
   if (location.hash.length < 2 && !history.state) { view = { ...START }; const kept = {}; for (const k in KEEP) { const v = store(KEEP[k], k); if (v != null) kept[k] = v; } history.replaceState({}, '', address(kept)); }
   read();
 }
@@ -117,6 +121,7 @@ addEventListener('pagehide', place);
 function read() {
   const p = new URLSearchParams(location.hash.slice(1)); view = Object.fromEntries(Object.entries(START).map(([k, v]) => [k, p.get(k) ?? v]));
   // Someone can type anything into an address, so a value the page doesn't have goes back to the start.
+  if (!document.querySelector(`[data-sort="${CSS.escape(view.sort)}"]`)) view.down = START.down;
   for (const k of ['tab', 'sort']) if (!document.querySelector(`[data-${k}="${CSS.escape(view[k])}"]`)) view[k] = START[k];
   for (const k of ['cat', 'supplier', 'size']) if (![...$(k).options].some(o => o.value == view[k])) view[k] = START[k];
   picked.clear(); draw(); content.scrollTop = history.state?.top ?? 0;  // a new page, search, filter, order or tab clears the selection
