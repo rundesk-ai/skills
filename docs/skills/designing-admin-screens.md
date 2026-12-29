@@ -55,7 +55,7 @@ accessibility for any interface.[^ui-ux]
 | R15 | A project chooses its colors, neutrals, font, corners, navigation theme, logo, sections and what fills each part, while heights, spacing, alignment, focus and the place of each thing stay the same; text on the brand color stays readable. | [2. Settle the patterns once](../../skills/design/designing-admin-screens/SKILL.md#2-settle-the-patterns-once) | [q02-kennel](../../bench/designing-admin-screens/cases/q02-kennel.md) result.1 to result.3 |
 | R16 | The brand color comes from the project or from asking, never from the example. | [2. Settle the patterns once](../../skills/design/designing-admin-screens/SKILL.md#2-settle-the-patterns-once) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.10 |
 | R17 | A record's page has its state in the second bar, tables on the left, facts on the right with one line between, and saves its fields with Save in the footer, shown once something changed. | [pages.md, A record](../../skills/design/designing-admin-screens/references/pages.md#a-record) | [q02-kennel](../../bench/designing-admin-screens/cases/q02-kennel.md) result.4 to result.6 |
-| R18 | The navigation comes in full, compact and mini, with a second layer only where a section needs one, and the open page and its parents are marked at every layer; mini is chosen, never the default. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame), [navigation.md](../../skills/design/designing-admin-screens/references/navigation.md) | [q03-theater](../../bench/designing-admin-screens/cases/q03-theater.md) result.1 and result.2 |
+| R18 | The navigation comes in full, compact and mini, with a second layer only where a section needs one, and the open page and its parents are marked at every layer; mini is chosen, never the default. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame), [navigation.md](../../skills/design/designing-admin-screens/references/navigation.md) | [q03-theater](../../bench/designing-admin-screens/cases/q03-theater.md) result.1 and result.2, [q05-book-publisher](../../bench/designing-admin-screens/cases/q05-book-publisher.md) result.2 |
 | R19 | A dashboard shows its period, one band of figures, the latest records and what needs attention, in the same frame. A report keeps its filters in one order, its totals in the last row and its export to the rows shown. | [pages.md, A dashboard](../../skills/design/designing-admin-screens/references/pages.md#a-dashboard) | [q03-theater](../../bench/designing-admin-screens/cases/q03-theater.md) result.4, [q04-animal-clinic](../../bench/designing-admin-screens/cases/q04-animal-clinic.md) result.8 |
 
 ## Protected requirements
@@ -73,13 +73,16 @@ designing-admin-screens' results are listed in
 [Benchmark history](../reports/benchmarks.md#designing-admin-screens). In the first, one run per arm on
 2026-12-29, Sonnet with the draft skill met 8.5 of 9 results on the music school's admin, and Opus
 without it met 3.5.[^result] The list built without the skill was good; its settings page had checkboxes
-for every setting, a warning in gray text and one narrow column.[^result]
+for every setting, a warning in gray text and one narrow column.[^result] The released version then met 9
+of 9 on a publisher's admin that it had not been corrected against.[^result-b]
 
 ## Known gaps
 
-The committed version has not been measured: the builders' reports were used to correct the skill after
-the runs.[^result] The runs were few, graded by the skill's author and not blind, and on Claude
-only.[^result] R3, R9 and the list-row rule in R8 have no case.
+The released version ran once, on one brief, with the skill only.[^result-b] The one comparison with a
+build without the skill used a draft.[^result] Every run was graded by the skill's author, not blind, and
+on Claude only.[^result-b] The example pages were checked in Chrome only, and with no screen
+reader. R3, R9 and the list-row rule in R8 have no case.
+
 [^description]: [SKILL.md, description](../../skills/design/designing-admin-screens/SKILL.md) loads the
     skill for a screen staff work in, even when a request names only a feature, and declines a public
     site, a landing page and a storefront.
@@ -101,6 +104,9 @@ only.[^result] R3, R9 and the list-row rule in R8 have no case.
     good screen beside its weak version and says why the weak versions are pictures only.
 [^sources]: [sources.md, Measured screens](../../skills/design/designing-admin-screens/references/sources.md#measured-screens)
     records the measured admins and the components the rejected one had.
+[^result-b]: [2026-12-29b.json](../../bench/results/designing-admin-screens/2026-12-29b.json) records the
+    later runs, what they missed and what was corrected between them.
+
 [^result]: [2026-12-29.json](../../bench/results/designing-admin-screens/2026-12-29.json) records each arm,
     what it missed, how it was graded and what changed afterwards.
 [^ui-ux]: [designing-ui-ux's SKILL.md](../../skills/design/designing-ui-ux/SKILL.md) loads for any web

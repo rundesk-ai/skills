@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-29",
+  "subject": "admin-screen-reviewer",
+  "kind": "subagent",
+  "commit": "ce87e74 for a04; a02 and a03 ran on earlier versions",
+  "compared": {
+    "with": "the subagent file"
+  },
+  "cases_run": [
+    "a02-gym",
+    "a03-bike-hire",
+    "a04-pottery"
+  ],
+  "agents": {
+    "claude": {
+      "model": "claude-sonnet-5-6",
+      "runs_per_arm": 1,
+      "must_items_found": {
+        "a02-gym, an earlier version": "10 of 11, missed M2: a bar that appears on selection and pushes the table down",
+        "a03-bike-hire, an earlier version": "9 of 11, missed M7 and M9: figures drawn as cards, money at the left of its column; it also reported a search with no server behind it, a decoy",
+        "a04-pottery, this version": "11 of 11, no decoy"
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "Graded by the subagent's author against each case's key, not blind. The instructions were corrected after a02 and after a03. a04 was written after those corrections and used once; it holds the two kinds of fault a03 missed, and nine others.",
+  "notes": "A code review before a04 found that the measuring code gave a field's inner height in place of its box, and read each heading cell's line in place of the row's."
+}

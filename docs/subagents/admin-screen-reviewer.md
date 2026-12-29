@@ -50,13 +50,13 @@ first.[^standard]
 
 admin-screen-reviewer's results are listed in
 [Benchmark history](../reports/benchmarks.md#admin-screen-reviewer). On 2026-12-29, one run per arm, it
-found all 11 planted faults in a weak admin, its first draft 10, and a plain session 8.5.[^result]
+found all 11 planted faults in a weak admin, its first draft 10, and a plain session 8.5.[^result] In
+three more weak admins it found 10, 9 and then, after two corrections, all 11.[^result-b]
 
 ## Known gaps
 
-The version that found all 11 faults was written after reading the first draft's report on the same case,
-so a second case is due before the number means much.[^result] R5, R6 and R7 have no case, and no case holds
-sound screens. The runs were on Claude only, and graded by the subagent's author.[^result]
+R5, R6 and R7 have no case, and no case holds sound screens. Each case ran once, on Claude only, graded
+by the subagent's author.[^result-b]
 
 [^description]: [admin-screen-reviewer.md, description](../../subagents/admin-screen-reviewer.md) loads
     the subagent when staff screens were built or changed and someone else should judge the look, and
@@ -73,6 +73,9 @@ sound screens. The runs were on Claude only, and graded by the subagent's author
     screens, then the frame, then each screen with the closest example.
 [^report]: [5. Report](../../subagents/admin-screen-reviewer.md#5-report) sets the order, the evidence
     and the verdict.
+[^result-b]: [2026-12-29b.json](../../bench/results/admin-screen-reviewer/2026-12-29b.json) records the
+    faults missed in each and what was corrected.
+
 [^result]: [2026-12-29.json](../../bench/results/admin-screen-reviewer/2026-12-29.json) records the faults
     found by each arm, how they were graded and what the drafts changed.
 [^skill]: [designing-admin-screens' SKILL.md](../../skills/design/designing-admin-screens/SKILL.md)
