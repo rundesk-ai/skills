@@ -78,6 +78,7 @@ accessibility for any interface.[^ui-ux]
 | R38 | Column widths, sorting and folded sections are remembered for each person, rows with an order are dragged by a grip, and files can be dropped. | [actions.md, Widths, order and files](../../skills/design/designing-admin-screens/references/actions.md#widths-order-and-files) | [q11-linen-service](../../bench/designing-admin-screens/cases/q11-linen-service.md) result.10, the order of rows only |
 | R39 | Only built sections appear in the navigation, and a red count only where an approval waits. | [navigation.md, What the project fills in](../../skills/design/designing-admin-screens/references/navigation.md#what-the-project-fills-in) | [q11-linen-service](../../bench/designing-admin-screens/cases/q11-linen-service.md) |
 | R40 | A narrow window breaks no page, and phone layouts are built and judged only when the project asks. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame) | [q11-linen-service](../../bench/designing-admin-screens/cases/q11-linen-service.md) |
+| R41 | What scrolls in a dialog or a panel has a slim bar that takes no width, and a tooltip stands centered above with an arrow. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame), [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings) | Not yet measured |
 
 ## Protected requirements
 

@@ -92,6 +92,8 @@ block alone.
 - **Nothing already there moves.** Selecting, hovering, saving and opening help use a place kept for them,
   such as the footer. Only what answers a person's own press pushes content down: an error under its field,
   a notice, a row that opens in place.
+- **What scrolls inside a page, a dialog or a panel** has a slim scroll bar over its content: no track, no width of its
+  own, shown under the pointer and while one scrolls. The page's own content keeps the browser's bar.
 - **The footer comes and goes with its job.** A list always has one, for the count and the pager, or the
   count alone when everything fits, without a 0 when it is empty, and settings
   have one for Save. A report has one when it has more than one page. A dashboard and a record at rest have
@@ -166,8 +168,8 @@ Pick by what the person risks:
 
 1. **Nothing,** when the label is clear. This is most fields.
 2. **A [?] beside the label,** when a person would otherwise have to ask someone. It opens on hover and
-   on keyboard focus, and Escape closes it. Every tooltip opens above what it explains, centered, and below only
-   when there is no room. Another side needs a reason, such as names beside a navigation shrunk to icons.
+   on keyboard focus, and Escape closes it. Every tooltip opens above what it explains, centered,
+   with a small arrow and lines of about one length, and below only when there is no room. Another side needs a reason, such as names beside a navigation shrunk to icons.
 3. **A tinted notice with an icon,** info, warning or danger, when they must know it before going on: money,
    access, lost data, or something customers will notice. It is for a state that is on now or an effect about
    to happen; what is always true goes behind a [?].
