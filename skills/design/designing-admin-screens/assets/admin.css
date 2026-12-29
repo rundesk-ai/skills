@@ -363,6 +363,7 @@ input[type=checkbox]:disabled, select:disabled, textarea:disabled, .field:has(:d
   button.menu { display: inline-flex; margin-left: -8px; }
   .subbar { height: auto; flex-wrap: wrap; padding-bottom: 8px; }
   .subbar:has(> .tabs:only-child) { padding-bottom: 0; }
+  .subbar:not(:has(.tabs)) { padding-top: 8px; }
   th.name, td.name { position: sticky; left: 0; z-index: 1; background: inherit; }  /* a row keeps its name while the rest scrolls */
   th.name { z-index: 2; background: var(--band); }
   .subbar.state { gap: 4px 16px; padding-block: 12px; align-content: center; }

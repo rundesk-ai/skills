@@ -61,7 +61,9 @@ for it, and until there is an answer use black for the main button. The green in
 the made-up shop.
 
 Text on the brand color needs 4.5:1. On a light brand color use dark text for the main button, and a
-deeper shade of the brand for links, ticks, switches and focus edges.
+deeper shade of the brand for links, ticks, switches and focus edges. Where the brand is close to the
+warning or danger color, mix the selection's tint from gray instead, so that a selected row never looks
+like a warning.
 
 ## 3. Build the frame
 
