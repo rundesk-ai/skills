@@ -23,29 +23,118 @@ document.addEventListener('keydown', e => e.key == 'Escape' && document.querySel
 for (const help of document.querySelectorAll('.help'))
   for (const leave of ['pointerleave', 'focusout']) help.addEventListener(leave, () => help.classList.remove('shut'));
 
-// Says what happened, in place of the note before it. A success leaves after five seconds, or ten when it
-// carries Undo, but not while someone is on it. A failure stays until it is closed, and Undo stays until it
-// has worked: `undo` may return a promise.
-function toast(text, { failed = false, undo } = {}) {
-  let busy = false, keep = false;
-  document.querySelector('.toast')?.remove();
-  const go = () => { note.classList.add('gone'); setTimeout(() => note.remove(), 200); };  // it leaves the way it came
-  const place = document.activeElement.closest('dialog[open]') || document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
-  place.insertAdjacentHTML('beforeend', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}"><span></span></div>`);
-  const note = document.querySelector('.toast'), foot = (place == document.body ? document.querySelector('.page') : place).querySelector('footer:not([hidden])');
-  note.firstChild.textContent = text; note.style.bottom = (foot ? foot.offsetHeight : 0) + 16 + 'px';
-  if (failed || undo) {
-    note.insertAdjacentHTML('beforeend', `<button type="button">${undo ? 'Undo' : 'Close'}</button>`);
-    note.lastChild.onclick = async () => {
-      if (busy) return;
-      busy = true;
-      try { await undo?.(); go(); }
-      catch { busy = false; keep = true; note.classList.add('failed'); note.firstChild.textContent = `${text}. Not undone, try again.`; }
-    };
+// Says what happened. Notes stack above the footer, the newest in front, and fan out under the pointer or the focus,
+// where their time stands still. One leaves after five seconds, or ten when it carries Undo. A failure stays until it
+// is closed, and Undo stays until it has worked: `undo` may return a promise. More than three: the oldest plain one
+// leaves first, never one with Undo or a failure.
+const toast = (() => {
+  const icon = path => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${path}"/></svg>`, ring = 'M14.2 8A6.2 6.2 0 1 1 1.8 8a6.2 6.2 0 0 1 12.4 0Z';
+  const notes = document.createElement('div'); notes.className = 'notes'; document.body.append(notes);
+  let came = null;  // where the focus was before someone went into the notes
+  notes.addEventListener('focusin', e => { if (e.relatedTarget && !notes.contains(e.relatedTarget)) came = e.relatedTarget; });
+  function leave(note) {  // it goes the way it came, and hands the focus on: to the next note from the keyboard, else back
+    const on = document.activeElement; note.classList.add('gone');
+    if (note.contains(on)) (on.matches(':focus-visible') && notes.querySelector('.toast:not(.gone) .icon') || (came?.isConnected ? came : on)).focus();
+    setTimeout(() => { note.remove(); stack(); }, 200); stack();
   }
-  const leave = () => keep ? 0 : busy || note.matches(':hover, :focus-within') ? setTimeout(leave, 1000) : go();
-  if (!failed) setTimeout(leave, undo ? 10000 : 5000);
+  function stack() {
+    const open = notes.matches(':hover, :focus-within'), foot = (notes.closest('dialog') || document.querySelector('.page')).querySelector('footer:not([hidden])');
+    notes.classList.toggle('open', open); notes.style.bottom = Math.max(56, foot ? foot.offsetHeight : 0) + 16 + 'px'; let up = 0;
+    const live = [...notes.children].filter(n => !n.classList.contains('gone')); if (live[0]) live[0].style.height = '';
+    const front = live[0]?.offsetHeight;
+    live.forEach((n, i) => {
+      n.style.height = i && !open ? front + 'px' : ''; n.classList.toggle('behind', !open && i > 0);
+      n.style.setProperty('--y', (open ? -up : -i * 8) + 'px'); n.style.setProperty('--s', open ? 1 : 1 - i * .04);
+      n.style.zIndex = 9 - i; n.classList.toggle('deep', !open && i > 2); up += n.offsetHeight + 8;
+    });
+  }
+  for (const e of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) notes.addEventListener(e, () => setTimeout(stack));
+  addEventListener('resize', stack);
+  setInterval(() => {
+    if (!notes.children.length) return;
+    stack();  // the footer's place stays free, also before it comes in; a footer of two rows lifts the notes
+    const covered = document.querySelector('dialog[open]') && !notes.closest('dialog');
+    if (!document.hidden && !covered && !notes.matches(':hover, :focus-within')) for (const n of notes.children) if (!n.classList.contains('gone') && (n.left -= 100) <= 0) leave(n);
+  }, 100);
+  document.addEventListener('close', e => { if (e.target.contains(notes)) { document.body.append(notes); stack(); } }, true);  // notes outlive the dialog they appeared in
+  return function toast(text, { failed = false, undo, about = text } = {}) {
+    const place = document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
+    if (notes.parentElement != place) place.append(notes);
+    notes.insertAdjacentHTML('afterbegin', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}">${icon(ring + (failed ? 'M6 6l4 4M10 6l-4 4' : 'M5.5 8.2l1.8 1.8 3.4-3.8'))}<span></span><button type="button" class="bare icon" aria-label="Close note">${icon('m4 4 8 8M12 4l-8 8')}</button></div>`);
+    const note = notes.firstChild, words = note.querySelector('span'); let busy = false;
+    words.textContent = text; note.lastChild.onclick = () => leave(note); note.left = failed ? Infinity : undo ? 10000 : 5000; note.keep = failed || !!undo;
+    if (undo) {
+      words.insertAdjacentHTML('afterend', '<button type="button">Undo</button>');
+      words.nextSibling.onclick = async () => {
+        if (busy) return;
+        busy = true; note.left = Infinity;
+        try { await undo(); leave(note); }
+        catch {
+          if (note.classList.contains('gone')) return toast(`${about}. Not undone, try again.`, { failed: true, undo, about });  // closed while it ran
+          busy = false; note.left = Infinity; note.classList.add('failed'); note.querySelector('path').setAttribute('d', ring + 'M6 6l4 4M10 6l-4 4'); words.textContent = `${about}. Not undone, try again.`; stack(); }
+      };
+    }
+    const live = [...notes.children].filter(n => !n.classList.contains('gone')), plain = live.filter(n => !n.keep && n != note);
+    if (live.length > 3 && plain.length) leave(plain.at(-1));
+    stack();
+  }
+})();
+
+// A list works from the keyboard as it does in a desktop app. The list is one tab stop, and the focus is on a row, so
+// that a screen reader hears it: arrows, Home and End move, Shift extends the selection, Space ticks, Enter opens the
+// row's name, and Shift F10 or a right click opens its menu. Call it once for each table body. Escape goes one step
+// back: help, menu and dialog close themselves, then the selection clears, then the search.
+function listKeys(body) {
+  const rows = () => [...body.children].filter(r => !r.matches('.fold') && !r.hidden), box = r => r.querySelector('td:first-child input[type=checkbox]');
+  const tick = (r, on) => { const b = box(r); if (b && b.checked != on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); } };
+  let from = null;
+  const at = r => { rows().forEach(x => x.tabIndex = -1); r.tabIndex = 0; };
+  // Only what a key replaces leaves the Tab order: the tick, the name and the menu. A field, a switch or a link in an opened row stays.
+  const ready = () => { rows().forEach(r => { r.querySelectorAll('td:first-child input[type=checkbox], td.name a, td.name button, [popovertarget]').forEach(e => e.tabIndex = -1); if (!r.hasAttribute('tabindex')) r.tabIndex = -1; }); if (rows()[0] && !rows().some(r => r.tabIndex == 0)) at(rows()[0]); };
+  const range = (a, b) => { const all = rows(), [i, j] = [all.indexOf(a), all.indexOf(b)].sort((x, y) => x - y); all.forEach((r, k) => tick(r, k >= i && k <= j)); };
+  new MutationObserver(ready).observe(body, { childList: true }); ready();
+  body.addEventListener('focusin', e => { const r = e.target.closest('tr'); if (r?.parentElement == body && !r.matches('.fold')) at(r); });
+  const menu = (r, point) => { const dots = r.querySelector('[popovertarget]'); if (!dots) return; const m = document.getElementById(dots.getAttribute('popovertarget')); r.focus(); pointer = point; opener = dots; m.hidePopover(); setTimeout(() => { m.showPopover({ source: dots }); m.querySelector('button:not([hidden], :disabled)')?.focus(); }); };
+  body.addEventListener('mousedown', () => from = null);
+  body.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input:not([type=checkbox]), select, textarea')) return;
+    const r = e.target.closest('tr'), all = rows(), i = all.indexOf(r); if (i < 0) return;
+    const go = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (go != null) { const next = all[Math.max(0, Math.min(all.length - 1, go))]; if (e.shiftKey && box(r)) { if (!all.includes(from) || !box(from).checked) from = r; range(from, next); } else from = null; next.focus(); }
+    else if (e.target != r) return;
+    else if (e.key == ' ' && box(r)) { tick(r, !box(r).checked); from = null; }
+    else if (e.key == 'Enter') r.querySelector('td.name a, td.name button')?.click();
+    else if (e.key == 'ContextMenu' || (e.key == 'F10' && e.shiftKey)) menu(r, null);
+    else if (e.key == 'Escape' && !document.querySelector('.drop:popover-open')) { const search = document.querySelector('input[type=search]'), ticked = all.filter(x => box(x)?.checked); if (ticked.length) { ticked.forEach(x => tick(x, false)); from = null; } else if (search?.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); } }
+    else return;
+    e.preventDefault();
+  });
+  let last = null;  // a click with Shift ticks everything between
+  body.addEventListener('click', e => { const b = e.target.closest('td:first-child input[type=checkbox]'); if (!b) return; const r = b.closest('tr'), all = rows(); if (e.shiftKey && last && all.includes(last)) { const [i, j] = [all.indexOf(last), all.indexOf(r)].sort((x, y) => x - y); for (let k = i; k <= j; k++) tick(all[k], b.checked); } last = r; });
+  // A right click on a link, or on text someone has selected, keeps the browser's own menu.
+  body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('a, input, select, textarea') || !getSelection().isCollapsed) return; e.preventDefault(); menu(r, { x: e.clientX, y: e.clientY }); });
 }
+// Lets a person drag the left edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A
+// double click goes back to 800, arrows move it from the keyboard, and the width is remembered under `name`.
+function resizable(panel, name) {
+  panel.insertAdjacentHTML('beforeend', '<div class="edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the panel" aria-valuemin="480"></div>');
+  const edge = panel.lastElementChild, most = () => innerWidth - (document.querySelector('.side')?.offsetWidth || 0), key = 'panel-width:' + name;
+  const set = (width, keep = true) => {
+    width = Math.round(Math.max(480, Math.min(most(), width))); panel.style.setProperty('--panel', width + 'px');
+    edge.setAttribute('aria-valuenow', width); edge.setAttribute('aria-valuemax', most());
+    if (keep) try { localStorage.setItem(key, width); } catch {}  // a browser can forbid storage
+  };
+  let stored; try { stored = +localStorage.getItem(key); } catch {}
+  set(stored || 800, false);
+  edge.onpointerdown = e => { edge.setPointerCapture(e.pointerId); edge.classList.add('held'); };
+  edge.onpointermove = e => { if (edge.hasPointerCapture(e.pointerId)) set(innerWidth - e.clientX); };
+  edge.onpointerup = edge.onpointercancel = () => edge.classList.remove('held');
+  edge.ondblclick = () => set(800);
+  edge.onkeydown = e => { const by = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (by) { e.preventDefault(); set(panel.offsetWidth + by * (e.shiftKey ? 4 : 1)); } };
+}
+
+// Cmd K, or Ctrl K, goes to the page's search from anywhere outside a dialog.
+addEventListener('keydown', e => { const search = document.querySelector('.subbar input[type=search]'); if (e.key?.toLowerCase() == 'k' && (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && search && !document.querySelector('dialog[open]')) { e.preventDefault(); search.focus(); search.select(); } });
 
 // Runs a button's task, which may take time: a second press does nothing, and after 300 ms a spinner shows, so that
 // quick work never flashes one. Returns what the task returns.
@@ -61,14 +150,15 @@ addEventListener('beforeunload', e => { if (document.querySelector('#unsaved:not
 
 // Opens a menu at the button that was pressed, its right edge on the button's, or above it when there
 // is no room below. One menu can serve every row. The browser closes it on Escape or a press outside.
-let opener;
+let opener, pointer = null;  // pointer: where a right click asked for the menu
 document.addEventListener('click', e => { opener = e.target.closest('[popovertarget]') || opener; }, true);
 for (const menu of document.querySelectorAll('.drop')) {
   menu.addEventListener('toggle', e => {
     document.querySelector('button.on')?.classList.remove('on');
     if (e.newState != 'open') return;
     opener.classList.add('on');  // the button keeps its hover look while its menu is open
-    const b = opener.getBoundingClientRect(), below = b.bottom + 4 + menu.offsetHeight < innerHeight;
+    const b = pointer ? { left: pointer.x, right: pointer.x + menu.offsetWidth, top: pointer.y, bottom: pointer.y - 4 } : opener.getBoundingClientRect(); pointer = null;
+    const below = b.bottom + 4 + menu.offsetHeight < innerHeight;
     menu.style.top = (below ? b.bottom + 4 : b.top - 4 - menu.offsetHeight) + 'px';
     menu.style.left = Math.max(8, b.right - menu.offsetWidth) + 'px';
   });

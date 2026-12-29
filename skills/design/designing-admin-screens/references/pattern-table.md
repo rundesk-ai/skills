@@ -24,19 +24,22 @@ that needs a different answer changes the table first, and then every screen tha
 | Act on one row | the name opens it, the rest in one ⋯ menu | |
 | On or off | switch | |
 | Pick one | select; for two or three short choices (radio buttons, or a segmented control) | |
-| Delete, or anything that can't be undone | a dialog that names the thing and what depends on it, its red button repeating the verb | |
+| Charge, send or print | a dialog with the number it will really change, its main button in the brand color | |
+| Delete, or anything else lost for good that Undo can't restore | a dialog that names the thing and what depends on it, its red button repeating the verb | |
 | Actions Undo can take back in full | (name them): at once, with Undo in the note | |
 | Settings | groups on two columns, four on a wide window, Save in the footer | |
 | Record page | breadcrumb title, state in the second bar, tables on the left, facts 360 wide on the right, Save in the footer once something changed | |
 | Dashboard | period in the second bar, one band of figures, latest records on the left, what needs attention on the right | |
-| Reports | period and filters in the second bar, in one order, totals in the last row, Export of every row the filters match | |
+| Reports | period and filters in the second bar, in one order, totals in the last row; Export, where asked for, of every row the filters match | |
 | Status | plain text, only on rows that differ; a State column on (name the lists whose rows move through states); tabs with counts where people work by status | |
 | Help | [?] beside the label | |
 | Warnings | tinted notice: info, warning, danger | |
 | Motion | what opens slides, drops or grows in, and goes back the same way; 120, 180 and 240 ms on one curve | |
 | A button's states | hover deeper, pressed 1 down and deeper still, disabled at half strength, its hover look while its menu is open | |
 | A button at work | a spinner in its icon's place, or its label's; the width stays | |
-| Saved, failed | a note above the footer; a failure stays until closed | |
+| Saved, failed | notes that stack above the footer; a failure stays until closed | |
+| Keyboard and right click | arrows, Shift, Space, Enter and Escape in every list; a right click opens the row's menu | |
+| Panels whose edge can be dragged | (name them) | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |
 | Dates, money, empty value | (formats), and a dash | |
 | Components for each of these | (name the project's component for every row above) | |

@@ -18,6 +18,9 @@ press the browser's Back.
   send them all through one check, before the address changes.
 - **Each record has its own address,** with its tab. Back closes the panel.
 - **On a phone** the panel fills the window, and its footer wraps when it has to.
+- **Its edge can be dragged** where more room helps, such as for a table or long text in the panel. It starts at
+  800 and goes from 480 until only the navigation is free. A double click goes back to 800, arrows move it from
+  the keyboard, and the width is remembered. `resizable()` in frame.js does it.
 
 **Going through a list one by one** is an extra, for work that takes staff through many records in a row,
 such as new prices each January. Leave it out of every other panel. Open panel.html?walking to see it.
@@ -79,4 +82,5 @@ A report is a table people check and take away.
   turns as it opens. What opens has the same columns, so each figure stands under its sum. It sits on the
   gray of the table's header. Several can stay open, so that two can be compared, and a row with nothing
   to show has no arrow.
-- Export gives every row the filters match, not just this page. It is an ordinary button, not a filled one.
+- Export, when the brief asks for it, gives every row the filters match, not just this page. It is an ordinary
+  button, not a filled one.

@@ -37,6 +37,7 @@ document.getElementById('days').innerHTML = days.map((d, i) => !d.orders.length
   <tr class="fold"><td colspan="6"><div class="opens" id="day-${i}"><div><table>
     <colgroup><col class="name"><col style="--w:104"><col style="--w:136"><col style="--w:120"><col style="--w:120"><col style="--w:136"></colgroup>
     <tbody>${d.orders.map(o => `<tr><td class="name"><a href="record.html">${o.id}</a><span class="quiet">${esc(o.who)}</span></td><td></td>${figures([o])}</tr>`).join('')}</tbody></table></div></div></td></tr>`).join('');
+listKeys(document.getElementById('days'));
 const all = days.flatMap(d => d.orders);
 document.getElementById('totals').innerHTML = `<td>Total</td><td class="num">${all.length}</td>${figures(all)}`;
 // A day opens in place; several can stay open, so that two can be compared.

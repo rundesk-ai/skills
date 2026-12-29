@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-29",
+  "subject": "designing-admin-screens",
+  "kind": "skill",
+  "skill_hash": "2e67578c75950a5d for the run; the released text adds what notes lists",
+  "compared": {
+    "new": "the shortened main page with the rules on stacked notes, the keyboard and a panel's edge",
+    "old": "v2.4.3"
+  },
+  "cases_run": [
+    "q10-repair-shop"
+  ],
+  "agents": {
+    "claude": {
+      "q10-repair-shop, claude-sonnet-5-6": {
+        "new": {
+          "runs": 1,
+          "result": "11 of 12",
+          "missed": "result.8: buttons on the tinted footer showed no hover or press, a fault in the skill's own stylesheet, fixed after the run"
+        },
+        "old": {
+          "runs": 1,
+          "result": "9 of 12",
+          "missed": "result.5: a new note replaced the one before; result.6: no arrows, Space, Enter or right click in the list; result.8: the same stylesheet fault"
+        }
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "One run per arm in scratch folders outside the repository. Graded by the skill's author, not blind, with a script that used both pages in Chrome. Neither builder was told what was new.",
+  "notes": "Added after the run and tested only in the example pages or not at all: headings for the navigation's groups, a section's own column, notes as light cards that name what changed, and answers to what the builders had to guess. The old arm gave buttons that send a text or an email a red fill, as its text said; the new text keeps red for what is lost."
+}
