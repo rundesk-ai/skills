@@ -30,10 +30,16 @@ for (const help of document.querySelectorAll('.help'))
 const toast = (() => {
   const icon = path => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${path}"/></svg>`, ring = 'M14.2 8A6.2 6.2 0 1 1 1.8 8a6.2 6.2 0 0 1 12.4 0Z';
   const notes = document.createElement('div'); notes.className = 'notes'; document.body.append(notes);
-  function leave(note) { note.classList.add('gone'); setTimeout(() => { note.remove(); stack(); }, 200); stack(); }  // it goes the way it came
+  let came = null;  // where the focus was before someone went into the notes
+  notes.addEventListener('focusin', e => { if (e.relatedTarget && !notes.contains(e.relatedTarget)) came = e.relatedTarget; });
+  function leave(note) {  // it goes the way it came, and hands the focus on: to the next note from the keyboard, else back
+    const on = document.activeElement; note.classList.add('gone');
+    if (note.contains(on)) (on.matches(':focus-visible') && notes.querySelector('.toast:not(.gone) .icon') || (came?.isConnected ? came : on)).focus();
+    setTimeout(() => { note.remove(); stack(); }, 200); stack();
+  }
   function stack() {
     const open = notes.matches(':hover, :focus-within'), foot = (notes.closest('dialog') || document.querySelector('.page')).querySelector('footer:not([hidden])');
-    notes.classList.toggle('open', open); notes.style.bottom = (foot ? foot.offsetHeight : 0) + 16 + 'px'; let up = 0;
+    notes.classList.toggle('open', open); notes.style.bottom = Math.max(56, foot ? foot.offsetHeight : 0) + 16 + 'px'; let up = 0;
     const live = [...notes.children].filter(n => !n.classList.contains('gone')); if (live[0]) live[0].style.height = '';
     const front = live[0]?.offsetHeight;
     live.forEach((n, i) => {
@@ -46,11 +52,12 @@ const toast = (() => {
   addEventListener('resize', stack);
   setInterval(() => {
     if (!notes.children.length) return;
-    stack();  // a footer that comes in later lifts the notes, or they would cover its buttons
-    if (!document.hidden && !notes.matches(':hover, :focus-within')) for (const n of notes.children) if (!n.classList.contains('gone') && (n.left -= 100) <= 0) leave(n);
+    stack();  // the footer's place stays free, also before it comes in; a footer of two rows lifts the notes
+    const covered = document.querySelector('dialog[open]') && !notes.closest('dialog');
+    if (!document.hidden && !covered && !notes.matches(':hover, :focus-within')) for (const n of notes.children) if (!n.classList.contains('gone') && (n.left -= 100) <= 0) leave(n);
   }, 100);
   document.addEventListener('close', e => { if (e.target.contains(notes)) { document.body.append(notes); stack(); } }, true);  // notes outlive the dialog they appeared in
-  return function toast(text, { failed = false, undo } = {}) {
+  return function toast(text, { failed = false, undo, about = text } = {}) {
     const place = document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
     if (notes.parentElement != place) place.append(notes);
     notes.insertAdjacentHTML('afterbegin', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}">${icon(ring + (failed ? 'M6 6l4 4M10 6l-4 4' : 'M5.5 8.2l1.8 1.8 3.4-3.8'))}<span></span><button type="button" class="bare icon" aria-label="Close note">${icon('m4 4 8 8M12 4l-8 8')}</button></div>`);
@@ -62,7 +69,9 @@ const toast = (() => {
         if (busy) return;
         busy = true; note.left = Infinity;
         try { await undo(); leave(note); }
-        catch { busy = false; note.left = Infinity; note.classList.add('failed'); note.querySelector('path').setAttribute('d', ring + 'M6 6l4 4M10 6l-4 4'); words.textContent = `${text}. Not undone, try again.`; stack(); }
+        catch {
+          if (note.classList.contains('gone')) return toast(`${about}. Not undone, try again.`, { failed: true, undo, about });  // closed while it ran
+          busy = false; note.left = Infinity; note.classList.add('failed'); note.querySelector('path').setAttribute('d', ring + 'M6 6l4 4M10 6l-4 4'); words.textContent = `${about}. Not undone, try again.`; stack(); }
       };
     }
     const live = [...notes.children].filter(n => !n.classList.contains('gone')), plain = live.filter(n => !n.keep && n != note);
@@ -76,30 +85,34 @@ const toast = (() => {
 // row's name, and Shift F10 or a right click opens its menu. Call it once for each table body. Escape goes one step
 // back: help, menu and dialog close themselves, then the selection clears, then the search.
 function listKeys(body) {
-  const rows = () => [...body.children].filter(r => !r.matches('.fold')), box = r => r.querySelector('td:first-child input[type=checkbox]');
+  const rows = () => [...body.children].filter(r => !r.matches('.fold') && !r.hidden), box = r => r.querySelector('td:first-child input[type=checkbox]');
   const tick = (r, on) => { const b = box(r); if (b && b.checked != on) { b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); } };
   let from = null;
   const at = r => { rows().forEach(x => x.tabIndex = -1); r.tabIndex = 0; };
-  const ready = () => { body.querySelectorAll('a, button, input').forEach(e => e.tabIndex = -1); if (rows()[0] && !rows().some(r => r.tabIndex == 0)) at(rows()[0]); };
+  // Only what a key replaces leaves the Tab order: the tick, the name and the menu. A field, a switch or a link in an opened row stays.
+  const ready = () => { rows().forEach(r => { r.querySelectorAll('td:first-child input[type=checkbox], td.name a, td.name button, [popovertarget]').forEach(e => e.tabIndex = -1); if (!r.hasAttribute('tabindex')) r.tabIndex = -1; }); if (rows()[0] && !rows().some(r => r.tabIndex == 0)) at(rows()[0]); };
   const range = (a, b) => { const all = rows(), [i, j] = [all.indexOf(a), all.indexOf(b)].sort((x, y) => x - y); all.forEach((r, k) => tick(r, k >= i && k <= j)); };
   new MutationObserver(ready).observe(body, { childList: true }); ready();
   body.addEventListener('focusin', e => { const r = e.target.closest('tr'); if (r?.parentElement == body && !r.matches('.fold')) at(r); });
+  const menu = (r, point) => { const dots = r.querySelector('[popovertarget]'); if (!dots) return; const m = document.getElementById(dots.getAttribute('popovertarget')); r.focus(); pointer = point; opener = dots; m.hidePopover(); setTimeout(() => { m.showPopover({ source: dots }); m.querySelector('button:not([hidden], :disabled)')?.focus(); }); };
+  body.addEventListener('mousedown', () => from = null);
   body.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input:not([type=checkbox]), select, textarea')) return;
     const r = e.target.closest('tr'), all = rows(), i = all.indexOf(r); if (i < 0) return;
     const go = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
-    if (go != null) { const next = all[Math.max(0, Math.min(all.length - 1, go))]; if (e.shiftKey && box(r)) { from ??= r; range(from, next); } else from = null; next.focus(); }
+    if (go != null) { const next = all[Math.max(0, Math.min(all.length - 1, go))]; if (e.shiftKey && box(r)) { if (!all.includes(from) || !box(from).checked) from = r; range(from, next); } else from = null; next.focus(); }
     else if (e.target != r) return;
-    else if (e.key == ' ' && box(r)) tick(r, !box(r).checked);
+    else if (e.key == ' ' && box(r)) { tick(r, !box(r).checked); from = null; }
     else if (e.key == 'Enter') r.querySelector('td.name a, td.name button')?.click();
-    else if (e.key == 'ContextMenu' || (e.key == 'F10' && e.shiftKey)) r.querySelector('[popovertarget]')?.click();
-    else if (e.key == 'Escape') { const search = document.querySelector('input[type=search]'), ticked = all.filter(x => box(x)?.checked); if (ticked.length) { ticked.forEach(x => tick(x, false)); from = null; } else if (search?.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); } }
+    else if (e.key == 'ContextMenu' || (e.key == 'F10' && e.shiftKey)) menu(r, null);
+    else if (e.key == 'Escape' && !document.querySelector('.drop:popover-open')) { const search = document.querySelector('input[type=search]'), ticked = all.filter(x => box(x)?.checked); if (ticked.length) { ticked.forEach(x => tick(x, false)); from = null; } else if (search?.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); } }
     else return;
     e.preventDefault();
   });
   let last = null;  // a click with Shift ticks everything between
   body.addEventListener('click', e => { const b = e.target.closest('td:first-child input[type=checkbox]'); if (!b) return; const r = b.closest('tr'), all = rows(); if (e.shiftKey && last && all.includes(last)) { const [i, j] = [all.indexOf(last), all.indexOf(r)].sort((x, y) => x - y); for (let k = i; k <= j; k++) tick(all[k], b.checked); } last = r; });
   // A right click on a link, or on text someone has selected, keeps the browser's own menu.
-  body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'), dots = r?.querySelector('[popovertarget]'); if (!dots || e.target.closest('a, input') || !getSelection().isCollapsed) return; e.preventDefault(); r.focus(); pointer = { x: e.clientX, y: e.clientY }; opener = dots; const menu = document.getElementById(dots.getAttribute('popovertarget')); menu.hidePopover(); setTimeout(() => menu.showPopover({ source: dots })); });
+  body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('a, input, select, textarea') || !getSelection().isCollapsed) return; e.preventDefault(); menu(r, { x: e.clientX, y: e.clientY }); });
 }
 // Lets a person drag the left edge of a side panel: from 480 wide until only the navigation is free, 800 to start. A
 // double click goes back to 800, arrows move it from the keyboard, and the width is remembered under `name`.
@@ -121,7 +134,7 @@ function resizable(panel, name) {
 }
 
 // Cmd K, or Ctrl K, goes to the page's search from anywhere outside a dialog.
-addEventListener('keydown', e => { const search = document.querySelector('.subbar input[type=search]'); if (e.key.toLowerCase() == 'k' && (e.metaKey || e.ctrlKey) && search && !document.querySelector('dialog[open]')) { e.preventDefault(); search.focus(); search.select(); } });
+addEventListener('keydown', e => { const search = document.querySelector('.subbar input[type=search]'); if (e.key?.toLowerCase() == 'k' && (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && search && !document.querySelector('dialog[open]')) { e.preventDefault(); search.focus(); search.select(); } });
 
 // Runs a button's task, which may take time: a second press does nothing, and after 300 ms a spinner shows, so that
 // quick work never flashes one. Returns what the task returns.

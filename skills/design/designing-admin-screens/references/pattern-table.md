@@ -24,7 +24,8 @@ that needs a different answer changes the table first, and then every screen tha
 | Act on one row | the name opens it, the rest in one ⋯ menu | |
 | On or off | switch | |
 | Pick one | select; for two or three short choices (radio buttons, or a segmented control) | |
-| Delete, or anything that can't be undone | a dialog that names the thing and what depends on it, its red button repeating the verb | |
+| Charge, send or print | a dialog with the number it will really change, its main button in the brand color | |
+| Delete, or anything else lost for good that Undo can't restore | a dialog that names the thing and what depends on it, its red button repeating the verb | |
 | Actions Undo can take back in full | (name them): at once, with Undo in the note | |
 | Settings | groups on two columns, four on a wide window, Save in the footer | |
 | Record page | breadcrumb title, state in the second bar, tables on the left, facts 360 wide on the right, Save in the footer once something changed | |

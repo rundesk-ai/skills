@@ -49,7 +49,7 @@ it is. Use transitions for that, not keyframe animations, which start over from 
 
 ## Reduced Motion
 
-Under `prefers-reduced-motion: reduce` nothing travels or grows, and a stack of notes is fanned out at once. A fade of 120 ms may stay.
+Under `prefers-reduced-motion: reduce` nothing travels or grows, and a stack of notes fans out with no movement. A fade of 120 ms may stay.
 
 ## Traps
 

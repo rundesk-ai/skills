@@ -122,7 +122,7 @@ dialog.querySelector('form').onsubmit = e => { e.preventDefault();
   if (!$('code').value) return refuse(true);
   const row = [$('code').value, $('amount').value || '0', $('unit').textContent, $('scope').value, editing ? editing[4] : '0', $('starts').value, $('ends').value, $('on').checked ? '1' : '0'];
   editing ? rows.splice(rows.indexOf(editing), 1, row) : rows.unshift(row);
-  list(); dialog.close(); toast(`${row[0]} saved`);
+  list(); dialog.close(); document.querySelector(`[data-edit="${rows.indexOf(row)}"]`).closest('tr').focus(); toast(`${row[0]} saved`);
 };
 </script>
 </html>

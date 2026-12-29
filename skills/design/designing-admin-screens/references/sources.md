@@ -55,3 +55,11 @@ and open.
 - [shadcn/ui, introduction](https://ui.shadcn.com/docs), read 29 December 2026, calls itself "not a component library"
   but "how you build your component library": its parts are copied into the project and changed there. That
   is why this skill can start from them and still set its own sizes, focus and motion.
+- [ARIA Authoring Practices, Keyboard Interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/),
+  read 29 December 2026, describes the roving tabindex: one element of a group has `tabindex="0"`, so the
+  group is one tab stop. The list works that way.
+- [ARIA Authoring Practices, Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/), read 29 December 2026,
+  has Space change the selection and Shift with an arrow extend it. Applying that to a table's rows is this
+  skill's choice, and it was not tried with a screen reader.
+- [Sonner, Toaster](https://sonner.emilkowal.ski/toaster), read 29 December 2026, shows three toasts by default and
+  expands them on hover. Keeping a note with Undo in view, whatever its age, is this skill's own rule.

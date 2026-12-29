@@ -32,6 +32,9 @@ Open these pictures before planning anything.
   reason.
 - With neither, take [admin.css](assets/admin.css) and [frame.js](assets/frame.js) as they are, and replace
   [shop.js](assets/shop.js), the made-up shop's icons, brand and navigation, with the project's own.
+  They hold the full navigation only. Build compact, mini, a second column, radio buttons or a segmented control
+  from the sizes here and in [Navigation](references/navigation.md), in a file of your own.
+- Whatever you build with, sizes and states follow [admin.css](assets/admin.css).
 
 ## 2. Settle the patterns once
 
@@ -47,7 +50,8 @@ Open these pictures before planning anything.
 Match an existing screen only where it follows the table. Copying the nearest screen spreads its
 faults.
 
-**A project gets its own look** through the first block of variables in `admin.css`. The rest stays.
+**A project gets its own look** through the first block of variables in `admin.css`. Leave everything below that
+block alone.
 
 | The project chooses | The same in every admin |
 |---|---|
@@ -83,7 +87,8 @@ faults.
 - **Nothing already there moves.** Selecting, hovering, saving and opening help use a place kept for them,
   such as the footer. Only what answers a person's own press pushes content down: an error under its field,
   a notice, a row that opens in place.
-- **The footer comes and goes with its job.** A list always has one, for the count and the pager, and settings
+- **The footer comes and goes with its job.** A list always has one, for the count and the pager, or the
+  count alone when everything fits, and settings
   have one for Save. A report has one when it has more than one page. A dashboard and a record at rest have
   none; when something on a record changes, it comes in and takes its height from what scrolls.
 - **The navigation shows names.** Full is the default; compact and mini, a second layer, and when tabs do the
@@ -96,7 +101,7 @@ Use these sizes everywhere:
 |---|---|
 | Table row; table header | a row is 44, or 56 when it holds a second line; the header is 36 |
 | Buttons and fields | 36 in a form or dialog, 32 in a bar or a table. A field in a table keeps the edge it has in a form, at 3:1 or more; only in a bar is the edge lighter |
-| Text | 13 in tables, navigation and field labels, 14 in fields, 12 for table headers and help |
+| Text | 13 in tables, navigation and field labels, 14 in a form's fields and 13 in those of a bar or a table, 12 for table headers and help |
 | Titles | 20 for the page, 16 for a dialog, 14 for a group |
 | Weight | 500 for labels and buttons, 600 for titles |
 | Cell padding | 12 on each side |
@@ -104,12 +109,14 @@ Use these sizes everywhere:
 | Corners | 6 on controls and notices, 12 on dialogs, unless the project sets its own |
 | Dialog | 512 wide, 24 inset, its buttons under a line |
 
-**On a wide window** a table's columns grow in step and the name takes what is left. Settings fields use two
+**On a wide window** a table's columns grow in step and the name takes what is left. Each column
+keeps a smallest width that fits its longest value. Settings fields use two
 columns, then four once each has 280, never three.
 
-**On a narrow window** the least-needed column leaves first, never the one that tells rows apart, such as Paid.
-Then the table scrolls sideways in its own area, with each row's name in view and never under 240 wide. On a phone the navigation opens
-from the header, fields stack, and text in fields is 16, because a phone zooms the page in on a tap into less.
+**On a narrow window** the least-needed column leaves first, never the one that tells rows apart, such as Paid
+on a list of invoices. Then the table scrolls sideways in its own area. The name column stays in view, never under
+240 wide. On a phone the navigation opens
+from the header, fields stack, and the text in every field, search and select is 16, because a phone zooms the page in on a tap into less.
 
 ## 4. Choose each pattern
 
@@ -140,8 +147,8 @@ Read the page that fits before you build:
 
 - [Page types](references/pages.md): a side panel, a record's page, a dashboard, a report.
 - [Forms](references/forms.md): the order of fields, which control, errors, switches in a list.
-- [Actions](references/actions.md): acting on many rows, Undo or a question, what a delete says, notes that
-  stack, a button at work, the keyboard in a list, and a search box that tells the truth.
+- [Actions](references/actions.md): acting on many rows, Undo or a question, what a delete says, what a save and
+  a failed save say, notes that stack, a button at work, the keyboard in a list, and a search box that tells the truth.
 
 Two rules hold on every page. Write an empty value as a dash and zero as zero, because they mean different
 things. And keep the frame through every state: loading, none yet, no matches and failed show inside the
@@ -167,14 +174,14 @@ Pick by what the person risks:
 - **Clickable:** the pointer, and a light tint on hover.
 - **Selected or unsaved:** one tint of the accent color, on the selected rows and on the footer.
 - **A button's states:** a shade deeper on hover; pressed 1 down and deeper still; disabled at half strength
-  with its own fill; its hover look while its menu is open; a spinner at work.
+  with its own fill, and no hover or press; its hover look while its menu is open; a spinner at work.
 - **Dangerous:** red text in a menu, a red button only in the dialog that confirms. What is red always
   asks first; an action with Undo is not red.
 - **Needs attention:** colored words, such as "Out of stock". Many people can't tell the colors
   apart, so the words must say it.
 - **Focused:** a field's border takes the accent color. Everything else shows focus from the keyboard only, on
   its own edge with a light tint; a filled button gets a fine light line inside, and a tab or a row's name an
-  underline. Draw no ring or outline. Then press Tab through the whole page, because a part with colors of its
+  underline in the accent color. Draw no ring or outline. Then press Tab through the whole page, because a part with colors of its
   own can hide the signal.
 
 **What opens, closes or changes place moves,** out as well as in, on the three speeds and the one curve in

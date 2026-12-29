@@ -9,10 +9,11 @@ Use [list.html](../assets/list.html): tick three rows, press Archive, then Undo.
 |---|---|
 | Undo can bring back everything, also outside the screen | act at once, on one row or on many, with Undo in the note |
 | It charges, sends or prints | ask first; the main button keeps the brand color, because nothing is lost |
-| It deletes, or loses something for good | ask first, with a red button |
+| It deletes or loses something for good, and Undo can't restore it | ask first, with a red button |
 | Customers notice it, and it can be reversed but not undone in one press | ask first, and say what they will notice; the main button keeps the brand color |
 
-What is red always asks. An action with Undo is not red.
+What is red always asks. An action with Undo is not red. Every action on many rows has Undo or asks first, whatever
+it does: six hundred wrong rows are hard to find again.
 
 - **A question about many rows gives the number that will really change:** "Ship 18 orders?" when 640 are
   ticked and 18 are ready.
@@ -37,7 +38,10 @@ What is red always asks. An action with Undo is not red.
   card with an icon for done or failed, the words, Undo where there is one, and a cross. Under the pointer or the
   focus they fan out, and time stands still for all of them.
 - Of more than three, the oldest plain one leaves first, never one with Undo or a failure.
-- The stack stands above the footer in view, also a panel's own, and outlives the panel it appeared in.
+- The stack keeps the footer's place free, also while there is no footer, so nothing is covered when one comes in.
+  In a panel it stands above the panel's own footer, and it outlives the panel.
+- Closing a note from the keyboard hands the focus to the next one, or back to where it came from. An undo that
+  fails after its note was closed brings the note back.
 - When saving fails, put the control back, keep what was typed, and leave a note with the reason until it is
   closed.
 
