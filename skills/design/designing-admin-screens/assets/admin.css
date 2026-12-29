@@ -272,13 +272,15 @@ dialog.panel :is(.steps, .acts) { display: flex; align-items: center; gap: 8px; 
 dialog.panel .acts { margin-left: auto; }
 dialog.panel footer.picked { background: var(--tint); border-color: var(--tint-line); }
 dialog.panel .fields { flex: 1; align-content: start; }
-/* A slim bar over what scrolls in a dialog or a panel, drawn by frame.js. */
-dialog form { position: relative; }
+/* Slim bars over what scrolls, drawn by frame.js. Only the thumb takes a press, so what lies under the bar stays in reach. */
+.page, dialog form { position: relative; }
 .scrolls { scrollbar-width: none; }
-.slim { position: absolute; right: 0; z-index: 2; width: 10px; padding: 2px; opacity: 0; transition: opacity var(--quick) var(--ease); }
+.slim { position: absolute; z-index: 2; padding: 2px; opacity: 0; pointer-events: none; transition: opacity var(--quick) var(--ease); }
+.slim.down { width: 10px; }
+.slim.along { height: 10px; }
 .slim[hidden] { display: none; }
-.scrolls:hover + .slim, .slim:hover, .slim.on { opacity: 1; }
-.slim div { border-radius: 3px; background: var(--off); touch-action: none; }
+.scrolls:hover ~ .slim, .slim:hover, .slim.on { opacity: 1; }
+.slim div { height: 6px; border-radius: 3px; background: var(--off); pointer-events: auto; touch-action: none; }
 .slim div:hover, .slim div:active { background: var(--quiet); }
 @media (forced-colors: active) { .slim div { background: ButtonText; } .help [role=tooltip] { border: 1px solid; } }
 

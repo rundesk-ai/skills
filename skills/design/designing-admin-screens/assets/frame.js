@@ -156,20 +156,31 @@ function listKeys(body, { clear } = {}) {
   let copying = false; body.addEventListener('pointerdown', e => { if (e.button == 2 || e.ctrlKey) copying = !getSelection().isCollapsed && getSelection().containsNode(e.target, true); }, true);
   body.addEventListener('contextmenu', e => { const r = e.target.closest('tr'); if (r?.parentElement != body || !r.querySelector('[popovertarget]') || e.target.closest('input, select, textarea') || copying) return; e.preventDefault(); getSelection().removeAllRanges(); menu(r, { x: e.clientX, y: e.clientY }); });
 }
-// What scrolls inside a dialog or a panel has a slim bar over its content: no track, no width of its own, shown under the
-// pointer and while one scrolls. The page's own content keeps the browser's bar.
-// It is drawn for the fields of a dialog, and for anything else with data-slim that is there when the page loads.
-for (const area of document.querySelectorAll('dialog .fields, [data-slim]')) {
-  const bar = document.createElement('div'), thumb = document.createElement('div'); bar.className = 'slim'; bar.append(thumb); area.after(bar); area.classList.add('scrolls'); let quiet;
-  const draw = () => {
-    const all = area.scrollHeight, seen = area.clientHeight, long = Math.max(24, (seen - 4) * seen / all); bar.hidden = all <= seen + 1 || !seen;
-    bar.style.cssText = `top:${area.offsetTop}px; height:${seen}px`; thumb.style.cssText = `height:${long}px; translate:0 ${(seen - 4 - long) * area.scrollTop / Math.max(1, all - seen)}px`;
+// What scrolls has slim bars over its content, down and sideways: no track, shown under the pointer and while one scrolls.
+// They take no width, so the columns of a short and a long list stand in the same place. Drawn for the page's content, the
+// fields of a dialog, and anything else with data-slim that is there when the page loads.
+for (const area of document.querySelectorAll('.content, dialog .fields, [data-slim]')) {
+  const make = side => { const bar = document.createElement('div'); bar.className = 'slim ' + side; bar.append(document.createElement('div')); area.after(bar); return bar; };
+  const down = make('down'), along = make('along'); area.classList.add('scrolls'); let quiet;
+  const one = (bar, all, seen, at, place, long, move) => {
+    bar.hidden = all <= seen + 1 || !seen; if (bar.hidden) return;
+    const size = Math.max(24, (seen - 4) * seen / all); bar.style.cssText = place; bar.firstChild.style.cssText = `${long}:${size}px; translate:${move((seen - 4 - size) * at / (all - seen))}`;
   };
-  area.addEventListener('scroll', () => { draw(); bar.classList.add('on'); clearTimeout(quiet); quiet = setTimeout(() => bar.classList.remove('on'), 600); }, { passive: true });
+  const draw = () => {
+    const { offsetTop: y, offsetLeft: x, clientHeight: h, clientWidth: w } = area;
+    one(down, area.scrollHeight, h, area.scrollTop, `top:${y}px; left:${x + w - 10}px; height:${h}px`, 'height', d => `0 ${d}px`);
+    one(along, area.scrollWidth, w, area.scrollLeft, `top:${y + h - 10}px; left:${x}px; width:${w}px`, 'width', d => `${d}px 0`);
+  };
+  area.addEventListener('scroll', () => { draw(); for (const b of [down, along]) b.classList.add('on'); clearTimeout(quiet); quiet = setTimeout(() => { for (const b of [down, along]) b.classList.remove('on'); }, 600); }, { passive: true });
   const sizes = new ResizeObserver(draw), watch = () => { for (const e of [area, ...area.children]) sizes.observe(e); draw(); }; watch(); new MutationObserver(watch).observe(area, { childList: true });
-  bar.onwheel = e => area.scrollTop += e.deltaY;  // it lies over the area's edge
-  thumb.onpointerdown = e => { if (e.button) return; thumb.setPointerCapture(e.pointerId); const y = e.clientY, from = area.scrollTop; thumb.onpointermove = m => area.scrollTop = from + (m.clientY - y) * area.scrollHeight / area.clientHeight; e.preventDefault(); };
-  thumb.onpointerup = thumb.onpointercancel = () => thumb.onpointermove = null;
+  for (const bar of [down, along]) {
+    const thumb = bar.firstChild, sideways = bar == along; bar.onwheel = e => { area.scrollTop += e.deltaY; area.scrollLeft += e.deltaX; };  // it lies over the area's edge
+    thumb.onpointerdown = e => {
+      if (e.button) return; e.preventDefault(); thumb.setPointerCapture(e.pointerId); const from = sideways ? area.scrollLeft : area.scrollTop, start = sideways ? e.clientX : e.clientY;
+      thumb.onpointermove = m => { if (sideways) area.scrollLeft = from + (m.clientX - start) * area.scrollWidth / area.clientWidth; else area.scrollTop = from + (m.clientY - start) * area.scrollHeight / area.clientHeight; };
+    };
+    thumb.onpointerup = thumb.onpointercancel = () => { thumb.onpointermove = null; };
+  }
 }
 
 // Lets a person make a table's columns wider at the right edge of their heading, from 80 to 800, or to its

@@ -101,6 +101,11 @@ People who work in a list all day expect it to answer like a desktop app. `listK
 A copy button shows a check in its icon's place for two seconds, and no note. `data-copy` in
 [frame.js](../assets/frame.js) does it. When copying fails, a note says so.
 
+## A number being counted anew
+
+While a count or a total is on its way, the old number stays in its place in gray with a spinner beside it, from the first
+moment. The new one takes the same place, so nothing moves.
+
 ## The search box tells the truth
 
 The box and the filters always say what the list shows. [list.html](../assets/list.html) keeps the tab, search, filters,
