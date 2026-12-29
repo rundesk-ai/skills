@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en" data-page="Settings">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Settings</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><form class="page" onsubmit="toast('Settings saved'); return false">
+<header class="bar"><h1>Settings</h1></header><div class="subbar"><nav class="tabs" aria-label="Settings"><a href="settings.html" aria-current=page>Studio</a><a href="payments.html">Payments</a></nav></div>
+<main class="content"><section class="group"><h2>Studio</h2><div class="fields"><div><label for="a">Name</label><div class="field"><input id="a" value="Kiln Street Studio"></div></div><div><label for="b">Phone</label><div class="field"><input id="b" value="555 0166"></div></div><div><label for="c">Email</label><div class="field"><input id="c" value="hello@example.com"></div></div><div><label for="d">Time zone</label><div class="field"><input id="d" value="New York"></div></div></div></section><section class="group"><h2>Booking</h2><div class="fields"><label class="toggle">Let students book online<input type="checkbox" role="switch" checked></label><label class="toggle">Keep a waiting list<input type="checkbox" role="switch"></label></div></section></main><footer class="bar foot"><button class="main push">Save changes</button></footer>
+</form></div><script src="app.js"></script></html>

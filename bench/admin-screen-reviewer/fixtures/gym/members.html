@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-page="Members">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Members</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><div class="page">
+<header class="bar"><h1>Members</h1><button class="push">Export</button><button class="main" onclick="location.href='member-new.html'"><svg><use href="#i-plus"/></svg>Add member</button></header>
+<div class="subbar"><nav class="tabs" aria-label="Plan"><a href="#" aria-current="page">All <span>312</span></a><a href="#">Monthly <span>201</span></a><a href="#">Yearly <span>74</span></a><a href="#">Off-peak <span>37</span></a></nav>
+<label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search name or email" aria-label="Search name or email"></label></div>
+<div class="bulk" id="bulk" hidden><b id="n"></b><button>Email</button><button>Change plan</button><button class="link" id="clear">Clear</button></div>
+<main class="content"><table style="min-width:900px"><colgroup><col class="tick"><col class="name"><col style="--w:260"><col style="--w:120"><col style="--w:120"><col style="--w:140"><col style="--w:110"></colgroup>
+<thead><tr><th><input type="checkbox" id="all" aria-label="Select all"></th><th>Name</th><th>Email</th><th>Plan</th><th class="num">Visits</th><th>Member since</th><th>Status</th></tr></thead><tbody></tbody></table></main>
+<footer class="bar foot"><span class="quiet">1–50 of 312</span><button class="icon push" disabled aria-label="Previous page"><svg><use href="#i-left"/></svg></button><button class="icon" aria-label="Next page"><svg><use href="#i-right"/></svg></button></footer>
+</div></div>
+<dialog aria-labelledby="t"><form method="dialog"><header><h2 id="t"></h2><button class="bare icon" aria-label="Close"><svg><use href="#i-close"/></svg></button></header><div class="fields"><div class="wide"><label for="name">Name</label><div class="field"><input id="name"></div></div>
+<div><label for="email">Email</label><div class="field"><input id="email"></div></div><div><label for="phone">Phone</label><div class="field"><input id="phone"></div></div>
+<div><label for="plan">Plan</label><select id="plan"><option>Monthly</option><option>Yearly</option><option>Off-peak</option></select></div><div><label for="since">Member since</label><div class="field"><input id="since"></div></div></div><footer><button>Cancel</button><button class="main">Save changes</button></footer></form></dialog>
+<script src="app.js"></script>
+<script>
+const first = 'Abena Bram Celia Dario Edda Farid Greta Hugo Ines Jonas Kaia Leon Mira Nils Odile Pavel Rhea Soren Tessa Umar'.split(' '), last = 'Achterhuis Birch Calloway Dunmore Eastwick Fairbairn Goldsworthy Hollis'.split(' ');
+const people = Array.from({ length: 50 }, (_, i) => { const name = first[i % 20] + ' ' + last[(i * 3 + (i / 20 | 0)) % 8]; return [name, name.toLowerCase().replace(' ', '.') + '@example.com', ['Monthly', 'Yearly', 'Off-peak'][i * 7 % 5 % 3], (i * 37) % 214, `${['Jan', 'Mar', 'Jun', 'Sep'][i % 4]} ${1 + i * 5 % 28}, ${2019 + i % 8}`]; });
+document.querySelector('tbody').innerHTML = people.map((p, i) => `<tr><td><input type="checkbox" aria-label="Select ${p[0]}"></td><td class="name"><a href="#" data-i="${i}">${p[0]}</a></td><td>${p[1]}</td><td>${p[2]}</td><td class="num">${p[3]}</td><td>${p[4]}</td><td><span class="tag">Active</span></td></tr>`).join('');
+const boxes = [...document.querySelectorAll('tbody input')], all = document.getElementById('all');
+const draw = () => { const n = boxes.filter(b => b.checked).length; document.getElementById('bulk').hidden = !n; document.getElementById('n').textContent = n + ' selected'; all.checked = n == 50; all.indeterminate = n > 0 && n < 50; };
+boxes.forEach(b => b.onchange = draw); all.onchange = () => { boxes.forEach(b => b.checked = all.checked); draw(); }; document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); draw(); };
+document.querySelectorAll('[data-i]').forEach(a => a.onclick = e => { e.preventDefault(); const p = people[a.dataset.i]; document.getElementById('t').textContent = 'Edit ' + p[0]; ['name', 'email'].forEach((k, j) => document.getElementById(k).value = p[j]); document.getElementById('phone').value = '555 01' + (10 + +a.dataset.i); document.getElementById('plan').value = p[2]; document.getElementById('since').value = p[4]; document.querySelector('dialog').showModal(); });
+</script>
+</html>

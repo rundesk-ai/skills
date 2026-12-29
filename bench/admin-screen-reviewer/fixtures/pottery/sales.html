@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-page="Sales">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sales</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><div class="page">
+<header class="bar"><h1>Sales</h1><button class="push">Export</button></header>
+<div class="subbar"><b>December 2026</b><select class="push" aria-label="Teacher"><option>All teachers</option><option>Oda Finch</option><option>Renzo Hale</option></select></div>
+<main class="content"><table style="min-width:800px"><colgroup><col class="name"><col style="--w:140"><col style="--w:160"><col style="--w:160"><col style="--w:160"></colgroup>
+<thead><tr><th>Day</th><th class="num">Bookings</th><th>Classes</th><th>Clay and glaze</th><th>Total</th></tr></thead><tbody></tbody></table></main>
+</div></div><script src="app.js"></script><script>
+const days = Array.from({ length: 29 }, (_, i) => [2 + i * 3 % 9, 90 + i * 45 % 400, 8 + i * 13 % 70]), usd = n => '$' + n.toLocaleString('en-US') + '.00', sum = k => days.reduce((t, d) => t + d[k], 0);
+document.querySelector('tbody').innerHTML = `<tr class="totals"><td class="name">Total</td><td class="num">${sum(0)}</td><td>${usd(sum(1))}</td><td>${usd(sum(2))}</td><td>${usd(sum(1) + sum(2))}</td></tr>` + days.map((d, i) => `<tr><td class="name">Dec ${i + 1}</td><td class="num">${d[0]}</td><td>${usd(d[1])}</td><td>${usd(d[2])}</td><td>${usd(d[1] + d[2])}</td></tr>`).join('');
+</script></html>

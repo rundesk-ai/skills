@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-29",
+  "subject": "admin-screen-reviewer",
+  "kind": "subagent",
+  "skill_hash": "draft: a line about Save on a record page was added after these runs",
+  "compared": {
+    "with": "the subagent file, second draft",
+    "first draft": "the same file before content widths, the footer rule and the focus rule were made plain",
+    "none": "the case's request to a plain session"
+  },
+  "cases_run": [
+    "a01-garden-shop"
+  ],
+  "agents": {
+    "claude": {
+      "model": "claude-sonnet-5-6",
+      "runs_per_arm": 1,
+      "must_items_found": {
+        "with": "11 of 11",
+        "first draft": "10 of 11, missed M3",
+        "none": "8.5 of 11, missed M9 and found M3, M4 and M7 in part"
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "Graded by the subagent's author against the case key, not blind. The second draft was written after reading the first draft's report on this same case, so its 11 of 11 is not independent evidence.",
+  "notes": "The subagent also reviewed two builds of designing-admin-screens' q01-music-school. On the build made with the skill it found 8 things, 3 of them faults in the skill's own stylesheet. On the build made without it, it found checkboxes for settings, a warning in gray text, outlines on click and bars out of line."
+}

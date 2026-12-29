@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-page="Bookings">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Bookings</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><div class="page">
+<header class="bar"><h1>Bookings</h1><span class="about">See and manage every booking your customers have made.</span><button class="main push"><svg class=""><use href="#i-plus"/></svg>New booking</button></header>
+<div class="subbar" id="bar"><nav class="tabs" aria-label="State"><a href="#" aria-current="page">Out now <span>31</span></a><a href="#">Coming <span>118</span></a><a href="#">Back <span>940</span></a></nav><label class="field push" style="width:256px"><svg class=""><use href="#i-search"/></svg><input type="search" placeholder="Search customer or bike" aria-label="Search customer or bike"></label></div>
+<div class="subbar busy" id="busy" hidden><b id="n"></b><button class="push">Send reminder</button><button>Mark as back</button><button class="link" id="clear">Clear</button></div>
+<main class="content"><table style="min-width:900px"><colgroup><col class="pick" style="width:48px"><col class="name"><col style="--w:180"><col style="--w:170"><col style="--w:170"><col style="--w:150"><col style="--w:100"></colgroup>
+<thead><tr><th><input type="checkbox" id="all" aria-label="Select all"></th><th>Customer</th><th>Bike</th><th>Out</th><th>Due back</th><th>Phone</th><th>Total</th></tr></thead><tbody></tbody></table></main>
+<footer class="bar foot"><span class="quiet">31 bookings</span></footer>
+</div></div><script src="app.js"></script><script>
+const first = 'Abel Britta Cosmo Delia Emre Fenna Gil Hester Ivo Juno'.split(' '), last = 'Aldous Brandt Corrie Dekker Ellery Faulk Grist'.split(' ');
+const who = i => first[i % 10] + ' ' + last[(i * 3 + (i / 10 | 0)) % 7];
+const bikes = 'City 7|Cargo long|Tandem classic|Trail 29|Folding 16|Kids 20|Road light|Electric city'.split('|');
+document.querySelector('tbody').innerHTML = Array.from({ length: 31 }, (_, i) => `<tr><td><input type="checkbox" aria-label="Select ${who(i)}"></td><td class="name"><a href="booking.html">${who(i)}</a></td><td>${bikes[i * 3 % 8]}</td><td>Dec ${28 - i % 3}, ${9 + i % 3}:00 AM</td><td>Dec ${29 + i % 3}, 6:00 PM</td><td>${i % 4 == 2 ? '' : '555 01' + (20 + i)}</td><td>$${(18 + i * 13 % 160)}.00</td></tr>`).join('');
+const boxes = [...document.querySelectorAll('tbody input')], all = document.getElementById('all');
+const draw = () => { const n = boxes.filter(b => b.checked).length; document.getElementById('bar').hidden = n > 0; document.getElementById('busy').hidden = !n; document.getElementById('n').textContent = n + ' selected'; all.checked = n == 31; all.indeterminate = n > 0 && n < 31; };
+boxes.forEach(b => b.onchange = draw); all.onchange = () => { boxes.forEach(b => b.checked = all.checked); draw(); }; document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); draw(); };
+</script></html>

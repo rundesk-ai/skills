@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-page="Settings">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Settings</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><form class="page" onsubmit="toast('Settings saved'); return false">
+<header class="bar"><h1>Settings</h1></header>
+<main class="content">
+<section class="group"><h2>Joining</h2><div class="fields"><label class="toggle">Let people join online<input type="checkbox" role="switch" checked></label><label class="toggle">Ask for a photo<input type="checkbox" role="switch"></label></div></section>
+<section class="group"><h2>Fees</h2><div class="fields"><div><label for="a">Joining fee</label><div class="field"><span class="unit">$</span><input id="a" value="40.00"></div></div><div><label for="b">Late cancel fee</label><div class="field"><span class="unit">$</span><input id="b" value="8.00"></div></div>
+<div class="wide"><label class="toggle" style="margin:0">Charge the yearly care fee<input type="checkbox" role="switch" checked></label><p class="hint">Every member is charged $15.00 tonight at midnight, and this can't be taken back.</p></div></div></section>
+<section class="group"><h2>Freezing</h2><div class="fields"><label class="pick"><input type="checkbox" checked>Let members freeze online</label><div><label for="c">Longest freeze</label><div class="field"><input id="c" value="60"><span class="unit">days</span></div></div></div></section>
+<div class="end"><button class="main">Save changes</button></div>
+</main></form></div><script src="app.js"></script></html>

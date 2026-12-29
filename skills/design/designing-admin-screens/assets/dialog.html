@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-page="Discounts">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Discounts</title>
+<link rel="stylesheet" href="admin.css">
+<div class="app">
+  <div class="page">
+    <header class="bar"><h1>Discounts</h1><button class="main push" id="add"><svg><use href="#i-plus"/></svg>Add discount</button></header>
+    <div class="subbar">
+      <nav class="tabs" aria-label="Discount status"><a href="#" aria-current="page">All <span>14</span></a><a href="#">Running <span>5</span></a><a href="#">Scheduled <span>3</span></a><a href="#">Ended <span>5</span></a><a href="#">Off <span>1</span></a></nav>
+      <label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search code" aria-label="Search code"></label>
+    </div>
+    <main class="content">
+      <table style="min-width:1040px">
+        <colgroup><col class="name"><col style="--w:136"><col style="--w:232"><col style="--w:136"><col style="--w:152"><col style="--w:152"><col class="menu-col"></colgroup>
+        <thead><tr><th class="name">Code</th><th class="num"><button>Discount</button></th><th><button>Applies to</button></th><th class="num"><button>Used</button></th><th aria-sort="descending"><button>Starts <svg><use href="#i-desc"/></svg></button></th><th><button>Ends</button></th><th><span hidden>Actions</span></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </main>
+    <footer class="bar foot"><span class="quiet">14 discounts</span></footer>
+  </div>
+</div>
+
+<dialog aria-labelledby="title">
+  <form novalidate>
+    <header><h2 id="title"></h2><button type="button" class="bare icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></header>
+    <div class="fields">
+      <div class="wide"><label for="code">Code</label><div class="field"><input id="code" autocomplete="off" aria-describedby="code-error"></div><p class="error" id="code-error" hidden>Enter the code customers will type.</p></div>
+      <div><label for="type">Type</label><select id="type"><option>Percent off</option><option>Amount off</option></select></div>
+      <div><label for="amount">Amount</label><div class="field"><input id="amount" inputmode="decimal"><span class="unit" id="unit">%</span></div></div>
+      <div class="wide"><label for="scope">Applies to</label><select id="scope"><option>All products</option><option>Seeds</option><option>Pots and planters</option><option>Digging</option><option>Pruning</option><option>Trade accounts</option></select></div>
+      <!-- Drawn only: use the project's date picker here, or a field of type "date". -->
+      <div><label for="starts">Starts</label><div class="field"><input id="starts"><svg><use href="#i-date"/></svg></div></div>
+      <div><label for="ends"><span id="ends-name">Ends</span> <span class="help"><button type="button" aria-label="About the end date" aria-describedby="h2"><svg><use href="#i-help"/></svg></button><span role="tooltip" id="h2">Leave blank to keep it running.</span></span></label><div class="field"><input id="ends" aria-labelledby="ends-name"><svg><use href="#i-date"/></svg></div></div>
+      <label class="toggle wide">Active<input type="checkbox" role="switch" id="on"></label>
+    </div>
+    <footer id="actions"><button type="button" data-close>Cancel</button><button class="main" id="submit"></button></footer>
+    <footer id="leave" hidden><span role="status">Discard what you typed?</span><button type="button" id="keep">Keep editing</button><button type="button" class="red-fill" id="drop">Discard</button></footer>
+  </form>
+</dialog>
+<script src="frame.js"></script>
+<script>
+const rows = `SPRINGBEDS|15|%|Seeds|0|Feb 1, 2027|Mar 31, 2027|1
+TRADE5|5|%|Trade accounts|0|Jan 11, 2027||1
+JANPOTS|20|%|Pots and planters|0|Jan 4, 2027|Jan 31, 2027|1
+WINTERPRUNE|10|%|Pruning|38|Dec 1, 2026|Jan 31, 2027|1
+WELCOME10|10|%|All products|412|Nov 2, 2026||1
+SEEDSWAP|3.00|$|Seeds|96|Oct 19, 2026|Jan 17, 2027|1
+ALLOTMENT|12|%|Digging|57|Oct 5, 2026|Feb 28, 2027|1
+SORRY5|5.00|$|All products|21|Sep 14, 2026||0
+NEIGHBOR|8|%|All products|133|Sep 1, 2026||1
+HARVEST15|15|%|Digging|204|Aug 24, 2026|Oct 11, 2026|1
+POTSALE|25|%|Pots and planters|318|Jul 6, 2026|Jul 26, 2026|1
+OPENDAY|5.00|$|All products|89|Jun 13, 2026|Jun 14, 2026|1
+MAYSEEDS|10|%|Seeds|276|May 1, 2026|May 31, 2026|1
+EASTERPOTS|15|%|Pots and planters|141|Mar 30, 2026|Apr 12, 2026|1`.split('\n').map(r => r.split('|'));
+const $ = id => document.getElementById(id), dash = '<span class="quiet">–</span>';
+document.querySelector('tbody').innerHTML = rows.map(r => r.map(esc)).map(([code, n, unit, scope, used, from, to, on], i) =>
+  `<tr><td class="name"><a href="#" data-edit="${i}">${code}</a>${on == 1 ? '' : '<span class="quiet">Off</span>'}</td><td class="num">${unit == '$' ? '$' + n : n + '%'}</td><td>${scope}</td><td class="num">${used}</td><td>${from}</td><td>${to || dash}</td>
+  <td><button class="bare icon" aria-label="Actions for ${code}"><svg><use href="#i-dots"/></svg></button></td></tr>`).join('');
+
+// One form. Adding opens it empty and editing opens it filled; the title and the button name which.
+const dialog = document.querySelector('dialog'); let opened = '';
+const unit = () => $('unit').textContent = $('type').value == 'Percent off' ? '%' : '$';
+function open(row) {
+  const [code, n, u, scope, , from, to, on] = row || ['', '', '%', 'All products', '', 'Dec 29, 2026', '', 1];
+  $('title').textContent = row ? `Edit ${code}` : 'Add discount'; $('submit').textContent = row ? 'Save changes' : 'Add discount';
+  $('code').value = code; $('amount').value = n; $('type').value = u == '%' ? 'Percent off' : 'Amount off'; $('scope').value = scope;
+  $('starts').value = from; $('ends').value = to; $('on').checked = on == 1; unit(); refuse(false);
+  opened = typed(); dialog.style.marginTop = ''; dialog.showModal(); ask(false);
+  dialog.style.marginTop = dialog.getBoundingClientRect().top + 'px';  // an error that appears later moves no field above it
+}
+function refuse(yes) { $('code').setAttribute('aria-invalid', yes); $('code-error').hidden = !yes; if (yes) $('code').focus(); }
+$('type').onchange = unit;
+$('add').onclick = () => open();
+document.querySelectorAll('[data-edit]').forEach(a => a.onclick = e => { e.preventDefault(); open(rows[a.dataset.edit]); });
+// Closing a form with changes asks first, in the footer, whether by Cancel, the cross or Escape.
+const typed = () => JSON.stringify([...dialog.querySelectorAll('input, select')].map(i => i.type == 'checkbox' ? i.checked : i.value));
+const ask = yes => { $('leave').hidden = !yes; $('actions').hidden = yes; $(yes ? 'keep' : 'code').focus(); };
+const leave = () => typed() == opened ? dialog.close() : ask(true);
+dialog.querySelectorAll('[data-close]').forEach(b => b.onclick = leave);
+// The key itself is caught: a browser closes a dialog on a second Escape, whatever the page says.
+// Escape on an open [?] closes only that. A phone's Back gesture sends no key, so cancel is caught too.
+dialog.onkeydown = e => { if (e.key != 'Escape') return; e.preventDefault(); if (dialog.querySelector('.help:is(:hover, :focus-within):not(.shut)')) return; $('leave').hidden ? leave() : ask(false); };
+dialog.oncancel = e => { e.preventDefault(); leave(); };
+addEventListener('beforeunload', e => { if (dialog.open && typed() != opened) e.preventDefault(); });
+addEventListener('resize', () => dialog.style.marginTop = '');  // a lower window centers it again, so its buttons stay in view
+$('keep').onclick = () => ask(false);
+$('drop').onclick = () => dialog.close();
+dialog.querySelector('form').onsubmit = e => { e.preventDefault(); if (!$('code').value) return refuse(true); dialog.close(); toast(`${$('code').value} saved`); };
+</script>
+</html>

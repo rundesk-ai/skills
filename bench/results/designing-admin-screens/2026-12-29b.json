@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-29",
+  "subject": "designing-admin-screens",
+  "kind": "skill",
+  "skill_hash": "8376f8746e3a7cc1",
+  "compared": {
+    "with": "the skill, copied into the project; the hash above is the version q05 ran on, and q03 and q04 ran on earlier ones"
+  },
+  "cases_run": [
+    "q03-theater, cases version 1",
+    "q04-animal-clinic",
+    "q05-book-publisher"
+  ],
+  "agents": {
+    "claude": {
+      "q03-theater": {
+        "with, claude-sonnet-5-6, an earlier version": {
+          "runs": 1,
+          "result": "9 of 10",
+          "missed": "result.2: the reports were left out of the navigation, because the skill said to take out pages that aren't built. The rule and the brief were changed after the run"
+        }
+      },
+      "q04-animal-clinic": {
+        "with, claude-sonnet-5-6, an earlier version": {
+          "runs": 1,
+          "result": "10 of 10"
+        }
+      },
+      "q05-book-publisher": {
+        "with, claude-sonnet-5-6, this version": {
+          "runs": 1,
+          "result": "9 of 9"
+        }
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "One run per case in scratch folders outside the repository, with no run without the skill. Graded by the skill's author from pictures, page measurements and the builder's report, not blind. q05 was written after the last change to the skill and used once.",
+  "notes": "After q04 a code review of the example files found 15 faults, among them a side panel 150 wide on a phone, presses reaching the page under the open navigation, and data put into the page unescaped. They were fixed before q05. q05's builder found one more, left for the next change: on a phone a second bar without tabs has no space above its search box. It also asked whether compact beside a second column means the whole admin, how a second column shows on a phone, and what to do when the brand is close to the warning color."
+}

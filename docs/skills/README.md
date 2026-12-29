@@ -10,6 +10,7 @@ job that skill must keep doing.[^docs-block]
 | Page | Covers |
 |---|---|
 | [debugging-code](debugging-code.md) | failures whose cause is not yet proved, the evidence kept before any theory, one hypothesis at a time, and the stack mechanics for eight stacks[^debugging-code] |
+| [designing-admin-screens](designing-admin-screens.md) | the screens staff work in, from one app frame and patterns decided once to measured sizes, example screens and the check of the look[^designing-admin-screens] |
 | [designing-apis](designing-apis.md) | HTTP and REST interface design, from resources, methods and status codes to pagination, idempotency, authorization, versioning and the tested contract[^designing-apis] |
 | [designing-assets](designing-assets.md) | logos, icon families, SVGs, illustrations, backgrounds, textures and patterns, from the asset contract and visual grammar to prompting, construction, export and rights[^designing-assets] |
 | [designing-databases](designing-databases.md) | engine-neutral relational modeling, from normalization, keys and constraints to history, deletion, sensitive data and proving a shape at volume[^designing-databases] |
@@ -103,6 +104,8 @@ job that skill must keep doing.[^docs-block]
     builds customer release notes from the change between two releases.
 [^debugging-code]: [debugging-code's SKILL.md](../../skills/development/debugging-code/SKILL.md) holds the description that routes
     the work to debugging-code and the rules the page records.
+[^designing-admin-screens]: [designing-admin-screens' SKILL.md](../../skills/design/designing-admin-screens/SKILL.md) holds the description that routes
+    the work to designing-admin-screens and the rules the page records.
 [^designing-apis]: [designing-apis' SKILL.md](../../skills/design/designing-apis/SKILL.md) holds the description that routes
     the work to designing-apis and the rules the page records.
 [^designing-assets]: [designing-assets' SKILL.md](../../skills/design/designing-assets/SKILL.md) holds the description that routes

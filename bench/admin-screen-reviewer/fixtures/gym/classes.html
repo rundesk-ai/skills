@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-page="Classes">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Classes</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><div class="page">
+<header class="bar tall"><h1>Classes</h1></header>
+<div class="subbar"><button class="main" id="new"><svg><use href="#i-plus"/></svg>New class</button><label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search class" aria-label="Search class"></label></div>
+<main class="content near"><table style="min-width:900px"><colgroup><col class="name"><col style="--w:160"><col style="--w:180"><col style="--w:120"><col style="--w:120"><col style="--w:110"></colgroup>
+<thead><tr><th>Class</th><th>Coach</th><th>When</th><th>Room</th><th class="num">Booked</th><th></th></tr></thead><tbody></tbody></table></main>
+<footer class="bar foot"><span class="quiet" id="count"></span></footer>
+</div></div>
+<dialog aria-labelledby="t"><form method="dialog"><header><h2 id="t"></h2><button class="bare icon" aria-label="Close"><svg><use href="#i-close"/></svg></button></header><div class="fields">
+<div class="wide"><label for="cname">Name</label><div class="field"><input id="cname"></div></div><div><label for="coach">Coach</label><select id="coach"><option>Ana Whitlock</option><option>Ben Osei</option><option>Cleo Marsh</option></select></div><div><label for="room">Room</label><select id="room"><option>Studio 1</option><option>Studio 2</option><option>Pool</option></select></div>
+<div><label for="when">When</label><div class="field"><input id="when"></div></div><div><label for="places">Places</label><div class="field"><input id="places"></div></div></div><footer><button>Cancel</button><button class="main" id="ok"></button></footer></form></dialog>
+<script src="app.js"></script>
+<script>
+const names = 'Spin Yoga flow|Kettlebells|Aqua fit|Boxing basics|Pilates mat|Deadlift clinic|Stretch and breathe|Circuit|Barre|Rowing intervals|Mobility|Core 30'.replace('Spin ', 'Spin|').split('|');
+let rows = Array.from({ length: 24 }, (_, i) => [names[i % 13], ['Ana Whitlock', 'Ben Osei', 'Cleo Marsh'][i % 3], ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i % 6] + ', ' + (6 + i % 12) + ':30', ['Studio 1', 'Studio 2', 'Pool'][i % 3], (i * 5) % 21 + ' of 20']);
+const open = r => { document.getElementById('t').textContent = r ? 'Edit ' + r[0] : 'New class'; document.getElementById('ok').textContent = r ? 'Save changes' : 'Add class'; const v = r || ['', 'Ana Whitlock', '', 'Studio 1', '']; [['cname', 0], ['coach', 1], ['when', 2], ['room', 3]].forEach(([k, j]) => document.getElementById(k).value = v[j]); document.getElementById('places').value = r ? 20 : ''; document.querySelector('dialog').showModal(); };
+const draw = () => { document.getElementById('count').textContent = rows.length + ' classes'; document.querySelector('tbody').innerHTML = rows.map((r, i) => `<tr><td class="name"><a href="#" data-i="${i}">${r[0]}</a></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="num">${r[4]}</td><td><button class="bare" data-d="${i}">Delete</button></td></tr>`).join('');
+  document.querySelectorAll('[data-i]').forEach(a => a.onclick = e => { e.preventDefault(); open(rows[a.dataset.i]); }); document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { rows.splice(b.dataset.d, 1); draw(); }); };
+draw(); document.getElementById('new').onclick = () => open();
+</script>
+</html>

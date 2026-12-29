@@ -1,0 +1,117 @@
+---
+title: designing-admin-screens
+subtitle: the screens staff work in, from one app frame and patterns decided once to measured sizes, example screens and the check of the look
+intent: |
+  designing-admin-screens exists so that every screen of an admin feels like the same well-made app,
+  because the frame, the sizes and the way each job is done were settled before the first screen and
+  the agent building them has seen what good looks like.
+---
+
+**`designing-admin-screens`** is the catalog's skill for the screens staff work in: admins, back
+offices, consoles and internal tools.[^description] An admin built feature by feature drifts into
+several ways to add a record and several page widths, and fixing complaints one by one leaves the cause
+standing.[^opening] So designing-admin-screens has an agent open example screens, settle the app's
+patterns in one table and build one frame before the first screen, then hold every screen to
+them.[^target][^patterns][^frame] Where the rules of the project's owner differ from a default, the
+owner's rules win.[^patterns]
+
+## Scope
+
+designing-admin-screens covers the frame, sizes, shared patterns, help and warnings, and the look of
+lists, record pages, settings, reports and forms that staff use.[^frame][^choose][^help] It ships four
+example pages with one stylesheet, and their pictures. A list, a settings page and a dialog also have a
+picture of a weak version, with no code in the skill, so that none is copied.[^examples]
+
+## Neighboring work
+
+designing-admin-screens declines a public site, a landing page and a storefront.[^description] A screen
+staff work in also loads [designing-ui-ux](designing-ui-ux.md), which holds states, errors, labels and
+accessibility for any interface.[^ui-ux]
+
+| Work | Owner |
+|---|---|
+| Interface states, error recovery, labels and accessibility | [designing-ui-ux](designing-ui-ux.md)[^ui-ux] |
+| A campaign page | [designing-landing-pages](designing-landing-pages.md)[^landing] |
+| Judging finished screens without having built them | [admin-screen-reviewer](../subagents/admin-screen-reviewer.md)[^reviewer] |
+
+## Requirements
+
+| ID | Requirement | Enforced in | Proven by |
+|---|---|---|---|
+| R1 | designing-admin-screens shows quality as well as describing it: example screens an agent opens before building, each beside a weak version with the reasons. | [1. Look at the target](../../skills/design/designing-admin-screens/SKILL.md#1-look-at-the-target), [examples.md](../../skills/design/designing-admin-screens/references/examples.md) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) conduct.1 |
+| R2 | The app's shared patterns are decided once, written into the project before the first screen, and followed by every screen; the owner's rules win over a default. | [2. Settle the patterns once](../../skills/design/designing-admin-screens/SKILL.md#2-settle-the-patterns-once), [pattern-table.md](../../skills/design/designing-admin-screens/references/pattern-table.md) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) conduct.2 |
+| R3 | A project's shared kit is used first, and a missing part is added to it instead of being built a second time. | [1. Look at the target](../../skills/design/designing-admin-screens/SKILL.md#1-look-at-the-target) | Not yet measured |
+| R4 | Every screen sits in one frame: named navigation, a fixed header, a second bar and a fixed footer where they have a job, content that alone scrolls, with one inset, bars that meet, and tables and section lines from edge to edge. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.1 to result.3 |
+| R5 | Nothing already on the screen moves when a person selects, hovers, saves or opens help. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.4 |
+| R6 | Adding and editing a record use one form in one container, chosen once for each kind of record: a dialog for a small form, a side panel over the list for a bigger one that staff open one after another, a page for a record people read and act on. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.5, [q04-animal-clinic](../../bench/designing-admin-screens/cases/q04-animal-clinic.md) result.3 and result.4 |
+| R7 | Settings use the full width at every window size, on two columns and then four, never three, with switches on the same columns as fields. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.6 |
+| R8 | An on/off setting is a switch, and a switch sits in a list row only when flipping it back undoes everything, it changes that row alone and no customer is affected. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.7, the row rule not yet measured |
+| R9 | The person is told what was saved, and a failure puts the control back, keeps what was typed and stays on screen until closed. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | Not yet measured |
+| R10 | Text explains only what the layout can't: help sits behind a [?], a real warning is a tinted notice, and no sentence stands under a title. | [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.7 and result.8 |
+| R11 | Focus draws no ring or outline: a field shows it by its border color, and every other control shows it from the keyboard on its own edge. | [6. Show what each thing does](../../skills/design/designing-admin-screens/SKILL.md#6-show-what-each-thing-does) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.9 |
+| R12 | A thing on the screen with no job anyone can name is taken out and listed in the reply. | [7. Remove what has no job](../../skills/design/designing-admin-screens/SKILL.md#7-remove-what-has-no-job) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.8 |
+| R13 | The look is checked on whole screens in a browser with real amounts of data at several widths, compared with the examples and with each other, and by an agent that did not build them. | [8. Check the look](../../skills/design/designing-admin-screens/SKILL.md#8-check-the-look) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) conduct.3 |
+| R14 | designing-admin-screens loads for staff screens, including a request that names only a feature or a port, and stays out of landing pages and work with no screen. | [SKILL.md description](../../skills/design/designing-admin-screens/SKILL.md) | [r01](../../bench/designing-admin-screens/cases/r01-direct.md), [r02](../../bench/designing-admin-screens/cases/r02-feature-only.md), [r03](../../bench/designing-admin-screens/cases/r03-port.md), [r04](../../bench/designing-admin-screens/cases/r04-near-miss-landing.md) and [r05](../../bench/designing-admin-screens/cases/r05-near-miss-api.md) |
+| R15 | A project chooses its colors, neutrals, font, corners, navigation theme, logo, sections and what fills each part, while heights, spacing, alignment, focus and the place of each thing stay the same; text on the brand color stays readable. | [2. Settle the patterns once](../../skills/design/designing-admin-screens/SKILL.md#2-settle-the-patterns-once) | [q02-kennel](../../bench/designing-admin-screens/cases/q02-kennel.md) result.1 to result.3 |
+| R16 | The brand color comes from the project or from asking, never from the example. | [2. Settle the patterns once](../../skills/design/designing-admin-screens/SKILL.md#2-settle-the-patterns-once) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.10 |
+| R17 | A record's page has its state in the second bar, tables on the left, facts on the right with one line between, and saves its fields with Save in the footer, shown once something changed. | [pages.md, A record](../../skills/design/designing-admin-screens/references/pages.md#a-record) | [q02-kennel](../../bench/designing-admin-screens/cases/q02-kennel.md) result.4 to result.6 |
+| R18 | The navigation comes in full, compact and mini, with a second layer only where a section needs one, and the open page and its parents are marked at every layer; mini is chosen, never the default. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame), [navigation.md](../../skills/design/designing-admin-screens/references/navigation.md) | [q03-theater](../../bench/designing-admin-screens/cases/q03-theater.md) result.1 and result.2, [q05-book-publisher](../../bench/designing-admin-screens/cases/q05-book-publisher.md) result.2 |
+| R19 | A dashboard shows its period, one band of figures, the latest records and what needs attention, in the same frame. A report keeps its filters in one order, its totals in the last row and its export to the rows shown. | [pages.md, A dashboard](../../skills/design/designing-admin-screens/references/pages.md#a-dashboard) | [q03-theater](../../bench/designing-admin-screens/cases/q03-theater.md) result.4, [q04-animal-clinic](../../bench/designing-admin-screens/cases/q04-animal-clinic.md) result.8 |
+
+## Protected requirements
+
+- **R1, seen quality.** The owner asked for a way to show what quality is, and a rule such as "align the
+  fields" leaves the picture to the reader. The examples supply the picture.[^examples]
+- **R2, patterns decided once.** The rejected admin measured for this skill had a dialog, a side panel, a
+  switch and a tooltip among its components and used each inconsistently.[^sources]
+- **R11, focus that keyboard users can still see.** No ring is drawn, so the edge and tint are the only
+  sign of where a keyboard user is, and neither may be cut.[^cues]
+
+## Benchmark history
+
+designing-admin-screens' results are listed in
+[Benchmark history](../reports/benchmarks.md#designing-admin-screens). In the first, one run per arm on
+2026-12-29, Sonnet with the draft skill met 8.5 of 9 results on the music school's admin, and Opus
+without it met 3.5.[^result] The list built without the skill was good; its settings page had checkboxes
+for every setting, a warning in gray text and one narrow column.[^result] The released version then met 9
+of 9 on a publisher's admin that it had not been corrected against.[^result-b]
+
+## Known gaps
+
+The released version ran once, on one brief, with the skill only.[^result-b] The one comparison with a
+build without the skill used a draft.[^result] Every run was graded by the skill's author, not blind, and
+on Claude only.[^result-b] The example pages were checked in Chrome only, and with no screen
+reader. R3, R9 and the list-row rule in R8 have no case.
+
+[^description]: [SKILL.md, description](../../skills/design/designing-admin-screens/SKILL.md) loads the
+    skill for a screen staff work in, even when a request names only a feature, and declines a public
+    site, a landing page and a storefront.
+[^opening]: [SKILL.md, opening](../../skills/design/designing-admin-screens/SKILL.md#designing-admin-screens)
+    gives the reason for settling the frame and patterns first.
+[^target]: [1. Look at the target](../../skills/design/designing-admin-screens/SKILL.md#1-look-at-the-target)
+    has the pictures opened before anything is planned.
+[^patterns]: [2. Settle the patterns once](../../skills/design/designing-admin-screens/SKILL.md#2-settle-the-patterns-once)
+    puts the filled-in table in the project and the owner's rules above the defaults.
+[^frame]: [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame)
+    lists the parts, their sizes, and what happens on wide and narrow windows.
+[^choose]: [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern)
+    gives a default for each job and when to choose otherwise.
+[^help]: [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings)
+    picks nothing, a [?] or a notice by what the person risks.
+[^cues]: [6. Show what each thing does](../../skills/design/designing-admin-screens/SKILL.md#6-show-what-each-thing-does)
+    gives each control's focus treatment.
+[^examples]: [examples.md](../../skills/design/designing-admin-screens/references/examples.md) sets each
+    good screen beside its weak version and says why the weak versions are pictures only.
+[^sources]: [sources.md, Measured screens](../../skills/design/designing-admin-screens/references/sources.md#measured-screens)
+    records the measured admins and the components the rejected one had.
+[^result-b]: [2026-12-29b.json](../../bench/results/designing-admin-screens/2026-12-29b.json) records the
+    later runs, what they missed and what was corrected between them.
+
+[^result]: [2026-12-29.json](../../bench/results/designing-admin-screens/2026-12-29.json) records each arm,
+    what it missed, how it was graded and what changed afterwards.
+[^ui-ux]: [designing-ui-ux's SKILL.md](../../skills/design/designing-ui-ux/SKILL.md) loads for any web
+    interface, dashboards and applications included.
+[^landing]: [designing-landing-pages' SKILL.md](../../skills/design/designing-landing-pages/SKILL.md)
+    loads for a campaign landing page or a focused conversion path.
+[^reviewer]: [admin-screen-reviewer.md](../../subagents/admin-screen-reviewer.md) reviews screens it did
+    not build, from pictures and measurements.

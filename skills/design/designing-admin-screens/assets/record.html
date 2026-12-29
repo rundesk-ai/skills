@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-page="Orders">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Order 10482</title>
+<link rel="stylesheet" href="admin.css">
+<div class="app">
+  <form class="page" onsubmit="return false">
+    <header class="bar">
+      <div class="crumb"><a href="#">Orders</a><svg><use href="#i-right"/></svg><h1>10482</h1></div>
+      <button type="button" class="push" popovertarget="manage">Manage<svg class="chev"><use href="#i-down"/></svg></button>
+      <button type="button" class="main">Mark as shipped</button>
+    </header>
+    <div class="subbar state"><span><b>Paid</b> $187.41</span><span><b>Ready to pack</b></span><span>Placed Nov 28, 2026, 2:14 PM</span></div>
+    <main class="content">
+      <div class="record">
+        <div>
+          <div class="items"><table style="min-width:640px">
+            <colgroup><col class="name"><col class="sku" style="--w:112"><col style="--w:88"><col style="--w:96"><col style="--w:120"></colgroup>
+            <thead><tr><th class="name">Item</th><th class="sku">SKU</th><th class="num">Quantity</th><th class="num">Price</th><th class="num">Total</th></tr></thead>
+            <tbody>
+              <tr><td class="name"><a href="#">Anvil pruners, bypass blade</a></td><td class="quiet sku">PRN-0142</td><td class="num">1</td><td class="num">$38.00</td><td class="num">$38.00</td></tr>
+              <tr><td class="name"><a href="#">Glazed pot, celadon, 32 cm</a></td><td class="quiet sku">POT-0262</td><td class="num">2</td><td class="num">$44.00</td><td class="num">$88.00</td></tr>
+              <tr><td class="name"><a href="#">Leather gauntlet gloves, medium</a></td><td class="quiet sku">ACC-0140</td><td class="num">1</td><td class="num">$34.00</td><td class="num">$34.00</td></tr>
+              <tr><td class="name"><a href="#">Broad bean seed, Aquadulce Claudia</a></td><td class="quiet sku">SED-1121</td><td class="num">3</td><td class="num">$3.45</td><td class="num">$10.35</td></tr>
+              <tr><td class="name"><a href="#">Garden twine, natural jute, 200 m</a></td><td class="quiet sku">ACC-0104</td><td class="num">2</td><td class="num">$5.50</td><td class="num">$11.00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td></td><td class="sku"></td><td colspan="2" class="num quiet">Items</td><td class="num">$181.35</td></tr>
+              <tr><td></td><td class="sku"></td><td colspan="2" class="num quiet">Discount WINTERPRUNE</td><td class="num">−$3.80</td></tr>
+              <tr><td></td><td class="sku"></td><td colspan="2" class="num quiet">Shipping</td><td class="num">$0.00</td></tr>
+              <tr><td></td><td class="sku"></td><td colspan="2" class="num quiet">Tax</td><td class="num">$9.86</td></tr>
+              <tr><td></td><td class="sku"></td><td colspan="2" class="num">Total</td><td class="num">$187.41</td></tr>
+            </tfoot>
+          </table></div>
+          <section class="history">
+            <h2>History</h2>
+            <ol>
+              <li><time>Nov 28, 3:02 PM</time><span>Robin Vale changed the delivery address</span></li>
+              <li><time>Nov 28, 2:15 PM</time><span>Order confirmation emailed to the customer</span></li>
+              <li><time>Nov 28, 2:14 PM</time><span>$187.41 paid by card</span></li>
+              <li><time>Nov 28, 2:14 PM</time><span>Order placed on the website</span></li>
+            </ol>
+          </section>
+        </div>
+        <aside class="facts">
+          <section><h2>Customer</h2>
+            <dl><dt>Name</dt><dd><a href="#">Maren Holloway</a></dd><dt>Email</dt><dd>maren.holloway@example.com</dd><dt>Phone</dt><dd>555 0142</dd><dt>Orders</dt><dd>6, $842.10 in all</dd></dl></section>
+          <section><h2>Delivery<button type="button" class="link">Change</button></h2>
+            <dl><dt>Address</dt><dd>18 Quarry Lane<br>Easton, PA 18042</dd><dt>Method</dt><dd>Standard, 3 to 5 days</dd><dt>Tracking</dt><dd class="quiet">–</dd></dl></section>
+          <section><h2>Payment</h2>
+            <dl><dt>Card</dt><dd>Visa ending 4417</dd><dt>Paid</dt><dd>$187.41</dd><dt>Refunded</dt><dd class="quiet">–</dd></dl></section>
+          <section><h2><label for="note">Staff note</label></h2>
+            <textarea id="note">Leave with the neighbor at number 20 if nobody is home.</textarea></section>
+        </aside>
+      </div>
+    </main>
+    <footer class="bar foot picked" id="unsaved" hidden>
+      <span role="status">1 unsaved change</span>
+      <button type="button" class="push" id="discard">Discard</button><button class="main">Save changes</button>
+    </footer>
+  </form>
+</div>
+<div class="drop" id="manage" popover>
+  <button type="button">Print packing slip</button><button type="button">Email the customer</button><button type="button">Refund items</button>
+  <hr><button type="button" class="red" id="cancel">Cancel order</button>
+</div>
+<dialog aria-labelledby="ask" id="confirm">
+  <form method="dialog">
+    <header><h2 id="ask">Cancel order 10482?</h2></header>
+    <p>The customer gets $187.41 back and an email. The items return to stock.</p>
+    <footer><button>Keep order</button><button class="red-fill" value="yes">Cancel order</button></footer>
+  </form>
+</dialog>
+<script src="frame.js"></script>
+<script>
+// At rest the page has no footer. Once the note differs from what is stored, the footer comes in and
+// takes its height from the scrolling area, so nothing above it moves.
+const note = document.getElementById('note'); let saved = note.value;
+const draw = () => document.getElementById('unsaved').hidden = note.value == saved;
+note.oninput = draw;
+document.getElementById('discard').onclick = () => { note.value = saved; draw(); note.focus(); };
+document.getElementById('cancel').onclick = () => document.getElementById('confirm').showModal();
+document.getElementById('confirm').onclose = () => document.querySelector('[popovertarget=manage]').focus();  // the menu it came from is closed
+document.querySelector('.page').onsubmit = () => { saved = note.value; draw(); note.focus(); toast('Note saved'); return false; };
+</script>
+</html>

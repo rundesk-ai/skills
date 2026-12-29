@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en" data-page="Settings">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Settings</title>
+<link rel="stylesheet" href="style.css">
+<div class="app"><form class="page" onsubmit="toast('Settings saved'); return false">
+<header class="bar"><h1>Settings</h1><button class="main push">Save changes</button></header><div class="subbar"><nav class="tabs" aria-label="Settings"><a href="settings.html">Studio</a><a href="payments.html" aria-current=page>Payments</a></nav></div>
+<main class="content"><div class="slim"><section class="group third"><h2>Prices</h2><div class="fields"><div><label for="e">Clay, a bag</label><div class="field"><span class="unit">$</span><input id="e" value="18.00"></div></div><div><label for="f">Firing</label><div class="field"><span class="unit">$</span><input id="f" value="6.00"></div></div><div><label for="g">Late fee</label><div class="field"><span class="unit">$</span><input id="g" value="12.00"></div></div><div><label for="h">Tax</label><div class="field"><input id="h" value="8.0"><span class="unit">%</span></div></div></div></section><section class="group"><h2>Cards</h2><div class="fields"><label class="toggle wide">Test mode<input type="checkbox" role="switch" checked></label></div></section><p class="said">While test mode is on, no card is charged and students attend for free.</p></div></main>
+</form></div><script src="app.js"></script></html>

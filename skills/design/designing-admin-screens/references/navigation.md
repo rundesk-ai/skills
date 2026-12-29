@@ -1,0 +1,55 @@
+# Navigation
+
+Open [nav.png](../assets/nav.png): the three sizes and both kinds of layer, side by side.
+
+## Size
+
+| | Full | Compact | Mini |
+|---|---|---|---|
+| Width | 240 | 200 | 56 |
+| Items | 32 high, icon and name | 28 high, icon and name | 32 high, icon only |
+| Groups | a name, 16 above it and 6 below | a name, 12 above it and 6 below | a short line |
+| Account | name and role | name and role | initials in a circle of 28 |
+| Use it for | every admin, at first | many sections people know well, or a second column beside it | people who work in one or two sections all day and want the width |
+| Who chooses | the default | the project | the project or the person, remembered for that person |
+
+The brand bar and the account bar stay 56 in every size, so the lines still meet the header's and, where
+a page has one, the footer's.
+
+In mini, show each name in a tooltip on the right, on hover and on keyboard focus, and give each link its
+name for assistive technology. Draw the tooltip outside the scrolling list, which would cut it off. A
+count becomes a dot, and the tooltip holds the number.
+
+## Layers
+
+Start with one layer. Add a second only when a section's pages are different things that people move
+between, and count the pages first.
+
+| The section has | Use |
+|---|---|
+| 2 to 6 views of one thing, such as orders by status | tabs in the second bar, no layer |
+| up to about 7 pages of its own | children in place, under the section |
+| more than that, or groups of its own | a second column |
+
+- **Children in place** are as high as their parent, with no icons, and their names line up with the
+  parent's name. Open the section the person is in, and keep the others as they left them.
+- **A second column** is 200 wide, on the page's own background, with the section's name at 14 in a 56 bar
+  level with the header and no bar at its foot. Use compact or mini beside it, or the two columns take
+  440.
+- **Stop at two layers.** What lies below goes into tabs or onto the record's page. Named groups inside a
+  column don't count as a layer.
+
+## Where you are
+
+- The open page has the filled background, in whichever layer it sits.
+- A parent with its children showing has its name in weight 600 and its icon in the brand color, with no
+  fill, so only one item looks open.
+- A section whose pages stand in the second column keeps the fill in the first, because the two columns
+  are read apart. In mini, the open section keeps the fill too.
+
+## What the project fills in
+
+The sections, their groups and order, the icons, the brand at the top, and what stands at the foot. A
+project can also put one thing people need everywhere under the brand, such as a switch between stores.
+While the admin is being built, show every
+planned section, and take out what isn't built before staff use it.
