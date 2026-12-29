@@ -13,7 +13,7 @@ that needs a different answer changes the table first, and then every screen tha
 | Header | 56, title left, actions right, main action last | |
 | Second bar | 48, tabs left, search and a list's filters right | |
 | Footer | 56, only where it has a job: paging, selection, or Save | |
-| Inset | 24 | |
+| Inset | 24, and 16 in a record's sidebar | |
 | Theme | (brand color and the text on it, neutrals, font, corner radius, light or dark navigation) | |
 | What may use the brand color | main button, selection, focus, links, switches, ticks, active tab | |
 | Row, table header | 44, 36 | |
@@ -49,6 +49,6 @@ that needs a different answer changes the table first, and then every screen tha
 | Counts in the navigation shrunk to icons | a dot, or the number up to (9+ or 99+) | |
 | Phones | a narrow window doesn't break; no layouts of their own | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |
-| Sentences the owner approved, besides errors, questions, warnings, notes and empty lists | (the sentences), or none | |
+| Sentences the owner approved, besides errors, questions, warnings, notes, empty lists and the few help texts | (the sentences), or none | |
 | Dates, times, money, empty value | (formats; in the US times with am and pm), and a dash | |
 | Components for each of these | (name the project's component for every row above) | |

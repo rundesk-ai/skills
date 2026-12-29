@@ -1,31 +1,37 @@
 // What every page shares, whatever the project: the open page in the navigation, the phone navigation, help,
 // notes, menus and the question before leaving. Take it as it is, after the file that draws the navigation.
-const narrow = matchMedia('(max-width: 860px)'), section = document.querySelector('.side.section'), record = document.querySelector('.sidebar'), glance = document.querySelector('header .state');
-for (const link of document.querySelectorAll('.side:not(.section) nav a'))  // the link's own text, without a count beside it
-  if ([...link.childNodes].some(n => n.nodeType == 3 && n.data.trim() == document.documentElement.dataset.page)) link.setAttribute('aria-current', section ? 'true' : 'page');
+const onPhone = matchMedia('(max-width: 860px)');
 
-// Beside a section's own column, and beside a record's sidebar in a window under 1400, the navigation keeps to its icons.
-// On a phone there is one list: the section's pages stand under it, and the sidebar comes first in the content.
+// Marks the open page. Beside a section's own column, and beside a record's sidebar in a window under 1400, the
+// navigation keeps to its icons. On a phone there is one list: the section's pages stand under it, and the sidebar
+// comes first in the content.
 {
-  const side = document.querySelector('.side:not(.section)'), pages = section?.querySelector('nav'), tight = matchMedia('(max-width: 1399px)');
-  const place = () => {
-    side.classList.toggle('mini', !narrow.matches && !!(section || record && tight.matches));
-    if (pages) narrow.matches ? side.querySelector('[aria-current]').after(pages) : section.append(pages);
-    if (record) narrow.matches ? document.querySelector('.content').prepend(record) : document.querySelector('.page').before(record);
-    if (record && glance) narrow.matches ? record.before(glance) : document.querySelector('header .crumb').after(glance);
+  const side = document.querySelector('.side:not(.section)'), section = document.querySelector('.side.section'), pages = section?.querySelector('nav'), tight = matchMedia('(max-width: 1399px)');
+  const record = document.querySelector('.sidebar'), glance = document.querySelector('header .state');
+  for (const link of side.querySelectorAll('nav a'))  // the link's own text, without a count beside it
+    if ([...link.childNodes].some(n => n.nodeType == 3 && n.data.trim() == document.documentElement.dataset.page)) link.setAttribute('aria-current', section ? 'true' : 'page');
+  const shrink = () => side.classList.toggle('mini', !onPhone.matches && !!(section || record && tight.matches));
+  const arrange = () => {
+    const on = document.activeElement, phone = onPhone.matches, here = side.querySelector('[aria-current]');
+    if (pages) !phone ? section.append(pages) : here ? here.after(pages) : side.querySelector('nav').append(pages);
+    if (record) phone ? document.querySelector('.content').prepend(record) : document.querySelector('.page').before(record);
+    if (record && glance) phone ? record.before(glance) : document.querySelector('header .crumb').after(glance);
+    if (on != document.activeElement) on.focus({ preventScroll: true });  // moving an element takes its focus
+    requestAnimationFrame(() => { if (document.activeElement != document.body) document.activeElement.scrollIntoView({ block: 'nearest' }); });
   };
-  place(); for (const m of [narrow, tight]) m.addEventListener('change', place);
+  shrink(); if (onPhone.matches) arrange();
+  onPhone.addEventListener('change', () => { shrink(); arrange(); name(null); }); tight.addEventListener('change', () => { shrink(); name(null); });
 
   // The name of an icon stands beside it, because above it would cover the next one.
   const tip = document.createElement('div'); tip.className = 'beside'; tip.popover = 'manual'; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip);
-  const name = link => {
+  function name(link) {
     if (!link || !link.closest('.mini')) return tip.hidePopover();
     const n = link.querySelector('.n'), b = link.getBoundingClientRect(); tip.textContent = [...link.childNodes].filter(c => c.nodeType == 3).map(c => c.data).join('').trim() + (n ? ', ' + n.textContent : '');
     tip.showPopover(); tip.style.left = b.right + 6 + 'px'; tip.style.top = b.top + (b.height - tip.offsetHeight) / 2 + 'px';
-  };
+  }
   side.addEventListener('pointerover', e => name(e.target.closest('nav a'))); side.addEventListener('pointerleave', () => name(null));
   side.addEventListener('focusin', e => name(e.target.matches(':focus-visible') ? e.target.closest('nav a') : null)); side.addEventListener('focusout', () => name(null));
-  side.addEventListener('keydown', e => e.key == 'Escape' && name(null)); side.querySelector('nav').addEventListener('scroll', () => name(null));
+  document.addEventListener('keydown', e => e.key == 'Escape' && name(null)); side.querySelector('nav').addEventListener('scroll', () => name(null));
 }
 
 // A navigation longer than the window scrolls without a bar, which would make it narrower, and fades where it goes on.
@@ -249,7 +255,7 @@ function resizableColumns(table, name) {
 // record's sidebar it is the right edge: { side: 'right', least: 280, start: 320, most: () => 480 }.
 function resizable(panel, name, { side = 'left', least = 480, start = 800, most = () => innerWidth - document.querySelector('.page').getBoundingClientRect().left, label = 'Width of the panel' } = {}) {
   panel.insertAdjacentHTML('beforeend', `<div class="edge ${side}" role="separator" tabindex="0" aria-orientation="vertical" aria-label="${label}" aria-valuemin="${least}"></div>`);
-  const edge = panel.lastElementChild, key = 'panel-width:' + name, sign = side == 'left' ? 1 : -1;
+  const edge = panel.lastElementChild, key = 'panel-width:' + name, sign = side == 'left' ? 1 : -1; let held = 0;  // from the pointer to the edge itself
   const set = (width, keep = true) => {
     width = Math.round(Math.max(least, Math.min(most(), width))); panel.style.setProperty('--panel', width + 'px');
     edge.setAttribute('aria-valuenow', width); edge.setAttribute('aria-valuemax', most());
@@ -257,22 +263,25 @@ function resizable(panel, name, { side = 'left', least = 480, start = 800, most 
   };
   let stored; try { stored = +localStorage.getItem(key); } catch {}
   set(stored || start, false);
-  edge.onpointerdown = e => { if (e.button) return; e.preventDefault(); edge.focus({ focusVisible: false }); edge.setPointerCapture(e.pointerId); edge.classList.add('held'); };  // or the browser selects the text beside it and ends the pull
-  edge.onpointermove = e => { if (edge.hasPointerCapture(e.pointerId)) { const box = panel.getBoundingClientRect(); set(side == 'left' ? box.right - e.clientX : e.clientX - box.left); } };
+  edge.onpointerdown = e => { if (e.button) return; e.preventDefault(); edge.focus({ focusVisible: false }); edge.setPointerCapture(e.pointerId); edge.classList.add('held'); const box = panel.getBoundingClientRect(); held = side == 'left' ? e.clientX - box.left : box.right - e.clientX; };  // or the browser selects the text beside it and ends the pull
+  edge.onpointermove = e => { if (edge.hasPointerCapture(e.pointerId)) { const box = panel.getBoundingClientRect(); set((side == 'left' ? box.right - e.clientX : e.clientX - box.left) + held); } };
   edge.onpointerup = edge.onpointercancel = () => edge.classList.remove('held');
   edge.ondblclick = () => set(start);
   edge.onkeydown = e => { const by = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (by) { e.preventDefault(); set(panel.offsetWidth + sign * by * (e.shiftKey ? 4 : 1)); } };
 }
+
+// Sets something up without its transitions, as when the page loads.
+function atOnce(element, set) { element.classList.add('still'); set(); setTimeout(() => element.classList.remove('still'), 100); }
 
 // Sections that open in place, each a button.fold with aria-expanded, its data-fold name, and an .opens after its
 // heading. What a person opened and closed is remembered under `name`, for every record of the kind. On a phone they start closed.
 function folds(root, name) {
   let kept = {}; try { kept = JSON.parse(localStorage.getItem(name)) || {}; } catch {}
   for (const button of root.querySelectorAll('button.fold')) {
-    const id = button.dataset.fold, body = button.closest('h2').nextElementSibling;
+    const id = button.dataset.fold, body = button.closest('h2').nextElementSibling, first = button.getAttribute('aria-expanded') == 'true';
     const show = open => { button.setAttribute('aria-expanded', open); body.classList.toggle('open', open); };
-    show(narrow.matches ? false : kept[id] ?? button.getAttribute('aria-expanded') == 'true');
-    button.onclick = () => { const open = button.getAttribute('aria-expanded') != 'true'; show(open); if (narrow.matches) return; kept[id] = open; try { localStorage.setItem(name, JSON.stringify(kept)); } catch {} };
+    const start = () => atOnce(root, () => show(!onPhone.matches && (kept[id] ?? first))); start(); onPhone.addEventListener('change', start);
+    button.onclick = () => { const open = button.getAttribute('aria-expanded') != 'true'; show(open); if (onPhone.matches) return; kept[id] = open; try { localStorage.setItem(name, JSON.stringify(kept)); } catch {} };
   }
 }
 
@@ -281,7 +290,7 @@ function collapsible(sidebar, name) {
   const button = sidebar.querySelector('.collapse'), title = document.querySelector('.page .crumb');
   const show = open => { sidebar.classList.toggle('closed', !open); button.setAttribute('aria-expanded', open); title.classList.toggle('stands-in', open); };
   let open = true; try { open = localStorage.getItem(name) != 'closed'; } catch {}
-  show(open);
+  atOnce(sidebar, () => show(open));
   let still; button.onclick = () => {
     sidebar.classList.add('glides'); clearTimeout(still); still = setTimeout(() => sidebar.classList.remove('glides'), 300);
     open = !open; show(open); try { localStorage.setItem(name, open ? 'open' : 'closed'); } catch {}

@@ -10,7 +10,7 @@ Open [nav.png](../assets/nav.png): the three sizes and both kinds of layer, side
 | Items | 32 high, icon and name | 28 high, icon and name | 32 high, icon only |
 | Groups | a name at 12 in weight 600 and full ink, 20 above it and 4 below | the same, 16 above it | a short line |
 | Account | name and role | name and role | initials in a circle of 28 |
-| Use it for | every admin, at first | many sections people know well | people who work in one or two sections all day and want the width; any admin while a section's own column is open |
+| Use it for | every admin, at first | many sections people know well | people who work in one or two sections all day and want the width; any admin while a section's own column is open, or beside a record's sidebar in a window under 1400 |
 | Who chooses | the default | the project | the project or the person, remembered for that person |
 
 The brand bar and the account bar stay 56 in every size, so the lines still meet the header's and, where

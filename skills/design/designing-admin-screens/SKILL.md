@@ -79,12 +79,12 @@ block alone.
 | Part | Size | What goes in it |
 |---|---|---|
 | Navigation | 240 wide | the brand in a 56 bar at the top, items 32 high in a softer ink at weight 400, under group names at 12 in weight 600 and full ink, one active item in weight 600 on its gray, the account in a 56 bar at the foot |
-| Header | 56, fixed, on every page | the title on the left; the page's actions on the right, the main one last |
+| Header | 56, fixed, on every page | the title on the left; the page's actions on the right, the main one last. While a record's sidebar shows its name, a few figures stand in the title's place |
 | Second bar | 48, fixed | tabs on the left, with search and a list's filters on the right, a report's period, or a record's state in plain words. Leave it out when a page has none of these |
 | Content | the rest | the only part that scrolls |
 | Footer | 56, fixed | what acts on the whole page: paging, the selection's actions, or Save. Leave it out when it has no job, and let the content run to the bottom |
 
-- **One inset, 24.** The title, first tab, first cell and footer text start on one line. The main
+- **One inset, 24,** and 16 inside a record's narrow sidebar. The title, first tab, first cell and footer text start on one line. The main
   button, last filter, last cell and last footer button end on another.
 - **Bars that meet share a height,** so the brand and header end on one line, and the account and
   footer start on one line.
@@ -166,10 +166,11 @@ content area, and "none yet" and "no matches" are different sentences.
 
 ## 5. Help and warnings
 
-**Labels, values and buttons carry the screen.** A sentence belongs in five places: an error, a question before
-something happens, a warning, a note that says what happened, and an empty list. Any other needs the owner's word.
-"This list shows all your products" tells nobody anything, so leave it out; a [?] is no place to keep it either. In your
-reply, list every sentence you put on a screen, help texts included, so that the owner can strike one.
+**Labels, values and buttons carry the screen.** A sentence belongs in six places: an error, a question before
+something happens, a warning, a note that says what happened, an empty list, and the [?] of a rare label that people
+would have to ask about. Any other needs the owner's word. "This list shows all your products" tells nobody anything, so
+leave it out, and don't move it behind a [?]. In your reply, list every sentence you put on a screen, help texts
+included, so that the owner can strike one.
 
 For help and warnings, pick by what the person risks:
 

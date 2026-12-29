@@ -1,7 +1,7 @@
 # Page types
 
-Each page here uses the frame, the inset and the sizes every other page uses. None has a footer until it
-needs one, such as a report with more than one page.
+Each page here uses the frame, the inset and the sizes every other page uses. Except settings, none has a
+footer until it needs one, such as a report with more than one page.
 
 ## Settings
 
