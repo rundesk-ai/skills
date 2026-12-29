@@ -10,7 +10,7 @@ Open [nav.png](../assets/nav.png): the three sizes and both kinds of layer, side
 | Items | 32 high, icon and name | 28 high, icon and name | 32 high, icon only |
 | Groups | a name at 12 in weight 600 and full ink, 20 above it and 4 below | the same, 16 above it | a short line |
 | Account | name and role | name and role | initials in a circle of 28 |
-| Use it for | every admin, at first | many sections people know well, or a second column beside it | people who work in one or two sections all day and want the width |
+| Use it for | every admin, at first | many sections people know well | people who work in one or two sections all day and want the width; any admin while a section's own column is open |
 | Who chooses | the default | the project | the project or the person, remembered for that person |
 
 The brand bar and the account bar stay 56 in every size, so the lines still meet the header's and, where
@@ -35,10 +35,11 @@ between, and count the pages first.
   parent's name. Open the section the person is in, and keep the others as they left them; on
   the first visit they are closed. Pressing the section folds it, and opens no page. Until one of its pages
   is open it looks like any other item. The styles are in `admin.css`, under Children.
-- **A second column** is 200 wide, on the page's own background, with the section's name at 14 in a 56 bar
-  level with the header and no bar at its foot. Make the first column compact or mini on every
-  page of the admin, or the two take 440 and the first changes width between sections. On a phone, list
-  the section's pages under it in the one navigation.
+- **A second column** is 200 wide, on the navigation's own background, so that the two read as one navigation. The
+  section's name stands at 14 in a 56 bar level with the header, after an arrow that leads out of the
+  section, and there is no bar at its foot. One fine line stands between the two. While it is open the first
+  column goes to mini by itself, with no button to change its size, and back to the person's size when they leave. Both change width in the same movement, so the page goes straight
+  to its new place. On a phone, list the section's pages under it in the one navigation.
 - **Stop at two layers.** What lies below goes into tabs or onto the record's page. Named groups inside a
   column don't count as a layer.
 
@@ -48,8 +49,7 @@ between, and count the pages first.
 - A parent with its children showing has its name in weight 600 and its icon in the brand color, with no
   fill, so only one item looks open.
 - When its children close, the parent takes the fill as they shrink away.
-- A section whose pages stand in the second column keeps the fill in the first, because the two columns
-  are read apart. In mini, the open section keeps the fill too.
+- A section whose pages stand in the second column has only its icon in the brand color in the first, with no fill.
 
 ## What the project fills in
 
