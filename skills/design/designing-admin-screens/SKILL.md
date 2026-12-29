@@ -68,6 +68,10 @@ block alone.
   ticks, switches and focus edges.
 - Where the brand is close to the warning or danger color, mix the selection's tint from gray, so that a
   selected row never looks like a warning.
+- Every color comes from a variable, never from a value in a page, so that a dark mode can be added later in one
+  place. Build it when the project asks.
+- A company, a service or a card shows its real logo in its own colors, sharp at its size, and its initials when it
+  has none. An icon never stands for something it doesn't show.
 
 ## 3. Build the frame
 
