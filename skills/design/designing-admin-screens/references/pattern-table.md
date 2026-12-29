@@ -34,7 +34,7 @@ that needs a different answer changes the table first, and then every screen tha
 | Reports | fixed pages, one question each; the period in the second bar, other filters behind one button; the chart above, the table with totals below | |
 | Charts | (the component), 240 high, numbers under the pointer, at most five colors | |
 | Status | plain text, only on rows that differ; a State column on (name the lists whose rows move through states); tabs with counts where people work by status | |
-| Help | [?] beside the label, its text above it | |
+| Help | in the label itself; a [?] only with words the owner approved: (the words), or none | |
 | Warnings | tinted notice: info, warning, danger | |
 | Motion | what opens slides, drops or grows in, and goes back the same way; 120, 180 and 240 ms on one curve | |
 | A button's states | hover deeper, pressed 1 down and deeper still, disabled at half strength, its hover look while its menu is open | |
@@ -49,6 +49,6 @@ that needs a different answer changes the table first, and then every screen tha
 | Counts in the navigation shrunk to icons | a dot, or the number up to (9+ or 99+) | |
 | Phones | a narrow window doesn't break; no layouts of their own | |
 | None yet, no matches, loading, failed | in the content area, under the same bars | |
-| Sentences the owner approved, besides errors, questions, warnings, notes, empty lists and the few help texts | (the sentences), or none | |
+| Sentences the owner approved, besides errors, questions, warnings, notes and empty lists | (the sentences), or none | |
 | Dates, times, money, empty value | (formats; in the US times with am and pm), and a dash | |
 | Components for each of these | (name the project's component for every row above) | |

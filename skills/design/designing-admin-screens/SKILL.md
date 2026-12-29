@@ -17,7 +17,7 @@ Open these pictures before planning anything.
 | Picture | What it shows | Source page |
 |---|---|---|
 | [list.png](assets/list.png) | the frame, a full list, three rows selected; its tabs, search, filters, sorting and paging work | [list.html](assets/list.html) |
-| [settings.png](assets/settings.png) | the settings pages in a column of their own, switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
+| [settings.png](assets/settings.png) | the settings pages in a column of their own, switches, field groups, a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
 | [panel.png](assets/panel.png) | a bigger form over its list: tabs, unsaved changes, the open row marked | [panel.html](assets/panel.html) |
 | [report.png](assets/report.png) | a chart over its table, filters behind one button, a day opened in place | [report.html](assets/report.html) |
@@ -123,7 +123,7 @@ keeps a smallest width that fits its longest value. Settings fields use two
 columns, then four once each has 280, never three.
 
 **On a narrow window** the least-needed column leaves first, never the one that tells rows apart, such as Paid
-on a list of invoices. Then the table scrolls sideways in its own area. The name column stays in view, never under
+on a list of invoices, and none that a person chose to see. Then the table scrolls sideways in its own area. The name column stays in view, never under
 240 wide: give the table a smallest width of its other columns plus 240. Staff work at a desk, so a narrow window must not break a page, but build phone layouts only when the
 project asks. `admin.css` has a plain one already.
 
@@ -143,7 +143,7 @@ project asks. `admin.css` has a plain one already.
 | Show a status | plain text, only on rows that differ from the rest of that tab. Where rows move through states and none is the normal one, such as orders, a State column in plain words, on every tab, because a column that comes and goes moves the others | people work through one status at a time: a tab for each, with a count, after a first tab that holds what they need daily. The owner asked to see it on every row: a column, with the usual value in gray |
 | Change a status | the row's menu and the record's page. In a side panel, consider showing the status in gray beside the title | |
 | Show one record | its own page, in the shape [Page types](references/pages.md) gives | there is little to read on it: its name opens the form, and its other actions sit in the row's menu |
-| Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | one press on Undo restores all of it: act at once, and put Undo in the note |
+| Do what customers notice but can be reversed, such as taking a show off sale | a dialog that says what they will notice, with the main button in the brand color | one press on Undo restores all of it: act at once, and put Undo in the note. A setting: Save is the confirmation, and its warning shows from then on |
 
 **Where a form opens** is one choice for each kind of record, the same for adding and editing. Closing it with
 changes asks first.
@@ -166,21 +166,20 @@ content area, and "none yet" and "no matches" are different sentences.
 
 ## 5. Help and warnings
 
-**Labels, values and buttons carry the screen.** A sentence belongs in six places: an error, a question before
-something happens, a warning, a note that says what happened, an empty list, and the [?] of a rare label that people
-would have to ask about. Any other needs the owner's word. "This list shows all your products" tells nobody anything, so
-leave it out, and don't move it behind a [?]. In your reply, list every sentence you put on a screen, help texts
-included, so that the owner can strike one.
+**Labels, values and buttons carry the screen.** A sentence belongs in five places: an error, a question before
+something happens, a warning, a note that says what happened, and an empty list. Any other needs the owner's word before
+you build it. That goes for help behind a [?] too: "This list shows all your products" is no better there. In your reply,
+list every sentence you put on a screen, so that the owner can strike one.
 
-For help and warnings, pick by what the person risks:
+Where a person could still go wrong:
 
-1. **Nothing,** when the label is clear. This is most fields.
-2. **A [?] beside the label,** when a person would otherwise have to ask someone. It opens on hover and
+1. **Make the label say it.** "Retail shipping" needs no help, and "No end date" in the empty field explains itself.
+2. **Ask the owner for a [?]** when no label can, and propose its words. It stands beside the label, opens on hover and
    on keyboard focus, and Escape closes it. Every tooltip opens above what it explains, centered,
    with a small arrow and lines of about one length, and below only when there is no room. Another side needs a reason, such as names beside a navigation shrunk to icons.
 3. **A tinted notice with an icon,** info, warning or danger, when they must know it before going on: money,
    access, lost data, or something customers will notice. It is for a state that is on now or an effect about
-   to happen; what is always true goes behind a [?].
+   to happen, never what is always true.
 
 - A notice about a setting follows what is saved, not the switch. It can take the free place beside its switch.
 - A warning about a whole record in a side panel goes in the panel's header, where every tab shows it.

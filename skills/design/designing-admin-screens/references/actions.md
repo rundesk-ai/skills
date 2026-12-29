@@ -105,6 +105,11 @@ A menu holds about ten entries. More than that, such as the columns of a wide ta
 - The entries stand in named groups, with what is on first. Ticking one while a search is on moves nothing.
 - It has a foot only when a choice has to be applied.
 
+A list with many columns has a Columns button, last in the second bar. The name is always shown. What a person ticks is
+theirs, remembered in their browser, and never leaves on a narrow window: the table scrolls. To hide a column, put a class
+on its cells and its `<col>`, then call the function `resizableColumns()` returned. An export takes every row the tab, the
+search and the filters match, on all pages, with every column.
+
 ## Words that belong together
 
 A button and the one that takes it back use one pair of words, the same in the whole admin. Where the project has a

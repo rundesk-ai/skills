@@ -323,7 +323,7 @@ async function working(button, task) {
 addEventListener('beforeunload', e => { if (document.querySelector('#unsaved:not([hidden]), #changed:not(:empty)')) e.preventDefault(); });
 
 // Opens a menu at the button that was pressed, its right edge on the button's, or above it when there
-// is no room below. One menu can serve every row. The browser closes it on Escape or a press outside.
+// is no room below. It has to be in the page before this file loads. One menu can serve every row. The browser closes it on Escape or a press outside.
 let opener, pointer = null;  // pointer: where a right click asked for the menu
 document.addEventListener('click', e => { opener = e.target.closest('[popovertarget]') || opener; }, true);
 for (const menu of document.querySelectorAll('.drop')) {

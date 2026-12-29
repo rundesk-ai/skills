@@ -11,6 +11,10 @@ Open [settings.png](../assets/settings.png) and [settings.html](../assets/settin
   icons. [Navigation](navigation.md) has its sizes. There are no tabs across the top.
 - Each page has its own address and its name in the header, and holds a few groups of fields and Save in the footer.
 - An admin with one settings page has no column.
+- A settings page that is a list, such as the staff who can sign in, is a list page: the add button in the header, the
+  count in the footer, no Save.
+- A small table inside a settings page, such as opening hours with a row for each day, runs edge to edge under its name.
+- Leaving a settings page with unsaved changes asks first, also for another settings page.
 
 ## A side panel
 
@@ -77,11 +81,13 @@ A customer, a guest or a supplier: staff look up its facts again and again while
 - **Its bar** is level with the header and holds the way back to the list and the button that collapses it.
 - **Its head** holds the name, one line that tells it apart, and the ways to reach the person, as icons.
 - **Below stand sections** from edge to edge, such as contact, address and the latest orders. Each heading is a button, 44
-  high, that opens and closes it. A count stands beside the name, and Edit stands in the heading.
+  high, that opens and closes it. A count stands beside the name. Edit in the heading opens a
+  small dialog with that group's fields.
 - **What a person sets is remembered** for every record of that kind: which sections are open, the width, from 280 to
   480 at its edge, and whether it is collapsed.
 - **Collapsed,** it is a strip of 48 with its button, and the header shows the way back and the name.
 - **The middle is what staff work on,** in tabs: comments over the history first, then a table for each kind of thing.
+  The box for a comment has its own button, because it adds and changes nothing stored. Text left in it asks before leaving.
   The header holds two or three figures in plain words and the main action.
 - In a window under 1400 the navigation goes to its icons, so that the middle keeps its room.
 - `folds()`, `collapsible()` and `resizable()` in [frame.js](../assets/frame.js) do it.

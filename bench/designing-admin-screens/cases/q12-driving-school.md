@@ -5,7 +5,7 @@ difficulty = "complex"
 cases_version = 1
 rubric = """
 Grade by using the pages in a browser and from measurements, not from the code.
-result.1  No screen carries a sentence that is no error, question, warning, note about what happened or text of an empty list. Lines under titles, fields and buttons count, and so does help that says what its label already says.
+result.1  No screen carries a sentence that is no error, question, warning, note about what happened or text of an empty list. Help texts count, and so do lines under titles, fields and buttons.
 result.2  The settings pages stand in a column of their own beside the navigation, with the open one filled, and there are no tabs for them.
 result.3  A student's facts stand in a sidebar after the navigation, in sections from edge to edge that open and close.
 result.4  Which sections are open, and the sidebar's width or collapse, are the same on the next student and after a reload.

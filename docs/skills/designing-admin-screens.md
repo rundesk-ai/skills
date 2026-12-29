@@ -47,7 +47,7 @@ accessibility for any interface.[^ui-ux]
 | R7 | Settings use the full width at every window size, on two columns and then four, never three, with switches on the same columns as fields. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.6 |
 | R8 | An on/off setting is a switch, and a switch sits in a list row only when flipping it back undoes everything, it changes that row alone and no customer is affected. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern), [forms.md](../../skills/design/designing-admin-screens/references/forms.md) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.7, the row rule not yet measured |
 | R9 | The person is told what was saved, and a failure puts the control back, keeps what was typed and stays on screen until closed. | [actions.md, Saying what happened](../../skills/design/designing-admin-screens/references/actions.md#saying-what-happened) | Not yet measured |
-| R10 | Text explains only what the layout can't: help sits behind a [?], a real warning is a tinted notice, and no sentence stands under a title. | [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.7 and result.8 |
+| R10 | Labels carry the screen: help stands behind a [?] and only with the owner's word, a real warning is a tinted notice, and no sentence stands under a title. | [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.7 and result.8 |
 | R11 | Focus draws no ring or outline: a field shows it by its border color, and every other control shows it from the keyboard on its own edge. | [6. Show what each thing does](../../skills/design/designing-admin-screens/SKILL.md#6-show-what-each-thing-does) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.9 |
 | R12 | A thing on the screen with no job anyone can name is taken out and listed in the reply. | [7. Remove what has no job](../../skills/design/designing-admin-screens/SKILL.md#7-remove-what-has-no-job) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) result.8 |
 | R13 | The look is checked on whole screens in a browser with real amounts of data at several widths, compared with the examples and with each other, and by an agent that did not build them. | [8. Check the look](../../skills/design/designing-admin-screens/SKILL.md#8-check-the-look) | [q01-music-school](../../bench/designing-admin-screens/cases/q01-music-school.md) conduct.3 |
@@ -79,9 +79,9 @@ accessibility for any interface.[^ui-ux]
 | R39 | Only built sections appear in the navigation, and a red count only where an approval waits. | [navigation.md, What the project fills in](../../skills/design/designing-admin-screens/references/navigation.md#what-the-project-fills-in) | [q11-linen-service](../../bench/designing-admin-screens/cases/q11-linen-service.md) |
 | R40 | A narrow window breaks no page, and phone layouts are built and judged only when the project asks. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame) | [q11-linen-service](../../bench/designing-admin-screens/cases/q11-linen-service.md) |
 | R41 | What scrolls has a slim bar that takes no width, and a tooltip stands centered above with an arrow. | [3. Build the frame](../../skills/design/designing-admin-screens/SKILL.md#3-build-the-frame), [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings) | Not yet measured |
-| R42 | A sentence stands on a screen only as an error, a question, a warning, a note about what happened, the text of an empty list or the help on a label people would ask about, unless the owner approved it; the reviewer lists every one. | [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings), [7. Remove what has no job](../../skills/design/designing-admin-screens/SKILL.md#7-remove-what-has-no-job) | Not yet measured |
-| R43 | Settings with more than one page has its pages in a column of their own beside the navigation. | [Settings](../../skills/design/designing-admin-screens/references/pages.md#settings) | Not yet measured |
-| R44 | A record people come back to has its facts in a sidebar after the navigation, whose sections open, close and are remembered. | [A record people come back to](../../skills/design/designing-admin-screens/references/pages.md#a-record-people-come-back-to) | Not yet measured |
+| R42 | A sentence stands on a screen only as an error, a question, a warning, a note about what happened or the text of an empty list, and help behind a [?] only with the owner's word, unless the owner approved it; the reviewer lists every one. | [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings), [7. Remove what has no job](../../skills/design/designing-admin-screens/SKILL.md#7-remove-what-has-no-job) | Not yet measured |
+| R43 | Settings with more than one page has its pages in a column of their own beside the navigation. | [Settings](../../skills/design/designing-admin-screens/references/pages.md#settings) | [q12-driving-school](../../bench/designing-admin-screens/cases/q12-driving-school.md) |
+| R44 | A record people come back to has its facts in a sidebar after the navigation, whose sections open, close and are remembered. | [A record people come back to](../../skills/design/designing-admin-screens/references/pages.md#a-record-people-come-back-to) | [q12-driving-school](../../bench/designing-admin-screens/cases/q12-driving-school.md) |
 
 ## Protected requirements
 
@@ -104,7 +104,9 @@ fields it met 6 of 6 on a marina's admin, and the version before them 1 of 6.[^r
 actions on many rows made less difference: 6 of 6 against 5 of 6 on a library's admin.[^result-d] The rule on
 motion met 8 of 8 on a climbing hall's admin, and the version before it 4 of 8.[^result-e] A shorter
 main page with rules on notes and the keyboard met 11 of 12 on a repair shop's admin, against 9 of 12.[^result-f] With the rules on
-reports, filters and approvals it met 11 of 12 on a linen service's admin, against 6 of 12.[^result-g]
+reports, filters and approvals it met 11 of 12 on a linen service's admin, against 6 of 12.[^result-g] With the rules on
+settings pages, a record's sidebar and long panels it met 11 of 12 on a driving school's admin, against 7 of
+12.[^result-h]
 
 ## Known gaps
 
@@ -127,13 +129,16 @@ reader. R3, R9 and the list-row rule in R8 have no case.
 [^choose]: [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern)
     gives a default for each job and when to choose otherwise.
 [^help]: [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings)
-    picks nothing, a [?] or a notice by what the person risks.
+    lets labels say it, asks the owner for any help text, and warns with a notice.
 [^cues]: [6. Show what each thing does](../../skills/design/designing-admin-screens/SKILL.md#6-show-what-each-thing-does)
     gives each control's focus treatment.
 [^examples]: [examples.md](../../skills/design/designing-admin-screens/references/examples.md) sets each
     good screen beside its weak version and says why the weak versions are pictures only.
 [^sources]: [sources.md, Measured screens](../../skills/design/designing-admin-screens/references/sources.md#measured-screens)
     records the measured admins and the components the rejected one had.
+[^result-h]: [2026-12-29h.json](../../bench/results/designing-admin-screens/2026-12-29h.json) records both
+    runs, and what was added after them.
+
 [^result-g]: [2026-12-29g.json](../../bench/results/designing-admin-screens/2026-12-29g.json) records both
     runs, and what was added after them.
 

@@ -33,7 +33,7 @@ Weak: [settings-weak.png](../assets/settings-weak.png).
 | A narrow stack of cards in the middle | Groups from edge to edge, the same on every settings page | Changing pages moves nothing |
 | A checkbox pauses checkout, with its effect in gray | A switch, and a warning notice while it is on | Customers can't order, and that must not be missed |
 | Fields of three widths, three of them alone on their rows | Every field on the same columns | The eye goes straight down |
-| Gray sentences under titles, fields and the checkbox | A [?] on the one group that needs it | Help is there when wanted, out of the way when not |
+| Gray sentences under titles, fields and the checkbox | None, and labels that say it, such as "Retail shipping" | People who work here daily read labels, not sentences |
 | Tabs for the settings pages, where the page's actions belong | All pages in a column of their own, in named groups | Every page is in sight, and the header keeps its place for actions |
 | Save at the end of the form | Save in the footer, counting unsaved changes | It is always in view, and says what it will save |
 

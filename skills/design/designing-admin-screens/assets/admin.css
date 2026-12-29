@@ -231,7 +231,7 @@ input[type=checkbox]:checked:focus-visible, input[type=checkbox]:indeterminate:f
 .fields label:not(.toggle), .label { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; font-weight: 500; font-size: 13px; }
 .fields .field { height: var(--control); font-size: 14px; margin: 0; }
 .fields .field input, .fields select { font-size: 14px; }
-.fields .unit { color: var(--quiet); }
+.fields .unit { color: var(--quiet); white-space: nowrap; }
 select { appearance: none; width: 100%; height: var(--control); padding: 0 32px 0 10px; border: 1px solid var(--edge); border-radius: var(--corner); font: inherit; color: inherit; cursor: pointer; background: var(--page) right 10px center/16px no-repeat var(--arrow); }
 .field:hover:not(:focus-within), select:hover:not(:focus) { border-color: var(--ink); }
 select:focus { border-color: var(--accent-ink); }
@@ -315,6 +315,9 @@ dialog.panel .fields { flex: 1; align-content: start; }
 .pull::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 2px; background: var(--accent-ink); opacity: 0; transition: opacity var(--quick) var(--ease); }
 .pull:is(:hover, .held)::after { opacity: 1; }
 
+/* Help beside a label, once the owner approved its words: <span class="help"><button type="button" aria-label="About ..."
+   aria-describedby="id"> with the help icon </button><span role="tooltip" id="id">...</span></span>. */
+
 /* A record's sidebar, between the navigation and the page. Its inset is 16, because it is narrow. */
 .app:has(> .sidebar) { grid-template-columns: var(--nav) auto minmax(0, 1fr); }
 .sidebar { position: relative; display: flex; flex-direction: column; min-height: 0; width: var(--panel, 320px); border-right: 1px solid var(--line); overflow: hidden; font-size: 13px; }
@@ -368,6 +371,8 @@ button.fold { width: 100%; height: 44px; padding: 0 15px; border: 1px solid tran
 .edge { position: absolute; inset: 0 auto 0 0; width: 8px; cursor: col-resize; touch-action: none; }
 .edge::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--accent-ink); opacity: 0; transition: opacity var(--quick) var(--ease); }
 .edge.right, .edge.right::after { inset: 0 0 0 auto; }
+.edge.right { z-index: 5; width: 6px; }
+.edge.right ~ .slim.down, .sidebar .slim.down { translate: -6px; }  /* beside the edge, so that both can be taken */
 .edge:is(:hover, :focus-visible, .held)::after { opacity: 1; }
 .edge:focus-visible { outline: 1px solid transparent; }
 dialog.panel footer { align-items: center; gap: 16px; height: var(--bar); flex: none; padding: 0 24px; }
@@ -398,7 +403,7 @@ button.red-fill:focus-visible { background: color-mix(in srgb, var(--danger) 85%
 .record > div > .notice { margin: 16px var(--inset); }  /* what needs action, above the first table */
 .record > div > .notice + .items { border-top: 1px solid var(--line); }
 .items.items > h2 { display: flex; align-items: center; justify-content: space-between; height: 48px; margin: 0; padding: 0 var(--inset); border-bottom: 1px solid var(--line); }  /* a table's name, where a record has several */
-.record .items ~ .items { border-top: 1px solid var(--line); }
+.record .items:has(tfoot) + .items { border-top: 1px solid var(--line); }
 .facts section + section { border-top: 1px solid var(--line); }
 .record h2 { display: flex; align-items: center; justify-content: space-between; height: 20px; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
 .record h2 button { height: 28px; margin-right: -7px; }
@@ -444,16 +449,16 @@ textarea:focus { border-color: var(--accent-ink); }
   .record { display: flex; flex-direction: column; }
   .record > div:first-child { display: contents; }
   .facts { border-left: 0; border-bottom: 1px solid var(--line); }
-  .items table { min-width: 0 !important; }
-  .items .sku { display: none; }  /* leave out what a phone can miss, and size these columns to yours */
-  .items col:not(.name) { width: 80px; }
-  .items col:last-child { width: 104px; }
-  .items :is(th, td):not(:first-child, :last-child) { padding-inline: 6px; }
-  .items :is(th, td):first-child { padding-right: 6px; }
-  .items :is(th, td):last-child { padding-left: 6px; }
-  .items tfoot td { white-space: normal; }
-  .items td.name { padding-block: 8px; white-space: normal; }
-  .items ~ * { order: 1; }  /* on a phone the facts follow the first table */
+  .record .items table { min-width: 0 !important; }
+  .record .items .sku { display: none; }  /* leave out what a phone can miss, and size these columns to yours */
+  .record .items col:not(.name) { width: 80px; }
+  .record .items col:last-child { width: 104px; }
+  .record .items :is(th, td):not(:first-child, :last-child) { padding-inline: 6px; }
+  .record .items :is(th, td):first-child { padding-right: 6px; }
+  .record .items :is(th, td):last-child { padding-left: 6px; }
+  .record .items tfoot td { white-space: normal; }
+  .record .items td.name { padding-block: 8px; white-space: normal; }
+  .record .items ~ * { order: 1; }  /* on a phone the facts follow the first table */
 }
 .toast > svg { flex: none; color: var(--accent-ink); }
 .toast.failed > svg { color: var(--danger); }
@@ -498,8 +503,8 @@ td .field, td select { height: 32px; font-size: 13px; }
 
 /* A report's filters open from one button, and what is on stands beside it in words. */
 .pick { width: 320px; padding: 16px 16px 20px; }
-.pick label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 500; }
-.pick label:not(:first-child) { margin-top: 16px; }
+.pick label:not(:has(input)) { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 500; }
+.pick label:not(:first-child, :has(input)) { margin-top: 16px; }
 button.on-show { border-color: var(--tint-line); background: var(--tint); }
 
 /* Motion. A thing comes in from where it belongs and goes back the same way. --quick is for color, hover, help,
