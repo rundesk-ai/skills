@@ -48,7 +48,7 @@
     <footer id="foot">
       <!-- Only for a list that staff work through one by one: see "walking" below. Leave it out otherwise. -->
       <div class="steps" id="steps"><button type="button" class="icon" id="before" aria-label="Previous supplier"><svg><use href="#i-left"/></svg></button><button type="button" class="icon" id="after" aria-label="Next supplier"><svg><use href="#i-right"/></svg></button></div>
-      <span id="changed" role="status"></span>
+      <span id="tally" role="status"></span>
       <div class="acts" id="actions"><button type="button" data-close>Cancel</button><button class="main" id="save"></button></div>
       <div class="acts" id="leave" hidden><span role="status">Discard what you typed?</span><button type="button" id="keep">Keep editing</button><button type="button" class="red-fill" id="drop">Discard</button></div>
     </footer>
@@ -106,11 +106,11 @@ function show(part) {
 // The footer has a job when there is a change to save, a new supplier to add, or a next one to go to.
 function draw() {
   const n = changes(), adding = here == 'new';
-  $('changed').textContent = n && !adding ? `${n} unsaved ${n == 1 ? 'change' : 'changes'}` : walking && !adding ? `${+here + 1} of ${rows.length}` : '';
-  $('changed').classList.toggle('quiet', !n); $('foot').hidden = !(n || adding || walking);
+  $('tally').textContent = n && !adding ? `${n} unsaved ${n == 1 ? 'change' : 'changes'}` : walking && !adding ? `${+here + 1} of ${rows.length}` : '';
+  $('tally').classList.toggle('quiet', !n); $('foot').hidden = !(n || adding || walking);
   $('foot').classList.toggle('picked', n > 0 && !adding); $('actions').hidden = !(n || adding);
 }
-const ask = yes => { $('leave').hidden = !yes; $('changed').hidden = yes; if (yes) { $('actions').hidden = true; $('keep').focus(); } else draw(); };
+const ask = yes => { $('leave').hidden = !yes; $('tally').hidden = yes; if (yes) { $('actions').hidden = true; $('keep').focus(); } else draw(); };
 const wrong = yes => { $('name').setAttribute('aria-invalid', yes); $('name-error').hidden = !yes; dialog.querySelector('[data-tab=details]').classList.toggle('wrong', yes); if (yes) { show('details'); $('name').focus(); } };
 function save(then) {
   if (!$('name').value.trim()) return wrong(true);

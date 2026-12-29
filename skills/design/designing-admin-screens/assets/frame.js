@@ -79,7 +79,7 @@ function toast(text, { failed = false, undo } = {}) {
   document.querySelector('.toast')?.remove();
   const place = document.activeElement.closest('dialog[open]') || document.querySelector('dialog[open]') || document.body;  // a dialog covers what is outside it
   place.insertAdjacentHTML('beforeend', `<div class="toast ${failed ? 'failed' : ''}" role="${failed ? 'alert' : 'status'}"><span></span></div>`);
-  const note = document.querySelector('.toast'), foot = document.querySelector('.page .foot:not([hidden])');
+  const note = document.querySelector('.toast'), foot = (place == document.body ? document.querySelector('.page') : place).querySelector('footer:not([hidden])');
   note.firstChild.textContent = text; note.style.bottom = (foot ? foot.offsetHeight : 0) + 16 + 'px';
   if (failed || undo) {
     note.insertAdjacentHTML('beforeend', `<button type="button">${undo ? 'Undo' : 'Close'}</button>`);
