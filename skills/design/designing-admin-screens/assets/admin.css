@@ -2,7 +2,7 @@
    this file lacks goes into a file of your own, loaded after it, on the same variables. */
 :root {
   --font: system-ui, sans-serif;
-  --corner: 6px;              /* controls; a dialog's are twice this */
+  --corner: 4px;              /* controls; menus and notes get 2 more, a dialog twice this */
 
   /* Brand. --accent fills the main button, and --on-accent is its text: 4.5:1 between them. On a
      light brand color that text is dark. --accent-ink is the brand as text, icons, ticks, switches
@@ -312,7 +312,7 @@ button.red-fill:focus-visible { background: color-mix(in srgb, var(--danger) 85%
 
 /* What just happened, said where it does not cover the page's own actions. */
 .notes { transition: bottom var(--move) var(--ease); position: fixed; right: var(--inset); bottom: var(--inset); z-index: 20; width: min(360px, 100vw - 2 * var(--inset)); }  /* one width, so that a stack has straight edges */
-.toast { position: absolute; right: 0; bottom: 0; width: 100%; min-height: 46px; transform-origin: bottom; transform: translateY(var(--y, 0)) scale(var(--s, 1)); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: var(--ink); font-size: 13px; line-height: 20px; box-shadow: 0 8px 24px rgb(20 24 22 / .2); }
+.toast { position: absolute; right: 0; bottom: 0; width: 100%; min-height: 46px; transform-origin: bottom; transform: translateY(var(--y, 0)) scale(var(--s, 1)); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border: 1px solid var(--line); border-radius: calc(var(--corner) + 2px); background: var(--page); color: var(--ink); font-size: 13px; line-height: 20px; box-shadow: 0 8px 24px rgb(20 24 22 / .2); }
 
 /* A record: what it is made of on the left, the facts about it on the right, one line between. */
 .record { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100%; }

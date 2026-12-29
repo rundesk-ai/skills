@@ -89,6 +89,6 @@ version. Look at these:
 ## Another project's theme
 
 [theme.png](../assets/theme.png) is the list with dark navigation, a light blue brand color, another font
-and tighter corners. Only the first block of variables in [admin.css](../assets/admin.css) changed. The
+and rounder corners. Only the first block of variables in [admin.css](../assets/admin.css) changed. The
 brand color is too light for white text, so its main button has dark text, and a deeper blue draws the
 ticks, the links and the active tab.

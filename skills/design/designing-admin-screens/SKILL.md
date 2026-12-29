@@ -114,7 +114,7 @@ Use these sizes everywhere:
 | Weight | 500 for labels and buttons, 600 for titles |
 | Cell padding | 12 on each side |
 | Space in a form | 6 from label to field, 16 between fields, across and down |
-| Corners | 6 on controls and notices, 12 on dialogs, unless the project sets its own |
+| Corners | 4 on controls and notices, 6 on menus and notes, 8 on dialogs, unless the project sets its own |
 | Dialog | 512 wide, 24 inset, its buttons under a line |
 
 **On a wide window** a table's columns grow in step and the name takes what is left. Each column
