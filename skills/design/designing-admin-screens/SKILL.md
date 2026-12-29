@@ -16,7 +16,7 @@ Open these pictures before planning anything.
 
 | Picture | What it shows | Source page |
 |---|---|---|
-| [list.png](assets/list.png) | the frame, a full list, three rows selected | [list.html](assets/list.html) |
+| [list.png](assets/list.png) | the frame, a full list, three rows selected; its tabs, search, filters, sorting and paging work | [list.html](assets/list.html) |
 | [settings.png](assets/settings.png) | switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
 | [panel.png](assets/panel.png) | a bigger form over its list: tabs, unsaved changes, the open row marked | [panel.html](assets/panel.html) |

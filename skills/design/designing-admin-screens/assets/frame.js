@@ -108,7 +108,11 @@ function listKeys(body) {
   let from = null;
   const at = r => { rows().forEach(x => x.tabIndex = -1); r.tabIndex = 0; };
   // Only what a key replaces leaves the Tab order: the tick, the name and the menu. A field, a switch or a link in an opened row stays.
-  const ready = () => { rows().forEach(r => { r.querySelectorAll('td:first-child input[type=checkbox], td.name a, td.name button, [popovertarget]').forEach(e => e.tabIndex = -1); if (!r.hasAttribute('tabindex')) r.tabIndex = -1; }); if (rows()[0] && !rows().some(r => r.tabIndex == 0)) at(rows()[0]); };
+  const ready = () => { rows().forEach(r => { r.querySelectorAll('td:first-child input[type=checkbox], td.name a, td.name button, [popovertarget]').forEach(e => e.tabIndex = -1); if (!r.hasAttribute('tabindex')) r.tabIndex = -1; });
+    const all = rows(); if (all[0] && !all.some(r => r.tabIndex == 0)) at(all[0]);
+    if (held >= 0 && document.activeElement == document.body) all[Math.min(held, all.length - 1)]?.focus(); };
+  let held = -1;  // the row the focus is on, so that drawing the rows anew doesn't lose it
+  for (const e of ['focusin', 'pointerdown']) document.addEventListener(e, e => held = rows().indexOf(e.target.closest?.('tr')));
   const range = (a, b) => { const all = rows(), [i, j] = [all.indexOf(a), all.indexOf(b)].sort((x, y) => x - y); all.forEach((r, k) => tick(r, k >= i && k <= j)); };
   new MutationObserver(ready).observe(body, { childList: true }); ready();
   body.addEventListener('focusin', e => { const r = e.target.closest('tr'); if (r?.parentElement == body && !r.matches('.fold')) at(r); });

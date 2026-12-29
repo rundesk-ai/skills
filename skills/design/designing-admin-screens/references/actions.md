@@ -78,6 +78,7 @@ People who work in a list all day expect it to answer like a desktop app. `listK
 
 ## The search box tells the truth
 
-The box and the filters always say what the list shows. Keep both in the address, so that a link or Back changes
+The box and the filters always say what the list shows. [list.html](../assets/list.html) keeps the tab, search, filters,
+order and page in the address and nowhere else, and draws everything from it. Do the same, so that a link or Back changes
 them together. Where a list has tabs, say in the
 empty state which tab was searched, and consider a button that searches all of them. A box that still says "fork" over all 177 rows lets someone archive the lot.
