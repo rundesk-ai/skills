@@ -32,7 +32,9 @@ between, and count the pages first.
 | more than that, or groups of its own | a second column |
 
 - **Children in place** are as high as their parent, with no icons, and their names line up with the
-  parent's name. Open the section the person is in, and keep the others as they left them.
+  parent's name. Open the section the person is in, and keep the others as they left them; on
+  the first visit they are closed. Pressing the section folds it, and opens no page. Until one of its pages
+  is open it looks like any other item. The styles are in `admin.css`, under Children.
 - **A second column** is 200 wide, on the page's own background, with the section's name at 14 in a 56 bar
   level with the header and no bar at its foot. Make the first column compact or mini on every
   page of the admin, or the two take 440 and the first changes width between sections. On a phone, list
@@ -45,6 +47,7 @@ between, and count the pages first.
 - The open page has the filled background, in whichever layer it sits.
 - A parent with its children showing has its name in weight 600 and its icon in the brand color, with no
   fill, so only one item looks open.
+- When its children close, the parent takes the fill as they shrink away.
 - A section whose pages stand in the second column keeps the fill in the first, because the two columns
   are read apart. In mini, the open section keeps the fill too.
 

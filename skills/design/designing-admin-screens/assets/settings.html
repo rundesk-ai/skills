@@ -16,8 +16,8 @@
       <section class="group">
         <h2>Ordering</h2>
         <div class="fields">
-          <p class="notice warning wide"><svg><use href="#i-warn"/></svg>Checkout is paused. Customers can browse, but nobody can place an order.</p>
-          <label class="toggle">Pause checkout<input type="checkbox" role="switch" checked></label>
+          <div class="opens open wide" id="paused"><div><p class="notice warning"><svg><use href="#i-warn"/></svg>Checkout is paused. Customers can browse, but nobody can place an order.</p></div></div>
+          <label class="toggle">Pause checkout<input type="checkbox" role="switch" id="pause" checked></label>
           <label class="toggle">Let customers order out-of-stock items<input type="checkbox" role="switch"></label>
           <label class="toggle">Ask for a phone number<input type="checkbox" role="switch" checked></label>
         </div>
@@ -52,6 +52,7 @@
     <footer class="bar foot"><span id="changed" role="status"></span><button type="button" class="push" id="discard" hidden>Discard</button><button class="main">Save changes</button></footer>
   </form>
 </div>
+<script src="shop.js"></script>
 <script src="frame.js"></script>
 <script>
 // The footer counts what is unsaved, in the tint a selection uses: both are work still in hand.
@@ -65,7 +66,7 @@ const draw = () => {
   foot.querySelector('.main').classList.toggle('push', !n);
 };
 form.oninput = draw; draw();
-form.onsubmit = () => { if (!document.getElementById('changed').textContent) { toast('Nothing to save'); return false; } saved = inputs.map(value); draw(); toast('Settings saved'); return false; };
+form.onsubmit = () => { if (!document.getElementById('changed').textContent) { toast('Nothing to save'); return false; } saved = inputs.map(value); draw(); document.getElementById('paused').classList.toggle('open', document.getElementById('pause').checked); toast('Settings saved'); return false; };
 document.getElementById('discard').onclick = () => { inputs.forEach((i, k) => i.type == 'checkbox' ? i.checked = saved[k] : i.value = saved[k]); draw(); foot.querySelector('.main').focus(); };
 </script>
 </html>

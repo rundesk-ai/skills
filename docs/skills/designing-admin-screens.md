@@ -65,6 +65,12 @@ accessibility for any interface.[^ui-ux]
 | R25 | A notice about a setting follows what is saved, a new note replaces the last, and an error shows once, under its field. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern), [5. Help and warnings](../../skills/design/designing-admin-screens/SKILL.md#5-help-and-warnings) | [q07-library](../../bench/designing-admin-screens/cases/q07-library.md) result.4 and result.5 |
 | R26 | A list whose rows move through states shows the state in plain words in a column. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | [q07-library](../../bench/designing-admin-screens/cases/q07-library.md) result.6 |
 | R27 | A side panel has no footer at rest and one Save button with a change, marks the open row in the list behind, and asks on every way out when something changed; previous and next are only for lists staff go through one by one. | [pages.md, A side panel](../../skills/design/designing-admin-screens/references/pages.md#a-side-panel) | [q08-nursery](../../bench/designing-admin-screens/cases/q08-nursery.md) |
+| R28 | What opens, closes or changes place moves there and back the same way, on three speeds and one curve; the list behind stays still, nothing moves on load, a second press reverses it, and Reduced Motion is honored. | [6. Show what each thing does](../../skills/design/designing-admin-screens/SKILL.md#6-show-what-each-thing-does), [motion.md](../../skills/design/designing-admin-screens/references/motion.md) | [q09-climbing-hall](../../bench/designing-admin-screens/cases/q09-climbing-hall.md) |
+| R29 | A button at work shows a spinner in place of its icon or its label, with its width unchanged, and takes no second press. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | Not yet measured |
+| R30 | With no kit in the project, a part starts from shadcn/ui's version where the project can use it, and a part of one's own needs a reason. | [1. Look at the target](../../skills/design/designing-admin-screens/SKILL.md#1-look-at-the-target) | Not yet measured |
+| R31 | A row that sums up others opens in place, with each figure under its sum. | [pages.md, A report](../../skills/design/designing-admin-screens/references/pages.md#a-report) | Not yet measured |
+| R32 | A button shows hover, pressed, disabled, open and at work, each in one way on every kind of button. | [6. Show what each thing does](../../skills/design/designing-admin-screens/SKILL.md#6-show-what-each-thing-does) | Not yet measured |
+| R33 | The search box and the filters always say what the list shows, and a pair of fields that can't be is refused. | [4. Choose each pattern](../../skills/design/designing-admin-screens/SKILL.md#4-choose-each-pattern) | Not yet measured |
 
 ## Protected requirements
 
@@ -84,7 +90,8 @@ without it met 3.5.[^result] The list built without the skill was good; its sett
 for every setting, a warning in gray text and one narrow column.[^result] The released version then met 9
 of 9 on a publisher's admin that it had not been corrected against.[^result-b] With the rules for a form's
 fields it met 6 of 6 on a marina's admin, and the version before them 1 of 6.[^result-c] The rules for
-actions on many rows made less difference: 6 of 6 against 5 of 6 on a library's admin.[^result-d]
+actions on many rows made less difference: 6 of 6 against 5 of 6 on a library's admin.[^result-d] The rule on
+motion met 8 of 8 on a climbing hall's admin, and the version before it 4 of 8.[^result-e]
 
 ## Known gaps
 
@@ -114,6 +121,9 @@ reader. R3, R9 and the list-row rule in R8 have no case.
     good screen beside its weak version and says why the weak versions are pictures only.
 [^sources]: [sources.md, Measured screens](../../skills/design/designing-admin-screens/references/sources.md#measured-screens)
     records the measured admins and the components the rejected one had.
+[^result-e]: [2026-12-29e.json](../../bench/results/designing-admin-screens/2026-12-29e.json) sets the
+    rule on motion beside v2.4.2, measured in every frame.
+
 [^result-d]: [2026-12-29d.json](../../bench/results/designing-admin-screens/2026-12-29d.json) sets the
     rules for many rows beside v2.4.1, and has the side panel's run.
 

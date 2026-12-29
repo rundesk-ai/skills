@@ -55,7 +55,7 @@ Enter while saving creates a second record.
 
 ## Show pending work without creating duplicates
 
-Good: activation immediately preserves the action label, adds a progress cue, prevents accidental
+Good: activation immediately keeps the button's width and name, adds a progress cue, prevents accidental
 repeat activation, and leaves cancellation available only when cancellation is real. When repeated
 submission can duplicate an effect, guard it at the owning system boundary as well as in the UI.
 
@@ -63,7 +63,7 @@ Bad: nothing changes after activation, so users click again; or the button disap
 provides no current state, outcome, or recovery.
 
 ```text
-Good: [Saving changes…] → Changes saved
+Good: [spinner]         → Changes saved
 Bad:  [Save]            → no visible response
 ```
 
@@ -74,6 +74,10 @@ and what happens next.
 Acknowledge the press at once, and hold a spinner or skeleton back for about 300 ms, so work that
 finishes quickly never flashes one. Put words beside a spinner: when a Reduced Motion setting holds
 it still, a motionless mark reads as nothing happening, and the words still say what is.
+
+A button is the exception. Its spinner stands in the place of its icon, or of its label when it has none,
+so that the width stays, and its name stays for assistive technology. Under Reduced Motion the spinner
+pulses instead of turning.
 
 ## Put feedback where the effect happened
 

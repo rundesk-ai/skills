@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-page="Suppliers">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Suppliers</title>
+<link rel="stylesheet" href="style.css">
+<div class="app">
+  <div class="page">
+    <header class="bar"><h1>Suppliers</h1><button class="main push" id="add"><svg><use href="#i-plus"/></svg>Add supplier</button></header>
+    <div class="subbar"><label class="field push" style="width:256px"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search supplier or contact" aria-label="Search supplier or contact"></label></div>
+    <main class="content">
+      <table style="min-width:960px">
+        <colgroup><col class="name"><col style="--w:176"><col style="--w:176"><col style="--w:120"><col style="--w:152"><col style="--w:136"></colgroup>
+        <thead><tr><th class="name" aria-sort="ascending"><button>Supplier <svg><use href="#i-up"/></svg></button></th><th><button>Contact</button></th><th><button>Delivers</button></th><th class="num"><button>Products</button></th><th><button>Prices agreed</button></th><th class="num"><button>Order minimum</button></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </main>
+    <footer class="bar foot"><span class="quiet" id="count"></span></footer>
+  </div>
+</div>
+
+<dialog class="panel" aria-labelledby="title">
+  <form novalidate>
+    <header><h2 id="title"></h2><button type="button" class="bare icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></header>
+    <nav class="tabs" aria-label="Parts of this supplier"><a href="#" data-tab="details">Details</a><a href="#" data-tab="terms">Terms</a><a href="#" data-tab="returns">Returns</a></nav>
+    <div class="fields" data-part="details">
+      <div class="wide"><label for="name">Name</label><div class="field"><input id="name" autocomplete="off" aria-describedby="name-error"></div><p class="error" id="name-error" hidden>Enter the supplier's name.</p></div>
+      <div><label for="contact">Contact</label><div class="field"><input id="contact"></div></div>
+      <div><label for="phone">Phone</label><div class="field"><input id="phone" inputmode="tel"></div></div>
+      <div><label for="email">Email for orders</label><div class="field"><input id="email" inputmode="email"></div></div>
+      <div><label for="account">Our account number</label><div class="field"><input id="account"></div></div>
+      <div class="wide"><label for="address">Address</label><div class="field"><input id="address"></div></div>
+      <div class="wide"><label for="notes">Notes for the warehouse</label><textarea id="notes"></textarea></div>
+    </div>
+    <div class="fields" data-part="terms">
+      <div><label for="agreed">Prices agreed</label><div class="field"><input id="agreed"><svg><use href="#i-date"/></svg></div></div>
+      <div><label for="until">Hold until</label><div class="field"><input id="until"><svg><use href="#i-date"/></svg></div></div>
+      <div><label for="minimum">Order minimum</label><div class="field"><span class="unit">$</span><input id="minimum" inputmode="decimal"></div></div>
+      <div><label for="pay">Pay within</label><div class="field"><input id="pay" inputmode="numeric"><span class="unit">days</span></div></div>
+      <div><label for="delivers">Delivers</label><select id="delivers"><option>Every Monday</option><option>Twice a month</option><option>When ordered</option></select></div>
+      <div><label for="lead">Time to deliver</label><div class="field"><input id="lead" inputmode="numeric"><span class="unit">days</span></div></div>
+    </div>
+    <div class="fields" data-part="returns">
+      <div><label for="back">Takes returns for</label><div class="field"><input id="back" inputmode="numeric"><span class="unit">days</span></div></div>
+      <div><label for="fee">Return fee</label><div class="field"><input id="fee" inputmode="decimal"><span class="unit">%</span></div></div>
+      <label class="toggle">Pays for the shipping<input type="checkbox" role="switch" id="ships"></label>
+    </div>
+    <footer id="foot" class="comes" hidden>
+      <div class="steps" id="steps"><button type="button" class="icon" id="before" aria-label="Previous supplier"><svg><use href="#i-left"/></svg></button><button type="button" class="icon" id="after" aria-label="Next supplier"><svg><use href="#i-right"/></svg></button></div>
+      <span id="tally" role="status"></span>
+      <div class="acts" id="actions"><button type="button" data-close>Cancel</button><button class="main" id="save"></button></div>
+      <div class="acts" id="leave" hidden><span role="status">Discard what you typed?</span><button type="button" id="keep">Keep editing</button><button type="button" class="red-fill" id="drop">Discard</button></div>
+    </footer>
+  </form>
+</dialog>
+<script src="app.js"></script>
+<script>
+const people = 'Rafael Whitlock|Celeste Santoro|Idris Penhale|Maud Tallow|Owen Brisk|Lena Frost|Tomas Reed|Ada Quill'.split('|');
+const ids = 'name contact phone email account address notes agreed until minimum pay delivers lead back fee ships'.split(' ');
+const rows = 'Aldgate Cable|Brightwell Bulbs|Corvin Castings|Dunmore Switches|Ember Glass|Fairlie Forge|Gantry Steel|Hollis Linen|Ivory Opal Works|Juniper Oak|Kestrel Fittings|Lowther Brass|Norrvik Glass|Pale & Daughters|Tolland Metalworks|Westering Shades'.split('|').map((name, i) => ({
+  name, contact: people[i % 8], phone: '555 01' + (20 + i), email: 'orders@example.com', account: 'F-' + (2040 + i * 7), address: `${12 + i * 3} Wharf Street, Tarrow, MA`, notes: i % 4 == 2 ? 'Glass comes on pallets.' : '',
+  agreed: `${['Jan', 'Mar', 'Jun', 'Sep'][i % 4]} ${1 + i * 5 % 27}, 2026`, until: 'Jan 31, 2027', minimum: (50 + i % 5 * 50) + '.00', pay: '30', delivers: ['Every Monday', 'Twice a month', 'When ordered'][i % 3], lead: String(2 + i % 6), back: '30', fee: '0', ships: i % 3 == 0, products: 4 + i * 11 % 60 }));
+const $ = id => document.getElementById(id), dialog = document.querySelector('dialog'), dash = '<span class="quiet">–</span>';
+function list() {
+  document.querySelector('tbody').innerHTML = rows.map((r, i) => `<tr><td class="name"><a href="#${i}">${esc(r.name)}</a></td><td>${esc(r.contact) || dash}</td><td>${esc(r.delivers)}</td><td class="num">${r.products}</td><td>${esc(r.agreed) || dash}</td><td class="num">${r.minimum ? '$' + esc(r.minimum) : dash}</td></tr>`).join('');
+  $('count').textContent = `${rows.length} suppliers`;
+}
+list();
+let here = '', tab = 'details', opened = [], wanted = '';
+const walking = new URLSearchParams(location.search).has('walking'), last = () => +here == rows.length - 1;
+const typed = () => ids.map(id => $(id).type == 'checkbox' ? $(id).checked : $(id).value);
+const changes = () => dialog.open ? typed().filter((v, i) => v !== opened[i]).length : 0;
+const asks = address => address.split('/')[0] != here && changes() > 0 && (wanted = address, ask(true), true);
+const to = address => { if (asks(address)) return; history.pushState(null, '', '#' + address); route(); };
+function route() {
+  const [id, part = 'details'] = location.hash.slice(1).split('/');
+  if (id != here) id == 'new' || rows[id] ? open(id) : close();
+  if (here) show(part);
+}
+function open(id) {
+  const r = rows[id] || {}; here = id;
+  ids.forEach(k => $(k).type == 'checkbox' ? $(k).checked = !!r[k] : $(k).value = r[k] ?? ($(k).tagName == 'SELECT' ? $(k).options[0].value : ''));
+  opened = typed(); wrong(false);
+  $('title').textContent = id == 'new' ? 'Add supplier' : r.name;
+  $('save').textContent = id == 'new' ? 'Add supplier' : walking && !last() ? 'Save and next' : 'Save changes';
+  $('steps').hidden = !walking || id == 'new'; $('before').disabled = id == 0; $('after').disabled = last();
+  mark(id);
+  const first = !dialog.open; $('foot').classList.toggle('still', first);
+  if (first) dialog.showModal();
+  ask(false); draw(); setTimeout(() => $('foot').classList.remove('still'), 50);
+}
+const row = id => document.querySelector(`tbody a[href="#${id}"]`);
+const mark = id => { document.querySelector('tr.open')?.classList.remove('open'); row(id)?.closest('tr').classList.add('open'); };
+function close() { const was = here; here = ''; opened = typed(); dialog.close(); (row(was) || $('add')).focus(); }
+function show(part) {
+  tab = part;
+  dialog.querySelectorAll('[data-part]').forEach(p => p.hidden = p.dataset.part != part);
+  dialog.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab == part ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+function draw() {
+  const n = changes(), adding = here == 'new';
+  $('foot').hidden = !(n || adding || walking);
+  if ($('foot').hidden) return;
+  $('tally').textContent = n && !adding ? `${n} unsaved ${n == 1 ? 'change' : 'changes'}` : walking && !adding ? `${+here + 1} of ${rows.length}` : '';
+  $('tally').classList.toggle('quiet', !n);
+  $('foot').classList.toggle('picked', n > 0 && !adding); $('actions').hidden = !(n || adding);
+}
+const ask = yes => { $('leave').hidden = !yes; $('tally').hidden = yes; if (yes) { $('actions').hidden = true; $('keep').focus(); } else draw(); };
+const wrong = yes => { $('name').setAttribute('aria-invalid', yes); $('name-error').hidden = !yes; dialog.querySelector('[data-tab=details]').classList.toggle('wrong', yes); if (yes) { show('details'); $('name').focus(); } };
+function save(then) {
+  const value = Object.fromEntries(ids.map((k, i) => [k, typed()[i]])), adding = here == 'new';
+  if (adding) rows.push({ ...value, products: 0 }); else Object.assign(rows[here], value);
+  opened = typed(); list(); mark(here); to(then); toast(`${value.name} ${adding ? 'added' : 'saved'}`);
+}
+addEventListener('popstate', () => asks(location.hash.slice(1)) ? history.pushState(null, '', `#${here}/${tab}`) : route());
+document.querySelector('tbody').onclick = e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); to(a.hash.slice(1)); } };
+$('add').onclick = () => to('new');
+dialog.querySelectorAll('[data-tab]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', `#${here}/${a.dataset.tab}`); show(a.dataset.tab); });
+dialog.querySelectorAll('[data-close]').forEach(b => b.onclick = () => to(''));
+$('before').onclick = () => to(`${+here - 1}/${tab}`); $('after').onclick = () => to(`${+here + 1}/${tab}`);
+$('keep').onclick = () => { ask(false); $(tab == 'details' ? 'name' : tab == 'terms' ? 'agreed' : 'back').focus(); };
+$('drop').onclick = () => { opened = typed(); ask(false); to(wanted); };
+dialog.oninput = () => { if ($('name').value) wrong(false); draw(); };
+dialog.querySelector('form').onsubmit = e => { e.preventDefault(); save(walking && here != 'new' && !last() ? `${+here + 1}/${tab}` : ''); };
+dialog.onkeydown = e => { if (e.key != 'Escape') return; e.preventDefault(); $('leave').hidden ? to('') : $('keep').click(); };
+dialog.oncancel = e => { e.preventDefault(); to(''); };
+addEventListener('beforeunload', e => { if (changes()) e.preventDefault(); });
+dialog.classList.add('still'); route();
+setTimeout(() => dialog.classList.remove('still'), 100);
+</script>
+</html>

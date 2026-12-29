@@ -20,6 +20,7 @@ Open these pictures before planning anything.
 | [settings.png](assets/settings.png) | switches, field groups, a [?], a warning, unsaved changes | [settings.html](assets/settings.html) |
 | [dialog.png](assets/dialog.png) | the one form for adding and editing | [dialog.html](assets/dialog.html) |
 | [panel.png](assets/panel.png) | a bigger form over its list: tabs, unsaved changes, the open row marked | [panel.html](assets/panel.html) |
+| [report.png](assets/report.png) | sums by day, and a day opened in place | [report.html](assets/report.html) |
 | [record.png](assets/record.png) | one order: items, totals, history, facts; its menu and confirmation are in the code | [record.html](assets/record.html) |
 | [theme.png](assets/theme.png) | the same list in another project's colors, with only the variables changed | |
 
@@ -28,9 +29,13 @@ Open these pictures before planning anything.
 - Build with the project's shared kit where there is one. When the kit lacks a part, add the part to
   the kit and use it from there: a second copy in one screen is how two looks begin.
 - Take sizes and behavior from [admin.css](assets/admin.css).
-- With no kit in the project, start from `admin.css` and [frame.js](assets/frame.js). They hold the full
-  navigation only: build compact, mini, children, a second column, radio buttons or a segmented control from the sizes
-  here and in [Navigation](references/navigation.md).
+- With no kit in a project that can use shadcn/ui, start each part from its own source, and keep its
+  behavior and its names for variants. Give it the sizes, focus, motion and places this skill sets. A part of your
+  own needs a reason, such as one that shadcn/ui doesn't have.
+- With neither, start from `admin.css` and [frame.js](assets/frame.js), and take them as they
+  are. Replace [shop.js](assets/shop.js), which holds the made-up shop's icons, brand and navigation, with
+  the project's own. They hold the full navigation only: build compact, mini, a second column,
+  radio buttons or a segmented control from the sizes here and in [Navigation](references/navigation.md).
 
 ## 2. Settle the patterns once
 
@@ -176,16 +181,23 @@ dialog or on the record's page, behind Save.
 **A side panel, a record's page, a dashboard and a report** each have a set shape in the same frame. Read
 [Page types](references/pages.md) before building one.
 
-**Say what was saved.** While it saves, the control keeps its label and takes no second press. Then a
+**Say what was saved.** While it works, a button shows a real spinner: in its icon's place, or in its
+label's when it has no icon. Its width stays, and it takes no second press. Then a
 short note above the footer names what changed, and takes the place of the note before it. When saving fails, put the control back, keep what
 was typed, and leave a note with the reason until it is closed.
 
-**Say what is wrong with a field once,** under that field. When the form has tabs, mark the tab it is on
+**The search box and the filters always say what the list shows.** Keep both in the address, so that a link
+or Back changes them together. A box that still says "fork" over all 177 rows lets someone archive the lot.
+
+**Say what is wrong with a field once,** under that field, and refuse a pair that can't be, such as an end
+before its start. When the form has tabs, mark the tab it is on
 and open the first one with an error.
 
 **Undo takes the place of a question** only when it brings back everything, also outside the screen. A
 charged card or a sent email can't be taken back, so "Mark as shipped" asks. The note keeps its Undo until
-the undo has worked, and says so when it failed.
+the undo has worked, and when it failed says what it is about: "177 products archived. Not undone, try
+again." An undo never puts the old state over what someone has changed since, and says so when
+it skipped a row: "175 of 177 products are back. 2 were changed since." A full undo needs no note.
 
 **Write an empty value as a dash, and zero as zero.** They mean different things to the person who reads
 the column.
@@ -216,6 +228,9 @@ text.
 
 - **Clickable:** the pointer, and a light tint on hover.
 - **Selected or unsaved:** one tint of the accent color, on the selected rows and on the footer.
+- **A button's states:** hover is a shade deeper, in 120 ms. Pressed goes 1 down and a shade deeper still.
+  Disabled keeps its own fill at half strength, with no hover or press. While its menu is open, a button
+  keeps its hover look. At work it keeps its full color, with a spinner.
 - **Dangerous:** red text in a menu, a red button only in the dialog that confirms. What is red always
   asks first; an action with Undo is not red.
 - **Needs attention:** colored words, such as "Out of stock". Many people can't tell the colors
@@ -225,6 +240,12 @@ text.
   or a row's name is underlined in the accent color. Draw no ring or outline around anything. Then
   press Tab through the whole page, because a part with colors of its own, such as the navigation, can
   hide the signal.
+
+**Let what opens, closes or changes place move,** out as well as in: a panel slides in from its edge and
+back, a menu drops from its button, a fold grows and shrinks. Use the three speeds and the one curve in
+`admin.css`. The list behind, headings and columns stay still, nothing moves when a page loads, and nobody
+waits: a second press turns the movement around. Read [Motion](references/motion.md) before building
+anything that opens.
 
 Two traps:
 
@@ -255,8 +276,10 @@ You can't see a crooked line or a moving column in the code, so open the screens
    a reason.
 4. Measure the bar heights, both insets and the row heights against section 3. A few pixels are easy
    to miss by eye.
-5. Select rows, open help, save, and compare again: nothing may have moved.
-6. Have an agent that did not build the screens review the pictures, or say in your reply that nobody
+5. Select rows, open help, save, and compare again: nothing may have moved for good.
+6. Open and close everything that opens, and press again halfway. Look at the frames between, as
+   [Motion](references/motion.md) says.
+7. Have an agent that did not build the screens review the pictures, or say in your reply that nobody
    has.
 
 Read [Sources](references/sources.md) when auditing or changing a rule here.

@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width">
 <title>Products</title>
 <link rel="stylesheet" href="admin.css">
+<style>@container page (max-width: 1120px) { .spare { display: none; } }  /* where this table's name would drop under 240 */</style>
 <div class="app">
 
   <div class="page">
@@ -34,20 +35,23 @@
         <tbody></tbody>
       </table>
     </main>
-    <footer class="bar foot" id="paging">
-      <span class="quiet">Rows</span><button>50<svg class="chev"><use href="#i-down"/></svg></button>
-      <span class="push quiet" style="margin-right:8px">1–50 of 248</span>
-      <button class="icon" disabled aria-label="Previous page"><svg><use href="#i-left"/></svg></button>
-      <button class="icon" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
-    </footer>
-    <footer class="bar foot picked" id="picked" aria-live="polite" hidden>
-      <span><b id="n">0</b> selected</span><button class="link">Select all 248</button><button class="link" id="clear">Clear</button>
-      <button class="push">Change price</button><button>Move to category</button><button id="archive">Archive</button>
-    </footer>
+    <div class="feet">
+      <footer class="bar foot" id="paging">
+        <span class="quiet">Rows</span><button>50<svg class="chev"><use href="#i-down"/></svg></button>
+        <span class="push quiet" style="margin-right:8px">1–50 of 248</span>
+        <button class="icon" disabled aria-label="Previous page"><svg><use href="#i-left"/></svg></button>
+        <button class="icon" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
+      </footer>
+      <footer class="bar foot picked" id="picked" aria-live="polite" hidden>
+        <span><b id="n">0</b> selected</span><button class="link">Select all 248</button><button class="link" id="clear">Clear</button>
+        <button class="push">Change price</button><button>Move to category</button><button id="archive">Archive</button>
+      </footer>
+    </div>
   </div>
 </div>
 
 <div class="drop" id="row" popover><button>Edit</button><button>Duplicate</button><button>View in store</button><hr><button id="archive-one">Archive</button></div>
+<script src="shop.js"></script>
 <script src="frame.js"></script>
 <script>
 // Fifty rows, so the screen is judged full: long names, a missing supplier, low and empty stock.
@@ -106,7 +110,8 @@ const draw = () => {
 all.onchange = () => { boxes.forEach(b => b.checked = all.checked); draw(); };
 boxes.forEach(b => b.onchange = draw);
 document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); draw(); all.focus(); };
-// Archiving acts at once, on one row or on many, because one press on Undo puts everything back.
+// Archiving acts at once, on one row or on many, because one press on Undo puts everything back,
+// except a row that someone has changed since.
 function become(row, state) {
   for (const [name, by] of [[row.dataset.state, -1], [state, 1]]) { const count = document.querySelector(`[data-count=${name}]`); count.textContent = +count.textContent + by; }
   row.dataset.state = state; const word = row.querySelector('.state-word'); word.textContent = state; word.hidden = state == 'Active';
@@ -115,7 +120,11 @@ function archive(rows) {
   rows = rows.filter(row => row.dataset.state != 'Archived'); const before = rows.map(row => row.dataset.state);
   rows.forEach(row => become(row, 'Archived')); boxes.forEach(b => b.checked = false); draw();
   if (!rows.length) return toast('Already archived');
-  toast(rows.length == 1 ? '1 product archived' : `${rows.length} products archived`, { undo: () => { rows.forEach((row, i) => become(row, before[i])); all.focus(); } });
+  toast(rows.length == 1 ? '1 product archived' : `${rows.length} products archived`, { undo: () => {
+    const back = rows.filter(row => row.dataset.state == 'Archived'), changed = rows.length - back.length;
+    back.forEach(row => become(row, before[rows.indexOf(row)])); all.focus();
+    if (changed) toast(`${back.length} of ${rows.length} products are back. ${changed} ${changed == 1 ? 'was' : 'were'} changed since.`);
+  } });
 }
 document.getElementById('archive').onclick = () => { archive(boxes.filter(b => b.checked).map(b => b.closest('tr'))); all.focus(); };
 document.getElementById('archive-one').onclick = () => archive([opener.closest('tr')]);

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-29",
+  "subject": "designing-admin-screens",
+  "kind": "skill",
+  "skill_hash": "f9e48d75f857164e for the run; the released text adds the rules listed in notes",
+  "compared": {
+    "new": "the skill with the rule on motion",
+    "old": "v2.4.2"
+  },
+  "cases_run": [
+    "q09-climbing-hall"
+  ],
+  "agents": {
+    "claude": {
+      "q09-climbing-hall, claude-sonnet-5-6": {
+        "new": {
+          "runs": 1,
+          "result": "8 of 8",
+          "measured": "panel 14 steps each way, menu 6 to 7, delete question 6 to 9, note 9, a day of the plan 7 to 11, the navigation's fold 7 to 10, all done within 250 ms"
+        },
+        "old": {
+          "runs": 1,
+          "result": "4 of 8",
+          "missed": "result.1, result.2, result.3 and result.5: everything appears and vanishes in one frame",
+          "note": "it met the four results that ask for stillness"
+        }
+      }
+    },
+    "codex": "not run",
+    "grok": "not run"
+  },
+  "method": "One run per arm in scratch folders outside the repository. Graded by the skill's author with one script that read position and opacity in every frame in Chrome. Neither builder was told that motion was looked at.",
+  "notes": "Added after the run and tested only in the example pages: the report with rows that open in place, a spinner on a button at work, a button's states, starting from shadcn/ui, the search box that says what the list shows, and the way back on a phone."
+}

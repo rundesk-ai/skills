@@ -47,6 +47,7 @@
     <footer><button>Cancel</button><button class="red-fill" value="yes">Delete discount</button></footer>
   </form>
 </dialog>
+<script src="shop.js"></script>
 <script src="frame.js"></script>
 <script>
 const rows = `SPRINGBEDS|15|%|Seeds|0|Feb 1, 2027|Mar 31, 2027|1
@@ -90,15 +91,16 @@ $('sure').onclose = () => {
 };
 
 // One form. Adding opens it empty and editing opens it filled; the title and the button name which.
-const dialog = document.querySelector('dialog'); let opened = '';
+const dialog = document.querySelector('dialog'); let opened = '', editing = null;
 const unit = () => $('unit').textContent = $('type').value == 'Percent off' ? '%' : '$';
 function open(row) {
+  editing = row;
   const [code, n, u, scope, , from, to, on] = row || ['', '', '%', 'All products', '', 'Dec 29, 2026', '', 1];
   $('title').textContent = row ? `Edit ${code}` : 'Add discount'; $('submit').textContent = row ? 'Save changes' : 'Add discount';
   $('code').value = code; $('amount').value = n; $('type').value = u == '%' ? 'Percent off' : 'Amount off'; $('scope').value = scope;
   $('starts').value = from; $('ends').value = to; $('on').checked = on == 1; unit(); refuse(false);
   opened = typed(); dialog.style.marginTop = ''; dialog.showModal(); ask(false);
-  dialog.style.marginTop = dialog.getBoundingClientRect().top + 'px';  // an error that appears later moves no field above it
+  dialog.style.marginTop = dialog.offsetTop + 'px';  // an error that appears later moves no field above it
 }
 function refuse(yes) { $('code').setAttribute('aria-invalid', yes); $('code-error').hidden = !yes; if (yes) $('code').focus(); }
 $('type').onchange = unit;
@@ -116,6 +118,11 @@ addEventListener('beforeunload', e => { if (dialog.open && typed() != opened) e.
 addEventListener('resize', () => dialog.style.marginTop = '');  // a lower window centers it again, so its buttons stay in view
 $('keep').onclick = () => ask(false);
 $('drop').onclick = () => dialog.close();
-dialog.querySelector('form').onsubmit = e => { e.preventDefault(); if (!$('code').value) return refuse(true); dialog.close(); toast(`${$('code').value} saved`); };
+dialog.querySelector('form').onsubmit = e => { e.preventDefault(); 
+  if (!$('code').value) return refuse(true);
+  const row = [$('code').value, $('amount').value || '0', $('unit').textContent, $('scope').value, editing ? editing[4] : '0', $('starts').value, $('ends').value, $('on').checked ? '1' : '0'];
+  editing ? rows.splice(rows.indexOf(editing), 1, row) : rows.unshift(row);
+  list(); dialog.close(); toast(`${row[0]} saved`);
+};
 </script>
 </html>
